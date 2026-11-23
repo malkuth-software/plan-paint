@@ -8,9 +8,18 @@ To the Holy One, blessed be He, from whom all good things come. We dedicate this
 
 A free, native paint program for Mac, Windows and Linux, with the familiar Windows 7/10 Paint ribbon. Make a meme, sketch an idea, or finish a picture: crop, caption, draw polygons, adjust curves and paint with a brush. Plan Paint keeps everyday drawing tools close at hand, with a clear interface built for direct editing.
 
-![Plan Paint 1.1 showing a landscape made with polygons, an editable curve and watercolor](assets/screenshots/macos-home-1.1.jpg)
+![Plan Paint showing a landscape made with polygons, an editable curve and watercolor](assets/screenshots/macos-home-1.1.jpg)
 
-Plan Paint 1.1 on Apple Silicon Mac. This picture was drawn in the native application with filled polygons, a Bézier curve and watercolor strokes. [Explore the illustrated guide and screenshots](https://paymenottowork.com/plan-paint/).
+Plan Paint on an Apple Silicon Mac. This picture was drawn in the native application with filled polygons, a Bézier curve and watercolor strokes. [Explore the illustrated guide and screenshots](https://paymenottowork.com/plan-paint/).
+
+## Why Plan Paint
+
+- **The Paint ribbon, off Windows too.** Microsoft Paint comes with Windows, and Paint.NET is, in its own words, "image and photo editing software for PCs that run Windows" ([paint.net](https://paint.net/)). Someone who learned those tools on Windows has had to learn a different program on a Mac or on Linux. Plan Paint keeps the Windows 7/10 ribbon layout and the same tools on all three systems, and each release is tested on each of them before it is published.
+- **One small download, nothing else to install.** The program carries its own toolkit, fonts and image codecs, and imports only the operating system's libraries; each package script refuses a program that imports anything else (`scripts/check_system_libraries.py`). The latest packages are 12 to 16 MB. Linux packages use the desktop's own X11 (or XWayland) and C library and never download or install packages when launched.
+- **Quiet when you are not drawing.** The interface renders on the CPU and presents only the areas that changed; an idle window waits for input. The drawing workflow needs no account or network connection.
+- **Careful with files.** Formats whose available decoders are unsafe for untrusted files are refused (GIF), SVG filters and embedded images are rejected so a picture cannot read local files, saving is atomic, and crash recovery keeps your work. The [file and codec audit](docs/SECURITY_AUDIT_2026-09-19.md) and the [memory-leak audit](docs/MEMORY_LEAK_AUDIT_2026-09-19.md) record what was checked and what remains.
+
+Plan Paint is built on [GUI.Forms](https://github.com/malkuth-software/gui_forms), the toolkit it was written alongside.
 
 ## Download
 
@@ -23,118 +32,15 @@ Plan Paint 1.1 on Apple Silicon Mac. This picture was drawn in the native applic
 
 [Release notes and SHA-256 checksums](https://github.com/malkuth-software/plan-paint/releases/latest) · [Report a problem](https://github.com/malkuth-software/plan-paint/issues)
 
-Every successful main build automatically publishes all four tested packages and `SHA256SUMS` as a numbered release. Publication waits for every platform's tests and packaged startup checks. PR builds produce Actions artifacts without publishing.
+Every successful main build publishes all four tested packages and `SHA256SUMS` as a numbered release. Publication waits for every platform's tests and packaged startup checks. PR builds produce Actions artifacts without publishing.
 
-The Mac application is ad-hoc signed; its installer is unsigned and has no Developer ID notarization. macOS may require approval in **System Settings → Privacy & Security**. “Windows 7/10” describes the Paint interface; Windows 7 operating-system compatibility has not been verified.
+The Mac application is ad-hoc signed; its installer is unsigned and has no Developer ID notarization. macOS may require approval in **System Settings → Privacy & Security**. “Windows 7/10” describes the Paint interface; Windows 7 operating-system compatibility has not been verified. Native Wayland without XWayland and mixed-DPI Linux displays are not supported.
 
-## New in 1.1.4
+Release notes: [1.1.4](docs/releases/1.1.4.md), [1.1.3](docs/releases/1.1.3.md), [1.1.2](docs/releases/1.1.2.md), [1.1.1](docs/releases/1.1.1.md), [1.1.0](docs/releases/1.1.0.md), and [1.0.0 and earlier](docs/releases/earlier.md).
 
-Windows input stays responsive while repaint work is queued, translated text keeps its order relative to later keystrokes, and native repaints cover the complete exposed pixel bounds. This release updates the pinned GUI.Forms toolkit and retains the classic ribbon and editing tools.
+## Accessibility and languages
 
-See the [1.1.4 release notes](docs/releases/1.1.4.md).
-
-## New in 1.1.3
-
-Choose Crisp, Smooth or 4× Smooth for lines, polygons and paths. Edit nodes and directly select curve handles with clearer hover feedback. The expanded Spirograph catalog adds Deluxe-style wheels, free lifting, and apparatus resizing without ink.
-
-See the [1.1.3 release notes](docs/releases/1.1.3.md) for controls, wheel approximations and platform details.
-
-## New in 1.1.2
-
-Selection-derived guides now protect their enclosed body when Fill is enabled. A tightening lasso around an outlined oval creates a solid stencil, which stays active and visibly hatched when switching to Brush. Turning Fill off keeps boundary-only behavior.
-
-See the [1.1.2 release notes](docs/releases/1.1.2.md).
-
-## New in 1.1.1
-
-- Windows correctly displays ribbon captions made entirely from fallback-font characters, including Russian tabs. Its font fallback uses the bundled Cyrillic, Arabic, Hebrew and Indic faces.
-- The language selector shows all choices when space permits and a visible scrollbar in smaller windows. **Help! English!** beside Help offers a way back to English after restarting.
-- Bundled fonts use shared file mappings on macOS and Linux, reducing retained heap copies. Packages strip unneeded binary symbols; the Mac installer uses improved compression. All fonts and language packs remain included.
-- Longer translated ribbon captions fit their button widths.
-
-See the [1.1.1 release notes](docs/releases/1.1.1.md).
-
-## New in 1.1.0
-
-Plan Paint adds operating-system language detection, a language selector in Settings, and 22 external language packs covering menus, tools and the in-app guide. English remains compiled into the application. Bundled fonts and improved text layout support Arabic, Hebrew, Indic scripts and CJK text. Language changes take effect after restarting.
-
-Settings → Canvas controls provides drawing coordinates, movement steps, separate Start stroke and Finish stroke actions, and checkbox alternatives to held modifiers. Spirograph pegs and the custom pattern canvas gain additional keyboard and accessibility actions. GUI.Forms exposes control semantics on macOS, Windows and Linux; end-to-end assistive-device usability testing is still in progress.
-
-See [accessibility and platform validation](docs/ACCESSIBILITY.md), [language packs](languages/README.md), and the [1.1 release notes](docs/releases/1.1.0.md).
-
-## New in 1.0.0
-
-Plan Paint is the new name of Rainstar Paint. The native GUI.Forms application is the primary and only released frontend. The SDL/ImGui version is deprecated and retained solely for historical comparison. Version 1.0 includes the new application icon, refreshed in-app help, interface hue controls, atomic saving and crash recovery.
-
-- Fill → Use gradient opens a Gradients ribbon with twelve presets, 2–32 draggable color stops, linear angle and circular modes, independent stop colors and transparency. Gradient fills respect connected regions, selections and guides. See [gradient fills](docs/GRADIENTS.md).
-
-- Selection dithering and posterization use refined OKLab palettes. Dithering also fits how palette colors mix, preserving more tonal range while discouraging harsh, unrelated color speckles.
-- Crosswind transports only color error the palette can represent, preventing accumulated fringes and ripples. Weave, Scrambled and Drift retain their distinct lattice patterns.
-- Existing artwork with no more colors than requested stays exact, including rare and narrow repeating colors. Palette sampling no longer uses a fixed stride through the source image.
-- The dithering brush's brightness/saturation switch no longer overlaps the stabilizer field. Its drawing behavior is unchanged.
-
-## New in 0.3.9
-
-- Paint-authored tool cursors have precise contact points and native fallbacks. Magnifier and stamp previews remain unobstructed.
-- Spirograph has translucent guides and inserts, component catalogs, movable ink pegs, and per-peg brush media. Gel pen adds a solid stroke with subtle variation and glints. The apparatus follows the same dismissal rules as ordinary guides.
-- Materials adds classic tiled patterns and a separate custom pattern canvas with its own size, undo history, and saved tile.
-- Selection → Dither / posterize offers Crosswind, Weave, Scrambled, Drift, and plain posterization with 2–32 colors, a prepared preview, preserved alpha, and one-step Undo.
-- Brushes → Dithering brush softly scatters changes toward the center of its disk. Use neighborhood half-blending, or enable light brightness/saturation noise in the Tool ribbon. Existing pixels supply the colors; active selections remain protected.
-
-See [Spirograph](docs/SPIROGRAPH.md), [custom patterns](docs/CUSTOM_PATTERNS.md), [tool cursors](docs/CUSTOM_CURSORS.md), and [dithering](docs/DITHERING.md).
-
-## New in 0.3.6
-
-- **Freehand shape** in the Path menu closes and paints a drawn outline on release, using Edge, Fill, Primary and Alt materials.
-- **Magic wand** selects similar colors across the whole canvas, including disconnected islands.
-- **Optional working-view rotation** is off by default. Enable its canvas-corner grip in Settings, drag to rotate, and right-click to return to the original pixel view. Drawing stays in original document coordinates; view rotation adds no image-history step.
-- Arrow keys pan; Shift pans farther. Alt+arrows retain selection nudging and atlas navigation. The hand-held color picker sets Primary or Alt on click and pans when dragged.
-- The Eraser icon contains its operation menu; the Eraser tab retains effect controls. Custom size follows 64 px in the size menu, accepts 1–1024 px, and is also available from the status bar.
-- Prepared transform previews use CONV point synthesis; committed affine and mesh transforms integrate destination pixel areas. Resizing integrates each changed axis while preserving unchanged dimensions.
-- Rotated-view images publish before native painting to prevent flashing. View updates are batched, workers are reused, and stamp preparation survives repeated placement.
-
-The optional rotated view samples stx_conv's CONV surface (without the bubble refinement): five admitted currents per pixel cell of every row, with each sample computed from the 8 by 8 pixels around it. An edit recompiles only the cells that read a changed pixel, and the view updates only near the edit, so the rotated view follows strokes at once. The surface holds about 256 bytes a pixel; pictures above four megapixels, and pictures under 2 by 2 pixels, show direct pixel samples. The original canvas pixels are never replaced by the rotated view.
-
-## New in 0.3.5
-
-- Canvas selections persist across tool changes and constrain drawing, fill, brushes, stamps, erasing, shapes, paths and text. Lasso holes stay protected; fill cannot cross unselected space to reach a separate island. Escape deselects.
-- Pasted images remain floating above the canvas and do not constrain painting underneath. Copy and move use the current selected artwork; Undo and Redo retain the selection with the edit.
-- Four gold edge handles skew selected artwork and its mask. Top and bottom handles slide horizontally; side handles slide vertically, keeping the opposite edge fixed.
-- Lines and preset shapes default to click, move, click. File > Settings > Lines and shapes retains click, hold, release as a saved option. Escape or right-click cancels an unfinished shape.
-- Ctrl-centered drawing extends to closed shapes. Rectangles and similar shapes grow symmetrically; circles, stars and regular polygons grow by radius.
-
-## New in 0.3.4
-
-- Carpet generates native fiber textures with twelve presets and ten controls, from velvet pile to tangled felt. Open the Brushes arrow and choose **Carpet generator…**.
-- Optional Horn hillshade adds relief to the fabric color. Dye color and a new-fiber seed control are included.
-- Twelve fabric backings are available in Settings; the original grey-blue backing remains unchanged.
-- Occluded fiber samples are rejected before intersection work, and the shadow pass omits unused surface calculations. Painting uses a cached tile; generation scratch and per-gesture coverage storage are released after use.
-- Experimental state tracking, momentum damping and sparse smoothing are archived outside the application. The conventional stabilizer remains available.
-
-See [Carpet textures](docs/CARPET.md) for the controls, renderer and measured optimization.
-
-## New in 0.3.3
-
-- Selected tools and toggled command buttons use a gold fill.
-- Primary and Alt stay independently selectable, including with a solid Primary. Right-click drawing uses Alt, and Alt carries body remains available for shapes and paths.
-- Translucent Primary and Alt color boxes show an opacity percentage in their lower-right corner. The number uses the opaque RGB color's complement with a contrasting outline. Fully opaque colors have no badge; fully transparent colors show 0%. Intermediate values round to 1–99% so neither endpoint is mistaken for translucency. Tooltips and accessibility descriptions include the exact alpha byte out of 255. The badge describes the selected color, independently of brush texture, pattern gaps or No Color.
-- Removed Flux knots from the Mix brush effects.
-- Text caret blinking repaints the caret area instead of the whole canvas.
-
-## New in 0.3.2
-
-- Blue button faces at rest, darker selection and restored raised/pressed relief.
-- Clicking Guide again unsets it. Cut with a guide and no pixel selection preserves the image, clipboard and history.
-- Guide has Edit guide, Swap segment (Bézier or Arc) and Unset guide commands, with editable curve handles.
-- Moss, brown and tan surrounds use a quieter, finer cloth texture inspired by pool-table felt.
-
-## New in 0.3.1
-
-The Royale Cobalt interface adds light raised controls, layered tabs and inset material trays. Collapsing the ribbon keeps the artwork stationary. File > Settings offers moss, brown and tan felt, plus matte slate, clay and ivory backings; the original pale backing remains the default. About Plan Paint now uses an in-house dialog. This release also fixes pencil strokes, path and Guide junctions, additive and subtractive lasso regions, stamp material capture, and the color picker.
-
-The source includes the [new painting and lettering tools](docs/PAINTING_TOOLS.md): additive, Mix and Heal brushes; guides and tightening lassos; atlas texture painting; poster lettering; and RGB/OKHSL palettes.
-
-The [file and codec audit](docs/SECURITY_AUDIT_2026-09-19.md) and [memory-leak audit](docs/MEMORY_LEAK_AUDIT_2026-09-19.md) describe the hardening changes, exercised paths and remaining platform evidence limits.
+GUI.Forms publishes Plan Paint's controls to the accessibility services of macOS, Windows and Linux; end-to-end testing with assistive devices is still in progress ([accessibility and platform validation](docs/ACCESSIBILITY.md)). Settings → Canvas controls provides drawing coordinates, movement steps, separate Start stroke and Finish stroke actions, and checkbox alternatives to held modifiers. English is compiled in, and 22 external [language packs](languages/README.md) cover menus, tools and the in-app guide; bundled fonts cover Arabic, Hebrew, Indic scripts and CJK text.
 
 ## Make something
 
@@ -154,7 +60,7 @@ The [file and codec audit](docs/SECURITY_AUDIT_2026-09-19.md) and [memory-leak a
 - **Mark connector ends.** Lines, arcs, Bézier curves and open paths have independent **Start marker** and **End marker** choices: open arrow, hollow triangle/diamond/circle, bar, exactly one, many, zero-or-one, one-or-more and zero-or-more. Cardinalities use bars, circles and crow's feet. Markers follow the endpoint tangent, scale with stroke width and shrink to fit short paths. They remain solid when the shaft is dashed or dotted; hollow symbols leave the artwork beneath them visible. Closed shapes omit markers, and closed paths disable their controls. Markers are part of the same pixel edit and retained path history as the line.
 - **Turn and reshape.** Drag the round handle at a selection's upper-right corner to rotate freely; hold **Shift** for 15-degree steps. Lasso an object and choose **Selection → Mesh** to stretch it with control points.
 
-**F1** opens the yellow help sidebar, with step-by-step instructions and keyboard shortcuts. The drawing workflow needs no account or network connection. Idle windows wait for input. The native interface renders on the CPU and presents changed areas. Linux packages carry the program alone and use the desktop's own X11 (or XWayland) and C library; they do not download or install packages when launched. Native Wayland without XWayland and mixed-DPI Linux displays are not supported by this release.
+**F1** opens the yellow help sidebar, with step-by-step instructions and keyboard shortcuts.
 
 Print and page setup use native system dialogs on Mac and Windows. Linux provides paper, orientation, margin, printer and copy controls, and submits PostScript to a configured CUPS `lp` service. Scanner capture and desktop backgrounds use available operating-system services. On Mac and Linux, scanner capture opens a separate application; save the scan there, then drop it into Paint.
 
