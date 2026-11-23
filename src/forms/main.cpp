@@ -1,4 +1,5 @@
 #include "forms/editor.hpp"
+#include "forms/stored_settings.hpp"
 #include "forms/identity.hpp"
 #include "command_line.hpp"
 #include "paths.hpp"
@@ -84,6 +85,9 @@ int main(int argc, char** argv) {
             (*editor).recent.storage_path = paint::path_to_utf8(preferences / "recent.bin");
             (*editor).recent.load();
             (*editor).asset_bookmark_path = paint::path_to_utf8(preferences / "asset-folders.txt");
+            // The settings store: imports the files above on its first run,
+            // then its values are the editor's.
+            (*editor).stored = paint::forms::open_stored_settings((*editor).settings, (*editor).recent);
         } catch (const std::exception&) {
             (*editor).custom_colors.storage_path.clear();
         }

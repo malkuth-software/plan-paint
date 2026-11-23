@@ -1,4 +1,5 @@
 #include "forms/dialog.hpp"
+#include "forms/stored_settings.hpp"
 #include "about_form.hpp"
 #include "english_help_form.hpp"
 #include "tool_size_form.hpp"
@@ -1225,6 +1226,7 @@ void EditorDialog::accept() {
             settings.language = "en-us";
             settings.save();
             (*editor).settings = settings;
+            store_editor_settings((*editor).stored, settings);
             (*editor).close_editor_dialog();
         } else if (kind_ == EditorDialogKind::settings) {
             EditorSettings settings = (*editor).settings;
@@ -1248,6 +1250,7 @@ void EditorDialog::accept() {
             settings.save();
             if ((*editor).settings.canvas_controls && !settings.canvas_controls) { (*editor).canvas_control_action(4); }
             (*editor).settings = settings;
+            store_editor_settings((*editor).stored, settings);
             // A new surround renders on the canvas's worker; the dialog
             // closes at once, the canvas showing the plain colour meanwhile.
             (*editor).canvas().request_backing();

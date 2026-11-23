@@ -1,4 +1,5 @@
 #include "forms/editor.hpp"
+#include "forms/stored_settings.hpp"
 #include "alpha_tools.hpp"
 #include "codecs.hpp"
 #include "cursors/tool_cursors.hpp"
@@ -632,6 +633,9 @@ void Editor::ready(gf::Window&, gf::ApplicationWindowHandle handle, const std::s
 void Editor::closing(gf::HostCloseRequest& request) {
     request.cancel = !can_replace();
     if (!request.cancel) { reset_recovery(true); }
+    // The run's last save: a change another Plan Paint made first is kept
+    // in a conflict copy rather than lost.
+    if (!request.cancel && stored.valid()) { static_cast<void>(stored.finish()); }
     if (request.cancel && !pending_save_path.empty()) {
         deferred_command = "quit";
     }
@@ -1922,6 +1926,7 @@ void Editor::open_container(ImageContainer image, const std::string& path) {
     }
     reset_recovery(true, path);
     recent.remember(path);
+    store_recent_files(stored, recent);
     rebuild_file_menu();
     (*canvas_).set_view(1, {-16, -16});
     refresh();
@@ -2108,6 +2113,7 @@ bool Editor::save_path(const std::string& path) {
     recovery_metadata.source_path = path;
     recovery_capture_revision = 0;
     recent.remember(path);
+    store_recent_files(stored, recent);
     rebuild_file_menu();
     refresh();
     return true;

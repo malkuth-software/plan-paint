@@ -7,6 +7,7 @@
 #include <span>
 #include <thread>
 #include <gui_forms/timer.hpp>
+#include <gui_forms/controls/settings.hpp>
 #include "forms/interface_theme.hpp"
 #include "forms/pattern_canvas.hpp"
 #include "color_tools.hpp"
@@ -316,6 +317,10 @@ class Editor final : public gui_forms::Control {
     std::string startup_open_error;
 
     RecentFiles recent;
+    // GUI.Forms' settings store (forms/stored_settings.hpp): the editor
+    // settings and recent files beside the older files; invalid when it
+    // could not open.
+    gui_forms::Settings stored;
     int jpeg_quality = 92;
     // Superimpose (superimpose.hpp, Document::superimposed): the paste
     // option, and how the superimposed image is drawn. Both last for the
