@@ -1,5 +1,8 @@
-# PLACEHOLDER until the conformance rebase: the commit below is the pre-conformance pin. The rebase
-# writes the one template_harness main commit that GUI.Forms and every product pin (CONFORMANCE_PREP.md).
+# PLACEHOLDER: no gui_forms_devkit commit is published yet. Bump this to the
+# devkit commit that carries the harness (harness/harness/lock.py bump) before
+# merging; .github/actions/harness-checkout refuses the all-zero commit.
+# Plan Paint builds with the devkit harness (gui_forms_devkit/harness/), checked out
+# by that action at ./template_harness; its project file is harness.toml here.
 [harness]
-repository = "malkuth-software/template_harness"
-commit = "88c035cab1fec002c05e228a6d2515fc9a00bc3d"
+repository = "malkuth-software/gui_forms_devkit"
+commit = "0000000000000000000000000000000000000000"

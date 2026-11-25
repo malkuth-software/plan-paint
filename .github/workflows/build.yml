@@ -1,5 +1,5 @@
 name: Native builds
-# Plan Paint's CI through template_harness (projects/plan-paint.toml, pinned
+# Plan Paint's CI through the devkit harness (harness.toml, pinned
 # by harness.lock). Plan Paint is its harness workspace's root, so the
 # harness is checked out at template_harness/ inside the checkout. Each host
 # restores its LLVM 22.1.8 toolchain with the harness's tools, builds the
@@ -42,14 +42,15 @@ jobs:
         run: python3 scripts/publication_version.py
       - name: Test publication contracts
         run: python3 -m unittest discover -s tests -p test_publication.py
-  # The harness's spelling and lifetime checks over first-party C++. The
-  # @commit must equal harness.lock.
+  # The devkit harness's strict profile over first-party C++: retained mode,
+  # house style and lifetime rules (harness/run_checks.py).
   house-style:
-    uses: malkuth-software/template_harness/.github/workflows/harness-house-style.yml@5c95a7710f4ec8970cc58698ce259ed41e14ff6a
-    with:
-      product_path: .
-      paths: src tests
-      lifetime_paths: src tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/harness-checkout
+      - name: Run the devkit harness's strict checks
+        run: python3 -B template_harness/harness/run_checks.py --profile strict src tests
   application:
     needs: prepare
     strategy:
@@ -83,28 +84,12 @@ jobs:
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
       CMAKE_OBJCXX_COMPILER_LAUNCHER: ccache
-      HARNESS_PROJECT: ${{ github.workspace }}/template_harness/projects/plan-paint.toml
+      HARNESS_PROJECT: ${{ github.workspace }}/harness.toml
       HARNESS_WORKSPACE: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
-      # The harness at the commit harness.lock pins, at template_harness/.
-      - name: Read the harness pin
-        id: harness
-        shell: bash
-        run: |
-          echo "repository=$(sed -n 's/^repository = "\(.*\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
-          echo "commit=$(sed -n 's/^commit = "\([0-9a-f]\{40\}\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ steps.harness.outputs.repository }}
-          ref: ${{ steps.harness.outputs.commit }}
-          path: template_harness
-          persist-credentials: false
-      - name: Verify the harness commit
-        shell: bash
-        env:
-          COMMIT: ${{ steps.harness.outputs.commit }}
-        run: test "$(git -C template_harness rev-parse HEAD)" = "$COMMIT"
+      # The devkit harness at the commit harness.lock pins, at template_harness/.
+      - uses: ./.github/actions/harness-checkout
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -154,8 +139,8 @@ jobs:
         if: runner.os == 'Linux'
         with:
           path: ${{ runner.temp }}/apt-archives
-          key: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'template_harness/projects/plan-paint.toml') }}-${{ steps.linux-image.outputs.image }}
-          restore-keys: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'template_harness/projects/plan-paint.toml') }}-
+          key: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'harness.toml') }}-${{ steps.linux-image.outputs.image }}
+          restore-keys: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'harness.toml') }}-
       - name: Install Linux compiler and desktop libraries
         if: runner.os == 'Linux'
         run: sh template_harness/harness/install_linux_ci_packages.sh paint "$RUNNER_TEMP/apt-archives"
@@ -309,7 +294,7 @@ jobs:
       - name: Package application
         run: sh scripts/native-build.sh package '${{ matrix.platform }}'
       # Workflow artifacts beginning plan-paint- belong to the harness
-      # (projects/plan-paint.toml artifact_prefix), so packages are packages-*.
+      # (harness.toml artifact_prefix), so packages are packages-*.
       - uses: actions/upload-artifact@v4
         with:
           name: packages-${{ matrix.platform }}

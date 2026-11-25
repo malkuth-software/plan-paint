@@ -18,6 +18,8 @@ __pycache__/
 # The harness workspace: Plan Paint is the workspace root, so the harness,
 # the notes clones, the projects clone and CI state sit inside the checkout.
 /template_harness/
+# The devkit checkout the harness is moved out of (.github/actions/harness-checkout).
+/.devkit/
 /notes/
 /notes-*/
 /projects/
