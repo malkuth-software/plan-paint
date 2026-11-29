@@ -115,7 +115,7 @@ std::optional<gf::Rect> ribbon_command_bounds(gf::Window& window, const std::str
         }
     }
     const gf::Control::Ptr open = (*bar).group_overlay();
-    if ((*bar).overlay_group() && open) {
+    if ((*bar).overlay_group().present() && open) {
         for (const gf::Ribbon::CommandItem& command : (*bar).realized_overlay_commands()) {
             if (command.stable_id == id) {
                 return command_part_bounds(command.parts, (*open).absolute_bounds());
