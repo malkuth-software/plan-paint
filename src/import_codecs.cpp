@@ -308,12 +308,14 @@ bool svg_css_has_filter(std::string_view text) {
     return false;
 }
 // The bounds the SVG source is read and written under (stxlib::xml, lenient
-// mode: one DOCTYPE skipped and its declarations ignored, processing
-// instructions skipped, CDATA as text, mixed content kept). The source is
+// mode: one DOCTYPE read, only its internal general entities taking effect,
+// expanded as plain text with no nesting (Illustrator's &ns_svg;);
+// processing instructions skipped, CDATA as text, mixed content kept,
+// version 1.1 read as 1.0, the encoding label unchecked). The source is
 // at most 16 MB (read_image_bytes); nesting 128 and 100,000 elements as
 // SECURITY_AUDIT_2026-09-19.md states. 256 attributes per element bounds the
 // reader's duplicate-attribute scan; the document-wide 200,000 is counted in
-// inspect_svg.
+// inspect_svg. All entity expansions together add at most 1 MB.
 stxlib::xml::Limits svg_xml_limits() {
     stxlib::xml::Limits limits{};
     limits.maximum_input_bytes = 16000000;
@@ -322,6 +324,7 @@ stxlib::xml::Limits svg_xml_limits() {
     limits.maximum_attributes_per_element = 256;
     limits.maximum_name_bytes = 1024;
     limits.maximum_value_bytes = 16000000;
+    limits.maximum_expansion_bytes = 1000000;
     return limits;
 }
 const char* const svg_filter_error = "This SVG uses filters, which LunaSVG does not render. Export it as PNG in "

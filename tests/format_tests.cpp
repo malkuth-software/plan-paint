@@ -423,10 +423,48 @@ void svg_lenient_xml() {
                                        "width=\"32\" height=\"32\"><svg:image width=\"32\" height=\"32\"/></svg>"),
                      "raster image"),
             "a namespaced svg:image element was not refused");
+    // Illustrator's export: version 1.1 and namespace URIs as internal
+    // entities, expanded as plain text.
+    write_svg_text(path,
+                   "<?xml version=\"1.1\" encoding=\"utf-8\"?>\n"
+                   "<!-- Generator: Adobe Illustrator 27.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->\n"
+                   "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\" [\n"
+                   "\t<!ENTITY ns_svg \"http://www.w3.org/2000/svg\">\n"
+                   "\t<!ENTITY ns_xlink \"http://www.w3.org/1999/xlink\">\n"
+                   "\t<!ENTITY fill_green \"#208040\">\n"
+                   "]>\n"
+                   "<svg version=\"1.1\" xmlns=\"&ns_svg;\" xmlns:xlink=\"&ns_xlink;\" x=\"0px\" y=\"0px\"\n"
+                   "\t width=\"16px\" height=\"8px\" viewBox=\"0 0 16 8\" xml:space=\"preserve\">\n"
+                   "<rect width=\"16\" height=\"8\" fill=\"&fill_green;\"/>\n"
+                   "</svg>\n");
+    const paint::Image illustrator = paint::load_image(path.string());
+    require(illustrator.width == 16 && illustrator.height == 8, "Illustrator-style SVG dimensions differ");
+    require(illustrator.get(8, 4).g > 100 && illustrator.get(8, 4).r < 60,
+            "Illustrator-style SVG's entity-valued fill did not apply");
     require(mentions(svg_failure(path, "<!DOCTYPE svg [<!ENTITY e \"x\">]>"
-                                       "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">&e;</svg>"),
+                                       "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">&f;</svg>"),
                      "unknown_entity"),
-            "an entity the DOCTYPE declares took effect");
+            "an undeclared entity was not refused");
+    require(mentions(svg_failure(path, "<!DOCTYPE svg [<!ENTITY a \"lol\"><!ENTITY b \"&a;&a;&a;&a;&a;&a;&a;&a;\">]>"
+                                       "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">&b;</svg>"),
+                     "entity_refused"),
+            "a nested-entity bomb was not refused");
+    require(mentions(svg_failure(path, "<!DOCTYPE svg [<!ENTITY e SYSTEM \"file:///etc/passwd\">]>"
+                                       "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">&e;</svg>"),
+                     "entity_refused"),
+            "an external entity was not refused");
+    {
+        // 20,000 bytes referenced 51 times is 1,020,000 expanded bytes, over
+        // the 1 MB budget, from a source of about 20 KB.
+        std::string expansion = "<!DOCTYPE svg [<!ENTITY big \"" + std::string(20000, 'x') + "\">]>"
+                                "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">";
+        for (int reference = 0; reference < 51; ++reference) {
+            expansion += "<desc>&big;</desc>";
+        }
+        expansion += "</svg>";
+        require(mentions(svg_failure(path, expansion), "expansion_limit_exceeded"),
+                "an expansion over the budget was not refused");
+    }
     std::string deep = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">";
     for (int level = 0; level < 128; ++level) {
         deep += "<g>";
