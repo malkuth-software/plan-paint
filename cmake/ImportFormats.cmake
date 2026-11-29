@@ -164,9 +164,3 @@ FetchContent_Declare(lunasvg
   URL_HASH SHA256=37f051e6f95ca53d4d17aebb548eaea14536de87edaf105073260d5e5f6ffd1a
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(lunasvg)
-set(tinyxml2_BUILD_TESTING OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(tinyxml2
-  URL https://codeload.github.com/leethomason/tinyxml2/tar.gz/11.0.0
-  URL_HASH SHA256=5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-FetchContent_MakeAvailable(tinyxml2)

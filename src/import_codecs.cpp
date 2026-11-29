@@ -10,9 +10,12 @@
 #include <lunasvg.h>
 #include <memory>
 #include <mutex>
+#include <new>
 #include <stdexcept>
+#include <string>
 #include <string_view>
-#include <tinyxml2.h>
+#include <stxlib/text.hpp>
+#include <stxlib/xml.hpp>
 #ifdef __APPLE__
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
@@ -264,9 +267,14 @@ void register_svg_fallback_fonts() {
         }
     }
 }
-std::string svg_local_name(const char* name) {
-    const char* colon = std::strchr(name, ':');
-    return colon ? colon + 1 : name;
+std::string_view svg_view(const stxlib::TextView text) {
+    const std::string_view result = text.empty() ? std::string_view() : std::string_view(text.data(), text.count());
+    return result;
+}
+std::string_view svg_local_name(const std::string_view name) {
+    const std::size_t colon = name.find(':');
+    const std::string_view result = colon == std::string_view::npos ? name : name.substr(colon + 1);
+    return result;
 }
 bool svg_css_space(char value) {
     return value == ' ' || value == '\t' || value == '\r' || value == '\n' || value == '\f';
@@ -299,56 +307,133 @@ bool svg_css_has_filter(std::string_view text) {
     }
     return false;
 }
-void prepare_svg_element(tinyxml2::XMLElement& element, int depth, std::size_t& element_count,
-                         std::size_t& attribute_count) {
-    if (depth > 128 || ++element_count > 100000) {
+// The bounds the SVG source is read and written under (stxlib::xml, lenient
+// mode: one DOCTYPE skipped and its declarations ignored, processing
+// instructions skipped, CDATA as text, mixed content kept). The source is
+// at most 16 MB (read_image_bytes); nesting 128 and 100,000 elements as
+// SECURITY_AUDIT_2026-09-19.md states. 256 attributes per element bounds the
+// reader's duplicate-attribute scan; the document-wide 200,000 is counted in
+// inspect_svg.
+stxlib::xml::Limits svg_xml_limits() {
+    stxlib::xml::Limits limits{};
+    limits.maximum_input_bytes = 16000000;
+    limits.maximum_depth = 128;
+    limits.maximum_elements = 100000;
+    limits.maximum_attributes_per_element = 256;
+    limits.maximum_name_bytes = 1024;
+    limits.maximum_value_bytes = 16000000;
+    return limits;
+}
+const char* const svg_filter_error = "This SVG uses filters, which LunaSVG does not render. Export it as PNG in "
+                                     "its source application to preserve those effects.";
+// The reader's refusal as the message the user sees.
+[[noreturn]] void throw_svg_read_failure(const stxlib::xml::ReadFailure& failure) {
+    const stxlib::xml::Error error = failure.error;
+    if (error == stxlib::xml::Error::out_of_memory) {
+        throw std::bad_alloc();
+    }
+    if (error == stxlib::xml::Error::depth_exceeded || error == stxlib::xml::Error::element_limit_exceeded) {
         throw std::runtime_error("SVG structure exceeds the safe element or nesting limit.");
     }
-    const char* filter_error = "This SVG uses filters, which LunaSVG does not render. Export it as PNG in "
-                               "its source application to preserve those effects.";
-    std::string name = svg_local_name(element.Name());
-    if (name == "image") {
-        throw std::runtime_error(
-            "SVG raster image elements are disabled because LunaSVG's embedded image decoder is not safe "
-            "for untrusted files. Replace the image element with vector artwork.");
+    if (error == stxlib::xml::Error::attribute_limit_exceeded) {
+        throw std::runtime_error("SVG structure exceeds the safe attribute limit.");
     }
-    if (name == "filter") {
-        throw std::runtime_error(filter_error);
-    }
-    if (name == "style" && element.GetText() && svg_css_has_filter(element.GetText())) {
-        throw std::runtime_error(filter_error);
-    }
-    for (const tinyxml2::XMLAttribute* attribute = element.FirstAttribute(); attribute;
-         attribute = (*attribute).Next()) {
-        if (++attribute_count > 200000) {
-            throw std::runtime_error("SVG structure exceeds the safe attribute limit.");
+    const std::string_view name = svg_view(stxlib::xml::error_name(error));
+    std::string message = "SVG could not be parsed (";
+    message.append(name.data(), name.size());
+    message += " at line " + std::to_string(failure.position.line) + ", column " +
+               std::to_string(failure.position.column) + ").";
+    throw std::runtime_error(message);
+}
+// Every element in document order (the flat document's node order, so no
+// recursion): raster images and filters are refused, in elements,
+// attributes and style text, and the document's attributes are counted.
+void inspect_svg(const stxlib::xml::Document& document) {
+    std::size_t attribute_total = 0;
+    std::string style_text;
+    for (std::size_t index = 0; index < document.node_count(); ++index) {
+        const stxlib::xml::NodeRef node{static_cast<stxlib::u32>(index)};
+        if (!document.is_element(node)) {
+            continue;
         }
-        std::string key = svg_local_name((*attribute).Name()), value = (*attribute).Value();
-        if ((key == "filter" && value != "none" && !value.empty()) ||
-            (key == "style" && svg_css_has_filter(value))) {
-            throw std::runtime_error(filter_error);
+        const std::string_view name = svg_local_name(svg_view(document.name(node)));
+        if (name == "image") {
+            throw std::runtime_error(
+                "SVG raster image elements are disabled because LunaSVG's embedded image decoder is not safe "
+                "for untrusted files. Replace the image element with vector artwork.");
+        }
+        if (name == "filter") {
+            throw std::runtime_error(svg_filter_error);
+        }
+        if (name == "style") {
+            // All of the element's text, joined as LunaSVG reads it: a comment
+            // between two runs must not split a property name.
+            style_text.clear();
+            stxlib::Optional<stxlib::xml::NodeRef> child = document.first_child(node);
+            while (child.present()) {
+                const stxlib::xml::NodeRef child_node = *child.value();
+                if (!document.is_element(child_node)) {
+                    style_text += svg_view(document.text(child_node));
+                }
+                child = document.next_sibling(child_node);
+            }
+            if (svg_css_has_filter(style_text)) {
+                throw std::runtime_error(svg_filter_error);
+            }
+        }
+        const std::size_t attribute_count = document.attribute_count(node);
+        for (std::size_t attribute = 0; attribute < attribute_count; ++attribute) {
+            if (++attribute_total > 200000) {
+                throw std::runtime_error("SVG structure exceeds the safe attribute limit.");
+            }
+            const std::string_view key = svg_local_name(svg_view(document.attribute_name(node, attribute)));
+            const std::string_view value = svg_view(document.attribute_value(node, attribute));
+            if ((key == "filter" && value != "none" && !value.empty()) ||
+                (key == "style" && svg_css_has_filter(value))) {
+                throw std::runtime_error(svg_filter_error);
+            }
         }
     }
-    for (tinyxml2::XMLElement* child = element.FirstChildElement(); child;
-         child = (*child).NextSiblingElement()) {
-        prepare_svg_element(*child, depth + 1, element_count, attribute_count);
+}
+// The inspected document as LunaSVG reads it: stxlib::xml's compact mixed
+// form (no declaration, no added newlines or indentation), every text and
+// attribute value escaped again, nothing the DOCTYPE declared.
+std::string prepare_svg(const stxlib::xml::Document& document, const stxlib::xml::Limits& limits) {
+    stxlib::xml::WriteOptions options{};
+    options.indent_spaces = 0;
+    options.declaration = false;
+    options.allow_mixed_content = true;
+    stxlib::Utf8String prepared;
+    stxlib::xml::Writer writer(prepared, options, limits);
+    writer.copy(document, document.root());
+    const stxlib::xml::Error error = writer.finish();
+    if (error == stxlib::xml::Error::out_of_memory) {
+        throw std::bad_alloc();
     }
+    if (error != stxlib::xml::Error::none) {
+        throw std::runtime_error("SVG could not be prepared for LunaSVG.");
+    }
+    const std::string_view text = svg_view(prepared.view());
+    std::string result(text);
+    return result;
 }
 } // namespace
 std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool retain_raster) {
     static std::once_flag fonts_ready;
     std::call_once(fonts_ready, register_svg_fallback_fonts);
     std::vector<std::uint8_t> bytes = read_image_bytes(path, 16000000);
-    tinyxml2::XMLDocument xml;
-    if (xml.Parse(reinterpret_cast<const char*>(bytes.data()), bytes.size()) != tinyxml2::XML_SUCCESS ||
-        !xml.RootElement()) {
-        throw std::runtime_error("SVG could not be parsed.");
+    const stxlib::xml::Limits limits = svg_xml_limits();
+    const char* const data = bytes.empty() ? nullptr : reinterpret_cast<const char*>(bytes.data());
+    const stxlib::xml::ReadResult read =
+        stxlib::xml::read(stxlib::View<char>(data, bytes.size()), limits, stxlib::xml::ReadMode::lenient);
+    const stxlib::xml::ReadFailure* const failure = read.error();
+    if (failure != nullptr) {
+        throw_svg_read_failure(*failure);
     }
-    std::size_t element_count = 0, attribute_count = 0;
-    prepare_svg_element(*xml.RootElement(), 1, element_count, attribute_count);
-    tinyxml2::XMLPrinter prepared;
-    xml.Print(&prepared);
-    std::unique_ptr<lunasvg::Document> tree = lunasvg::Document::loadFromData(prepared.CStr());
+    const stxlib::xml::Document& document = *read.document();
+    inspect_svg(document);
+    const std::string prepared = prepare_svg(document, limits);
+    std::unique_ptr<lunasvg::Document> tree = lunasvg::Document::loadFromData(prepared);
     if (!tree) {
         throw std::runtime_error("SVG could not be parsed by LunaSVG.");
     }
@@ -358,7 +443,7 @@ std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool r
         throw std::runtime_error("SVG dimensions are invalid or exceed the canvas limit.");
     }
     const std::shared_ptr<SvgSource> source = std::make_shared<SvgSource>();
-    (*source).xml_ = prepared.CStr();
+    (*source).xml_ = prepared;
     (*source).width = intrinsic_width;
     (*source).height = intrinsic_height;
     if (retain_raster) {
