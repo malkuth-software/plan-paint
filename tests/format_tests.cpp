@@ -4,10 +4,13 @@
 #include "icon_sheet.hpp"
 #include "import_codecs.hpp"
 #include "conv.hpp"
+#include "safe_file.hpp"
 #include <algorithm>
 #include <filesystem>
 #include <iostream>
 #include <stdexcept>
+#include <string>
+#include <vector>
 namespace {
 void require(bool value, const char* message) {
     if (!value) {
@@ -357,11 +360,150 @@ void atlas() {
                 !paint::sprite_sheet_filename("family.png"),
             "filename-only heuristic wrong");
 }
+void write_svg_text(const std::filesystem::path& path, const std::string& text) {
+    const std::vector<std::uint8_t> bytes(text.begin(), text.end());
+    paint::write_file_atomic(bytes, path.string(), "Could not write the SVG test fixture.");
+}
+// The message load_image throws for `text`, or empty when it loads.
+std::string svg_failure(const std::filesystem::path& path, const std::string& text) {
+    write_svg_text(path, text);
+    std::string message;
+    try {
+        static_cast<void>(paint::load_image(path.string()));
+    } catch (const std::exception& exception) {
+        message = exception.what();
+    }
+    return message;
+}
+bool mentions(const std::string& message, const char* part) {
+    const bool result = message.find(part) != std::string::npos;
+    return result;
+}
+// SVG is read by stxlib::xml's lenient mode (STXC audit J8, in place of
+// TinyXML-2), inspected, and written back in its compact mixed form for
+// LunaSVG.
+void svg_lenient_xml() {
+    const std::filesystem::path directory = std::filesystem::temp_directory_path() / "plan-paint-svg-lenient-xml-tests";
+    std::filesystem::remove_all(directory);
+    std::filesystem::create_directories(directory);
+    const std::filesystem::path path = directory / "case.svg";
+    write_svg_text(path,
+                   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+                   "<?xml-stylesheet type=\"text/css\" href=\"theme.css\"?>\n"
+                   "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\"\n"
+                   "  \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\" [\n"
+                   "  <!ENTITY brand \"PlanPaint\">\n"
+                   "  <!-- comment with [ ] and > -->\n"
+                   "]>\n"
+                   "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"32\" viewBox=\"0 0 64 32\">\n"
+                   "  <style><![CDATA[ .box { fill: #208040; } ]]></style>\n"
+                   "  <rect class=\"box\" width=\"64\" height=\"32\"/>\n"
+                   "  <text x=\"4\" y=\"22\">Hi <tspan>SVG</tspan> &amp; &#x263A;!</text>\n"
+                   "</svg>\n");
+    const paint::Image rendered = paint::load_image(path.string());
+    require(rendered.width == 64 && rendered.height == 32, "lenient SVG dimensions differ");
+    require(rendered.get(60, 2).g > 100 && rendered.get(60, 2).r < 60, "lenient SVG's CDATA style did not apply");
+    require(svg_failure(path, "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>"
+                              "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\"/>").empty(),
+            "an ASCII SVG labelled ISO-8859-1 did not load");
+    require(mentions(svg_failure(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\">"
+                                       "<style><![CDATA[ .x { filter: url(#blur); } ]]></style>"
+                                       "<rect class=\"x\" width=\"32\" height=\"32\"/></svg>"),
+                     "filters"),
+            "a CSS filter in CDATA was not refused");
+    require(mentions(svg_failure(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\">"
+                                       "<style>.x { fil<!-- split -->ter: url(#blur); }</style></svg>"),
+                     "filters"),
+            "a CSS filter split by a comment was not refused");
+    require(mentions(svg_failure(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\">"
+                                       "<rect width=\"4\" height=\"4\" FILTER=\"none\" style=\"Filter : url(#b)\"/></svg>"),
+                     "filters"),
+            "a style attribute filter was not refused");
+    require(mentions(svg_failure(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:svg=\"http://www.w3.org/2000/svg\" "
+                                       "width=\"32\" height=\"32\"><svg:image width=\"32\" height=\"32\"/></svg>"),
+                     "raster image"),
+            "a namespaced svg:image element was not refused");
+    // Illustrator's export: version 1.1 and namespace URIs as internal
+    // entities, expanded as plain text.
+    write_svg_text(path,
+                   "<?xml version=\"1.1\" encoding=\"utf-8\"?>\n"
+                   "<!-- Generator: Adobe Illustrator 27.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->\n"
+                   "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\" [\n"
+                   "\t<!ENTITY ns_svg \"http://www.w3.org/2000/svg\">\n"
+                   "\t<!ENTITY ns_xlink \"http://www.w3.org/1999/xlink\">\n"
+                   "\t<!ENTITY fill_green \"#208040\">\n"
+                   "]>\n"
+                   "<svg version=\"1.1\" xmlns=\"&ns_svg;\" xmlns:xlink=\"&ns_xlink;\" x=\"0px\" y=\"0px\"\n"
+                   "\t width=\"16px\" height=\"8px\" viewBox=\"0 0 16 8\" xml:space=\"preserve\">\n"
+                   "<rect width=\"16\" height=\"8\" fill=\"&fill_green;\"/>\n"
+                   "</svg>\n");
+    const paint::Image illustrator = paint::load_image(path.string());
+    require(illustrator.width == 16 && illustrator.height == 8, "Illustrator-style SVG dimensions differ");
+    require(illustrator.get(8, 4).g > 100 && illustrator.get(8, 4).r < 60,
+            "Illustrator-style SVG's entity-valued fill did not apply");
+    require(mentions(svg_failure(path, "<!DOCTYPE svg [<!ENTITY e \"x\">]>"
+                                       "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">&f;</svg>"),
+                     "unknown_entity"),
+            "an undeclared entity was not refused");
+    require(mentions(svg_failure(path, "<!DOCTYPE svg [<!ENTITY a \"lol\"><!ENTITY b \"&a;&a;&a;&a;&a;&a;&a;&a;\">]>"
+                                       "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">&b;</svg>"),
+                     "entity_refused"),
+            "a nested-entity bomb was not refused");
+    require(mentions(svg_failure(path, "<!DOCTYPE svg [<!ENTITY e SYSTEM \"file:///etc/passwd\">]>"
+                                       "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">&e;</svg>"),
+                     "entity_refused"),
+            "an external entity was not refused");
+    {
+        // 20,000 bytes referenced 51 times is 1,020,000 expanded bytes, over
+        // the 1 MB budget, from a source of about 20 KB.
+        std::string expansion = "<!DOCTYPE svg [<!ENTITY big \"" + std::string(20000, 'x') + "\">]>"
+                                "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\">";
+        for (int reference = 0; reference < 51; ++reference) {
+            expansion += "<desc>&big;</desc>";
+        }
+        expansion += "</svg>";
+        require(mentions(svg_failure(path, expansion), "expansion_limit_exceeded"),
+                "an expansion over the budget was not refused");
+    }
+    std::string deep = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">";
+    for (int level = 0; level < 128; ++level) {
+        deep += "<g>";
+    }
+    for (int level = 0; level < 128; ++level) {
+        deep += "</g>";
+    }
+    deep += "</svg>";
+    require(mentions(svg_failure(path, deep), "nesting limit"), "129 levels of nesting were not refused");
+    std::string many = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">";
+    for (int element = 0; element < 100000; ++element) {
+        many += "<g/>";
+    }
+    many += "</svg>";
+    require(mentions(svg_failure(path, many), "element or nesting limit"), "100,001 elements were not refused");
+    std::string wide = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><g";
+    for (int attribute = 0; attribute < 257; ++attribute) {
+        wide += " a" + std::to_string(attribute) + "=\"1\"";
+    }
+    wide += "/></svg>";
+    require(mentions(svg_failure(path, wide), "attribute limit"), "257 attributes on one element were not refused");
+    std::string total = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">";
+    for (int element = 0; element < 800; ++element) {
+        total += "<g";
+        for (int attribute = 0; attribute < 251; ++attribute) {
+            total += " a" + std::to_string(attribute) + "=\"1\"";
+        }
+        total += "/>";
+    }
+    total += "</svg>";
+    require(mentions(svg_failure(path, total), "attribute limit"), "200,000 attributes in all were not refused");
+    std::filesystem::remove_all(directory);
+}
 } // namespace
 int main() {
     try {
         imports();
         svg_icon_targets();
+        svg_lenient_xml();
         icons();
         icon_sheets();
         atlas();

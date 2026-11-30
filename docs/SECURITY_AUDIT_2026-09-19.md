@@ -43,7 +43,7 @@ Both application entry points remain usable with root, `sudo`, set-id, Linux cap
 | WebP | libwebp from memory | Static only; 64 MP maximum |
 | AVIF | libavif 1.4.2 plus system dav1d | One image, no progressive decode or metadata, 64 MP maximum |
 | TIFF | libtiff 4.7.2 in release builds, through memory callbacks | One uncompressed contiguous 8-bit RGB/RGBA scanline image |
-| SVG | TinyXML-2 inspection, then LunaSVG 3.5.0 | Vector elements only; no `<image>` or filters; bounded bytes/tree/depth |
+| SVG | stxlib::xml lenient-mode inspection (TinyXML-2 until 1.0.7), then LunaSVG 3.5.0 | Vector elements only; no `<image>` or filters; bounded bytes/tree/depth |
 | ICO/CUR | Rainstar Paint's checked container parser; PNG entries use the PNG path above | Existing entry/count/dimension bounds plus the global canvas limits |
 | HEIC/HEIF on macOS | ImageIO after Rainstar signature/profile gate | Recognized HEVC still-image brands; 64 MP maximum |
 

@@ -10,6 +10,8 @@
 #include "gradient.hpp"
 #include "localization.hpp"
 #include "material.hpp"
+#include "gui_forms/types/string/string.hpp"
+#include <stxlib/optional.hpp>
 #include <algorithm>
 #include <array>
 #include <cstdio>
@@ -342,8 +344,14 @@ void Ribbon::synchronize_galleries() {
     const std::pair<GalleryEntry*, std::optional<std::string>> values[] = {
         {&shapes_, shape}, {&patterns_, pattern}, {&brushes_, brush}, {&sizes_, size}, {&stamp_shapes_, stamp}};
     for (const std::pair<GalleryEntry*, std::optional<std::string>>& each : values) {
-        if ((*(*each.first).value).value() != each.second) {
-            (*(*each.first).value).set_value(each.second);
+        stxlib::Optional<gui_forms::String> wanted;
+        if (each.second.has_value()) {
+            wanted.set(gui_forms::String(*each.second));
+        }
+        const stxlib::Optional<gui_forms::String>& current = (*(*each.first).value).value();
+        const bool same = current.present() == wanted.present() && (!current.present() || *current.value() == *wanted.value());
+        if (!same) {
+            (*(*each.first).value).set_value(std::move(wanted));
         }
     }
 }
@@ -366,9 +374,9 @@ void Ribbon::gallery_chosen(const std::string& gallery_id) {
                                            &sizes_,  &stamp_shapes_, &gradient_presets_};
     for (const GalleryEntry* entry : entries) {
         if ((*(*entry).value).stable_id() == gallery_id) {
-            const std::optional<std::string> item = (*(*entry).value).value();
-            if (item) {
-                apply_gallery_item(*item);
+            const stxlib::Optional<gui_forms::String> item = (*(*entry).value).value();
+            if (item.present()) {
+                apply_gallery_item((*item.value()));
             }
             return;
         }

@@ -70,7 +70,9 @@ if(MSVC)
 else()
   set_source_files_properties(vendor/playsuite-paper/paper.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off;-fno-fast-math")
 endif()
-target_link_libraries(paint_core PUBLIC ${RAINSTAR_TIFF_TARGET} ${RAINSTAR_WEBP_TARGET} avif lunasvg::lunasvg tinyxml2::tinyxml2)
+target_link_libraries(paint_core PUBLIC ${RAINSTAR_TIFF_TARGET} ${RAINSTAR_WEBP_TARGET} avif lunasvg::lunasvg)
+# SVG import (src/import_codecs.cpp) reads, inspects and rewrites the source
+# with stxlib::xml (stxlib::algorithms, linked below), in place of TinyXML-2.
 # CONV resampling, the transform tools and the rotated canvas view
 # (src/conv.cpp, src/warp.cpp, src/canvas_surface.cpp) use stxlib::conv (in
 # stxlib::algorithms). stx_conv, the CONV library these replaced, is found
