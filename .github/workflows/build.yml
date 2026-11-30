@@ -137,7 +137,7 @@ jobs:
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
-          brew install cmake ninja llvm@22 ccache pkgconf meson
+          brew install cmake ninja llvm@22 lld@22 ccache pkgconf meson
           echo "$(brew --prefix llvm@22)/bin" >> "$GITHUB_PATH"
           # GUI.Forms and the packager read GUI_FORMS_LLVM_RUNTIME; the
           # harness toolchain file reads HARNESS_LLVM_RUNTIME.
