@@ -14,20 +14,17 @@ paths = ["src"]
 exclude = ["*/tests/*", "tests/*", "*/test/*", "test/*", "*_test.cpp", "*_tests.cpp", "*/fuzz/*", "*/bench/*", "*/benchmarks/*", "*/tools/*", "tools/*", "incoming/*", "experiments/*", "third_party/*"]
 allowance = "tools/std_rules_allowance.txt"
 disable = ["regex", "rand", "strtok", "strerror", "broken-down-time", "clock", "setjmp", "qsort", "ato", "random-engines", "tmpnam", "system", "locale-change", "locale-text", "fenv", "execution-policy", "special-functions", "valarray", "unbounded-copy", "c-threads", "pthread", "wide-text"]
-# numeric-text: std::sto* and to_string of a floating value (integer
-# to_string stays allowed); the replacement is stxlib/numeric_text.hpp, and
+# numeric-text: std::sto*, and to_string of any value the type reader
+# (TypeIndex in tools/check_stxc_smells.py) does not read as an integer or
+# an enum: a floating value, or one whose type it cannot tell; the replacement is stxlib/numeric_text.hpp, and
 # each display site needs the format a person should see.
-# filesystem-save-load: std::filesystem in the save and load paths, listed
-# by file in [rule_paths] below (the coder's count of 2026-12-01; a file
-# that starts saving or loading joins the list).
+# filesystem: std::filesystem anywhere in the checked source (every
+# non-test, non-tool file); the burn-down starts with the save and load
+# paths.
 
 [[rules]]
-id = "filesystem-save-load"
-what = "std::filesystem in a save or load path: a check and the use that follows it race (P1031), and its operations throw or report errors differently by host"
+id = "filesystem"
+what = "std::filesystem: a check and the use that follows it race (P1031), and its operations throw or report errors differently by host"
 instead = "stxlib/files.hpp and stxlib/path.hpp: exclusive creation and replace-on-complete for a save (R10); verify by behaviour (save, kill mid-save, reopen)"
 patterns = ['\bstd\s*::\s*filesystem\b']
 headers = ["filesystem"]
-
-[rule_paths]
-"filesystem-save-load" = ["src/safe_file.*", "src/recovery.*", "src/file_change.*", "src/codecs.cpp", "src/forms/editor.*"]
-"numeric-text" = ["src/*"]
