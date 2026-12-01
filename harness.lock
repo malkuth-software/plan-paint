@@ -2,4 +2,4 @@
 # writes the one template_harness main commit that GUI.Forms and every product pin (CONFORMANCE_PREP.md).
 [harness]
 repository = "malkuth-software/template_harness"
-commit = "e06386503e3a8d065d3044df67e2a9ebfe46b420"
+commit = "55f4e370227d7cbefa1f7aa8ecda327af958d772"
