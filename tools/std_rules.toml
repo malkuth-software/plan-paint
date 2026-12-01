@@ -1,0 +1,33 @@
+# check_std_rules for Plan Paint: the std:: weak-spots plan's S1 (2026-12-01).
+# The tool is tools/check_std_rules.py, GUI.Forms' consumer copy byte for
+# byte (its first lines say where it comes from); STXlib's tools/STD_RULES.md
+# is the guide. CI runs:
+#   python3 -I tools/check_std_rules.py --config tools/std_rules.toml
+# Only the S1 rules are in force here (every other built-in rule is
+# disabled until it is adopted on purpose); the allowance records today's
+# counts and shrinks only, as the restructure burns them down (S5). Tests,
+# tools and benchmarks are outside the checked paths.
+format = 1
+root = ".."
+profile = "consumer"
+paths = ["src"]
+exclude = ["*/tests/*", "tests/*", "*/test/*", "test/*", "*_test.cpp", "*_tests.cpp", "*/fuzz/*", "*/bench/*", "*/benchmarks/*", "*/tools/*", "tools/*", "incoming/*", "experiments/*", "third_party/*"]
+allowance = "tools/std_rules_allowance.txt"
+disable = ["regex", "rand", "strtok", "strerror", "broken-down-time", "clock", "setjmp", "qsort", "ato", "random-engines", "tmpnam", "system", "locale-change", "locale-text", "fenv", "execution-policy", "special-functions", "valarray", "unbounded-copy", "c-threads", "pthread", "wide-text"]
+# numeric-text: std::sto* and to_string of a floating value (integer
+# to_string stays allowed); the replacement is stxlib/numeric_text.hpp, and
+# each display site needs the format a person should see.
+# filesystem-save-load: std::filesystem in the save and load paths, listed
+# by file in [rule_paths] below (the coder's count of 2026-12-01; a file
+# that starts saving or loading joins the list).
+
+[[rules]]
+id = "filesystem-save-load"
+what = "std::filesystem in a save or load path: a check and the use that follows it race (P1031), and its operations throw or report errors differently by host"
+instead = "stxlib/files.hpp and stxlib/path.hpp: exclusive creation and replace-on-complete for a save (R10); verify by behaviour (save, kill mid-save, reopen)"
+patterns = ['\bstd\s*::\s*filesystem\b']
+headers = ["filesystem"]
+
+[rule_paths]
+"filesystem-save-load" = ["src/safe_file.*", "src/recovery.*", "src/file_change.*", "src/codecs.cpp", "src/forms/editor.*"]
+"numeric-text" = ["src/*"]

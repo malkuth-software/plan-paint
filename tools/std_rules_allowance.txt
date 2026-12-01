@@ -1,0 +1,20 @@
+# check_std_rules allowance: existing findings, one line per rule and file.
+# Shrink-only: lower a count (or drop the line) as findings are fixed; never raise one.
+filesystem-save-load src/codecs.cpp 2
+filesystem-save-load src/file_change.cpp 6
+filesystem-save-load src/file_change.hpp 2
+numeric-text src/forms/canvas_controls.cpp 1
+numeric-text src/forms/dialog.cpp 2
+filesystem-save-load src/forms/editor.cpp 7
+numeric-text src/forms/editor.cpp 3
+filesystem-save-load src/forms/editor.hpp 1
+numeric-text src/forms/gradient_controls.cpp 1
+numeric-text src/forms/help.cpp 1
+numeric-text src/forms/ribbon.cpp 3
+numeric-text src/forms/ribbon_galleries.cpp 6
+numeric-text src/forms/ribbon_popups.cpp 2
+numeric-text src/forms/spirograph.cpp 3
+numeric-text src/main.cpp 1
+filesystem-save-load src/recovery.cpp 20
+filesystem-save-load src/recovery.hpp 4
+filesystem-save-load src/safe_file.cpp 6
