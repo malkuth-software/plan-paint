@@ -6145,9 +6145,19 @@ void recovery_editor_contracts() {
     services.choice = gf::HostDialogChoice::yes;
     editor.start_recovery("");
     require(editor.recovery_startup_pending && !editor.document.dirty(),
-            "startup defers its recovery prompt until after native window initialization");
+            "startup defers its recovery notice until after native window initialization");
+    // Plan Paint asks nothing at launch (69bac4a, owner 2026-11-25): the first
+    // tick only says in the status bar that artwork can be recovered.
     editor.recovery_tick();
-    require(!editor.recovery_startup_pending && editor.document.dirty() && editor.document.filename.empty() &&
+    const std::shared_ptr<gf::Label> status =
+        std::dynamic_pointer_cast<gf::Label>(find_control(*fixture.window, "status"));
+    require(!editor.recovery_startup_pending && !editor.document.dirty() && status &&
+                (*status).text.read() ==
+                    "Unfinished artwork can be recovered: File > Recover unfinished artwork…",
+            "startup offers recovery in the status bar and opens nothing");
+    // File > Recover unfinished artwork, answered yes.
+    editor.recover_document();
+    require(editor.document.dirty() && editor.document.filename.empty() &&
                 (*editor.recovery_session).id() == id && editor.recovery_metadata.opened_path == "original.png",
             "restoration retains identity and provenance but opens an unsaved copy");
     services.path = (root / "recovered.png").string();
