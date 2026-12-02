@@ -48,7 +48,7 @@ class CarpetStroke {
         Color original;
         double coverage = 0;
     };
-    std::unordered_map<int, Deposit> deposits_;
+    PixelScratch<Deposit> deposits_;
 
   public:
     void clear();

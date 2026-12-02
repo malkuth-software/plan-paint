@@ -1,7 +1,7 @@
 #pragma once
+#include "pixel_scratch.hpp"
 #include "raster.hpp"
 #include <array>
-#include <unordered_map>
 
 namespace paint {
 // Procedural deposition over a stable paper surface. No image assets or fluid solver.
@@ -27,14 +27,15 @@ struct FillBoundaryPixel {
     PixelCoverage coverage;
     Color original, paint;
 };
-using FillBoundary = std::unordered_map<int, FillBoundaryPixel>;
+// The fill's partly covered pixels, by (x, y) of the filled image.
+using FillBoundary = PixelScratch<FillBoundaryPixel>;
 class MaterialStroke {
     struct Pixel {
         Color original;
         double depth = -1e20;
         PixelCoverage coverage;
     };
-    std::unordered_map<int, Pixel> pixels_;
+    PixelScratch<Pixel> pixels_;
     const FillBoundary* fill_boundary_ = nullptr;
 
   public:
