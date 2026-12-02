@@ -459,12 +459,9 @@ void DynamicBrushStroke::dab(Image& image, Point center, Point direction, const 
                     continue;
                 }
                 const double coverage = ink.alternate ? radius - distance + 2 : color.a / 255.0;
-                const int index = py * image.width + px;
-                std::unordered_map<int, DryDeposit>::iterator found = dry_pixels_.find(index);
-                if (found == dry_pixels_.end()) {
-                    found = dry_pixels_.emplace(index, DryDeposit{image.get(px, py), 0}).first;
-                }
-                DryDeposit& deposited = (*found).second;
+                bool inserted = false;
+                DryDeposit& deposited = dry_pixels_.try_emplace(image.width, image.height, px, py,
+                                                                DryDeposit{image.get(px, py), 0}, inserted);
                 if (coverage <= deposited.coverage) {
                     continue;
                 }

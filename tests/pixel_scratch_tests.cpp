@@ -147,6 +147,32 @@ void carpet(double diameter, bool wrap) {
                  "carpet diameter " + std::to_string(static_cast<int>(diameter)) + (wrap ? " wrapped" : ""));
 }
 
+// The dry pen brushes (pencil, crayon, pastel, charcoal) keep what each
+// pixel held before the stroke, so overlapping dabs never stack.
+void pen_brush(paint::Brush brush, int size, bool wrap) {
+    paint::Ink ink;
+    paint::select_brush(ink, brush);
+    ink.brush = brush;
+    ink.size = size;
+    ink.primary = {50, 45, 60, 255};
+    paint::Image expected, actual;
+    expected.reset(2 * size + 200, 2 * size + 130, paper);
+    actual = expected;
+    reference::DynamicBrushStroke old_stroke;
+    paint::DynamicBrushStroke stroke;
+    const std::vector<paint::Point> path =
+        wrap ? pointer_path(20, expected.height - 15.0, expected.width * 0.4, expected.height * 0.4, 36)
+             : pointer_path(expected.width * 0.5, expected.height * 0.5, expected.width * 0.3, expected.height * 0.3,
+                            36);
+    for (std::size_t i = 1; i < path.size(); ++i) {
+        old_stroke.segment(expected, path[i - 1], path[i], ink, false, wrap);
+        stroke.segment(actual, path[i - 1], path[i], ink, false, wrap);
+    }
+    require_same(expected, actual,
+                 "pen brush " + std::to_string(static_cast<int>(brush)) + " size " + std::to_string(size) +
+                     (wrap ? " wrapped" : ""));
+}
+
 void spirograph_pegs() {
     paint::Spirograph apparatus;
     const std::array<paint::Color, 4> inks{
@@ -237,6 +263,10 @@ int main() {
         carpet(20, false);
         carpet(100, false);
         carpet(20, true);
+        pen_brush(paint::Brush::Pencil, 4, false);
+        pen_brush(paint::Brush::Pencil, 60, false);
+        pen_brush(paint::Brush::Crayon, 24, false);
+        pen_brush(paint::Brush::Charcoal, 16, true);
         spirograph_pegs();
     } catch (const std::exception& failure) {
         std::cerr << failure.what() << '\n';

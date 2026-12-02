@@ -7,7 +7,7 @@
 //   <case> before <ns per move> after <ns per move> ratio <before / after>
 //
 // Cases: the material brush at radius 10 and 50, the carpet at diameter 20
-// and 100, and the spirograph with four pens (24 half-pixel traces per pen
+// and 100, the pencil (a dry pen brush) at size 4 and 60, and the spirograph with four pens (24 half-pixel traces per pen
 // per move). For the integrator to run by hand; not a test.
 #include "pixel_scratch_reference.hpp"
 #include "material.hpp"
@@ -80,6 +80,28 @@ double carpet_round(double diameter) {
 }
 
 template <typename Stroke>
+double pen_round(int size) {
+    paint::Ink ink;
+    paint::select_brush(ink, paint::Brush::Pencil);
+    ink.size = size;
+    ink.primary = {50, 45, 60, 255};
+    const std::vector<paint::Point> points = path(10);
+    double best = 0;
+    for (int round = 0; round < rounds; ++round) {
+        paint::Image image;
+        image.reset(2048, 1536, paper);
+        Stroke stroke;
+        const Clock::time_point begin = Clock::now();
+        for (std::size_t i = 1; i < points.size(); ++i) {
+            stroke.segment(image, points[i - 1], points[i], ink, false, false);
+        }
+        const double ns = std::chrono::duration<double, std::nano>(Clock::now() - begin).count() / moves;
+        best = round == 0 || ns < best ? ns : best;
+    }
+    return best;
+}
+
+template <typename Stroke>
 double spirograph_round() {
     paint::Spirograph apparatus;
     const std::array<int, 4> widths{1, 3, 6, 2};
@@ -144,6 +166,8 @@ int main(int argc, char** argv) {
     report("material-r50", material_round<reference::MaterialStroke>(50), material_round<paint::MaterialStroke>(50));
     report("carpet-d20", carpet_round<reference::CarpetStroke>(20), carpet_round<paint::CarpetStroke>(20));
     report("carpet-d100", carpet_round<reference::CarpetStroke>(100), carpet_round<paint::CarpetStroke>(100));
+    report("pencil-4", pen_round<reference::DynamicBrushStroke>(4), pen_round<paint::DynamicBrushStroke>(4));
+    report("pencil-60", pen_round<reference::DynamicBrushStroke>(60), pen_round<paint::DynamicBrushStroke>(60));
     report("spirograph-4", spirograph_round<reference::SpirographStroke>(), spirograph_round<paint::SpirographStroke>());
     return 0;
 }

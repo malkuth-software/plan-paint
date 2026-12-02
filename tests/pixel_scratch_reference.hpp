@@ -5,7 +5,8 @@
 // benchmarks/pixel_scratch_benchmark.cpp (time per pointer move, before and
 // after): MaterialStroke::segment and material_fill with their
 // std::unordered_map FillBoundary, CarpetStroke::segment, and
-// SpirographStroke::render for round pens. Not product code.
+// SpirographStroke::render for round pens, and DynamicBrushStroke (the pen
+// brushes) with the paint_tools.cpp helpers it calls. Not product code.
 #include "material.hpp"
 #include "paint_tools.hpp"
 #include "spirograph.hpp"
@@ -38,6 +39,9 @@ using paint::equal;
 using paint::inside_polygon;
 using paint::interpolate_pixel;
 using paint::spiro_max_holes;
+using paint::Lab;
+using paint::to_oklab;
+using paint::from_oklab;
 using FillBoundary = std::unordered_map<int, FillBoundaryPixel>;
 std::uint8_t channel(double value) {
     return static_cast<std::uint8_t>(std::clamp(std::round(value), 0.0, 255.0));
@@ -324,6 +328,182 @@ void CarpetStroke::segment(Image& image, Point a, Point b, double diameter, cons
             const Color texture = tile.get(px % tile.width, py % tile.height);
             image.set(px, py,
                       interpolate_pixel(deposit.original, texture, coverage * std::clamp(opacity, 0.0, 1.0)));
+        }
+    }
+}
+class DynamicBrushStroke {
+    MaterialStroke gel_;
+    struct DryDeposit {
+        Color original;
+        double coverage = 0;
+    };
+    std::unordered_map<int, DryDeposit> dry_pixels_;
+    double pending_ = 0;
+    std::uint32_t dab_ = 0;
+    bool started_ = false;
+    void dab(Image& image, Point center, Point direction, const Ink& ink, bool glitter, bool wrap = false);
+
+  public:
+    void segment(Image& image, Point start, Point end, const Ink& ink, bool glitter, bool wrap = false);
+};
+std::uint8_t byte(double value) {
+    return static_cast<std::uint8_t>(std::clamp(std::round(value), 0.0, 255.0));
+}
+double random_unit(int x, int y, std::uint32_t seed) {
+    std::uint32_t n = static_cast<std::uint32_t>(x) * 374761393U +
+                      static_cast<std::uint32_t>(y) * 668265263U + seed * 1274126177U;
+    n = (n ^ (n >> 13)) * 1274126177U;
+    return ((n ^ (n >> 16)) >> 8) / 16777216.0;
+}
+int wrap_index(int value, int extent) {
+    return (value % extent + extent) % extent;
+}
+void DynamicBrushStroke::segment(Image& image, Point start, Point end, const Ink& ink, bool glitter,
+                                 bool wrap) {
+    if (ink.brush == Brush::Gel) {
+        if (!wrap) {
+            gel_.segment(image, start, end, ink);
+        } else {
+            for (int y = -1; y <= 1; ++y) {
+                for (int x = -1; x <= 1; ++x) {
+                    gel_.segment(image, {start.x + x * image.width, start.y + y * image.height},
+                                 {end.x + x * image.width, end.y + y * image.height}, ink);
+                }
+            }
+        }
+        return;
+    }
+
+    const double dx = end.x - start.x, dy = end.y - start.y, length = std::hypot(dx, dy);
+    const Point direction = length > 1e-9 ? Point{dx / length, dy / length} : Point{1, 0};
+    const double spacing = std::max(0.5, ink.size * 0.075);
+    if (!started_) {
+        dab(image, start, direction, ink, glitter, wrap);
+        started_ = true;
+        pending_ = spacing;
+    }
+    if (length < 1e-9) {
+        return;
+    }
+    double along = pending_;
+    for (; along <= length; along += spacing) {
+        dab(image, {start.x + dx * along / length, start.y + dy * along / length}, direction, ink, glitter,
+            wrap);
+    }
+    pending_ = along - length;
+}
+void DynamicBrushStroke::dab(Image& image, Point center, Point direction, const Ink& ink, bool glitter,
+                             bool wrap) {
+    center.x = std::round(center.x * 4096) / 4096;
+    center.y = std::round(center.y * 4096) / 4096;
+    const double radius = std::max(0.5, ink.size * 0.5);
+    Ink moving = ink;
+    const bool dry = ink.brush == Brush::Pencil || ink.brush == Brush::Crayon || ink.brush == Brush::Pastel ||
+                     ink.brush == Brush::Charcoal;
+    if (ink.brush == Brush::Pencil) {
+        moving.grain_scale *= 0.45;
+        moving.paper_roughness *= 0.35;
+        moving.pigment_load = std::sqrt(std::clamp(ink.pigment_load, 0.0, 1.0));
+    } else if (ink.brush == Brush::Crayon) {
+        moving.grain_scale *= 1.7;
+        moving.paper_roughness = std::min(1.0, ink.paper_roughness * 1.5);
+    } else if (ink.brush == Brush::Pastel) {
+        moving.grain_scale *= 0.6;
+        moving.paper_roughness *= 0.6;
+    } else if (ink.brush == Brush::Charcoal) {
+        moving.grain_scale *= 0.85;
+        moving.paper_roughness = std::min(1.0, ink.paper_roughness * 1.35);
+    }
+    moving.material_angle += std::atan2(direction.y, direction.x) * 180 / std::numbers::pi;
+    const MaterialSurface material(moving, ink.brush);
+    const std::uint32_t seed = ink.noise + ++dab_ * 7919;
+    const int left = static_cast<int>(std::floor(center.x - radius - 1));
+    const int right = static_cast<int>(std::ceil(center.x + radius + 1));
+    const int top = static_cast<int>(std::floor(center.y - radius - 1));
+    const int bottom = static_cast<int>(std::ceil(center.y + radius + 1));
+    for (int y = top; y <= bottom; ++y) {
+        for (int x = left; x <= right; ++x) {
+            if (!wrap && !image.contains(x, y)) {
+                continue;
+            }
+            const double dx = x - center.x, dy = y - center.y;
+            double distance = std::hypot(dx, dy);
+            if (ink.brush == Brush::Calligraphy || ink.brush == Brush::CalligraphyLeft) {
+                const double sign = ink.brush == Brush::Calligraphy ? 1 : -1;
+                distance = std::hypot((dx + sign * dy) * 0.7071, (dx - sign * dy) * 2.4);
+            }
+            const double edge = std::clamp(radius + 0.5 - distance, 0.0, 1.0);
+            if (edge == 0) {
+                continue;
+            }
+            Color color = material.sample(x, y, radius - distance);
+            double opacity = edge;
+            if (ink.brush == Brush::Airbrush) {
+                const double density =
+                    std::exp(-3.6 * distance * distance / (radius * radius)) * ink.pigment_load * 0.24;
+                if (random_unit(x, y, seed) >= density) {
+                    continue;
+                }
+                Lab lab = to_oklab(color);
+                lab.l += (random_unit(x, y, seed + 1) - 0.5) * 0.065;
+                lab.a += (random_unit(x, y, seed + 2) - 0.5) * 0.006;
+                lab.b += (random_unit(x, y, seed + 3) - 0.5) * 0.006;
+                if (glitter) {
+                    const double facet = random_unit(x, y, ink.noise + 47);
+                    // Fine facets have a dark body, a bright shoulder and rare
+                    // near-white specular peaks. No repeating bitmap or stars.
+                    lab.l = std::clamp(lab.l * (0.63 + 0.68 * facet) + (facet > 0.91 ? 0.38 : 0), 0.0, 1.0);
+                    const double tint = facet > 0.91 ? 0.18 : 1.0;
+                    lab.a *= tint;
+                    lab.b *= tint;
+                }
+                const std::uint8_t alpha = color.a;
+                color = from_oklab(lab);
+                color.a = alpha;
+            } else if (ink.brush == Brush::Watercolor) {
+                opacity *= 0.12 + 0.16 * std::exp(-std::max(0.0, radius - distance) / 1.5);
+            } else if (ink.brush == Brush::Oil || ink.brush == Brush::Bristle) {
+                const double across = -dx * direction.y + dy * direction.x;
+                const double hair = random_unit(static_cast<int>(std::floor(across * 1.8)), 0, ink.noise);
+                opacity *= ink.brush == Brush::Bristle ? (hair > 0.46 ? 0.48 : 0.025) : 0.42 + 0.32 * hair;
+            } else if (ink.brush == Brush::Marker) {
+                opacity *= 0.20;
+            } else if (ink.brush == Brush::Pencil) {
+                // A firm graphite core with fine, stable tooth. It does not
+                // acquire a new random opacity with each overlapping dab.
+                opacity *= 0.85 + 0.15 * random_unit(x, y, ink.noise + 101);
+            } else if (ink.brush == Brush::Crayon) {
+                // Core pressure and wax-bitten edges are sampled from the
+                // stable paper surface, including across overlapping dabs.
+            } else if (ink.brush == Brush::Pastel) {
+                const double depth = std::clamp((radius - distance) / std::max(1.0, radius * 0.35), 0.0, 1.0);
+                opacity *=
+                    (0.4 + 0.6 * std::sqrt(depth)) * (0.82 + 0.18 * random_unit(x, y, ink.noise + 107));
+                const double chalk = 0.14 * ink.paper_roughness;
+                color.r = byte(color.r + (255 - color.r) * chalk);
+                color.g = byte(color.g + (255 - color.g) * chalk);
+                color.b = byte(color.b + (255 - color.b) * chalk);
+            }
+            color.a = byte(color.a * opacity);
+            const int px = wrap ? wrap_index(x, image.width) : x, py = wrap ? wrap_index(y, image.height) : y;
+            if (dry) {
+                if (!color.a) {
+                    continue;
+                }
+                const double coverage = ink.alternate ? radius - distance + 2 : color.a / 255.0;
+                const int index = py * image.width + px;
+                std::unordered_map<int, DryDeposit>::iterator found = dry_pixels_.find(index);
+                if (found == dry_pixels_.end()) {
+                    found = dry_pixels_.emplace(index, DryDeposit{image.get(px, py), 0}).first;
+                }
+                DryDeposit& deposited = (*found).second;
+                if (coverage <= deposited.coverage) {
+                    continue;
+                }
+                deposited.coverage = coverage;
+                image.set(px, py, deposited.original);
+            }
+            image.blend(px, py, color);
         }
     }
 }
