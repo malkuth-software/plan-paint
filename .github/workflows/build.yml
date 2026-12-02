@@ -42,6 +42,10 @@ jobs:
         run: python3 scripts/publication_version.py
       - name: Test publication contracts
         run: python3 -m unittest discover -s tests -p test_publication.py
+      # The std:: weak-spots S1 rules with their shrink-only allowance
+      # (tools/std_rules.toml).
+      - name: Check the standard-library rules
+        run: python3 -I tools/check_std_rules.py --config tools/std_rules.toml
   # The harness's spelling and lifetime checks over first-party C++. The
   # @commit must equal harness.lock.
   house-style:
@@ -137,7 +141,7 @@ jobs:
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
-          brew install cmake ninja llvm@22 lld@22 ccache pkgconf meson
+          brew install cmake ninja llvm@22 ccache pkgconf meson
           echo "$(brew --prefix llvm@22)/bin" >> "$GITHUB_PATH"
           # GUI.Forms and the packager read GUI_FORMS_LLVM_RUNTIME; the
           # harness toolchain file reads HARNESS_LLVM_RUNTIME.
