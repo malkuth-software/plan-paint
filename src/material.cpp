@@ -208,7 +208,8 @@ void MaterialStroke::segment(Image& image, Point start, Point end, const Ink& in
                 continue;
             }
             int index = y * image.width + x;
-            Pixel& pixel = pixels_[index];
+            bool inserted = false;
+            Pixel& pixel = pixels_.try_emplace(image.width, image.height, x, y, Pixel{}, inserted);
             if (pixel.depth < -1e10) {
                 pixel.original = image.pixels[index];
             }
@@ -247,8 +248,9 @@ void MaterialStroke::segment(Image& image, Point start, Point end, const Ink& in
             pixel.depth = std::max(pixel.depth, depth);
             pixel.coverage = united;
             Color color = material.sample(x, y, std::max(0.0, pixel.depth));
-            if (fill_boundary_ && (*fill_boundary_).contains(index)) {
-                image.pixels[index] = covered_fill_and_stroke((*fill_boundary_).at(index), color, united);
+            const FillBoundaryPixel* const fill = fill_boundary_ ? (*fill_boundary_).find(x, y) : nullptr;
+            if (fill) {
+                image.pixels[index] = covered_fill_and_stroke(*fill, color, united);
             } else {
                 color.a = channel(color.a * united.count() / 1024.0);
                 image.pixels[index] = pixel.original;
@@ -325,7 +327,9 @@ void material_fill(Image& image, const std::vector<Point>& points, const Ink& in
             coverage[index] = static_cast<std::uint16_t>(count);
             distance[index] = count ? static_cast<std::uint8_t>(32 * space.scale) : 0;
             if (boundary && count > 0 && count < 1024 && image.contains(x, top + row)) {
-                FillBoundaryPixel& pixel = (*boundary)[(top + row) * image.width + x];
+                bool inserted = false;
+                FillBoundaryPixel& pixel =
+                    (*boundary).try_emplace(image.width, image.height, x, top + row, FillBoundaryPixel{}, inserted);
                 pixel.coverage = row_coverage[x - left];
             }
         }
@@ -371,10 +375,10 @@ void material_fill(Image& image, const std::vector<Point>& points, const Ink& in
                 continue;
             }
             Color color = material.sample(x, y, std::max(0.0, distance[i] - 0.5));
-            if (boundary && (*boundary).contains(y * image.width + x)) {
-                FillBoundaryPixel& pixel = (*boundary).at(y * image.width + x);
-                pixel.original = image.get(x, y);
-                pixel.paint = color;
+            FillBoundaryPixel* const pixel = boundary ? (*boundary).find(x, y) : nullptr;
+            if (pixel) {
+                (*pixel).original = image.get(x, y);
+                (*pixel).paint = color;
             }
             color.a = channel(color.a * coverage[i] / 1024.0);
             image.blend(x, y, color);
