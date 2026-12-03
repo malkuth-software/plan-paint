@@ -40,8 +40,8 @@ bool same(const paint::WarpSample& a, const paint::WarpSample& b) {
     return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
 }
 // Outside the half-pixel footprint the surface is transparent, and it
-// passes through every pixel. (Its equality with stx_conv's Surface is
-// reported by the one-off benchmarks/conv_compare, not tested here.)
+// passes through every pixel. (Its equality with stx_conv's Surface was
+// reported once by benchmarks/conv_compare, archived in deprecated_code J10.)
 void surface_passes_through_pixels() {
     const paint::Image image = document(41, 29);
     paint::CanvasSurface canvas;
