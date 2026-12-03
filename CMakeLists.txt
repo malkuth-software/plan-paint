@@ -75,8 +75,8 @@ target_link_libraries(paint_core PUBLIC ${RAINSTAR_TIFF_TARGET} ${RAINSTAR_WEBP_
 # with stxlib::xml (stxlib::algorithms, linked below), in place of TinyXML-2.
 # CONV resampling, the transform tools and the rotated canvas view
 # (src/conv.cpp, src/warp.cpp, src/canvas_surface.cpp) use stxlib::conv (in
-# stxlib::algorithms). stx_conv, the CONV library these replaced, is found
-# and linked only by the opt-in comparison PLAN_PAINT_CONV_COMPARE.
+# stxlib::algorithms). stx_conv, the CONV library these replaced, is retired
+# with its one-off comparison (deprecated_code entry J10).
 # Both ship beside GUI.Forms:
 # cmake/GUIFormsFrontend.cmake links them once the toolkit or SDK has found
 # them. Without the GUI.Forms frontend they must be found on CMAKE_PREFIX_PATH.
@@ -219,25 +219,6 @@ if(RAINSTAR_BENCHMARKS)
   target_link_libraries(paint-benchmark PRIVATE paint_core)
   add_executable(paint-carpet-benchmark benchmarks/carpet_benchmark.cpp)
   target_link_libraries(paint-carpet-benchmark PRIVATE paint_core)
-endif()
-
-# One-off comparison of the CONV paths, stx_conv (Plan Paint 45d8442's
-# implementation, kept in benchmarks/conv_compare as paint::legacy) against
-# stxlib::conv: time and peak memory on fixed workloads. Not a test and not
-# built or run by CI (owner, 2026-11-22); run it by hand once and report.
-option(PLAN_PAINT_CONV_COMPARE "Build paint-conv-compare, the one-off stx_conv against stxlib::conv comparison" OFF)
-if(PLAN_PAINT_CONV_COMPARE)
-  if(NOT TARGET stx_conv::stx_conv)
-    find_package(stx_conv CONFIG REQUIRED)
-  endif()
-  add_executable(paint-conv-compare benchmarks/conv_compare/conv_compare.cpp
-    benchmarks/conv_compare/legacy_conv.cpp benchmarks/conv_compare/legacy_warp.cpp
-    benchmarks/conv_compare/legacy_canvas_surface.cpp)
-  target_include_directories(paint-conv-compare PRIVATE benchmarks/conv_compare)
-  target_link_libraries(paint-conv-compare PRIVATE paint_core stx_conv::stx_conv)
-  if(WIN32)
-    target_link_libraries(paint-conv-compare PRIVATE psapi)
-  endif()
 endif()
 
 option(RAINSTAR_COMPILER_REPORTS "Save CONV assembly and vectorization diagnostics" OFF)

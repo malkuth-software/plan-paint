@@ -271,7 +271,8 @@ void test_mesh() {
 // bubble) through the premultiplied pixels, on this 7x8 mixed
 // affine/wrapped/curved-edge input: the surface is continuous across cells
 // and projected samples stay in the colour domain. (Its equality with
-// stx_conv's surface is reported by the one-off benchmarks/conv_compare.)
+// stx_conv's surface was reported once by benchmarks/conv_compare, archived
+// in deprecated_code J10.)
 void test_surface_continuity() {
     paint::Image image;
     image.reset(8, 7);
