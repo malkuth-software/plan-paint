@@ -78,6 +78,11 @@ gui_forms_use_library_allocator(plan-paint)
 # Plan Paint's theme package (colours, fonts and the bubble ribbon buttons),
 # embedded and compiled once by Application::create.
 gui_forms_add_theme(plan-paint themes/plan-paint FUNCTION plan_paint_theme NAMESPACE paint)
+# A built Plan Paint.app runs on a Mac without the toolchain: while the
+# harness links the shared C++ runtime, each link copies it into
+# Contents/Frameworks and signs the bundle ad hoc (cmake/BundleMacRuntime.cmake).
+include("${PROJECT_SOURCE_DIR}/cmake/BundleMacRuntime.cmake")
+paint_bundle_macos_runtime(plan-paint)
 set_target_properties(plan-paint PROPERTIES
   MACOSX_BUNDLE_BUNDLE_NAME "Plan Paint"
   MACOSX_BUNDLE_GUI_IDENTIFIER "com.malkuthsoft.planpaint"
@@ -101,6 +106,9 @@ if(APPLE)
   set_source_files_properties(${toolkit_font_notices} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/licenses/fonts")
   target_sources(plan-paint PRIVATE ${canvas_fonts} ${toolkit_font_notices} assets/app-icon.icns)
   set_source_files_properties(assets/app-icon.icns PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  # The licence and notices travel inside the bundle, as in the package.
+  target_sources(plan-paint PRIVATE LICENSE THIRD_PARTY_NOTICES.md)
+  set_source_files_properties(LICENSE THIRD_PARTY_NOTICES.md PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
   set_target_properties(plan-paint PROPERTIES MACOSX_BUNDLE_ICON_FILE app-icon.icns)
 endif()
 if(WIN32)
