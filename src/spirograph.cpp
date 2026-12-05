@@ -2,10 +2,11 @@
 #include "spiro_quad.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <new>
 #include <numbers>
 #include <numeric>
 #include <stdexcept>
-#include <unordered_set>
 namespace paint {
 namespace {
 constexpr double tau = 2 * std::numbers::pi;
@@ -755,9 +756,10 @@ std::vector<SpiroTrace> Spirograph::advance(double target) {
 }
 void SpirographStroke::clear() {
     scratch_ = {};
+    affected_.release();
+    affected_order_.release();
     for (int i = 0; i < spiro_max_holes; ++i) {
-        std::unordered_map<int, Color> released;
-        layers_[i].swap(released);
+        layers_[i].release();
         material_[i].clear();
         dynamic_[i].clear();
     }
@@ -775,7 +777,8 @@ Rect SpirographStroke::render(Image& image, const Image& base, const Spirograph&
         clear();
         scratch_.reset(image.width, image.height, {0, 0, 0, 0});
     }
-    std::unordered_set<int> affected;
+    affected_.clear();
+    affected_order_.clear();
     int left = image.width, top = image.height, right = 0, bottom = 0;
     for (const SpiroTrace& trace : traces) {
         const double margin = trace.width + 2;
@@ -790,12 +793,12 @@ Rect SpirographStroke::render(Image& image, const Image& base, const Spirograph&
         if (x1 <= x0 || y1 <= y0) {
             continue;
         }
-        std::unordered_map<int, Color>& layer = layers_.at(trace.peg);
+        PixelScratch<Color>& layer = layers_.at(trace.peg);
         for (int y = y0; y < y1; ++y) {
             for (int x = x0; x < x1; ++x) {
                 const int index = y * image.width + x;
-                const std::unordered_map<int, Color>::const_iterator found = layer.find(index);
-                scratch_.pixels[index] = found == layer.end() ? Color{0, 0, 0, 0} : (*found).second;
+                const Color* const found = layer.find(x, y);
+                scratch_.pixels[index] = found ? *found : Color{0, 0, 0, 0};
             }
         }
         const Ink ink = apparatus.peg_ink(trace.peg);
@@ -809,10 +812,18 @@ Rect SpirographStroke::render(Image& image, const Image& base, const Spirograph&
             for (int x = x0; x < x1; ++x) {
                 const int index = y * image.width + x;
                 const Color color = scratch_.pixels[index];
-                const std::unordered_map<int, Color>::const_iterator previous = layer.find(index);
-                if (color.a && (previous == layer.end() || !equal((*previous).second, color))) {
-                    layer[index] = color;
-                    affected.insert(index);
+                const Color* const previous = layer.find(x, y);
+                if (color.a && (!previous || !equal(*previous, color))) {
+                    bool inserted = false;
+                    layer.try_emplace(image.width, image.height, x, y, color, inserted) = color;
+                    const Affected mark{};
+                    affected_.try_emplace(image.width, image.height, x, y, mark, inserted);
+                    if (inserted) {
+                        const std::int32_t affected_index = index;
+                        if (affected_order_.push_copy(affected_index).failed()) {
+                            throw std::bad_alloc();
+                        }
+                    }
                 }
             }
         }
@@ -821,16 +832,21 @@ Rect SpirographStroke::render(Image& image, const Image& base, const Spirograph&
         right = std::max(right, x1);
         bottom = std::max(bottom, y1);
     }
-    for (int index : affected) {
+    // Each affected pixel is rebuilt from its base and the layers alone, so the
+    // order they are visited in (here the order first changed) does not change
+    // the output.
+    for (const std::int32_t index : affected_order_) {
         const int x = index % image.width, y = index / image.width;
         image.pixels[index] = base.pixels[index];
-        for (const std::unordered_map<int, Color>& layer : layers_) {
-            const std::unordered_map<int, Color>::const_iterator found = layer.find(index);
-            if (found != layer.end()) {
-                image.blend(x, y, (*found).second);
+        for (const PixelScratch<Color>& layer : layers_) {
+            const Color* const found = layer.find(x, y);
+            if (found) {
+                image.blend(x, y, *found);
             }
         }
     }
+    affected_.clear();
+    affected_order_.clear();
     return {left, top, std::max(0, right - left), std::max(0, bottom - top)};
 }
 } // namespace paint
