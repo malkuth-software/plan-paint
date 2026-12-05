@@ -9,8 +9,9 @@
 # WEBP_INCLUDE_DIR (the directory holding webp/decode.h) and the avif target.
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 
-# Writes the meson cross file for dav1d on x86_64-pc-windows-msvc (the own
-# runtime) and sets `out` to its path. Meson takes each array element as one
+# Writes the meson cross file for dav1d on x86_64- or aarch64-pc-windows-msvc
+# (the own runtime; GUI.Forms' toolchain file sets CMAKE_SYSTEM_PROCESSOR to
+# AMD64 or ARM64 from its target) and sets `out` to its path. Meson takes each array element as one
 # argument, so the flags CMake holds as command lines are split into words.
 function(rainstar_dav1d_cross_file out)
   separate_arguments(c_args NATIVE_COMMAND "${CMAKE_C_FLAGS}")
@@ -49,6 +50,12 @@ function(rainstar_dav1d_cross_file out)
     endforeach()
     list(JOIN quoted ", " ${list_name}_meson)
   endforeach()
+  # Meson's CPU family names: x86_64 and aarch64 (its reference tables).
+  if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
+    set(cpu_family "aarch64")
+  else()
+    set(cpu_family "x86_64")
+  endif()
   set(file "${CMAKE_BINARY_DIR}/dav1d-windows-msvc-own.meson")
   file(WRITE "${file}" "[binaries]
 c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}']
@@ -68,8 +75,8 @@ needs_exe_wrapper = false
 
 [host_machine]
 system = 'windows'
-cpu_family = 'x86_64'
-cpu = 'x86_64'
+cpu_family = '${cpu_family}'
+cpu = '${cpu_family}'
 endian = 'little'
 ")
   set(${out} "${file}" PARENT_SCOPE)
@@ -135,7 +142,7 @@ else()
     set(ENV{MACOSX_DEPLOYMENT_TARGET} "${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
   set(AVIF_CODEC_DAV1D LOCAL CACHE STRING "" FORCE)
-  # Windows: x86_64-pc-windows-msvc on GUI.Forms' own runtime. LocalDav1d
+  # Windows: x86_64- or aarch64-pc-windows-msvc on GUI.Forms' own runtime. LocalDav1d
   # runs meson at build time and passes CROSS_FILE as --cross-file when it is
   # set (libavif cmake/Modules/LocalDav1d.cmake). This cross file gives meson
   # this build's compiler, target, headers and link line, so dav1d reads the

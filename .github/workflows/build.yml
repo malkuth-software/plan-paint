@@ -41,7 +41,9 @@ jobs:
           PUBLISH_REQUESTED: ${{ inputs.publish }}
         run: python3 scripts/publication_version.py
       - name: Test publication contracts
-        run: python3 -m unittest discover -s tests -p test_publication.py
+        run: |
+          python3 -m unittest discover -s tests -p test_publication.py
+          python3 -m unittest discover -s tests -p test_package_windows.py
       # The std:: weak-spots S1 rules with their shrink-only allowance
       # (tools/std_rules.toml).
       - name: Check the standard-library rules

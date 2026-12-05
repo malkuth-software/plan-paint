@@ -34,6 +34,11 @@ def host_platform():
     if system.startswith(("mingw", "msys", "cygwin")):
         system = "windows"
     architecture = "arm64" if platform.machine().lower() in ("arm64", "aarch64") else "x64"
+    # Windows: the target CI names first (HARNESS_WINDOWS_ARCH): an x64 Python under emulation on an
+    # arm64 host reports AMD64.
+    named = os.environ.get("HARNESS_WINDOWS_ARCH", "").strip().lower()
+    if system == "windows" and named in ("x64", "arm64"):
+        architecture = named
     return system + "-" + architecture
 
 
