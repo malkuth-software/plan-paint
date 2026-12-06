@@ -1223,9 +1223,9 @@ void EditorDialog::accept() {
         } else if (kind_ == EditorDialogKind::english_help) {
             EditorSettings settings = (*editor).settings;
             settings.language = "en-us";
-            settings.save();
             (*editor).settings = settings;
             (*editor).close_editor_dialog();
+            (*editor).persist_settings();
         } else if (kind_ == EditorDialogKind::settings) {
             EditorSettings settings = (*editor).settings;
             settings.scroll_distance = (*atlas_numbers_[0]).value.read();
@@ -1245,7 +1245,6 @@ void EditorDialog::accept() {
                 throw std::runtime_error(tr("Enter the transparency color as hex, such as #FF80C0."));
             }
             settings.transparency_color.a = 255;
-            settings.save();
             if ((*editor).settings.canvas_controls && !settings.canvas_controls) { (*editor).canvas_control_action(4); }
             (*editor).settings = settings;
             // A new surround renders on the canvas's worker; the dialog
@@ -1255,6 +1254,9 @@ void EditorDialog::accept() {
                 (*editor).rotate_view(0);
             }
             (*editor).close_editor_dialog();
+            // Saved after they apply: a settings file that cannot be written
+            // is reported and leaves the new settings in force.
+            (*editor).persist_settings();
         } else if (kind_ == EditorDialogKind::properties) {
             Document& document = (*editor).document;
             int width = static_cast<int>((*atlas_numbers_[0]).value.read());

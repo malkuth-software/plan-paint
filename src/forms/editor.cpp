@@ -1921,6 +1921,13 @@ gf::HostDialogResult Editor::dialog(gf::HostDialogRequestPayload payload) {
     }
     return result;
 }
+void Editor::persist_settings() {
+    try {
+        settings.save();
+    } catch (const std::exception& failure) {
+        error(failure.what());
+    }
+}
 void Editor::error(const std::string& message) {
     if (status_) {
         (*status_).text = message;
@@ -2542,7 +2549,7 @@ void Editor::execute(const std::string& command) {
         if (command == "file-area-menu" || command == "file-area-backstage") {
             settings.file_menu = command == "file-area-menu";
             rebuild_file_menu();
-            settings.save();
+            persist_settings();
             return;
         }
         if (command == "guide-edit") {
