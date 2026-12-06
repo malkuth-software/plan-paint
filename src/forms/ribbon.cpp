@@ -358,11 +358,20 @@ void Ribbon::set_quick_access() {
                                    {command("redo", tr("Redo (Ctrl/Command+Y)")), icon(16, 16), true}});
 }
 
+// The settle's scale step, before layout: the icons are rebaked at the new
+// scale and swapped in, so the layout pass that follows only positions.
+void Ribbon::on_scale_settled(double scale) {
+    if (!attached_window() || scale == baked_scale_) {
+        return;
+    }
+    rebake_icons();
+}
+
 // Rebakes the ribbon icons at the window's new scale: the quick access
 // commands and the tabs take icons baked at the new side (their image IDs
 // change, so apply_tabs gives set_tabs the new structure), then the icons
-// baked at the old side leave the window. Runs from arrange, once per
-// scale change, never per event.
+// baked at the old side leave the window. Runs from the settle's scale
+// step (on_scale_settled), once per scale change, never per event.
 void Ribbon::rebake_icons() {
     baked_scale_ = (*attached_window()).scale();
     set_quick_access();
@@ -401,12 +410,6 @@ void Ribbon::on_attached_to_window() {
 }
 
 void Ribbon::arrange(gf::Rect bounds) {
-    // A scale change marks the tree for layout, so the settle that follows
-    // it arranges the ribbon: the icons are rebaked there, before the bar
-    // is measured, and the new tabs are laid out in the same pass.
-    if (attached_window() && (*attached_window()).scale() != baked_scale_) {
-        rebake_icons();
-    }
     arrange_self(bounds);
     const double width = bounds.width;
     set_child_layout(quick_access_, {0, 0, std::min(width, 240.0), quick_access_height});

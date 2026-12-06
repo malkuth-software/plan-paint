@@ -182,7 +182,8 @@ gf::RibbonCommandSpec Ribbon::gallery_command(const std::string& id, const Galle
 // A ribbon icon baked from the embedded pack at the window's scale: `size`
 // logical pixels square, size * scale device pixels, so the icon is drawn
 // pixel for pixel at any scale. Baked once per icon, size and scale; a
-// scale change rebakes them at the settle (Ribbon::rebake_icons).
+// scale change rebakes them at the settle's scale step, before layout
+// (Ribbon::on_scale_settled).
 std::uint32_t Ribbon::icon_side(int size) const {
     const double scale = (*attached_window()).scale();
     const long scaled = std::lround(static_cast<double>(size) * (scale > 0 ? scale : 1.0));

@@ -73,6 +73,7 @@ class Ribbon final : public gui_forms::Control {
     static constexpr bool initialize_tree_after_construction = true;
     void initialize_control_tree();
     void arrange(gui_forms::Rect bounds) override;
+    void on_scale_settled(double scale) override;
     void on_pointer_preview(gui_forms::PointerEvent& event) override;
     // Reads the editor's state into the ribbon: tab structure, command
     // states, gallery selections and hosted values.
@@ -172,8 +173,8 @@ class Ribbon final : public gui_forms::Control {
     // The structure last given to set_tabs (tab, group and command IDs and
     // tab texts); set_tabs runs only when it changes.
     std::string tabs_signature_;
-    // The window scale the ribbon icons were last baked at; arrange, at the
-    // settle after a scale change, rebakes them when it differs.
+    // The window scale the ribbon icons were last baked at; the settle's
+    // scale step (on_scale_settled) rebakes them when it differs.
     double baked_scale_ = 0;
     double tool_tab_width_ = 142;
     // Which preview set the brush gallery shows ("edge", "fill", "dynamic").
