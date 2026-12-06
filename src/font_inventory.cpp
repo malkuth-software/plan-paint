@@ -26,6 +26,10 @@ std::vector<std::string> installed_fonts() {
         if (length > 0 && length < executable.size()) {
             bundled = std::filesystem::path(executable.data()).parent_path() / "fonts";
         }
+#elif defined(__EMSCRIPTEN__)
+        // The browser has no executable file: the page's asset pack places the
+        // faces here (cmake/GUIFormsFrontend.cmake, the web site).
+        bundled = std::filesystem::path("/paint/fonts");
 #else
         std::error_code error;
         bundled = std::filesystem::read_symlink("/proc/self/exe", error).parent_path() / "fonts";

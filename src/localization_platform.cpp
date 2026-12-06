@@ -83,6 +83,12 @@ std::vector<std::string> system_languages() {
     return result;
 }
 std::filesystem::path application_language_directory() {
+#if defined(__EMSCRIPTEN__)
+    // The browser has no executable file: the page's asset pack places the
+    // translations here (cmake/GUIFormsFrontend.cmake, the web site).
+    const std::filesystem::path directory("/paint/languages");
+    return directory;
+#else
     std::filesystem::path executable;
 #if defined(__APPLE__)
     std::uint32_t size = 0;
@@ -109,5 +115,6 @@ std::filesystem::path application_language_directory() {
     }
 #endif
     return executable.parent_path() / "languages";
+#endif
 }
 } // namespace paint
