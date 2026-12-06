@@ -629,6 +629,13 @@ class Editor final : public gui_forms::Control {
     int path_swap_segment_ = -1, path_swap_handle_ = -1;
     bool path_swap_checkpoint_ = false;
     bool path_swap_pointer(const gui_forms::PointerEvent& event, Point point);
+    // The polygon editor's knobs (the Path tool, on a press): the primary
+    // button drags a knob of a finished run (or of any run while editing
+    // nodes) and splits a straight line it lands on with a new knob, which
+    // it then drags; the secondary button removes a knob, refused where its
+    // run would fall below its minimum. False when the press is not on a knob
+    // or a line, and the tool's own handling goes on.
+    bool path_knob_pointer(const gui_forms::PointerEvent& event, Point point);
     void paint_path_swap(gui_forms::Painter& painter);
     int hit_curve_handle(const CurveGeometry& geometry, Point point, double radius) const;
     int hovered_curve_handle(const CurveGeometry& geometry, double radius) const;

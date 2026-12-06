@@ -724,7 +724,10 @@ int Editor::hovered_curve_handle(const CurveGeometry& geometry, double radius) c
     return hit_curve_handle(geometry, {point.x, point.y}, radius);
 }
 int Editor::hovered_path_node() const {
-    if (!edit_path_nodes || document.tool != Tool::Path || !cursor_client_ || (*canvas_).has_pointer_capture()) {
+    // Knobs of finished runs answer the pointer (path_knob_pointer); while a
+    // run is extended, only in node editing.
+    if ((!edit_path_nodes && document.path.extending) || path_swap_kind_ || document.tool != Tool::Path ||
+        !cursor_client_ || (*canvas_).has_pointer_capture()) {
         return -1;
     }
     if (path_swap_segment_ >= 0 && static_cast<std::size_t>(path_swap_segment_) < document.path.segments.size() &&
@@ -1269,6 +1272,9 @@ void Editor::pointer(const gf::PointerEvent& event) {
                 return;
             }
             if (event.button != gf::PointerButton::primary && event.button != gf::PointerButton::secondary) {
+                return;
+            }
+            if (document.tool == Tool::Path && path_knob_pointer(event, point)) {
                 return;
             }
             if ((event.button == gf::PointerButton::secondary &&
