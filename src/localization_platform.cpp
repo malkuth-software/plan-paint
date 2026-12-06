@@ -86,6 +86,7 @@ std::filesystem::path application_language_directory() {
 #if defined(__EMSCRIPTEN__)
     // The browser has no executable file: the page's asset pack places the
     // translations here (cmake/GUIFormsFrontend.cmake, the web site).
+    // std-rules: allow(filesystem) a constant path value, built as the other hosts' branches build theirs
     const std::filesystem::path directory("/paint/languages");
     return directory;
 #else
