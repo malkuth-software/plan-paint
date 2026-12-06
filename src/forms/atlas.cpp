@@ -241,6 +241,13 @@ void AtlasPanel::initialize_control_tree() {
     add_child(strip_);
     status_ = gf::make_control<gf::Label>(gf::StableId(std::string_view(gallery_ ? "gallery-status" : "atlas-status")));
     (*status_).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 11, 400, false});
+    // The status shares its row with the bottom buttons: it wraps at the room
+    // the row leaves it, so its text never runs under a button. The ribbon's
+    // panel has room for one line, the gallery's for status_lines; the lines
+    // stand on the row's baseline. Semantics keep the whole text.
+    (*status_).text_wrapping = gf::TextWrapping::word;
+    (*status_).maximum_lines = static_cast<std::uint32_t>(status_lines());
+    (*status_).vertical_alignment = gf::VerticalAlignment::end;
     add_child(status_);
     wrap_ = gf::make_control<gf::CheckBox>(gf::StableId(std::string_view(gallery_ ? "gallery-atlas-wrap" : "atlas-wrap")),
                                            tr("Warp edges"));
@@ -270,18 +277,30 @@ void AtlasPanel::arrange(gf::Rect bounds) {
     // Three columns: the command grid, the frames (the strip above, the
     // status and Gallery, Compare and Export along the bottom) and the
     // options. The bottom row's buttons end where the options column begins,
-    // so none lies under an option; the status takes what is left of the row.
+    // so none lies under an option. They stand right to left, Gallery only
+    // outside the gallery itself; the status takes what is left of the row,
+    // up to the first button, so the two never overlap.
     const double controls = std::min(324.0, bounds.width * 0.42);
     const double options = std::min(190.0, bounds.width * 0.22);
     const double middle_left = controls + 6, middle_right = bounds.width - options - 12;
     const double middle = std::max(1.0, middle_right - middle_left);
     const double button = middle >= 3 * 88 + 8 + 60 ? 88 : 80;
     const double row = bounds.height - 22;
-    set_child_layout(buttons_[8], {middle_right - button, row, button, 20});
-    set_child_layout(buttons_[9], {middle_right - 2 * button - 4, row, button, 20});
-    set_child_layout(buttons_[10], {middle_right - 3 * button - 8, row, button, 20});
-    set_child_layout(strip_, {middle_left, 4, middle, bounds.height - 26});
-    set_child_layout(status_, {middle_left, row, std::max(1.0, middle_right - 3 * button - 14 - middle_left), 20});
+    // The status's extra lines rise above the row; the frames end above them.
+    const double status_rise = (static_cast<double>(status_lines()) - 1) * status_line_height;
+    double row_left = middle_right + 4;
+    for (std::size_t i = 8; i <= 10; ++i) {
+        // The gallery's own copy has no Gallery button (synchronize hides it).
+        if (i == 8 && gallery_) {
+            set_child_layout(buttons_[i], {middle_right, row, 0, 20});
+            continue;
+        }
+        row_left -= button + 4;
+        set_child_layout(buttons_[i], {row_left, row, button, 20});
+    }
+    set_child_layout(strip_, {middle_left, 4, middle, std::max(1.0, bounds.height - 26 - status_rise)});
+    set_child_layout(status_, {middle_left, row - status_rise, std::max(1.0, row_left - 6 - middle_left),
+                               20 + status_rise});
     set_child_layout(wrap_, {bounds.width - options - 6, 3, options, 25});
     set_child_layout(alpha_, {bounds.width - options - 6, 31, options, 25});
     set_child_layout(clear_reference_, {bounds.width - options - 6, 59, options, 25});
@@ -294,6 +313,9 @@ void AtlasPanel::arrange(gf::Rect bounds) {
         rectangle.width *= controls / 324;
         set_child_layout(buttons_[i], rectangle);
     }
+}
+std::size_t AtlasPanel::status_lines() const noexcept {
+    return gallery_ ? 3U : 1U;
 }
 void AtlasPanel::clicked(gf::ButtonBase& control) {
     std::shared_ptr<Editor> editor = editor_.lock();

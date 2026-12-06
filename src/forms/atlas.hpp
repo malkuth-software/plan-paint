@@ -57,5 +57,9 @@ class AtlasPanel final : public gui_forms::Control {
     AtlasKind kind_ = AtlasKind::None;
     int count_ = -1, active_ = -2;
     void clicked(gui_forms::ButtonBase& control);
+    // The status's line pitch at its 11-pixel font, and how many lines it
+    // shows: one in the ribbon's panel, three in the gallery window.
+    static constexpr double status_line_height = 16;
+    std::size_t status_lines() const noexcept;
 };
 } // namespace paint::forms
