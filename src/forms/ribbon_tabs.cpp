@@ -181,15 +181,18 @@ gf::RibbonCommandSpec Ribbon::gallery_command(const std::string& id, const Galle
 }
 // A ribbon icon baked from the embedded pack at the window's scale: `size`
 // logical pixels square, size * scale device pixels, so the icon is drawn
-// pixel for pixel at any scale. Baked once per icon, size and scale; a tab
-// rebuilt after a scale change bakes afresh.
+// pixel for pixel at any scale. Baked once per icon, size and scale; a
+// scale change rebakes them at the settle (Ribbon::rebake_icons).
+std::uint32_t Ribbon::icon_side(int size) const {
+    const double scale = (*attached_window()).scale();
+    const long scaled = std::lround(static_cast<double>(size) * (scale > 0 ? scale : 1.0));
+    return static_cast<std::uint32_t>(std::clamp(scaled, 1L, 1024L));
+}
 gf::ImageId Ribbon::icon(int index, int size) {
     if (!attached_window()) {
         return {};
     }
-    const double scale = (*attached_window()).scale();
-    const long scaled = std::lround(static_cast<double>(size) * (scale > 0 ? scale : 1.0));
-    const std::uint32_t side = static_cast<std::uint32_t>(std::clamp(scaled, 1L, 1024L));
+    const std::uint32_t side = icon_side(size);
     const std::string key = std::to_string(size) + "/" + std::to_string(index) + "@" + std::to_string(side);
     std::map<std::string, gf::ImageId>::iterator found = images_.find(key);
     if (found != images_.end()) {

@@ -352,10 +352,43 @@ void Ribbon::initialize_control_tree() {
     apply_tabs();
 }
 
-void Ribbon::on_attached_to_window() {
+void Ribbon::set_quick_access() {
     (*quick_access_).set_commands({{command("save", tr("Save")), icon(14, 16), true},
                                    {command("undo", tr("Undo (Ctrl/Command+Z)")), icon(15, 16), true},
                                    {command("redo", tr("Redo (Ctrl/Command+Y)")), icon(16, 16), true}});
+}
+
+// Rebakes the ribbon icons at the window's new scale: the quick access
+// commands and the tabs take icons baked at the new side (their image IDs
+// change, so apply_tabs gives set_tabs the new structure), then the icons
+// baked at the old side leave the window. Runs from arrange, once per
+// scale change, never per event.
+void Ribbon::rebake_icons() {
+    baked_scale_ = (*attached_window()).scale();
+    set_quick_access();
+    apply_tabs();
+    std::map<std::string, gf::ImageId>::iterator each = images_.begin();
+    while (each != images_.end()) {
+        const std::string& key = (*each).first;
+        const std::size_t slash = key.find('/');
+        const std::size_t at = key.find('@');
+        if (slash == std::string::npos || at == std::string::npos || at < slash) {
+            ++each;
+            continue;
+        }
+        const int size = std::stoi(key.substr(0, slash));
+        if (key.substr(at + 1) == std::to_string(icon_side(size))) {
+            ++each;
+            continue;
+        }
+        static_cast<void>((*attached_window()).remove_image((*each).second));
+        each = images_.erase(each);
+    }
+}
+
+void Ribbon::on_attached_to_window() {
+    baked_scale_ = (*attached_window()).scale();
+    set_quick_access();
     fill_shapes();
     fill_palette();
     fill_patterns();
@@ -368,6 +401,12 @@ void Ribbon::on_attached_to_window() {
 }
 
 void Ribbon::arrange(gf::Rect bounds) {
+    // A scale change marks the tree for layout, so the settle that follows
+    // it arranges the ribbon: the icons are rebaked there, before the bar
+    // is measured, and the new tabs are laid out in the same pass.
+    if (attached_window() && (*attached_window()).scale() != baked_scale_) {
+        rebake_icons();
+    }
     arrange_self(bounds);
     const double width = bounds.width;
     set_child_layout(quick_access_, {0, 0, std::min(width, 240.0), quick_access_height});

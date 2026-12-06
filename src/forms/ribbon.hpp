@@ -13,7 +13,9 @@
 #include <gui_forms/controls/ribbon_gallery.hpp>
 #include <gui_forms/window.hpp>
 #include <stxlib/optional.hpp>
+#include <cstdint>
 #include <map>
+#include <string>
 namespace paint::forms {
 class Editor;
 class AtlasPanel;
@@ -170,6 +172,9 @@ class Ribbon final : public gui_forms::Control {
     // The structure last given to set_tabs (tab, group and command IDs and
     // tab texts); set_tabs runs only when it changes.
     std::string tabs_signature_;
+    // The window scale the ribbon icons were last baked at; arrange, at the
+    // settle after a scale change, rebakes them when it differs.
+    double baked_scale_ = 0;
     double tool_tab_width_ = 142;
     // Which preview set the brush gallery shows ("edge", "fill", "dynamic").
     std::string brush_images_;
@@ -226,6 +231,11 @@ class Ribbon final : public gui_forms::Control {
     void hint(gui_forms::RibbonGroupSpec& target, const std::string& id, const std::string& text);
     gui_forms::RibbonCommandSpec gallery_command(const std::string& id, const GalleryEntry& entry);
     gui_forms::ImageId icon(int index, int size);
+    // The icon side in device pixels for `size` logical pixels at the
+    // window's scale.
+    [[nodiscard]] std::uint32_t icon_side(int size) const;
+    void set_quick_access();
+    void rebake_icons();
     gui_forms::ImageId artwork(const std::string& name, const Image& image);
     // The Guide command's set-square image, made once (none while detached).
     gui_forms::ImageId guide_image();
