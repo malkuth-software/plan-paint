@@ -368,14 +368,20 @@ void Ribbon::on_scale_settled(double scale) {
 }
 
 // Rebakes the ribbon icons at the window's new scale: the quick access
-// commands and the tabs take icons baked at the new side (their image IDs
-// change, so apply_tabs gives set_tabs the new structure), then the icons
-// baked at the old side leave the window. Runs from the settle's scale
-// step (on_scale_settled), once per scale change, never per event.
+// commands, the tabs and the two galleries whose items are icons (shapes
+// and stamp shapes) take icons baked at the new side (their image IDs
+// change, so apply_tabs gives set_tabs the new structure and the galleries
+// get new items), then the icons baked at the old side leave the window.
+// The galleries once kept the old IDs, so after a scale change their items
+// named removed images and drew nothing (the browser copy opens at scale 1
+// and settles at the page's device pixel ratio). Runs from the settle's
+// scale step (on_scale_settled), once per scale change, never per event.
 void Ribbon::rebake_icons() {
     baked_scale_ = (*attached_window()).scale();
     set_quick_access();
     apply_tabs();
+    fill_shapes();
+    fill_stamp_shapes();
     std::map<std::string, gf::ImageId>::iterator each = images_.begin();
     while (each != images_.end()) {
         const std::string& key = (*each).first;
