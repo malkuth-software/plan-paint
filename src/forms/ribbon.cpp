@@ -352,10 +352,52 @@ void Ribbon::initialize_control_tree() {
     apply_tabs();
 }
 
-void Ribbon::on_attached_to_window() {
+void Ribbon::set_quick_access() {
     (*quick_access_).set_commands({{command("save", tr("Save")), icon(14, 16), true},
                                    {command("undo", tr("Undo (Ctrl/Command+Z)")), icon(15, 16), true},
                                    {command("redo", tr("Redo (Ctrl/Command+Y)")), icon(16, 16), true}});
+}
+
+// The settle's scale step, before layout: the icons are rebaked at the new
+// scale and swapped in, so the layout pass that follows only positions.
+void Ribbon::on_scale_settled(double scale) {
+    if (!attached_window() || scale == baked_scale_) {
+        return;
+    }
+    rebake_icons();
+}
+
+// Rebakes the ribbon icons at the window's new scale: the quick access
+// commands and the tabs take icons baked at the new side (their image IDs
+// change, so apply_tabs gives set_tabs the new structure), then the icons
+// baked at the old side leave the window. Runs from the settle's scale
+// step (on_scale_settled), once per scale change, never per event.
+void Ribbon::rebake_icons() {
+    baked_scale_ = (*attached_window()).scale();
+    set_quick_access();
+    apply_tabs();
+    std::map<std::string, gf::ImageId>::iterator each = images_.begin();
+    while (each != images_.end()) {
+        const std::string& key = (*each).first;
+        const std::size_t slash = key.find('/');
+        const std::size_t at = key.find('@');
+        if (slash == std::string::npos || at == std::string::npos || at < slash) {
+            ++each;
+            continue;
+        }
+        const int size = std::stoi(key.substr(0, slash));
+        if (key.substr(at + 1) == std::to_string(icon_side(size))) {
+            ++each;
+            continue;
+        }
+        static_cast<void>((*attached_window()).remove_image((*each).second));
+        each = images_.erase(each);
+    }
+}
+
+void Ribbon::on_attached_to_window() {
+    baked_scale_ = (*attached_window()).scale();
+    set_quick_access();
     fill_shapes();
     fill_palette();
     fill_patterns();

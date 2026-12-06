@@ -16,6 +16,7 @@
   " tools": " инструменты",
   " · Ctrl-click frames to select a sequence; use Previous / Next to step through it.": " · Ctrl-щелчок по кадрам выбирает последовательность; Назад / Далее позволяют её просматривать.",
   " · Rendering…": " · Отрисовка…",
+  " · Not drawn from the SVG: ": " · Не нарисовано из SVG: ",
   ", current": ", текущий",
   ", selected": ", выбранный",
   "1. Make your first picture": "1. Создайте свой первый рисунок",

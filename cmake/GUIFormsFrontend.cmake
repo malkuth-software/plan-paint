@@ -61,7 +61,34 @@ target_link_libraries(paint_core PUBLIC stxlib::algorithms)
 # its own flattening.
 target_link_libraries(paint_core PRIVATE GUIForms::Application)
 target_compile_definitions(paint_core PRIVATE RAINSTAR_GUI_DRAWING=1)
-add_library(paint_forms STATIC src/forms/canvas_controls.cpp src/forms/gradient_controls.cpp src/forms/recovery.cpp src/forms/file_change.cpp src/forms/interface_theme.cpp src/cursors/tool_cursors.cpp src/forms/editor.cpp src/forms/pattern_canvas.cpp src/forms/display.cpp src/forms/ribbon.cpp src/forms/ribbon_tabs.cpp src/forms/identity.cpp src/forms/open_link.cpp src/forms/ribbon_galleries.cpp src/forms/ribbon_popups.cpp src/forms/dialog.cpp src/forms/carpet_dialog.cpp src/forms/dither_dialog.cpp src/forms/icon_validation_dialog.cpp src/forms/icon_sheet_dialog.cpp src/forms/toolbar_strip_dialog.cpp src/forms/icon_export_dialog.cpp src/forms/asset_browser_dialog.cpp src/forms/asset_reveal.cpp src/forms/alpha_dialog.cpp src/forms/icon_effects_dialog.cpp src/forms/sticky_note_ribbon.cpp src/forms/numeric_transform_dialog.cpp src/forms/icon_palette_dialog.cpp src/forms/icon_states_dialog.cpp src/forms/icon_variant_export.cpp src/forms/icon_ribbon.cpp src/forms/icon_index_paint.cpp src/forms/icon_generation_dialog.cpp src/forms/icon_batch_dialog.cpp src/forms/icon_batch_stamp.cpp src/forms/icon_batch_palette.cpp src/forms/text.cpp src/forms/content_layout.cpp src/forms/warp.cpp src/forms/atlas.cpp src/forms/selection.cpp src/forms/help.cpp src/forms/surface.cpp src/forms/guide.cpp src/forms/spirograph.cpp src/forms/model_tools.cpp)
+add_library(paint_forms STATIC src/forms/canvas_controls.cpp src/forms/gradient_controls.cpp src/forms/recovery.cpp src/forms/file_change.cpp src/forms/interface_theme.cpp src/cursors/tool_cursors.cpp src/forms/editor.cpp src/forms/pattern_canvas.cpp src/forms/display.cpp src/forms/ribbon.cpp src/forms/ribbon_tabs.cpp src/forms/ribbon_icon_pack.cpp src/forms/identity.cpp src/forms/open_link.cpp src/forms/ribbon_galleries.cpp src/forms/ribbon_popups.cpp src/forms/dialog.cpp src/forms/carpet_dialog.cpp src/forms/dither_dialog.cpp src/forms/icon_validation_dialog.cpp src/forms/icon_sheet_dialog.cpp src/forms/toolbar_strip_dialog.cpp src/forms/icon_export_dialog.cpp src/forms/asset_browser_dialog.cpp src/forms/asset_reveal.cpp src/forms/alpha_dialog.cpp src/forms/icon_effects_dialog.cpp src/forms/sticky_note_ribbon.cpp src/forms/numeric_transform_dialog.cpp src/forms/icon_palette_dialog.cpp src/forms/icon_states_dialog.cpp src/forms/icon_variant_export.cpp src/forms/icon_ribbon.cpp src/forms/icon_index_paint.cpp src/forms/icon_generation_dialog.cpp src/forms/icon_batch_dialog.cpp src/forms/icon_batch_stamp.cpp src/forms/icon_batch_palette.cpp src/forms/text.cpp src/forms/content_layout.cpp src/forms/warp.cpp src/forms/atlas.cpp src/forms/selection.cpp src/forms/help.cpp src/forms/surface.cpp src/forms/guide.cpp src/forms/spirograph.cpp src/forms/model_tools.cpp)
+
+# The ribbon icon pack (src/forms/ribbon_icon_pack.hpp, DESIGN_OUTPUT_FIRST.md
+# Q7): stx_svg's pack tool reads assets/ribbon/<size>/<icon>.svg once into one
+# pack, written as C++ source in the build tree and regenerated when an SVG
+# changes; the program opens it with no SVG parse and bakes each icon at the
+# window's scale. The tool is stx_svg's (stx_svg::pack_tool, beside
+# GUI.Forms), or stx_svg_pack from the stx prefix.
+if(TARGET stx_svg::pack_tool)
+  set(paint_svg_pack stx_svg::pack_tool)
+  set(paint_svg_pack_depends stx_svg::pack_tool)
+else()
+  find_program(PAINT_STX_SVG_PACK stx_svg_pack HINTS "${paint_stx_prefix}/bin" REQUIRED)
+  set(paint_svg_pack "${PAINT_STX_SVG_PACK}")
+  set(paint_svg_pack_depends "")
+endif()
+file(GLOB paint_ribbon_svgs CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/ribbon/*/*.svg")
+set(paint_ribbon_pack "${CMAKE_BINARY_DIR}/generated/ribbon/ribbon_icon_pack.inc")
+add_custom_command(
+  OUTPUT "${paint_ribbon_pack}"
+  COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_BINARY_DIR}/generated/ribbon"
+  COMMAND ${paint_svg_pack} --icon-limits --symbol ribbon_icon_pack "${paint_ribbon_pack}"
+          "${PROJECT_SOURCE_DIR}/assets/ribbon"
+  DEPENDS ${paint_ribbon_svgs} ${paint_svg_pack_depends}
+  COMMENT "Packing the ribbon icons"
+  VERBATIM)
+target_sources(paint_forms PRIVATE "${paint_ribbon_pack}")
+target_include_directories(paint_forms PRIVATE "${CMAKE_BINARY_DIR}/generated/ribbon")
 target_link_libraries(paint_forms PUBLIC paint_core GUIForms::Application)
 target_include_directories(paint_forms PUBLIC src)
 target_compile_definitions(paint_forms PUBLIC RAINSTAR_VERSION="${PAINT_RELEASE_VERSION}")

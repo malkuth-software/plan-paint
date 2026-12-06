@@ -5,6 +5,7 @@
 #include "cursors/tool_cursors.hpp"
 #include "forms/atlas.hpp"
 #include "forms/display.hpp"
+#include "import_codecs.hpp"
 #include "localization.hpp"
 #include "platform.hpp"
 #include "paths.hpp"
@@ -848,7 +849,10 @@ void Editor::update_status() {
                         (document.dirty() ? " *" : "") +
                         (icon_index_paint ? " · " + tr("Index paint") + " #" + std::to_string(icon_primary_index) +
                                                 " / #" + std::to_string(icon_alt_index) : "") +
-                        (background_busy() ? tr(" · Rendering…") : "");
+                        (background_busy() ? tr(" · Rendering…") : "") +
+                        (document.svg_source && !(*document.svg_source).dropped.empty()
+                             ? tr(" · Not drawn from the SVG: ") + (*document.svg_source).dropped
+                             : std::string());
     (*dimensions_status_)
         .text = std::to_string(document.image.width) + " × " + std::to_string(document.image.height) +
                   tr(" px");

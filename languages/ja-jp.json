@@ -16,6 +16,7 @@
   " tools": " ツール",
   " · Ctrl-click frames to select a sequence; use Previous / Next to step through it.": " · Ctrl を押しながらフレームをクリックして連続再生するフレームを選択し、「前へ / 次へ」で順に移動します。",
   " · Rendering…": " · 描画中…",
+  " · Not drawn from the SVG: ": " · SVG から描画されなかったもの: ",
   ", current": "、現在",
   ", selected": "、選択中",
   "1. Make your first picture": "1. はじめての絵を描く",

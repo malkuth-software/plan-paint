@@ -16,6 +16,7 @@
   " tools": " Werkzeuge",
   " · Ctrl-click frames to select a sequence; use Previous / Next to step through it.": " · Mit Ctrl-Klick eine Bildfolge auswählen; mit Zurück / Weiter darin blättern.",
   " · Rendering…": " · Wird gerendert…",
+  " · Not drawn from the SVG: ": " · Nicht aus der SVG gezeichnet: ",
   ", current": ", aktuell",
   ", selected": ", ausgewählt",
   "1. Make your first picture": "1. Das erste Bild malen",

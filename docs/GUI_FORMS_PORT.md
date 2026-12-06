@@ -15,8 +15,8 @@ imports only system libraries, so every codec is a static archive built from
 pinned source by the product's own CMake (`cmake/ImportFormats.cmake`): the
 reduced libtiff 4.7.2 profile and libwebp 1.6.0 at pinned commits, dav1d
 through libavif 1.4.2's `AVIF_CODEC_DAV1D=LOCAL` at libavif's own pin, and
-libavif and LunaSVG/PlutoVG by archive hash (SVG structure is read with
-STXlib's `stxlib::xml`, which ships beside GUI.Forms). No codec package is
+libavif by archive hash (SVG structure is read with STXlib's `stxlib::xml`,
+which ships beside GUI.Forms, and drawn by GUI.Forms' stx_svg reader). No codec package is
 installed. `-DRAINSTAR_SYSTEM_CODECS=ON` links installed libtiff, libwebp and
 dav1d for a quick development tree; that program is not shippable.
 

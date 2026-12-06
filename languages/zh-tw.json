@@ -16,6 +16,7 @@
   " tools": " 工具",
   " · Ctrl-click frames to select a sequence; use Previous / Next to step through it.": " · 按住 Ctrl 按一下影格以選取序列；使用「上一影格 / 下一影格」逐影格查看。",
   " · Rendering…": " · 算繪中…",
+  " · Not drawn from the SVG: ": " · 未從 SVG 繪製： ",
   ", current": "，目前",
   ", selected": "，已選取",
   "1. Make your first picture": "1. 畫出你的第一幅畫",

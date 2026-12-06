@@ -16,6 +16,7 @@
   " tools": " ابزار",
   " · Ctrl-click frames to select a sequence; use Previous / Next to step through it.": " · با نگه‌داشتن Ctrl روی قاب‌ها کلیک کنید تا یک دنباله انتخاب شود؛ با قبلی / بعدی در آن حرکت کنید.",
   " · Rendering…": " · در حال رندر…",
+  " · Not drawn from the SVG: ": " · از SVG رسم نشد: ",
   ", current": "، فعلی",
   ", selected": "، انتخاب‌شده",
   "1. Make your first picture": "1. نخستین تصویرتان را بسازید",

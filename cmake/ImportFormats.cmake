@@ -165,9 +165,3 @@ FetchContent_Declare(avif
 FetchContent_MakeAvailable(avif)
 unset(CROSS_FILE)
 
-set(LUNASVG_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(lunasvg
-  URL https://codeload.github.com/sammycage/lunasvg/tar.gz/83c58df8103dc7dca423dfd824992af94d49bed6
-  URL_HASH SHA256=37f051e6f95ca53d4d17aebb548eaea14536de87edaf105073260d5e5f6ffd1a
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-FetchContent_MakeAvailable(lunasvg)
