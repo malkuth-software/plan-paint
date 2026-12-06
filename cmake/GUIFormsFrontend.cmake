@@ -193,13 +193,17 @@ if(EMSCRIPTEN)
     VERBATIM)
   # The program and its .wasm (and nothing else of the build directory),
   # then page.json, whose version names this module
-  # (packaging/web/write_page_json.cmake). Every path in the site is
+  # (packaging/web/write_page_json.cmake), then the gzip copies. Every path in the site is
   # relative, so it works from any folder of any host.
   add_custom_target(paint-web-site ALL
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:plan-paint>"
             "$<TARGET_FILE_DIR:plan-paint>/plan_paint.wasm" "${paint_site}"
     COMMAND ${CMAKE_COMMAND} "-DTEMPLATE=${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "-DSITE=${paint_site}"
             "-DRELEASE=${PAINT_RELEASE_VERSION}" -P "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
+    # gzip copies of what the page downloads, which the shell's .htaccess
+    # sends to a client that accepts gzip (GUI.Forms cmake/web_precompress.cmake).
+    COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=plan_paint.wasm|plan_paint.js|assets.data|assets.js|shell.js"
+            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
     DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs}
             "${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
     COMMENT "Assembling the Plan Paint site in ${paint_site}"
