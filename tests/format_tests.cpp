@@ -94,10 +94,11 @@ void imports() {
         filters_rejected = std::string(exception.what()).find("filters") != std::string::npos;
     }
     require(filters_rejected, "unsupported SVG filters disappeared silently");
-    // stx_svg draws no text, patterns or markers and draws a mask's content
-    // unmasked (Q5): the file imports without them, and the source records
-    // each kind it dropped, so nothing disappears silently. import.svg's
-    // text is dropped and its shapes still draw.
+    // stx_svg draws no text, patterns or markers (Q5): the file imports
+    // without them, and the source records each kind it dropped, so nothing
+    // disappears silently. import.svg's text is dropped and its shapes
+    // still draw. Masks are drawn: the red square's mask shows its left
+    // half only.
     const paint::ImageContainer with_text = paint::load_container(root + "/import.svg");
     require(with_text.frames.size() == 1U && with_text.frames[0].svg_source &&
                 (*with_text.frames[0].svg_source).dropped.find("text") != std::string::npos,
@@ -111,7 +112,7 @@ void imports() {
                    "<defs><pattern id=\"p\" width=\"4\" height=\"4\" patternUnits=\"userSpaceOnUse\">"
                    "<rect width=\"2\" height=\"2\" fill=\"#000\"/></pattern>"
                    "<marker id=\"m\" markerWidth=\"4\" markerHeight=\"4\"><circle cx=\"2\" cy=\"2\" r=\"2\"/></marker>"
-                   "<mask id=\"k\"><rect width=\"32\" height=\"32\" fill=\"#fff\"/></mask></defs>"
+                   "<mask id=\"k\"><rect width=\"4\" height=\"8\" fill=\"#fff\"/></mask></defs>"
                    "<rect width=\"64\" height=\"32\" fill=\"#208040\"/>"
                    "<rect x=\"40\" width=\"8\" height=\"8\" fill=\"url(#p)\"/>"
                    "<path d=\"M2 30 L20 30\" stroke=\"#000\" marker-end=\"url(#m)\"/>"
@@ -120,13 +121,16 @@ void imports() {
     const paint::ImageContainer dropped = paint::load_container(dropped_path.string());
     require(dropped.frames.size() == 1U && dropped.frames[0].svg_source, "an SVG with dropped content is refused");
     const std::string& record = (*dropped.frames[0].svg_source).dropped;
-    const char* dropped_kinds[] = {"text", "pattern", "marker", "mask"};
+    const char* dropped_kinds[] = {"text", "pattern", "marker"};
     for (const char* kind : dropped_kinds) {
         require(record.find(kind) != std::string::npos, "an SVG's dropped content is not recorded");
     }
     const paint::Image& drawn = dropped.frames[0].image;
     require(drawn.width == 64 && drawn.height == 32 && drawn.get(30, 16).g > 100,
             "an SVG with dropped content does not draw the rest");
+    require(record.find("mask") == std::string::npos, "a drawn mask is recorded as dropped");
+    require(drawn.get(2, 4).r > 200 && drawn.get(2, 4).g < 60, "a mask hides what its content shows");
+    require(drawn.get(6, 4).r < 100 && drawn.get(6, 4).g > 100, "a mask shows what its content hides");
     const char* animations[] = {"/animated.gif", "/animated.png"};
     for (int i = 0; i < 2; ++i) {
         bool rejected = false;

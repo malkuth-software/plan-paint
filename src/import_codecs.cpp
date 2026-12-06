@@ -311,8 +311,9 @@ stxlib::xml::Limits svg_xml_limits() {
     limits.maximum_expansion_bytes = 1000000;
     return limits;
 }
-const char* const svg_filter_error = "This SVG uses filters, which Plan Paint does not render. Export it as PNG in "
-                                     "its source application to preserve those effects.";
+const char* const svg_filter_error = "This SVG uses filters, or a mask Plan Paint cannot draw, which Plan Paint "
+                                     "does not render. Export it as PNG in its source application to preserve "
+                                     "those effects.";
 // The reader's refusal as the message the user sees.
 [[noreturn]] void throw_svg_read_failure(const stxlib::xml::ReadFailure& failure) {
     const stxlib::xml::Error error = failure.error;
@@ -408,12 +409,14 @@ std::string prepare_svg(const stxlib::xml::Document& document, const stxlib::xml
 #endif
 // SVG import: the source read and inspected by stxlib::xml (its limits and
 // refusals above), then drawn by GUI.Forms' VectorDrawing (stx_svg, in
-// bounded memory, in place of LunaSVG) from the prepared text. stx_svg
-// does not draw text, patterns or markers, and draws a mask's content
-// unmasked; the file is imported without them and what was dropped is
-// recorded in the source's diagnostics (SvgSource::dropped), which the
-// editor shows, so nothing disappears silently. Raster images and filters
-// stay refused (inspect_svg).
+// bounded memory, in place of LunaSVG) from the prepared text. Masks are
+// drawn. stx_svg does not draw text, patterns or markers; the file is
+// imported without them and what was dropped is recorded in the source's
+// diagnostics (SvgSource::dropped), which the editor shows, so nothing
+// disappears silently. Raster images and filters stay refused
+// (inspect_svg), and so does a mask the drawing cannot hold (one used
+// inside its own content, or bounding-box content units on a group), which
+// VectorDrawing::has_filters counts as a filter.
 std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool retain_raster) {
 #if defined(RAINSTAR_GUI_DRAWING)
     std::vector<std::uint8_t> bytes = read_image_bytes(path, 16000000);
