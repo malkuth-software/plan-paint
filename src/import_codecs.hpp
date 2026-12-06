@@ -1,6 +1,7 @@
 #pragma once
 #include "atlas.hpp"
 #include <memory>
+#include <string>
 namespace gui_forms {
 class VectorDrawing;
 }
@@ -12,6 +13,9 @@ class SvgSource {
   public:
     double width = 0, height = 0;
     Image original;
+    // The import's diagnostics: what the file holds that was not drawn
+    // ("text x2, marker x1"), empty when everything was drawn.
+    std::string dropped;
 
   private:
     // The file as GUI.Forms read it (load_svg_source), drawn at any size by

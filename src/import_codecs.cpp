@@ -409,8 +409,11 @@ std::string prepare_svg(const stxlib::xml::Document& document, const stxlib::xml
 // SVG import: the source read and inspected by stxlib::xml (its limits and
 // refusals above), then drawn by GUI.Forms' VectorDrawing (stx_svg, in
 // bounded memory, in place of LunaSVG) from the prepared text. stx_svg
-// does not draw text, masks, patterns or markers; such a file is refused
-// naming what it holds, so nothing disappears silently.
+// does not draw text, patterns or markers, and draws a mask's content
+// unmasked; the file is imported without them and what was dropped is
+// recorded in the source's diagnostics (SvgSource::dropped), which the
+// editor shows, so nothing disappears silently. Raster images and filters
+// stay refused (inspect_svg).
 std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool retain_raster) {
 #if defined(RAINSTAR_GUI_DRAWING)
     std::vector<std::uint8_t> bytes = read_image_bytes(path, 16000000);
@@ -437,14 +440,9 @@ std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool r
     if (drawing.has_filters()) {
         throw std::runtime_error(svg_filter_error);
     }
-    const std::string summary = drawing.skipped_summary();
-    const bool unsupported = drawing.has_text() || drawing.has_images() ||
-                             summary.find("mask") != std::string::npos ||
-                             summary.find("pattern") != std::string::npos ||
-                             summary.find("marker") != std::string::npos;
-    if (unsupported) {
-        throw std::runtime_error("This SVG uses features Plan Paint does not draw (" + summary +
-                                 "). Export it as PNG in its source application to preserve them.");
+    if (drawing.has_images()) {
+        throw std::runtime_error("SVG raster images are not supported. Export it as PNG in its source "
+                                 "application to preserve them.");
     }
     const gui_forms::Size intrinsic = drawing.intrinsic_size();
     const double intrinsic_width = intrinsic.width;
@@ -455,6 +453,9 @@ std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool r
     }
     const std::shared_ptr<SvgSource> source = std::make_shared<SvgSource>();
     (*source).drawing_ = drawn.drawing;
+    if (drawing.skipped_content()) {
+        (*source).dropped = drawing.skipped_summary();
+    }
     (*source).width = intrinsic_width;
     (*source).height = intrinsic_height;
     if (retain_raster) {
