@@ -207,8 +207,49 @@ std::string LanguageCatalog::text(std::string_view english) const {
     const std::map<std::string, std::string, std::less<>>::const_iterator found = strings_.find(english);
     return found == strings_.end() ? std::string(english) : (*found).second;
 }
+namespace {
+// The folder's index (languages.index, written by the browser copy's build,
+// packaging/web/write_language_index.cmake): one language a line, its tag,
+// name and direction separated by tabs, its file <tag>.json beside the index
+// though not necessarily present yet (fetch_language_file). False when the
+// folder has no index.
+bool read_language_index(const std::filesystem::path& folder, std::vector<LanguageInfo>& result) {
+    const std::filesystem::path index = folder / "languages.index";
+    std::error_code error;
+    if (!std::filesystem::is_regular_file(index, error)) { return false; }
+    std::vector<std::uint8_t> bytes;
+    try {
+        bytes = read_regular_file_bounded(path_to_utf8(index), 64 * 1024, "Cannot read the language index.");
+    } catch (const std::exception&) { return false; }
+    const std::string text(bytes.begin(), bytes.end());
+    std::size_t start = 0;
+    while (start < text.size() && result.size() < 128) {
+        std::size_t end = text.find('\n', start);
+        if (end == std::string::npos) { end = text.size(); }
+        const std::string line = text.substr(start, end - start);
+        start = end + 1;
+        const std::size_t first = line.find('\t');
+        const std::size_t second = first == std::string::npos ? std::string::npos : line.find('\t', first + 1);
+        if (second == std::string::npos) { continue; }
+        LanguageInfo info;
+        info.tag = normalize_language_tag(line.substr(0, first));
+        info.name = line.substr(first + 1, second - first - 1);
+        const std::string direction = line.substr(second + 1);
+        if (info.tag.empty() || info.tag == "en-us" || info.name.empty() || info.name.size() > 160 ||
+            (direction != "ltr" && direction != "rtl")) { continue; }
+        info.right_to_left = direction == "rtl";
+        info.file = folder / path_from_utf8(info.tag + ".json");
+        result.push_back(std::move(info));
+    }
+    return true;
+}
+} // namespace
 std::vector<LanguageInfo> discover_languages(const std::filesystem::path& folder) {
     std::vector<LanguageInfo> result{{"en-us", "English (built in)", false, {}}};
+    if (read_language_index(folder, result)) {
+        std::sort(result.begin() + 1, result.end(), language_before);
+        return result;
+    }
     std::error_code error;
     std::filesystem::directory_iterator files(folder, error), end;
     std::size_t scanned = 0;
@@ -253,6 +294,7 @@ void initialize_language(const std::filesystem::path& folder, std::string_view p
     const std::string selected = match_language(requested, languages);
     for (const LanguageInfo& info : languages) {
         if (info.tag == selected && !info.file.empty()) {
+            if (!fetch_language_file(info.file)) { load_error = "The language pack could not be fetched."; break; }
             static_cast<void>(active_catalog.load(info.file, selected, load_error)); break;
         }
     }

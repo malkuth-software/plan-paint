@@ -3,6 +3,12 @@ if(RAINSTAR_TOOLKIT_SOURCE_DIR)
   set(GUI_FORMS_BUILD_GALLERY OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_ENABLE_HARFBUZZ_TEXT ON CACHE BOOL "" FORCE)
+  # The browser copy fetches GUI.Forms' fallback faces when text first
+  # needs them instead of carrying them in the module (owner ruling
+  # 2026-12-06); the site carries them (paint-web-site, below).
+  if(EMSCRIPTEN)
+    set(GUI_FORMS_WEB_FALLBACK_FONTS_ON_DEMAND ON CACHE BOOL "" FORCE)
+  endif()
   # The Win32 host renders through the private CPU Skia adapter since cp22.
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(GUI_FORMS_ENABLE_LINUX_HOST ON CACHE BOOL "" FORCE)
@@ -120,6 +126,14 @@ gui_forms_use_library_allocator(plan-paint)
 # Plan Paint's theme package (colours, fonts and the bubble ribbon buttons),
 # embedded and compiled once by Application::create.
 gui_forms_add_theme(plan-paint themes/plan-paint FUNCTION plan_paint_theme NAMESPACE paint)
+# Plan Paint's windows are fixed at build time (no form document becomes a
+# window at run time) and compile on GUI.Forms' gui-forms base under its own
+# package, so it carries only the theme bakes those reach (none today):
+# GUI.Forms' cmake/GUIFormsThemeBakes.cmake reads the package and Plan
+# Paint's sources and refuses the build if they reach anything undeclared.
+if(COMMAND gui_forms_theme_bakes)
+  gui_forms_theme_bakes(plan-paint THEMES gui-forms)
+endif()
 # A built Plan Paint.app runs on a Mac without the toolchain: while the
 # harness links the shared C++ runtime, each link copies it into
 # Contents/Frameworks and signs the bundle ad hoc (cmake/BundleMacRuntime.cmake).
@@ -153,10 +167,11 @@ if(EMSCRIPTEN)
     -sSTACK_SIZE=8MB -sDEFAULT_PTHREAD_STACK_SIZE=4MB)
   # The site: the shell, a page.json naming this program and its pack, and
   # the pack itself (file_packager --js-output), which places the canvas
-  # faces and the translations where src/font_inventory.cpp and
-  # src/localization_platform.cpp read them in the browser (/paint/fonts,
+  # faces and the translations' index where src/font_inventory.cpp and
+  # src/localization.cpp read them in the browser (/paint/fonts,
   # /paint/languages). The interface faces are compiled into GUI.Forms, so
-  # the page loads no font group.
+  # the page loads no font group; the translations and the fallback faces are
+  # fetched when needed.
   find_package(Python3 COMPONENTS Interpreter REQUIRED)
   set(paint_site "${CMAKE_BINARY_DIR}/site")
   set(paint_web_shell "${RAINSTAR_TOOLKIT_SOURCE_DIR}/web/paint")
@@ -173,16 +188,50 @@ if(EMSCRIPTEN)
     list(APPEND paint_shell_commands COMMAND ${CMAKE_COMMAND} -E copy_if_different "${paint_web_shell}/${file}" "${paint_site}/${file}")
   endforeach()
   file(GLOB paint_web_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/*.json")
+  # The translations are not packed (owner ruling 2026-12-06): the pack
+  # carries their index, and the program fetches the one the user chose from
+  # the site's languages/ folder (src/localization_platform.cpp,
+  # fetch_language_file). English is the program's own text.
+  set(paint_language_index "${paint_web_stage}/languages/languages.index")
+  string(REPLACE ";" "|" paint_language_list "${paint_web_languages}")
   add_custom_command(
     OUTPUT "${paint_site}/assets.js" "${paint_site}/assets.data"
     COMMAND ${CMAKE_COMMAND} -E rm -rf "${paint_web_stage}"
     COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_web_stage}/fonts" "${paint_web_stage}/languages" "${paint_site}"
     COMMAND ${CMAKE_COMMAND} -E copy ${canvas_fonts} "${paint_web_stage}/fonts"
-    COMMAND ${CMAKE_COMMAND} -E copy ${paint_web_languages} "${paint_web_stage}/languages"
+    COMMAND ${CMAKE_COMMAND} "-DOUTPUT=${paint_language_index}" "-DFILES=${paint_language_list}"
+            -P "${PROJECT_SOURCE_DIR}/packaging/web/write_language_index.cmake"
     COMMAND "${Python3_EXECUTABLE}" "${EMSCRIPTEN_ROOT_PATH}/tools/file_packager.py" "${paint_site}/assets.data"
             --preload "${paint_web_stage}@/paint" --js-output=${paint_site}/assets.js --no-node
-    DEPENDS ${canvas_fonts} ${paint_web_languages}
+    DEPENDS ${canvas_fonts} ${paint_web_languages} "${PROJECT_SOURCE_DIR}/packaging/web/write_language_index.cmake"
     COMMENT "Packing Plan Paint's web assets"
+    VERBATIM)
+  # What the program fetches when it needs it: the translations, and
+  # GUI.Forms' fallback faces (GUI_FORMS_ON_DEMAND_FONT_FILES), each with a
+  # gzip copy.
+  get_property(paint_on_demand_fonts GLOBAL PROPERTY GUI_FORMS_ON_DEMAND_FONT_FILES)
+  set(paint_fetched_outputs)
+  set(paint_fetched_names)
+  foreach(file IN LISTS paint_web_languages)
+    get_filename_component(name "${file}" NAME)
+    list(APPEND paint_fetched_outputs "${paint_site}/languages/${name}")
+    list(APPEND paint_fetched_names "languages/${name}")
+  endforeach()
+  foreach(file IN LISTS paint_on_demand_fonts)
+    get_filename_component(name "${file}" NAME)
+    list(APPEND paint_fetched_outputs "${paint_site}/gui_forms/fonts/${name}")
+    list(APPEND paint_fetched_names "gui_forms/fonts/${name}")
+  endforeach()
+  string(REPLACE ";" "|" paint_fetched_list "${paint_fetched_names}")
+  add_custom_command(
+    OUTPUT ${paint_fetched_outputs}
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_site}/languages" "${paint_site}/gui_forms/fonts"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_web_languages} "${paint_site}/languages"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_on_demand_fonts} "${paint_site}/gui_forms/fonts"
+    COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=${paint_fetched_list}"
+            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
+    DEPENDS ${paint_web_languages} ${paint_on_demand_fonts}
+    COMMENT "Copying the files Plan Paint fetches on demand"
     VERBATIM)
   add_custom_command(
     OUTPUT ${paint_shell_outputs}
@@ -204,7 +253,7 @@ if(EMSCRIPTEN)
     # sends to a client that accepts gzip (GUI.Forms cmake/web_precompress.cmake).
     COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=plan_paint.wasm|plan_paint.js|assets.data|assets.js|shell.js"
             -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
-    DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs}
+    DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs} ${paint_fetched_outputs}
             "${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
     COMMENT "Assembling the Plan Paint site in ${paint_site}"
     VERBATIM)

@@ -1,8 +1,15 @@
 #include "localization.hpp"
 #include "paths.hpp"
+#include "safe_file.hpp"
 #include <cstdlib>
+#include <cstddef>
 #include <cstdint>
+#include <exception>
+#include <system_error>
 #include <vector>
+#if defined(__EMSCRIPTEN__)
+#include <gui_forms/platform/page_files.hpp>
+#endif
 #if defined(__APPLE__)
 #include <CoreFoundation/CoreFoundation.h>
 #include <mach-o/dyld.h>
@@ -81,6 +88,27 @@ std::vector<std::string> system_languages() {
 #endif
     if (result.empty()) { result.push_back("en-us"); }
     return result;
+}
+bool fetch_language_file(const std::filesystem::path& file) {
+#if defined(__EMSCRIPTEN__)
+    // The page's pack holds only the index (cmake/GUIFormsFrontend.cmake):
+    // the chosen translation is fetched from the site's languages/ folder
+    // the first time it is loaded, before the first window, and kept in the
+    // program's file system for the run.
+    std::error_code error;
+    if (std::filesystem::is_regular_file(file, error)) { return true; }
+    const std::vector<std::byte> fetched = gui_forms::fetch_page_file("languages/" + path_to_utf8(file.filename()));
+    if (fetched.empty()) { return false; }
+    std::vector<std::uint8_t> bytes(fetched.size());
+    for (std::size_t index = 0; index < fetched.size(); ++index) { bytes[index] = static_cast<std::uint8_t>(fetched[index]); }
+    try {
+        write_file_atomic(bytes, path_to_utf8(file), "Cannot keep the language pack.");
+    } catch (const std::exception&) { return false; }
+    return true;
+#else
+    static_cast<void>(file);
+    return true;
+#endif
 }
 std::filesystem::path application_language_directory() {
 #if defined(__EMSCRIPTEN__)
