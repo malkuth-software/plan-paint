@@ -97,6 +97,14 @@ add_custom_command(
 target_sources(paint_forms PRIVATE "${paint_ribbon_pack}")
 target_include_directories(paint_forms PRIVATE "${CMAKE_BINARY_DIR}/generated/ribbon")
 target_link_libraries(paint_forms PUBLIC paint_core GUIForms::Application)
+# The model tools read their arguments with stxlib::JsonDocument
+# (src/forms/model_tools.cpp, <stxlib/json.hpp>), which lives in
+# stxlib::mcp. GUI.Forms links that library only while its MCP capability
+# is built, and the browser build has it off, so Plan Paint names the
+# library it uses itself; only the JSON reader's members are linked.
+if(TARGET stxlib::mcp)
+  target_link_libraries(paint_forms PRIVATE stxlib::mcp)
+endif()
 target_include_directories(paint_forms PUBLIC src)
 target_compile_definitions(paint_forms PUBLIC RAINSTAR_VERSION="${PAINT_RELEASE_VERSION}")
 # The static dialogs' content as form documents (forms/), generated at build
