@@ -6,10 +6,15 @@
 #include "forms/dropper_icon.hpp"
 #include "forms/editor.hpp"
 #include "forms/ribbon.hpp"
-#include "forms/ribbon_icons.hpp"
+#include "forms/ribbon_icon_pack.hpp"
 #include "localization.hpp"
 #include "material.hpp"
 #include <gui_forms/delegate.hpp>
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <vector>
 namespace paint::forms {
 namespace gf = gui_forms;
 namespace {
@@ -174,16 +179,32 @@ gf::RibbonCommandSpec Ribbon::gallery_command(const std::string& id, const Galle
     spec.gallery = entry.gallery;
     return spec;
 }
+// A ribbon icon baked from the embedded pack at the window's scale: `size`
+// logical pixels square, size * scale device pixels, so the icon is drawn
+// pixel for pixel at any scale. Baked once per icon, size and scale; a tab
+// rebuilt after a scale change bakes afresh.
 gf::ImageId Ribbon::icon(int index, int size) {
     if (!attached_window()) {
         return {};
     }
-    const std::string key = std::to_string(size) + "/" + std::to_string(index);
+    const double scale = (*attached_window()).scale();
+    const long scaled = std::lround(static_cast<double>(size) * (scale > 0 ? scale : 1.0));
+    const std::uint32_t side = static_cast<std::uint32_t>(std::clamp(scaled, 1L, 1024L));
+    const std::string key = std::to_string(size) + "/" + std::to_string(index) + "@" + std::to_string(side);
     std::map<std::string, gf::ImageId>::iterator found = images_.find(key);
     if (found != images_.end()) {
         return (*found).second;
     }
-    const gf::ImageLoadResult loaded = (*attached_window()).load_png(ribbon_icon_png(index, size));
+    const std::shared_ptr<const gf::VectorDrawing> drawing = ribbon_icon_drawing(index, size);
+    if (!drawing) {
+        return {};
+    }
+    std::vector<std::byte> pixels(static_cast<std::size_t>(side) * side * 4U);
+    if (!(*drawing).rasterize(side, side, gf::VectorColours{}, pixels)) {
+        return {};
+    }
+    const gf::ImageLoadResult loaded =
+        (*attached_window()).load_bgra32_premultiplied(side, side, static_cast<std::uint64_t>(side) * 4U, pixels);
     if (!loaded) {
         return {};
     }

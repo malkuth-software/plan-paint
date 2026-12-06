@@ -8,6 +8,8 @@
 #include <gui_forms/components/business_card/business_card.hpp>
 #include "forms/editor.hpp"
 #include "forms/ribbon.hpp"
+#include "forms/ribbon_icon_pack.hpp"
+#include "raster.hpp"
 #include "icon_palette.hpp"
 #include "localization.hpp"
 #include "plan_paint_theme.hpp"
@@ -3509,6 +3511,31 @@ void icon_generation_review_and_cancel() {
     editor.execute("undo");
     require(editor.document.atlas.count() == 3 && editor.document.atlas.icons[1].image.width == 24,
             "Undo restores an image removed by exact-profile generation");
+}
+// The ribbon's icons come from the embedded stx_svg pack (Q7): every icon
+// the ribbon names is in it at each logical size, and bakes to a visible
+// square at scale 2.
+void ribbon_icon_pack_contracts() {
+    for (const int size : {16, 24, 32}) {
+        for (int index = 0; index < 25 + paint::shape_count; ++index) {
+            const int icon = index < 25 ? index : 100 + index - 25;
+            const std::shared_ptr<const gui_forms::VectorDrawing> drawing = paint::forms::ribbon_icon_drawing(icon, size);
+            require(drawing != nullptr, "a ribbon icon is missing from the pack");
+            require((*drawing).intrinsic_size().width == size && (*drawing).intrinsic_size().height == size,
+                    "a ribbon icon's drawing is not its logical size");
+        }
+    }
+    require(paint::forms::ribbon_icon_drawing(25, 16) == nullptr && paint::forms::ribbon_icon_drawing(0, 20) == nullptr,
+            "an icon or size the pack does not hold has no drawing");
+    const std::shared_ptr<const gui_forms::VectorDrawing> save = paint::forms::ribbon_icon_drawing(14, 32);
+    std::vector<std::byte> pixels(64U * 64U * 4U);
+    require(save != nullptr && (*save).rasterize(64U, 64U, gui_forms::VectorColours{}, pixels),
+            "the Save icon bakes at scale 2");
+    std::size_t visible = 0;
+    for (std::size_t at = 3; at < pixels.size(); at += 4U) {
+        if (pixels[at] != std::byte{0}) ++visible;
+    }
+    require(visible > 64U, "the baked Save icon is drawn");
 }
 void svg_icon_source_controls() {
     Fixture fixture;
@@ -7087,6 +7114,7 @@ void icon_production_contracts() {
         icon_generation_review_and_cancel();
         explicit_icon_target_controls();
         svg_icon_source_controls();
+        ribbon_icon_pack_contracts();
         icon_representation_identity();
         icon_sheet_preview_and_export();
         icon_sheet_new_document();
