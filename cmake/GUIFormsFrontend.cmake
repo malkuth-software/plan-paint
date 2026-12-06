@@ -69,7 +69,14 @@ add_library(paint_forms STATIC src/forms/canvas_controls.cpp src/forms/gradient_
 # changes; the program opens it with no SVG parse and bakes each icon at the
 # window's scale. The tool is stx_svg's (stx_svg::pack_tool, beside
 # GUI.Forms), or stx_svg_pack from the stx prefix.
-if(TARGET stx_svg::pack_tool)
+if(TARGET stx_svg::pack_tool AND COMMAND gui_forms_add_host_tool AND CMAKE_CROSSCOMPILING)
+  # A cross build (the browser) cannot run the pack tool it compiles: the one
+  # of a native build, from GUI_FORMS_HOST_TOOLS_DIR (GUI.Forms'
+  # cmake/HostTools.cmake), as GUI.Forms' own generators are.
+  gui_forms_add_host_tool(stx_svg_pack stx_svg::pack_tool)
+  gui_forms_host_tool_for(paint_svg_pack stx_svg::pack_tool)
+  set(paint_svg_pack_depends ${paint_svg_pack})
+elseif(TARGET stx_svg::pack_tool)
   set(paint_svg_pack stx_svg::pack_tool)
   set(paint_svg_pack_depends stx_svg::pack_tool)
 else()
@@ -124,6 +131,63 @@ file(GLOB toolkit_font_notices CONFIGURE_DEPENDS "${GUIForms_FONT_DIR}/OFL-*.txt
 file(GLOB cairo_files CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/fonts/cairo-unicode/*")
 file(GLOB poster_files CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/fonts/poster/*")
 set(canvas_fonts ${cairo_files} ${poster_files})
+if(EMSCRIPTEN)
+  # The browser copy (GUI.Forms src/host/web/README.md): GUI.Forms' page
+  # shell (web/paint) loads plan_paint.js, its .wasm beside it, after the
+  # asset pack. GUIForms::Application carries the host's link options
+  # (PROXY_TO_PTHREAD, the page half, the exports the page calls); these
+  # are the program's own memory settings, as the README gives them.
+  set_target_properties(plan-paint PROPERTIES OUTPUT_NAME plan_paint SUFFIX ".js")
+  # The editor's "show in folder" (asset browser) has no file manager here.
+  target_sources(paint_forms PRIVATE src/file_reveal_web.cpp)
+  target_link_options(plan-paint PRIVATE
+    -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=512MB -sMAXIMUM_MEMORY=4GB
+    -sSTACK_SIZE=8MB -sDEFAULT_PTHREAD_STACK_SIZE=4MB)
+  # The site: the shell, a page.json naming this program and its pack, and
+  # the pack itself (file_packager --js-output), which places the canvas
+  # faces and the translations where src/font_inventory.cpp and
+  # src/localization_platform.cpp read them in the browser (/paint/fonts,
+  # /paint/languages). The interface faces are compiled into GUI.Forms, so
+  # the page loads no font group.
+  find_package(Python3 COMPONENTS Interpreter REQUIRED)
+  set(paint_site "${CMAKE_BINARY_DIR}/site")
+  set(paint_web_shell "${RAINSTAR_TOOLKIT_SOURCE_DIR}/web/paint")
+  set(paint_web_stage "${CMAKE_BINARY_DIR}/web-assets")
+  set(paint_shell_files index.html shell.css shell.js coi-serviceworker.js)
+  set(paint_shell_outputs)
+  set(paint_shell_commands)
+  foreach(file IN LISTS paint_shell_files)
+    list(APPEND paint_shell_outputs "${paint_site}/${file}")
+    list(APPEND paint_shell_commands COMMAND ${CMAKE_COMMAND} -E copy_if_different "${paint_web_shell}/${file}" "${paint_site}/${file}")
+  endforeach()
+  file(GLOB paint_web_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/*.json")
+  add_custom_command(
+    OUTPUT "${paint_site}/assets.js" "${paint_site}/assets.data"
+    COMMAND ${CMAKE_COMMAND} -E rm -rf "${paint_web_stage}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_web_stage}/fonts" "${paint_web_stage}/languages" "${paint_site}"
+    COMMAND ${CMAKE_COMMAND} -E copy ${canvas_fonts} "${paint_web_stage}/fonts"
+    COMMAND ${CMAKE_COMMAND} -E copy ${paint_web_languages} "${paint_web_stage}/languages"
+    COMMAND "${Python3_EXECUTABLE}" "${EMSCRIPTEN_ROOT_PATH}/tools/file_packager.py" "${paint_site}/assets.data"
+            --preload "${paint_web_stage}@/paint" --js-output=${paint_site}/assets.js --no-node
+    DEPENDS ${canvas_fonts} ${paint_web_languages}
+    COMMENT "Packing Plan Paint's web assets"
+    VERBATIM)
+  add_custom_command(
+    OUTPUT ${paint_shell_outputs} "${paint_site}/page.json"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_site}"
+    ${paint_shell_commands}
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${PROJECT_SOURCE_DIR}/packaging/web/page.json" "${paint_site}/page.json"
+    DEPENDS "${PROJECT_SOURCE_DIR}/packaging/web/page.json"
+    COMMENT "Copying GUI.Forms' page shell"
+    VERBATIM)
+  # The program and its .wasm (and nothing else of the build directory).
+  add_custom_target(paint-web-site ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:plan-paint>"
+            "$<TARGET_FILE_DIR:plan-paint>/plan_paint.wasm" "${paint_site}"
+    DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs} "${paint_site}/page.json"
+    COMMENT "Assembling the Plan Paint site in ${paint_site}"
+    VERBATIM)
+endif()
 if(APPLE)
   enable_language(OBJCXX)
   target_sources(paint_forms PRIVATE src/platform_mac.mm src/file_reveal_mac.mm)
