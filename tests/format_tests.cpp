@@ -93,15 +93,21 @@ void imports() {
         filters_rejected = std::string(exception.what()).find("filters") != std::string::npos;
     }
     require(filters_rejected, "unsupported SVG filters disappeared silently");
-    int text = 0;
-    for (int y = 65; y < 95; ++y) {
-        for (int x = 5; x < 65; ++x) {
-            if (svg.get(x, y).a) {
-                ++text;
-            }
-        }
+    // stx_svg draws no text: an SVG holding text is refused, naming it,
+    // rather than imported without it.
+    bool text_refused = false;
+    const std::filesystem::path text_directory = std::filesystem::temp_directory_path() / "plan-paint-svg-text-tests";
+    std::filesystem::create_directories(text_directory);
+    const std::filesystem::path text_path = text_directory / "text.svg";
+    write_svg_text(text_path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"32\">"
+                              "<rect width=\"64\" height=\"32\" fill=\"#208040\"/>"
+                              "<text x=\"4\" y=\"22\">Atlas</text></svg>");
+    try {
+        paint::load_image(text_path.string());
+    } catch (const std::exception& exception) {
+        text_refused = std::string(exception.what()).find("text") != std::string::npos;
     }
-    require(text > 80, "SVG text not rasterized");
+    require(text_refused, "an SVG's text disappeared silently");
     const char* animations[] = {"/animated.gif", "/animated.png"};
     for (int i = 0; i < 2; ++i) {
         bool rejected = false;
@@ -381,7 +387,7 @@ bool mentions(const std::string& message, const char* part) {
 }
 // SVG is read by stxlib::xml's lenient mode (STXC audit J8, in place of
 // TinyXML-2), inspected, and written back in its compact mixed form for
-// LunaSVG.
+// GUI.Forms' VectorDrawing (stx_svg).
 void svg_lenient_xml() {
     const std::filesystem::path directory = std::filesystem::temp_directory_path() / "plan-paint-svg-lenient-xml-tests";
     std::filesystem::remove_all(directory);
@@ -398,7 +404,7 @@ void svg_lenient_xml() {
                    "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"32\" viewBox=\"0 0 64 32\">\n"
                    "  <style><![CDATA[ .box { fill: #208040; } ]]></style>\n"
                    "  <rect class=\"box\" width=\"64\" height=\"32\"/>\n"
-                   "  <text x=\"4\" y=\"22\">Hi <tspan>SVG</tspan> &amp; &#x263A;!</text>\n"
+                   "  <desc>Hi <tspan>SVG</tspan> &amp; &#x263A;!</desc>\n"
                    "</svg>\n");
     const paint::Image rendered = paint::load_image(path.string());
     require(rendered.width == 64 && rendered.height == 32, "lenient SVG dimensions differ");

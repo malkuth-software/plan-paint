@@ -1,5 +1,9 @@
 #pragma once
 #include "atlas.hpp"
+#include <memory>
+namespace gui_forms {
+class VectorDrawing;
+}
 namespace paint {
 void reject_animation(const std::uint8_t* data, std::size_t size);
 bool is_avif(const void* data, std::size_t size);
@@ -10,7 +14,9 @@ class SvgSource {
     Image original;
 
   private:
-    std::string xml_;
+    // The file as GUI.Forms read it (load_svg_source), drawn at any size by
+    // rasterize_svg.
+    std::shared_ptr<const gui_forms::VectorDrawing> drawing_;
     friend std::shared_ptr<const SvgSource> load_svg_source(const std::string&, bool);
     friend Image rasterize_svg(const SvgSource&, int, int);
 };

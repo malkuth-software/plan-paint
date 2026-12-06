@@ -43,7 +43,7 @@ Both application entry points remain usable with root, `sudo`, set-id, Linux cap
 | WebP | libwebp from memory | Static only; 64 MP maximum |
 | AVIF | libavif 1.4.2 plus system dav1d | One image, no progressive decode or metadata, 64 MP maximum |
 | TIFF | libtiff 4.7.2 in release builds, through memory callbacks | One uncompressed contiguous 8-bit RGB/RGBA scanline image |
-| SVG | stxlib::xml lenient-mode inspection (TinyXML-2 until 1.0.7), then LunaSVG 3.5.0 | Vector elements only; no `<image>` or filters; bounded bytes/tree/depth |
+| SVG | stxlib::xml lenient-mode inspection (TinyXML-2 until 1.0.7), then GUI.Forms' stx_svg (LunaSVG 3.5.0 until 2026-12) | Vector elements only; no `<image>` or filters; bounded bytes/tree/depth |
 | ICO/CUR | Rainstar Paint's checked container parser; PNG entries use the PNG path above | Existing entry/count/dimension bounds plus the global canvas limits |
 | HEIC/HEIF on macOS | ImageIO after Rainstar signature/profile gate | Recognized HEVC still-image brands; 64 MP maximum |
 
@@ -76,7 +76,7 @@ Those actions are visible user commands delegated to the operating system or ano
 
 ## Residual risk and release requirements
 
-Image and font parsing cannot be made memory-safe by validation wrappers alone. LunaSVG, ImageIO, libtiff, libwebp, dav1d, libavif, stb and operating-system clipboard decoders remain native-code components. The format/profile restrictions reduce reachability and sanitizer mutation tests add evidence, but neither provides privilege isolation or a formal proof of parser correctness. If one of the retained native paths permits code execution while Paint is elevated, that code can inherit the process authority.
+Image and font parsing cannot be made memory-safe by validation wrappers alone. stx_svg (bounded memory, in place of LunaSVG since 2026-12), ImageIO, libtiff, libwebp, dav1d, libavif, stb and operating-system clipboard decoders remain native-code components. The format/profile restrictions reduce reachability and sanitizer mutation tests add evidence, but neither provides privilege isolation or a formal proof of parser correctness. If one of the retained native paths permits code execution while Paint is elevated, that code can inherit the process authority.
 
 Before shipping this patch:
 

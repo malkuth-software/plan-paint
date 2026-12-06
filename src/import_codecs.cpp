@@ -1,4 +1,7 @@
 #include "import_codecs.hpp"
+#if defined(RAINSTAR_GUI_DRAWING)
+#include <gui_forms/resources/vector_drawing/vector_drawing.hpp>
+#endif
 #include "codecs.hpp"
 #include "conv.hpp"
 #include "raster.hpp"
@@ -7,8 +10,9 @@
 #include <avif/avif.h>
 #include <cmath>
 #include <cstring>
-#include <lunasvg.h>
 #include <memory>
+#include <span>
+#include <vector>
 #include <mutex>
 #include <new>
 #include <stdexcept>
@@ -245,28 +249,8 @@ Image decode_avif(const void* data, std::size_t size) {
     }
     return image;
 }
+#if defined(RAINSTAR_GUI_DRAWING)
 namespace {
-void register_svg_fallback_fonts() {
-    // SVG imports must retain text even on a clean machine without system fonts.
-    // These immutable bytes are the same bundled faces used by Paint's text tool.
-    struct Face {
-        const unsigned char* bytes;
-        unsigned int length;
-        bool bold;
-        bool italic;
-    };
-    const Face faces[] = {{embedded_font, embedded_font_size, false, false},
-                          {embedded_font_bold, embedded_font_bold_size, true, false},
-                          {embedded_font_italic, embedded_font_italic_size, false, true},
-                          {embedded_font_bolditalic, embedded_font_bolditalic_size, true, true}};
-    for (std::size_t index = 0; index < std::size(faces); ++index) {
-        const Face& face = faces[index];
-        if (!lunasvg_add_font_face_from_data("", face.bold, face.italic, face.bytes, face.length, nullptr,
-                                             nullptr)) {
-            throw std::runtime_error("Could not load the bundled SVG fallback font.");
-        }
-    }
-}
 std::string_view svg_view(const stxlib::TextView text) {
     const std::string_view result = text.empty() ? std::string_view() : std::string_view(text.data(), text.count());
     return result;
@@ -327,7 +311,7 @@ stxlib::xml::Limits svg_xml_limits() {
     limits.maximum_expansion_bytes = 1000000;
     return limits;
 }
-const char* const svg_filter_error = "This SVG uses filters, which LunaSVG does not render. Export it as PNG in "
+const char* const svg_filter_error = "This SVG uses filters, which Plan Paint does not render. Export it as PNG in "
                                      "its source application to preserve those effects.";
 // The reader's refusal as the message the user sees.
 [[noreturn]] void throw_svg_read_failure(const stxlib::xml::ReadFailure& failure) {
@@ -362,15 +346,15 @@ void inspect_svg(const stxlib::xml::Document& document) {
         const std::string_view name = svg_local_name(svg_view(document.name(node)));
         if (name == "image") {
             throw std::runtime_error(
-                "SVG raster image elements are disabled because LunaSVG's embedded image decoder is not safe "
-                "for untrusted files. Replace the image element with vector artwork.");
+                "SVG raster image elements are disabled: an image inside an SVG could read local files. "
+                "Replace the image element with vector artwork.");
         }
         if (name == "filter") {
             throw std::runtime_error(svg_filter_error);
         }
         if (name == "style") {
-            // All of the element's text, joined as LunaSVG reads it: a comment
-            // between two runs must not split a property name.
+            // All of the element's text, joined: a comment between two runs
+            // must not split a property name.
             style_text.clear();
             stxlib::Optional<stxlib::xml::NodeRef> child = document.first_child(node);
             while (child.present()) {
@@ -398,7 +382,7 @@ void inspect_svg(const stxlib::xml::Document& document) {
         }
     }
 }
-// The inspected document as LunaSVG reads it: stxlib::xml's compact mixed
+// The inspected document as the SVG reader reads it: stxlib::xml's compact mixed
 // form (no declaration, no added newlines or indentation), every text and
 // attribute value escaped again, nothing the DOCTYPE declared.
 std::string prepare_svg(const stxlib::xml::Document& document, const stxlib::xml::Limits& limits) {
@@ -414,16 +398,21 @@ std::string prepare_svg(const stxlib::xml::Document& document, const stxlib::xml
         throw std::bad_alloc();
     }
     if (error != stxlib::xml::Error::none) {
-        throw std::runtime_error("SVG could not be prepared for LunaSVG.");
+        throw std::runtime_error("SVG could not be prepared for reading.");
     }
     const std::string_view text = svg_view(prepared.view());
     std::string result(text);
     return result;
 }
 } // namespace
+#endif
+// SVG import: the source read and inspected by stxlib::xml (its limits and
+// refusals above), then drawn by GUI.Forms' VectorDrawing (stx_svg, in
+// bounded memory, in place of LunaSVG) from the prepared text. stx_svg
+// does not draw text, masks, patterns or markers; such a file is refused
+// naming what it holds, so nothing disappears silently.
 std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool retain_raster) {
-    static std::once_flag fonts_ready;
-    std::call_once(fonts_ready, register_svg_fallback_fonts);
+#if defined(RAINSTAR_GUI_DRAWING)
     std::vector<std::uint8_t> bytes = read_image_bytes(path, 16000000);
     const stxlib::xml::Limits limits = svg_xml_limits();
     const char* const data = bytes.empty() ? nullptr : reinterpret_cast<const char*>(bytes.data());
@@ -436,23 +425,47 @@ std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool r
     const stxlib::xml::Document& document = *read.document();
     inspect_svg(document);
     const std::string prepared = prepare_svg(document, limits);
-    std::unique_ptr<lunasvg::Document> tree = lunasvg::Document::loadFromData(prepared);
-    if (!tree) {
-        throw std::runtime_error("SVG could not be parsed by LunaSVG.");
+    const gui_forms::VectorReadResult drawn =
+        gui_forms::VectorDrawing::read(std::as_bytes(std::span<const char>(prepared.data(), prepared.size())));
+    if (drawn.drawing == nullptr) {
+        if (drawn.error == "out_of_memory") {
+            throw std::bad_alloc();
+        }
+        throw std::runtime_error("SVG could not be read (" + drawn.error + ").");
     }
-    double intrinsic_width = (*tree).width(), intrinsic_height = (*tree).height();
+    const gui_forms::VectorDrawing& drawing = *drawn.drawing;
+    if (drawing.has_filters()) {
+        throw std::runtime_error(svg_filter_error);
+    }
+    const std::string summary = drawing.skipped_summary();
+    const bool unsupported = drawing.has_text() || drawing.has_images() ||
+                             summary.find("mask") != std::string::npos ||
+                             summary.find("pattern") != std::string::npos ||
+                             summary.find("marker") != std::string::npos;
+    if (unsupported) {
+        throw std::runtime_error("This SVG uses features Plan Paint does not draw (" + summary +
+                                 "). Export it as PNG in its source application to preserve them.");
+    }
+    const gui_forms::Size intrinsic = drawing.intrinsic_size();
+    const double intrinsic_width = intrinsic.width;
+    const double intrinsic_height = intrinsic.height;
     if (!std::isfinite(intrinsic_width) || !std::isfinite(intrinsic_height) || intrinsic_width <= 0 ||
         intrinsic_height <= 0 || intrinsic_width > 16384 || intrinsic_height > 16384) {
         throw std::runtime_error("SVG dimensions are invalid or exceed the canvas limit.");
     }
     const std::shared_ptr<SvgSource> source = std::make_shared<SvgSource>();
-    (*source).xml_ = prepared;
+    (*source).drawing_ = drawn.drawing;
     (*source).width = intrinsic_width;
     (*source).height = intrinsic_height;
     if (retain_raster) {
         (*source).original = rasterize_svg(*source);
     }
     return source;
+#else
+    static_cast<void>(path);
+    static_cast<void>(retain_raster);
+    throw std::runtime_error("SVG import needs the GUI.Forms build of Plan Paint.");
+#endif
 }
 bool svg_source_matches(const IconFrame& frame) {
     if (!frame.svg_source) { return false; }
@@ -461,19 +474,41 @@ bool svg_source_matches(const IconFrame& frame) {
         std::equal(frame.image.pixels.begin(), frame.image.pixels.end(), original.pixels.begin(), original.pixels.end(), equal);
 }
 Image rasterize_svg(const SvgSource& source, int width, int height) {
-    std::unique_ptr<lunasvg::Document> tree = lunasvg::Document::loadFromData(source.xml_);
-    if (!tree || !std::isfinite(source.width) || !std::isfinite(source.height) || source.width <= 0 || source.height <= 0) {
+#if defined(RAINSTAR_GUI_DRAWING)
+    if (!source.drawing_ || !std::isfinite(source.width) || !std::isfinite(source.height) || source.width <= 0 ||
+        source.height <= 0) {
         throw std::runtime_error("SVG source is unavailable or invalid.");
     }
     if (width <= 0) { width = static_cast<int>(std::ceil(source.width)); }
     if (height <= 0) { height = static_cast<int>(std::ceil(source.height)); }
+    const std::uint32_t pixel_width = static_cast<std::uint32_t>(width);
+    const std::uint32_t pixel_height = static_cast<std::uint32_t>(height);
+    std::vector<std::byte> pixels(static_cast<std::size_t>(pixel_width) * pixel_height * 4U);
+    if (!(*source.drawing_).rasterize(pixel_width, pixel_height, gui_forms::VectorColours{}, pixels)) {
+        throw std::runtime_error("SVG size exceeds the rasterizer's limit.");
+    }
+    // Premultiplied BGRA to the straight RGBA of Plan Paint's images.
     Image image;
     image.reset(width, height, {0, 0, 0, 0});
-    lunasvg::Bitmap bitmap(reinterpret_cast<std::uint8_t*>(image.pixels.data()), width, height, width * 4);
-    if (bitmap.isNull()) { throw std::runtime_error("Could not allocate SVG rasterizer."); }
-    (*tree).render(bitmap, lunasvg::Matrix(width / source.width, 0, 0, height / source.height, 0, 0));
-    bitmap.convertToRGBA();
+    for (std::size_t index = 0; index < image.pixels.size(); ++index) {
+        const unsigned blue = std::to_integer<unsigned>(pixels[index * 4U]);
+        const unsigned green = std::to_integer<unsigned>(pixels[index * 4U + 1U]);
+        const unsigned red = std::to_integer<unsigned>(pixels[index * 4U + 2U]);
+        const unsigned alpha = std::to_integer<unsigned>(pixels[index * 4U + 3U]);
+        if (alpha == 0U) { continue; }
+        const unsigned half = alpha / 2U;
+        image.pixels[index] = Color{static_cast<std::uint8_t>(std::min(255U, (red * 255U + half) / alpha)),
+                                    static_cast<std::uint8_t>(std::min(255U, (green * 255U + half) / alpha)),
+                                    static_cast<std::uint8_t>(std::min(255U, (blue * 255U + half) / alpha)),
+                                    static_cast<std::uint8_t>(alpha)};
+    }
     return image;
+#else
+    static_cast<void>(source);
+    static_cast<void>(width);
+    static_cast<void>(height);
+    throw std::runtime_error("SVG import needs the GUI.Forms build of Plan Paint.");
+#endif
 }
 Image rasterize_svg(const std::string& path, int width, int height) {
     return rasterize_svg(*load_svg_source(path, false), width, height);
