@@ -1,6 +1,6 @@
 {
   "program": "plan_paint.js",
-  "version": "0",
+  "version": "@PAINT_WEB_VERSION@",
   "arguments": [],
   "persist": "/home/web_user",
   "packs": [

@@ -161,10 +161,14 @@ if(EMSCRIPTEN)
   set(paint_site "${CMAKE_BINARY_DIR}/site")
   set(paint_web_shell "${RAINSTAR_TOOLKIT_SOURCE_DIR}/web/paint")
   set(paint_web_stage "${CMAKE_BINARY_DIR}/web-assets")
-  set(paint_shell_files index.html shell.css shell.js coi-serviceworker.js)
+  # .htaccess: the isolation headers and MIME types on an Apache host that
+  # applies it; coi-serviceworker.js isolates the page where it does not.
+  set(paint_shell_files index.html shell.css shell.js coi-serviceworker.js .htaccess)
+  set(paint_shell_sources)
   set(paint_shell_outputs)
   set(paint_shell_commands)
   foreach(file IN LISTS paint_shell_files)
+    list(APPEND paint_shell_sources "${paint_web_shell}/${file}")
     list(APPEND paint_shell_outputs "${paint_site}/${file}")
     list(APPEND paint_shell_commands COMMAND ${CMAKE_COMMAND} -E copy_if_different "${paint_web_shell}/${file}" "${paint_site}/${file}")
   endforeach()
@@ -181,18 +185,23 @@ if(EMSCRIPTEN)
     COMMENT "Packing Plan Paint's web assets"
     VERBATIM)
   add_custom_command(
-    OUTPUT ${paint_shell_outputs} "${paint_site}/page.json"
+    OUTPUT ${paint_shell_outputs}
     COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_site}"
     ${paint_shell_commands}
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${PROJECT_SOURCE_DIR}/packaging/web/page.json" "${paint_site}/page.json"
-    DEPENDS "${PROJECT_SOURCE_DIR}/packaging/web/page.json"
+    DEPENDS ${paint_shell_sources}
     COMMENT "Copying GUI.Forms' page shell"
     VERBATIM)
-  # The program and its .wasm (and nothing else of the build directory).
+  # The program and its .wasm (and nothing else of the build directory),
+  # then page.json, whose version names this module
+  # (packaging/web/write_page_json.cmake). Every path in the site is
+  # relative, so it works from any folder of any host.
   add_custom_target(paint-web-site ALL
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:plan-paint>"
             "$<TARGET_FILE_DIR:plan-paint>/plan_paint.wasm" "${paint_site}"
-    DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs} "${paint_site}/page.json"
+    COMMAND ${CMAKE_COMMAND} "-DTEMPLATE=${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "-DSITE=${paint_site}"
+            "-DRELEASE=${PAINT_RELEASE_VERSION}" -P "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
+    DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs}
+            "${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
     COMMENT "Assembling the Plan Paint site in ${paint_site}"
     VERBATIM)
 endif()
