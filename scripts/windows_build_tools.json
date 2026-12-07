@@ -1,0 +1,23 @@
+{
+  "notes": [
+    "The Windows codec build tools dav1d's local build needs (libavif AVIF_CODEC_DAV1D=LOCAL): Meson and NASM, each its project's own release file, pinned by size and sha256 as template_harness pins the compiler in harness/windows_toolchain.json (owner, 2026-12-06: no MSYS2).",
+    "scripts/windows_build_tools.py restore downloads what is missing, checks bytes and sha256, unpacks NASM's zip and installs Meson's wheel (pure Python, no dependencies) into the build's Python from the checked file only.",
+    "Meson: PyPI's metadata for meson 1.12.1 (https://pypi.org/pypi/meson/json, read 2026-12-07). NASM: nasm.us publishes no digest; sha256 and bytes were taken from the file itself, downloaded with the owner's approval on 2026-12-07."
+  ],
+  "schema": 1,
+  "tools": {
+    "meson": {
+      "name": "meson-1.12.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/57/99/36cd25f9598eef70db97577440a70a360af505f6f01c2338a18d1556079c/meson-1.12.1-py3-none-any.whl",
+      "sha256": "930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02",
+      "bytes": 1108668
+    },
+    "nasm": {
+      "name": "nasm-3.02-win64.zip",
+      "url": "https://www.nasm.us/pub/nasm/releasebuilds/3.02/win64/nasm-3.02-win64.zip",
+      "sha256": "161d0bfaff53c2f9e9f3e69fd0672323ebabafd1268976a5cec11be92a19aee7",
+      "bytes": 641314,
+      "program_directory": "nasm-3.02"
+    }
+  }
+}
