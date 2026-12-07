@@ -94,10 +94,10 @@ void AtlasThumbnail::synchronize() {
     bool selected = atlas.active == index_ ||
                     std::find(atlas.sequence.begin(), atlas.sequence.end(), index_) != atlas.sequence.end();
     selected = selected;
-    accessible_name = tr("Frame ") + std::to_string(index_ + 1) +
-                        (atlas.active == index_ ? tr(", current") : "") + (selected ? tr(", selected") : "") +
+    accessible_name = tr("frame", "Frame ") + std::to_string(index_ + 1) +
+                        (atlas.active == index_ ? tr("current", ", current") : "") + (selected ? tr("selected", ", selected") : "") +
                         (icon && index_ < atlas.count()
-                             ? "; " + tr("Source: ") + icon_source_name(atlas.icons[index_])
+                             ? "; " + tr("source", "Source: ") + icon_source_name(atlas.icons[index_])
                              : "");
     update_image();
     invalidate(gf::Dirty::paint);
@@ -217,9 +217,9 @@ void AtlasPanel::initialize_control_tree() {
                          "atlas-gallery", "atlas-compare",  "atlas-export",  "atlas-alpha-tools",
                          "atlas-palette", "atlas-states"};
     const std::string labels[] = {
-        tr("Sprite grid…"), tr("Icon sizes…"),  tr("Cursor sizes…"), tr("Whole sheet"), tr("Leave atlas"),
-        tr("Previous"),     tr("Next"),         tr("Hotspot…"),      tr("Gallery…"),    tr("Compare…"),
-        tr("Export…"),      tr("Alpha tools…"), tr("Palette…"),      tr("States…")};
+        tr("sprite-grid", "Sprite grid…"), tr("icon-sizes-ellipsis", "Icon sizes…"),  tr("cursor-sizes-ellipsis", "Cursor sizes…"), tr("whole-sheet", "Whole sheet"), tr("leave-atlas", "Leave atlas"),
+        tr("previous", "Previous"),     tr("next", "Next"),         tr("hotspot", "Hotspot…"),      tr("gallery", "Gallery…"),    tr("compare", "Compare…"),
+        tr("export", "Export…"),      tr("alpha-tools-ellipsis", "Alpha tools…"), tr("palette-ellipsis", "Palette…"),      tr("states", "States…")};
     for (int i = 0; i < 14; ++i) {
         std::shared_ptr<gf::Button> control = gf::make_control<gf::Button>(
             gf::StableId(std::string(gallery_ ? "gallery-" : "") + ids[i]), labels[i]);
@@ -250,12 +250,12 @@ void AtlasPanel::initialize_control_tree() {
     (*status_).vertical_alignment = gf::VerticalAlignment::end;
     add_child(status_);
     wrap_ = gf::make_control<gf::CheckBox>(gf::StableId(std::string_view(gallery_ ? "gallery-atlas-wrap" : "atlas-wrap")),
-                                           tr("Warp edges"));
+                                           tr("warp-edges", "Warp edges"));
     alpha_ = gf::make_control<gf::CheckBox>(gf::StableId(std::string_view(gallery_ ? "gallery-atlas-alpha" : "atlas-alpha")),
-                                            tr("Preserve transparency"));
+                                            tr("preserve-transparency", "Preserve transparency"));
     clear_reference_ = gf::make_control<gf::Button>(
         gf::StableId(std::string_view(gallery_ ? "gallery-atlas-reference-clear" : "atlas-reference-clear")),
-        tr("Dismiss reference"));
+        tr("dismiss-reference", "Dismiss reference"));
     for (const std::shared_ptr<gf::CheckBox>& check : {wrap_, alpha_}) {
         (*check).font = gf::FontSpec{gf::FontRole::control, 11, 400, false};
         subscriptions_.push_back((*check).clicked().subscribe(
@@ -363,7 +363,7 @@ void AtlasPanel::synchronize() {
     (*buttons_[8]).visible = !gallery_;
     (*buttons_[9]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
     (*buttons_[10]).enabled = count_ > 0;
-    (*buttons_[10]).text = atlas.kind == AtlasKind::Sheet ? tr("Toolbar strip") : tr("Export…");
+    (*buttons_[10]).text = atlas.kind == AtlasKind::Sheet ? tr("toolbar-strip", "Toolbar strip") : tr("export", "Export…");
     (*buttons_[11]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
     (*buttons_[12]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
     (*buttons_[13]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
@@ -374,19 +374,19 @@ void AtlasPanel::synchronize() {
     (*buttons_[7]).enabled = atlas.kind == AtlasKind::Cursor;
     (*status_).text = 
         count_ == 0
-            ? tr("Split a sprite sheet or create a set of icon or cursor sizes.")
+            ? tr("split-a-sprite-sheet-or-create", "Split a sprite sheet or create a set of icon or cursor sizes.")
             : (atlas.active < 0
-                   ? tr("Whole sheet")
-                   : tr("Frame ") + std::to_string(atlas.active + 1) + tr(" of ") + std::to_string(count_)) +
-                  tr(" · Ctrl-click frames to select a sequence; use Previous / Next to step through it.");
+                   ? tr("whole-sheet", "Whole sheet")
+                   : tr("frame", "Frame ") + std::to_string(atlas.active + 1) + tr("of", " of ") + std::to_string(count_)) +
+                  tr("ctrl-click-frames-to-select-a", " · Ctrl-click frames to select a sequence; use Previous / Next to step through it.");
     if ((atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor) && atlas.active >= 0 &&
         atlas.active < count_) {
         const IconFrame& frame = atlas.icons[atlas.active];
         const ContainerKind kind =
             atlas.kind == AtlasKind::Icon ? ContainerKind::Icon : ContainerKind::Cursor;
-        (*status_).text = tr("Frame ") + std::to_string(atlas.active + 1) + tr(" of ") +
-                            std::to_string(count_) + " · " + tr("Source: ") + icon_source_name(frame) +
-                            " · " + tr("Save: ") + icon_format_name(icon_output_format(frame, kind));
+        (*status_).text = tr("frame", "Frame ") + std::to_string(atlas.active + 1) + tr("of", " of ") +
+                            std::to_string(count_) + " · " + tr("source", "Source: ") + icon_source_name(frame) +
+                            " · " + tr("save-fragment-label", "Save: ") + icon_format_name(icon_output_format(frame, kind));
     }
 }
 void AtlasPanel::reveal_current() {

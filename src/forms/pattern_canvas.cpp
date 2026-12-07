@@ -10,11 +10,11 @@ namespace gf = gui_forms;
 PatternCanvas::PatternCanvas(gf::StableId id, std::weak_ptr<Editor> editor, std::shared_ptr<Image> tile)
     : Control(std::move(id)), editor_(std::move(editor)), tile_(std::move(tile)) {
     focusable = true;
-    accessible_name = tr("Custom pattern canvas — black and white pencil");
+    accessible_name = tr("custom-pattern-canvas-black-and-white", "Custom pattern canvas — black and white pencil");
 }
 void PatternCanvas::initialize_control_tree() {
     const std::string_view ids[] = {"pattern-return", "pattern-resize", "pattern-undo", "pattern-redo"};
-    const std::string labels[] = {tr("Return to main canvas"), tr("Resize tile"), tr("Undo"), tr("Redo")};
+    const std::string labels[] = {tr("return-to-main-canvas", "Return to main canvas"), tr("resize-tile", "Resize tile"), tr("undo", "Undo"), tr("redo", "Redo")};
     const gf::Rect positions[] = {
         {12, 12, 180, 30}, {470, 12, 110, 30}, {592, 12, 70, 30}, {670, 12, 70, 30}};
     for (int i = 0; i < 4; ++i) {
@@ -38,12 +38,12 @@ void PatternCanvas::initialize_control_tree() {
     (*height_).value = (*tile_).height;
     (*width_).set_requested_bounds({250, 12, 75, 30});
     (*height_).set_requested_bounds({383, 12, 75, 30});
-    (*width_).accessible_name = tr("Pattern width in pixels");
-    (*height_).accessible_name = tr("Pattern height in pixels");
+    (*width_).accessible_name = tr("pattern-width-in-pixels", "Pattern width in pixels");
+    (*height_).accessible_name = tr("pattern-height-in-pixels", "Pattern height in pixels");
     const std::string texts[] = {
-        tr("Width"), tr("Height"),
-        tr("Custom pattern · Pencil only · Left: black / Right: white · 1–128 pixels per side"),
-        tr("Repeating preview")};
+        tr("width", "Width"), tr("height", "Height"),
+        tr("custom-pattern-pencil-only-left-black", "Custom pattern · Pencil only · Left: black / Right: white · 1–128 pixels per side"),
+        tr("repeating-preview", "Repeating preview")};
     const gf::Rect bounds[] = {{202, 15, 48, 24}, {335, 15, 48, 24}, {14, 53, 850, 28}, {14, 88, 200, 24}};
     for (int i = 0; i < 4; ++i) {
         const std::shared_ptr<gf::Label> label =
@@ -271,7 +271,7 @@ void Editor::load_custom_pattern() {
     }
     try {
         const std::vector<std::uint8_t> bytes =
-            read_regular_file_bounded(pattern_storage_path_, 16390, tr("Cannot read custom pattern").c_str());
+            read_regular_file_bounded(pattern_storage_path_, 16390, tr("cannot-read-custom-pattern", "Cannot read custom pattern").c_str());
         if (bytes.size() < 6 || bytes[0] != 'R' || bytes[1] != 'P' || bytes[2] != 'T' || bytes[3] != 1) {
             return;
         }
@@ -306,7 +306,7 @@ void Editor::store_custom_pattern() {
         bytes.push_back(pixel.r < 128 ? 1 : 0);
     }
     try {
-        write_file_atomic(bytes, pattern_storage_path_, tr("Could not save custom pattern").c_str());
+        write_file_atomic(bytes, pattern_storage_path_, tr("could-not-save-custom-pattern", "Could not save custom pattern").c_str());
     } catch (const std::exception& error) {
         (*status_).text = error.what();
     }

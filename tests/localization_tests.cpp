@@ -4,6 +4,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <string>
 #include <stdexcept>
 namespace {
 void require(bool value, const char* message) { if (!value) { throw std::runtime_error(message); } }
@@ -11,44 +12,52 @@ void write(const std::filesystem::path& path, const std::string& text) {
     std::ofstream file(path, std::ios::binary); file << text;
     require(static_cast<bool>(file), "write fixture");
 }
+std::string pack_text(const std::string& terms, const std::string& language = "fr-fr") {
+    return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<locale xml:lang=\"" + language +
+        "\" name=\"Français\"><terms>" + terms + "</terms></locale>\n";
+}
 void run() {
     using paint::LanguageInfo;
     const std::filesystem::path folder = std::filesystem::temp_directory_path() / "plan-paint-language-tests";
     std::filesystem::create_directories(folder);
-    const std::filesystem::path pack = folder / "fr-fr.json";
-    const std::string valid = R"({"@language":"fr-fr","@name":"Français","@direction":"ltr","Open…":"Ouvrir…","File {name}":"Fichier {name}","Smile":"\uD83D\uDE42"})";
+    const std::filesystem::path pack = folder / "locales-fr-fr.xml";
+    const std::string valid = pack_text(
+        "<term name=\"open-ellipsis\">Ouvrir…</term><term name=\"file-name\">Fichier {name}</term>"
+        "<term name=\"smile\">&#x1F642;</term><term name=\"current-image\">Image actuelle</term>");
     write(pack, valid);
     paint::LanguageCatalog catalog;
     std::string error;
-    require(catalog.load(pack, "fr-fr", error), "valid UTF-8 pack loads");
-    require(catalog.text("Open…") == "Ouvrir…", "message translated");
-    require(catalog.text("Absent") == "Absent", "missing message uses compiled English");
-    require(catalog.text("Smile") == "🙂", "surrogate pairs decode");
+    require(catalog.load(pack, "fr-fr", error), "valid pack loads");
+    require(catalog.text("open-ellipsis", "Open…") == "Ouvrir…", "message translated by name");
+    require(catalog.text("absent", "Absent") == "Absent", "missing message uses compiled English");
+    require(catalog.text("smile", "Smile") == "🙂", "character references decode");
+    require(catalog.text_for("Current image") == "Image actuelle", "a declared value translates by its English");
+    require(catalog.text_for("Not declared") == "Not declared", "an undeclared value shows as it came");
     const std::string bad[] = {
-        R"({"@language":"fr-fr","@name":"F","@direction":"rtl","x":"a","x":"b"})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":"\uD800"})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":"\uDC00"})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":"\u0000"})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":2})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":""})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"bad","x":"yes"})",
-        R"({"@language":"en-us","@name":"F","@direction":"ltr","x":"yes"})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"ltr"}garbage)",
-        std::string("{\"@language\":\"fr-fr\",\"@name\":\"") + char(0xc0) + char(0x80) + "\",\"@direction\":\"ltr\"}"
+        pack_text("<term name=\"x\">a</term><term name=\"x\">b</term>"),
+        pack_text("<term name=\"x\">a<b/></term>"),
+        pack_text("<term name=\"x\">&bogus;</term>"),
+        "<locale xml:lang=\"fr-fr\" name=\"F\" direction=\"bad\"><terms/></locale>",
+        pack_text("", "en-us"),
+        pack_text("") + "garbage",
+        "<locale xml:lang=\"fr-fr\"><terms/></locale>",
+        R"({"@language":"fr-fr","@name":"Français","@direction":"ltr","Open…":"Ouvrir…"})",
+        std::string("<locale xml:lang=\"fr-fr\" name=\"") + char(0xc0) + char(0x80) + "\"/>"
     };
     for (const std::string& source : bad) {
         write(pack, source);
         require(!catalog.load(pack, "fr-fr", error) && !error.empty(), "reject malformed pack");
-        require(catalog.text("Open…") == "Open…" && catalog.info().tag == "en-us", "failed load clears previous language");
+        require(catalog.text("open-ellipsis", "Open…") == "Open…" && catalog.info().tag == "en-us",
+                "failed load clears previous language");
     }
     // A translation whose placeholders differ from its English message is
     // refused on its own (GUI.Forms' locale system): the pack loads, and that
     // message shows its English text with the value in place.
-    write(pack, R"({"@language":"fr-fr","@name":"F","@direction":"ltr","File {name}":"Fichier {other}","Open…":"Ouvrir…"})");
+    write(pack, pack_text("<term name=\"file-name\">Fichier {other}</term><term name=\"open-ellipsis\">Ouvrir…</term>"));
     require(catalog.load(pack, "fr-fr", error), "a pack with a placeholder mismatch still loads");
-    require(catalog.text("File {name}") == "File {name}" && catalog.text("Open…") == "Ouvrir…",
+    require(catalog.text("file-name", "File {name}") == "File {name}" && catalog.text("open-ellipsis", "Open…") == "Ouvrir…",
             "the mismatched entry shows English, the others are translated");
-    require(catalog.format("File {name}", {{"name", "a.png"}}) == "File a.png", "no broken sentence is shown");
+    require(catalog.format("file-name", "File {name}", {{"name", "a.png"}}) == "File a.png", "no broken sentence is shown");
     write(pack, valid);
     require(!catalog.load(pack, "de-de", error), "reject identity mismatch");
     const std::vector<LanguageInfo> languages{{"en-us", "English", false, {}}, {"fr-fr", "Français", false, {}},
@@ -63,10 +72,12 @@ void run() {
     require(paint::match_language({"pa-Arab-PK"}, languages) == "pa-pk", "Punjabi script fallback");
     require(paint::match_language({"xx"}, languages) == "en-us", "unknown locale fallback");
     paint::initialize_language(folder, "fr-fr");
-    require(paint::tr("Open…") == "Ouvrir…", "selected catalog activated");
-    require(paint::tr_format("File {name}", {{"name", "unmodified-{name}.png"}}) == "Fichier unmodified-{name}.png", "substitutions not translated or recursively expanded");
+    require(paint::tr("open-ellipsis", "Open…") == "Ouvrir…", "selected catalog activated");
+    require(paint::tr_format("file-name", "File {name}", {{"name", "unmodified-{name}.png"}}) == "Fichier unmodified-{name}.png",
+            "substitutions not translated or recursively expanded");
+    require(paint::tr_value("Current image") == "Image actuelle", "a declared value translates");
     paint::initialize_language(folder / "absent", "fr-fr");
-    require(paint::tr("Open…") == "Open…", "missing directory cannot remove English");
+    require(paint::tr("open-ellipsis", "Open…") == "Open…", "missing directory cannot remove English");
     paint::EditorSettings settings;
     settings.storage_path = (folder / "settings.txt").string();
     settings.language = "zh-tw"; settings.canvas_controls = true; settings.save();
@@ -80,12 +91,20 @@ void run() {
 int main(int argc, char** argv) {
     try {
         if (argc > 1) {
+            // The class: every pack Plan Paint ships loads, whole and without
+            // a refused term. The source pack (locales-en-us.xml) is the
+            // built-in language's template, which the catalog does not load;
+            // GUI.Forms tools/message_packs.py check (paint-language-catalogs)
+            // proves every message the source declares is in it.
             std::size_t count = 0;
             for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(paint::path_from_utf8(argv[1]))) {
-                if (entry.path().extension() != ".json") { continue; }
+                const std::string name = paint::path_to_utf8(entry.path().filename());
+                if (name.rfind("locales-", 0) != 0 || entry.path().extension() != ".xml" || name == "locales-en-us.xml") { continue; }
+                const std::string tag = name.substr(8, name.size() - 12);
                 paint::LanguageCatalog pack;
                 std::string error;
-                require(pack.load(entry.path(), paint::path_to_utf8(entry.path().stem()), error), error.c_str());
+                require(pack.load(entry.path(), tag, error), error.c_str());
+                require(pack.refused() == 0, "no bundled term is refused");
                 require(pack.size() >= 679, "bundled pack includes interface and full help");
                 ++count;
             }

@@ -25,14 +25,14 @@ void EditorDialog::initialize_icon_targets() {
     icon_source_current_ = icon_existing_ ? std::max(0, document.atlas.active) : 0;
     icon_revision_ = document.revision;
     icon_epoch_ = document.atlas_epoch;
-    label("icon-target-label", tr("Target images"), {420, 44, 340, 24});
+    label("icon-target-label", tr("target-images", "Target images"), {420, 44, 340, 24});
     icon_target_list_ = gf::make_control<gf::ListBox>(gf::StableId("icon-target-list"));
-    (*icon_target_list_).accessible_name = tr("Target images");
+    (*icon_target_list_).accessible_name = tr("target-images", "Target images");
     (*icon_target_list_).item_height = 26;
     put(icon_target_list_, {420, 74, 340, 116});
-    label("icon-target-source-label", tr("Source image"), {420, 198, 105, 28});
+    label("icon-target-source-label", tr("source-image", "Source image"), {420, 198, 105, 28});
     icon_target_source_ = gf::make_control<gf::ComboBox>(gf::StableId("icon-target-source"));
-    (*icon_target_source_).accessible_name = tr("Source image");
+    (*icon_target_source_).accessible_name = tr("source-image", "Source image");
     std::vector<std::string> sources;
     for (std::size_t index = 0; index < icon_sources_.frames.size(); ++index) {
         const Image& image = icon_sources_.frames[index].image;
@@ -42,16 +42,16 @@ void EditorDialog::initialize_icon_targets() {
     }
     (*icon_target_source_).items = sources;
     put(icon_target_source_, {530, 198, 230, 28});
-    label("icon-target-depth-label", tr("Color depth"), {420, 236, 105, 28});
+    label("icon-target-depth-label", tr("color-depth", "Color depth"), {420, 236, 105, 28});
     icon_target_depth_ = gf::make_control<gf::ComboBox>(gf::StableId("icon-target-depth"));
-    (*icon_target_depth_).accessible_name = tr("Color depth");
+    (*icon_target_depth_).accessible_name = tr("color-depth", "Color depth");
     (*icon_target_depth_).items = {"RGBA", "4 bpp DIB", "8 bpp DIB"};
     put(icon_target_depth_, {530, 236, 230, 28});
     icon_target_replace_ =
-        gf::make_control<gf::CheckBox>(gf::StableId("icon-target-replace"), tr("Replace this image"));
+        gf::make_control<gf::CheckBox>(gf::StableId("icon-target-replace"), tr("replace-this-image", "Replace this image"));
     put(icon_target_replace_, {420, 274, 340, 28});
-    label("icon-target-before-label", tr("Before"), {420, 306, 160, 22});
-    label("icon-target-after-label", tr("After"), {600, 306, 160, 22});
+    label("icon-target-before-label", tr("before", "Before"), {420, 306, 160, 22});
+    label("icon-target-after-label", tr("after", "After"), {600, 306, 160, 22});
     icon_target_before_ = gf::make_control<gf::RasterCanvas>(gf::StableId("icon-target-before"));
     icon_target_after_ = gf::make_control<gf::RasterCanvas>(gf::StableId("icon-target-after"));
     for (const std::shared_ptr<gf::RasterCanvas>& canvas : {icon_target_before_, icon_target_after_}) {
@@ -60,14 +60,14 @@ void EditorDialog::initialize_icon_targets() {
     }
     put(icon_target_before_, {420, 332, 160, 84});
     put(icon_target_after_, {600, 332, 160, 84});
-    label("icon-custom-label", tr("Add custom dimensions or another depth variant"), {20, 330, 380, 30});
+    label("icon-custom-label", tr("add-custom-dimensions-or-another-depth", "Add custom dimensions or another depth variant"), {20, 330, 380, 30});
     (*std::static_pointer_cast<gf::Label>(controls_.back())).text_wrapping = gf::TextWrapping::word;
-    label("icon-custom-width-label", tr("Width"), {20, 366, 60, 28});
+    label("icon-custom-width-label", tr("width", "Width"), {20, 366, 60, 28});
     icon_target_width_ = number("icon-custom-width", {82, 366, 100, 28}, 1, 256, 32);
-    label("icon-custom-height-label", tr("Height"), {202, 366, 60, 28});
+    label("icon-custom-height-label", tr("height", "Height"), {202, 366, 60, 28});
     icon_target_height_ = number("icon-custom-height", {264, 366, 100, 28}, 1, 256, 32);
-    const std::shared_ptr<gf::Button> add = button("icon-target-add", tr("Add image"), {20, 400, 144, 24});
-    icon_target_discard_ = button("icon-target-discard", tr("Discard custom target"), {174, 400, 226, 24});
+    const std::shared_ptr<gf::Button> add = button("icon-target-add", tr("add-image", "Add image"), {20, 400, 144, 24});
+    icon_target_discard_ = button("icon-target-discard", tr("discard-custom-target", "Discard custom target"), {174, 400, 226, 24});
     for (const std::shared_ptr<gf::ButtonBase>& control :
          {std::static_pointer_cast<gf::ButtonBase>(add),
           std::static_pointer_cast<gf::ButtonBase>(icon_target_discard_),
@@ -165,7 +165,7 @@ void EditorDialog::refresh_icon_plan() {
     } catch (const std::exception& error) {
         (*icon_plan_).text = "";
         (*icon_manifest_).text = "";
-        (*error_).text = tr(error.what());
+        (*error_).text = tr_value(error.what());
     }
 }
 void EditorDialog::render_icon_targets() {
@@ -184,10 +184,10 @@ void EditorDialog::render_icon_targets() {
         for (const IconTargetRow& row : icon_targets_) {
             const IconGenerationTarget& target = row.target;
             const bool existing = target.existing_index >= 0;
-            const std::string action = row.removed     ? tr("Remove")
-                                       : !row.generate ? tr("Keep")
-                                       : existing      ? tr("Replace")
-                                                       : tr("Add");
+            const std::string action = row.removed     ? tr("remove", "Remove")
+                                       : !row.generate ? tr("keep", "Keep")
+                                       : existing      ? tr("replace", "Replace")
+                                                       : tr("add", "Add");
             std::string description = action +
                                       (existing ? " #" + std::to_string(target.existing_index + 1) : "") +
                                       " · " + target_dimensions(target);
@@ -208,10 +208,10 @@ void EditorDialog::render_icon_targets() {
                 if (svg_source_matches(source_frame)) {
                     description += " · SVG";
                 } else if (target.width > source.width || target.height > source.height) {
-                    description += " · " + tr("Upscaling");
+                    description += " · " + tr("upscaling", "Upscaling");
                 }
                 if (target.bits_per_pixel != 32) {
-                    warnings = tr("Indexed output: alpha threshold 128, white matte, no dithering.");
+                    warnings = tr("indexed-output-alpha-threshold-128-white", "Indexed output: alpha threshold 128, white matte, no dithering.");
                 }
             }
             labels.push_back(description);
@@ -219,8 +219,8 @@ void EditorDialog::render_icon_targets() {
         }
         (*icon_target_list_).items = labels;
         (*icon_plan_)
-            .text = tr("Keep: ") + std::to_string(kept) + tr(" · Add: ") + std::to_string(added) +
-                      tr(" · Replace: ") + std::to_string(replaced) + tr(" · Remove: ") +
+            .text = tr("keep-fragment-label", "Keep: ") + std::to_string(kept) + tr("add-fragment-label", " · Add: ") + std::to_string(added) +
+                      tr("replace-fragment-label", " · Replace: ") + std::to_string(replaced) + tr("remove-fragment-label", " · Remove: ") +
                       std::to_string(removed);
         (*icon_manifest_).text = manifest;
         (*icon_manifest_).select(gf::Utf8Offset{0}, gf::Utf8Offset{0});
@@ -262,7 +262,7 @@ void EditorDialog::render_icon_targets() {
         Image blank;
         blank.reset(160, 84, {0, 0, 0, 0});
         publish_image(blank, *icon_target_after_);
-        (*error_).text = tr(error.what());
+        (*error_).text = tr_value(error.what());
     }
     icon_target_sync_ = false;
 }

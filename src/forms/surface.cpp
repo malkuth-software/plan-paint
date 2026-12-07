@@ -633,10 +633,10 @@ void PaintCanvas::build_view_surface() {
     } catch (const std::invalid_argument&) {
         // Under 2 x 2 pixels: the frame shows the nearest source pixel.
     } catch (const std::bad_alloc&) {
-        view_error = tr("Unable to allocate the rotated view.");
+        view_error = tr("unable-to-allocate-the-rotated-view", "Unable to allocate the rotated view.");
     } catch (const std::runtime_error&) {
         // The field could not be made or compiled.
-        view_error = tr("Unable to allocate the rotated view.");
+        view_error = tr("unable-to-allocate-the-rotated-view", "Unable to allocate the rotated view.");
     }
 }
 void PaintCanvas::publish_source(const Image& source, Rect damage) {
@@ -688,7 +688,7 @@ void PaintCanvas::publish_source(const Image& source, Rect damage) {
                 } catch (const std::runtime_error&) {
                     // Neither the local nor a whole recompile took: the
                     // surface is cleared and the frame shows nearest pixels.
-                    view_error = tr("Unable to allocate the rotated view.");
+                    view_error = tr("unable-to-allocate-the-rotated-view", "Unable to allocate the rotated view.");
                     ++surface_build_;
                 }
             }
@@ -907,7 +907,7 @@ void PaintCanvas::render_display(bool exact) {
             // The next render starts afresh: the kept pixels no longer match an
             // uploaded frame.
             rendered_build_ = 0;
-            view_error = tr("Unable to allocate the rotated view.");
+            view_error = tr("unable-to-allocate-the-rotated-view", "Unable to allocate the rotated view.");
             return;
         }
         rotated_ = uploaded.image;

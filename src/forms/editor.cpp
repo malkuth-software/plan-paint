@@ -81,7 +81,7 @@ Image validated_clipboard_image(const gf::HostImage& source) {
         pixels > 64000000 || source.row_bytes < row_bytes ||
         source.row_bytes > std::numeric_limits<std::size_t>::max() ||
         (source.height > 0 && source.row_bytes > source.pixels.size() / source.height)) {
-        throw std::runtime_error(tr("The clipboard image has invalid or unsafe pixel geometry."));
+        throw std::runtime_error(tr("the-clipboard-image-has-invalid-or", "The clipboard image has invalid or unsafe pixel geometry."));
     }
     Image image;
     image.reset(static_cast<int>(source.width), static_cast<int>(source.height));
@@ -174,9 +174,9 @@ void Editor::initialize_control_tree() {
     (*canvas_text_).set_draws_selection(false);
     (*canvas_text_).hit_test_transparent = true;
     (*canvas_text_).visible = false;
-    (*canvas_text_).accessible_name = tr("Canvas text");
+    (*canvas_text_).accessible_name = tr("canvas-text", "Canvas text");
     (*canvas_text_).accessible_description =
-        tr("Editable text box. Control or Command + Enter places it; Escape cancels.");
+        tr("editable-text-box-control-or-command", "Editable text box. Control or Command + Enter places it; Escape cancels.");
     add_child(canvas_text_);
     subscriptions_.push_back((*canvas_text_).layout_requested().subscribe(
         *this, gf::Delegate<std::uint64_t>::bind<Editor, &Editor::canvas_text_layout_requested>(*this)));
@@ -199,7 +199,7 @@ void Editor::initialize_control_tree() {
     file_notice_label_ = gf::make_control<gf::Label>(gf::StableId("file-change-notice"));
     (*file_notice_label_).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 13, 600, false});
     add_child(file_notice_label_);
-    file_reload_ = gf::make_control<gf::Button>(gf::StableId("file-reload"), tr("Reload from disk…"));
+    file_reload_ = gf::make_control<gf::Button>(gf::StableId("file-reload"), tr("reload-from-disk", "Reload from disk…"));
     subscriptions_.push_back((*file_reload_).clicked().subscribe(
         *this, gf::Delegate<gf::ButtonBase&>::bind<Editor, &Editor::reload_clicked>(*this)));
     add_child(file_reload_);
@@ -212,8 +212,8 @@ void Editor::initialize_control_tree() {
         (*label).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 12, 400, false, 0.08});
         add_child(label);
     }
-    tool_size_status_ = gf::make_control<gf::Button>(gf::StableId("status-tool-size"), tr("Size: 3 px"));
-    (*tool_size_status_).accessible_name = tr("Current tool size; choose custom size");
+    tool_size_status_ = gf::make_control<gf::Button>(gf::StableId("status-tool-size"), tr("size-3-px", "Size: 3 px"));
+    (*tool_size_status_).accessible_name = tr("current-tool-size-choose-custom-size", "Current tool size; choose custom size");
     zoom_out_ = gf::make_control<gf::Button>(gf::StableId("status-zoom-out"), "−");
     zoom_in_ = gf::make_control<gf::Button>(gf::StableId("status-zoom-in"), "+");
     zoom_reset_ = gf::make_control<gf::Button>(gf::StableId("status-zoom-reset"), "100%");
@@ -225,9 +225,9 @@ void Editor::initialize_control_tree() {
             *this, gf::Delegate<gf::ButtonBase&>::bind<Editor, &Editor::status_clicked>(*this)));
         add_child(button);
     }
-    (*zoom_out_).accessible_name = tr("Zoom out");
-    (*zoom_in_).accessible_name = tr("Zoom in");
-    (*zoom_reset_).accessible_name = tr("Zoom percentage; reset to 100%");
+    (*zoom_out_).accessible_name = tr("zoom-out", "Zoom out");
+    (*zoom_in_).accessible_name = tr("zoom-in", "Zoom in");
+    (*zoom_reset_).accessible_name = tr("zoom-percentage-reset-to-100", "Zoom percentage; reset to 100%");
     zoom_slider_ = gf::make_control<ZoomTrackBar>(gf::StableId("zoom-slider"));
     (*zoom_slider_).set_range(-4, 5);
     (*zoom_slider_).value = 0;
@@ -235,7 +235,7 @@ void Editor::initialize_control_tree() {
     (*zoom_slider_).large_change = 1;
     (*zoom_slider_).show_ticks = false;
     (*zoom_slider_).visual_style = gf::TrackBarVisualStyle::classic;
-    (*zoom_slider_).accessible_name = tr("Zoom percentage");
+    (*zoom_slider_).accessible_name = tr("zoom-percentage", "Zoom percentage");
     subscriptions_.push_back(
         (*zoom_slider_)
             .value_changed()
@@ -261,10 +261,10 @@ void Editor::rebuild_file_menu() {
     // Grouped as Paint's File menu is, with separators between the groups
     // and the editor's keys in the shortcut column; the desktop background
     // choices are a submenu (the two-pane menu opens it beside its row).
-    std::vector<gf::MenuItemSpec> items = {menu_item("new", tr("New"), "Ctrl+N"),
-                                           menu_item("open", tr("Open…"), "Ctrl+O")};
-    items.push_back(menu_item("browse-assets", tr("Browse assets…")));
-    items.push_back(menu_item("icon-batch", tr("Batch production…")));
+    std::vector<gf::MenuItemSpec> items = {menu_item("new", tr("new", "New"), "Ctrl+N"),
+                                           menu_item("open", tr("open-ellipsis", "Open…"), "Ctrl+O")};
+    items.push_back(menu_item("browse-assets", tr("browse-assets-ellipsis", "Browse assets…")));
+    items.push_back(menu_item("icon-batch", tr("batch-production-ellipsis", "Batch production…")));
     items.push_back(menu_separator("rule-open"));
     // Recent pictures show in the File tab's recent pane, as "recent-<n>".
     std::vector<gf::RibbonRecentItem> recent_items;
@@ -273,35 +273,35 @@ void Editor::rebuild_file_menu() {
         const std::filesystem::path path(recent.paths[i]);
         recent_items.push_back({"recent-" + std::to_string(i), path.filename().string(), path.parent_path().string()});
     }
-    items.push_back(menu_item("reload", tr("Reload from disk…")));
-    items.push_back(menu_item("save", tr("Save"), "Ctrl+S"));
-    items.push_back(menu_item("save-as", tr("Save as…"), "F12"));
+    items.push_back(menu_item("reload", tr("reload-from-disk", "Reload from disk…")));
+    items.push_back(menu_item("save", tr("save", "Save"), "Ctrl+S"));
+    items.push_back(menu_item("save-as", tr("save-as", "Save as…"), "F12"));
     items.push_back(menu_separator("rule-save"));
-    items.push_back(menu_item("print-preview", tr("Print preview…")));
+    items.push_back(menu_item("print-preview", tr("print-preview-ellipsis", "Print preview…")));
 #if RAINSTAR_FORMS_NATIVE_PRINT
-    items.push_back(menu_item("print", tr("Print…"), "Ctrl+P"));
-    items.push_back(menu_item("page-setup", tr("Page setup…")));
+    items.push_back(menu_item("print", tr("print-ellipsis", "Print…"), "Ctrl+P"));
+    items.push_back(menu_item("page-setup", tr("page-setup-ellipsis", "Page setup…")));
     items.push_back(menu_separator("rule-print"));
-    items.push_back(menu_item("acquire", tr("From scanner or camera…")));
+    items.push_back(menu_item("acquire", tr("from-scanner-or-camera", "From scanner or camera…")));
     gf::MenuItemSpec wallpaper;
     wallpaper.stable_id = "wallpaper";
     wallpaper.kind = gf::MenuItemKind::submenu;
-    wallpaper.text = tr("Set as desktop background");
-    wallpaper.children = {menu_item("wallpaper-fill", tr("Fill")), menu_item("wallpaper-tile", tr("Tile")),
-                          menu_item("wallpaper-center", tr("Center"))};
+    wallpaper.text = tr("set-as-desktop-background", "Set as desktop background");
+    wallpaper.children = {menu_item("wallpaper-fill", tr("fill", "Fill")), menu_item("wallpaper-tile", tr("tile", "Tile")),
+                          menu_item("wallpaper-center", tr("center", "Center"))};
     items.push_back(std::move(wallpaper));
 #endif
     items.push_back(menu_separator("rule-picture"));
-    items.push_back(menu_item("properties", tr("Properties…"), "Ctrl+E"));
-    items.push_back(menu_item("recover", tr("Recover unfinished artwork…")));
+    items.push_back(menu_item("properties", tr("properties", "Properties…"), "Ctrl+E"));
+    items.push_back(menu_item("recover", tr("recover-unfinished-artwork-ellipsis", "Recover unfinished artwork…")));
     // The File tab's own form is a choice on it: Backstage's Settings topic
     // offers the two-pane menu, and that menu offers Backstage back.
-    items.push_back(settings.file_menu ? menu_item("file-area-backstage", tr("Open the File tab as a page"))
-                                       : menu_item("file-area-menu", tr("Open the File tab as a menu")));
-    items.push_back(menu_item("settings", tr("Settings…")));
+    items.push_back(settings.file_menu ? menu_item("file-area-backstage", tr("open-the-file-tab-as-a-2", "Open the File tab as a page"))
+                                       : menu_item("file-area-menu", tr("open-the-file-tab-as-a", "Open the File tab as a menu")));
+    items.push_back(menu_item("settings", tr("settings-ellipsis", "Settings…")));
     items.push_back(menu_separator("rule-about"));
-    items.push_back(menu_item("about", tr("About Plan Paint")));
-    items.push_back(menu_item("quit", tr("Exit")));
+    items.push_back(menu_item("about", tr("about-plan-paint", "About Plan Paint")));
+    items.push_back(menu_item("quit", tr("exit", "Exit")));
     if (ribbon_) {
         (*ribbon_).set_file_menu(std::move(items), std::move(recent_items), settings.file_menu);
     }
@@ -834,11 +834,11 @@ void Editor::update_cursor_status() {
     if (!cursor_status_) {
         return;
     }
-    std::string text = tr("X: —   Y: —");
+    std::string text = tr("x-y", "X: —   Y: —");
     if (cursor_client_) {
         gui_drawing::PointF point = (*canvas_).client_to_bitmap(*cursor_client_);
-        text = tr("X: ") + std::to_string(static_cast<int>(std::floor(point.x))) +
-               tr("   Y: ") + std::to_string(static_cast<int>(std::floor(point.y))) + tr(" px");
+        text = tr("x", "X: ") + std::to_string(static_cast<int>(std::floor(point.x))) +
+               tr("y", "   Y: ") + std::to_string(static_cast<int>(std::floor(point.y))) + tr("px", " px");
     }
     (*cursor_status_).text = text;
 }
@@ -847,32 +847,32 @@ void Editor::update_status() {
         return;
     }
     (*status_).text = (document.filename.empty()
-                             ? tr("Untitled")
+                             ? tr("untitled", "Untitled")
                              : std::filesystem::path(document.filename).filename().string()) +
                         (document.dirty() ? " *" : "") +
-                        (icon_index_paint ? " · " + tr("Index paint") + " #" + std::to_string(icon_primary_index) +
+                        (icon_index_paint ? " · " + tr("index-paint", "Index paint") + " #" + std::to_string(icon_primary_index) +
                                                 " / #" + std::to_string(icon_alt_index) : "") +
-                        (background_busy() ? tr(" · Rendering…") : "") +
+                        (background_busy() ? tr("rendering", " · Rendering…") : "") +
                         (document.svg_source && !(*document.svg_source).dropped.empty()
-                             ? tr(" · Not drawn from the SVG: ") + (*document.svg_source).dropped
+                             ? tr("not-drawn-from-the-svg", " · Not drawn from the SVG: ") + (*document.svg_source).dropped
                              : std::string());
     (*dimensions_status_)
         .text = std::to_string(document.image.width) + " × " + std::to_string(document.image.height) +
-                  tr(" px");
+                  tr("px", " px");
     std::string selection;
     if (resize_handle_ >= 0 && resize_selection_) {
         selection =
-            std::to_string(resize_preview_.w) + " × " + std::to_string(resize_preview_.h) + tr(" px selected");
+            std::to_string(resize_preview_.w) + " × " + std::to_string(resize_preview_.h) + tr("px-selected", " px selected");
     } else if (document.selection.active) {
         selection = std::to_string(document.selection.image.width) + " × " +
-                    std::to_string(document.selection.image.height) + tr(" px selected");
+                    std::to_string(document.selection.image.height) + tr("px-selected", " px selected");
     } else if (dragging_ && (document.tool == Tool::Select || document.tool == Tool::Lasso)) {
         Rect bounds = rectangle(start_, current_);
-        selection = std::to_string(bounds.w) + " × " + std::to_string(bounds.h) + tr(" px selected");
+        selection = std::to_string(bounds.w) + " × " + std::to_string(bounds.h) + tr("px-selected", " px selected");
     }
     (*selection_status_).text = selection;
     (*tool_size_status_)
-        .text = tr("Size: ") + std::to_string(document.tool == Tool::Pencil ? 1 : document.ink.size) + tr(" px");
+        .text = tr("size-fragment-label", "Size: ") + std::to_string(document.tool == Tool::Pencil ? 1 : document.ink.size) + tr("px", " px");
     double percent = (*canvas_).zoom.read() * 100;
     std::ostringstream label;
     label << std::fixed << std::setprecision(percent < 10 ? 2 : 0) << percent << "%";
@@ -1913,7 +1913,7 @@ void Editor::on_key_preview(gf::KeyEvent& event) {
 }
 gf::HostServices& Editor::services() {
     if (!window() || !(*window()).host_services()) {
-        throw std::runtime_error(tr("Native host services are not attached"));
+        throw std::runtime_error(tr("native-host-services-are-not-attached", "Native host services are not attached"));
     }
     return *(*window()).host_services();
 }
@@ -1923,7 +1923,7 @@ gf::HostDialogResult Editor::dialog(gf::HostDialogRequestPayload payload) {
     request.payload = std::move(payload);
     gf::HostDialogResult result = services().show_dialog(request);
     if (!result.status.accepted()) {
-        throw std::runtime_error(tr("The native dialog service could not complete the request"));
+        throw std::runtime_error(tr("the-native-dialog-service-could-not", "The native dialog service could not complete the request"));
     }
     return result;
 }
@@ -1958,9 +1958,9 @@ bool Editor::can_replace() {
         return true;
     }
     gf::HostMessageDialogRequest request;
-    request.title = tr("Save changes?");
+    request.title = tr("save-changes", "Save changes?");
     request.message =
-        tr("Save changes to ") + (document.filename.empty() ? std::string(tr("Untitled")) : document.filename) + "?";
+        tr("save-changes-to", "Save changes to ") + (document.filename.empty() ? std::string(tr("untitled", "Untitled")) : document.filename) + "?";
     request.buttons = gf::HostMessageButtons::yes_no_cancel;
     request.default_choice = gf::HostDialogChoice::cancel;
     try {
@@ -1978,7 +1978,7 @@ void Editor::open_file(const std::string& path) {
     const FileStamp before = file_stamp(path);
     ImageContainer loaded = load_container(path);
     if (before.availability != FileAvailability::Available || file_stamp(path) != before) {
-        throw std::runtime_error(tr("File changed while reading. Try again."));
+        throw std::runtime_error(tr("file-changed-while-reading-try-again", "File changed while reading. Try again."));
     }
     open_container(std::move(loaded), path);
     watched_stamp_ = before;
@@ -2035,11 +2035,11 @@ bool Editor::save(bool save_as) {
     std::string path = document.filename;
     if (save_as || path.empty() || !writable_image_path(path)) {
         gf::HostSaveFileDialogRequest request;
-        request.title = tr("Save image");
+        request.title = tr("save-image", "Save image");
         request.suggested_name =
             path.empty() ? "Untitled.png" : std::filesystem::path(path).filename().string();
         request.default_extension = "png";
-        request.filters = {{tr("Images"), {"png", "bmp", "jpg", "jpeg", "tif", "tiff", "tga", "ico", "cur"}}};
+        request.filters = {{tr("images", "Images"), {"png", "bmp", "jpg", "jpeg", "tif", "tiff", "tga", "ico", "cur"}}};
         gf::HostPathDialogResult result = std::get<gf::HostPathDialogResult>(dialog(request).payload);
         if (result.outcome != gf::HostDialogOutcome::accepted || result.paths.empty()) {
             return false;
@@ -2058,24 +2058,24 @@ bool Editor::save(bool save_as) {
 }
 std::string Editor::choose_export_directory(const std::string& initial_directory) {
     const gf::HostPathDialogResult result = std::get<gf::HostPathDialogResult>(
-        dialog(gf::HostFolderDialogRequest{tr("Destination folder"), initial_directory}).payload);
+        dialog(gf::HostFolderDialogRequest{tr("destination-folder", "Destination folder"), initial_directory}).payload);
     return result.outcome == gf::HostDialogOutcome::accepted && !result.paths.empty() ? result.paths.front()
                                                                                       : "";
 }
 std::string Editor::choose_asset_directory(const std::string& initial_directory) {
     const gf::HostPathDialogResult result = std::get<gf::HostPathDialogResult>(
-        dialog(gf::HostFolderDialogRequest{tr("Browse assets"), initial_directory}).payload);
+        dialog(gf::HostFolderDialogRequest{tr("browse-assets", "Browse assets"), initial_directory}).payload);
     return result.outcome == gf::HostDialogOutcome::accepted && !result.paths.empty() ? result.paths.front()
                                                                                       : "";
 }
 void Editor::copy_asset_path(const std::string& path) {
     if (!services().write_clipboard_text(path).accepted()) {
-        throw std::runtime_error(tr("Could not copy the asset path."));
+        throw std::runtime_error(tr("could-not-copy-the-asset-path", "Could not copy the asset path."));
     }
 }
 void Editor::open_browser_asset(const AssetPreview& preview) {
     if (!asset_unchanged(preview)) {
-        throw std::runtime_error(tr("Asset changed while loading. Refresh its preview."));
+        throw std::runtime_error(tr("asset-changed-while-loading-refresh-its", "Asset changed while loading. Refresh its preview."));
     }
     ImageContainer prepared = preview.images;
     close_editor_dialog();
@@ -2086,7 +2086,7 @@ void Editor::open_browser_asset(const AssetPreview& preview) {
         return;
     }
     if (!asset_unchanged(preview)) {
-        error(tr("Asset changed while loading. Refresh its preview."));
+        error(tr("asset-changed-while-loading-refresh-its", "Asset changed while loading. Refresh its preview."));
         return;
     }
     try {
@@ -2097,7 +2097,7 @@ void Editor::open_browser_asset(const AssetPreview& preview) {
 }
 bool Editor::save_export_report(const std::string& report, const std::string& suggested_name) {
     gf::HostSaveFileDialogRequest request;
-    request.title = tr("Save report…");
+    request.title = tr("save-report", "Save report…");
     request.suggested_name = suggested_name;
     request.default_extension = "json";
     request.filters = {{"JSON", {"json"}}};
@@ -2110,7 +2110,7 @@ bool Editor::save_export_report(const std::string& report, const std::string& su
         path += ".json";
     }
     if (image_extension(path) != ".json") {
-        throw std::runtime_error(tr("Choose a JSON filename for this report."));
+        throw std::runtime_error(tr("choose-a-json-filename-for-this", "Choose a JSON filename for this report."));
     }
     const std::vector<std::uint8_t> bytes(report.begin(), report.end());
     save_encoded_bytes(bytes, path);
@@ -2119,7 +2119,7 @@ bool Editor::save_export_report(const std::string& report, const std::string& su
 bool Editor::export_toolbar_strip(const Image& image, bool bmp, const std::string& source_path) {
     const std::string extension = bmp ? "bmp" : "png";
     gf::HostSaveFileDialogRequest request;
-    request.title = tr("Toolbar strip"); request.suggested_name = "toolbar-strip."+extension;
+    request.title = tr("toolbar-strip", "Toolbar strip"); request.suggested_name = "toolbar-strip."+extension;
     request.default_extension = extension; request.filters = {{bmp ? "BMP" : "PNG", {extension}}};
     const gf::HostPathDialogResult result = std::get<gf::HostPathDialogResult>(dialog(request).payload);
     if (result.outcome != gf::HostDialogOutcome::accepted || result.paths.empty()) { return false; }
@@ -2130,7 +2130,7 @@ bool Editor::export_toolbar_strip(const Image& image, bool bmp, const std::strin
         std::error_code error;
         const bool same_file = std::filesystem::equivalent(source_path,path,error);
         if (same_file || std::filesystem::absolute(source_path).lexically_normal() == std::filesystem::absolute(path).lexically_normal()) {
-            throw std::runtime_error(tr("Export to a separate file; the source cannot be replaced."));
+            throw std::runtime_error(tr("export-to-a-separate-file-the", "Export to a separate file; the source cannot be replaced."));
         }
     }
     save_image(image,path);
@@ -2138,7 +2138,7 @@ bool Editor::export_toolbar_strip(const Image& image, bool bmp, const std::strin
 }
 bool Editor::export_png_image(const Image& image, const std::string& suggested_name) {
     gf::HostSaveFileDialogRequest request;
-    request.title = tr("Export PNG");
+    request.title = tr("export-png-title", "Export PNG");
     request.suggested_name = suggested_name;
     request.default_extension = "png";
     request.filters = {{"PNG", {"png"}}};
@@ -2151,7 +2151,7 @@ bool Editor::export_png_image(const Image& image, const std::string& suggested_n
         path += ".png";
     }
     if (image_extension(path) != ".png") {
-        throw std::runtime_error(tr("Choose a PNG filename for this export."));
+        throw std::runtime_error(tr("choose-a-png-filename-for-this", "Choose a PNG filename for this export."));
     }
     save_image(image, path);
     return true;
@@ -2161,7 +2161,7 @@ bool Editor::save_path(const std::string& path) {
     const bool same_file = path == watched_path_ || (!watched_path_.empty() &&
         std::filesystem::equivalent(path_from_utf8(path), path_from_utf8(watched_path_), path_error));
     if (same_file && !watched_path_.empty() && file_stamp(watched_path_) != watched_stamp_ &&
-        !confirm_disk_action(tr("The file changed or became unavailable on disk. Overwrite it with local artwork?"))) {
+        !confirm_disk_action(tr("the-file-changed-or-became-unavailable", "The file changed or became unavailable on disk. Overwrite it with local artwork?"))) {
         return false;
     }
     document.sync_curve();
@@ -2194,13 +2194,13 @@ void Editor::copy_alpha_image(const Image& source) {
                            static_cast<std::uint64_t>(image.width) * 4,
                            std::as_bytes(std::span<const Color>(image.pixels))};
     if (!services().write_clipboard_image(view).accepted()) {
-        throw std::runtime_error(tr("Could not copy the image to the clipboard"));
+        throw std::runtime_error(tr("could-not-copy-the-image-to", "Could not copy the image to the clipboard"));
     }
 }
 Image Editor::read_alpha_mask() {
     const gf::HostClipboardImageResult result = services().read_clipboard_image();
     if (!result.status().accepted()) {
-        throw std::runtime_error(tr("Could not read the image clipboard"));
+        throw std::runtime_error(tr("could-not-read-the-image-clipboard", "Could not read the image clipboard"));
     }
     return result.image() != nullptr ? validated_clipboard_image(*result.image()) : Image{};
 }
@@ -2210,13 +2210,13 @@ void Editor::copy() {
                            static_cast<std::uint64_t>(image.width) * 4,
                            std::as_bytes(std::span<const Color>(image.pixels))};
     if (!services().write_clipboard_image(view).accepted()) {
-        throw std::runtime_error(tr("Could not copy the image to the clipboard"));
+        throw std::runtime_error(tr("could-not-copy-the-image-to", "Could not copy the image to the clipboard"));
     }
 }
 void Editor::paste() {
     gf::HostClipboardFilesResult files = services().read_clipboard_files();
     if (!files.status.accepted() && files.status.error != gf::HostServiceError::unsupported) {
-        throw std::runtime_error(tr("Could not read files from the clipboard"));
+        throw std::runtime_error(tr("could-not-read-files-from-the", "Could not read files from the clipboard"));
     }
     if (!files.paths_utf8.empty()) {
         Image image = load_image(files.paths_utf8.front());
@@ -2234,7 +2234,7 @@ void Editor::paste() {
     }
     gf::HostClipboardImageResult result = services().read_clipboard_image();
     if (!result.status().accepted()) {
-        throw std::runtime_error(tr("Could not read the image clipboard"));
+        throw std::runtime_error(tr("could-not-read-the-image-clipboard", "Could not read the image clipboard"));
     }
     if (result.image() == nullptr) {
         return;
@@ -2732,7 +2732,7 @@ void Editor::execute(const std::string& command) {
                 return;
             }
             gf::HostOpenFileDialogRequest request;
-            request.title = tr("Open image");
+            request.title = tr("open-image", "Open image");
             gf::HostPathDialogResult result = std::get<gf::HostPathDialogResult>(dialog(request).payload);
             if (result.outcome == gf::HostDialogOutcome::accepted && !result.paths.empty()) {
                 open_file(result.paths.front());
@@ -2787,7 +2787,7 @@ void Editor::execute(const std::string& command) {
             finish_controls();
             gf::HostMonitorResult monitors = services().query_monitors();
             if (!monitors.status.accepted() || monitors.monitors.empty()) {
-                throw std::runtime_error(tr("The desktop display size is unavailable."));
+                throw std::runtime_error(tr("the-desktop-display-size-is-unavailable", "The desktop display size is unavailable."));
             }
             gf::HostMonitor monitor = monitors.monitors.front();
             for (std::size_t i = 0; i < monitors.monitors.size(); ++i) {
@@ -2934,7 +2934,7 @@ void Editor::execute(const std::string& command) {
         } else if (command == "full-screen") {
             gf::HostServiceStatus result = handle_.toggle_full_screen();
             if (!result.accepted()) {
-                error(tr("Full screen is unavailable from this window host."));
+                error(tr("full-screen-is-unavailable-from-this", "Full screen is unavailable from this window host."));
             }
         } else if (command == "primary" || command == "secondary") {
             edit_color(command == "secondary");

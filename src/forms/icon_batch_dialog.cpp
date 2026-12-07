@@ -71,7 +71,7 @@ struct BatchWork {
 } // namespace
 std::vector<std::string> Editor::choose_batch_sources(bool multiple) {
     gf::HostOpenFileDialogRequest request;
-    request.title = multiple ? tr("Add files…") : tr("Stamp image…");
+    request.title = multiple ? tr("add-files", "Add files…") : tr("stamp-image", "Stamp image…");
     request.allow_multiple = multiple;
     const gf::HostPathDialogResult result = std::get<gf::HostPathDialogResult>(dialog(request).payload);
     return result.outcome == gf::HostDialogOutcome::accepted ? result.paths : std::vector<std::string>{};
@@ -79,25 +79,25 @@ std::vector<std::string> Editor::choose_batch_sources(bool multiple) {
 void EditorDialog::initialize_icon_batch() {
     panel_ = {0, 0, 760, 510};
     batch_sources_ = gf::make_control<gf::ListBox>(gf::StableId("batch-sources"));
-    (*batch_sources_).accessible_name = tr("Source files");
+    (*batch_sources_).accessible_name = tr("source-files", "Source files");
     put(batch_sources_, {20, 48, 220, 140});
-    const std::shared_ptr<gf::Button> add = button("batch-add", tr("Add files…"), {20, 198, 110, 28});
-    const std::shared_ptr<gf::Button> remove = button("batch-remove", tr("Remove"), {140, 198, 100, 28});
+    const std::shared_ptr<gf::Button> add = button("batch-add", tr("add-files", "Add files…"), {20, 198, 110, 28});
+    const std::shared_ptr<gf::Button> remove = button("batch-remove", tr("remove", "Remove"), {140, 198, 100, 28});
 
     batch_operation_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-operation"));
     (*batch_operation_)
-        .items = std::vector<std::string>{tr("Convert to ICO"), tr("Normalize sizes"), tr("Icon state variants"),
-                    tr("Export representations"), tr("Stamp"), tr("Shared palette")};
+        .items = std::vector<std::string>{tr("convert-to-ico", "Convert to ICO"), tr("normalize-sizes", "Normalize sizes"), tr("icon-state-variants", "Icon state variants"),
+                    tr("export-representations", "Export representations"), tr("stamp", "Stamp"), tr("shared-palette", "Shared palette")};
     (*batch_operation_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(batch_operation_, {260, 48, 480, 28});
     const std::size_t normal_begin = controls_.size();
     batch_policy_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-policy"));
     (*batch_policy_)
-        .items = std::vector<std::string>{tr("Add missing sizes; keep existing images"),
-                    tr("Replace chosen sizes; keep other images"),
-                    tr("Exact profile; remove unchecked sizes")};
+        .items = std::vector<std::string>{tr("add-missing-sizes-keep-existing-images", "Add missing sizes; keep existing images"),
+                    tr("replace-chosen-sizes-keep-other-images", "Replace chosen sizes; keep other images"),
+                    tr("exact-profile-remove-unchecked-sizes", "Exact profile; remove unchecked sizes")};
     (*batch_policy_).selected_index = stxlib::Optional<std::size_t>::of(0);
-    (*batch_policy_).accessible_name = tr("Icon sizes");
+    (*batch_policy_).accessible_name = tr("icon-sizes", "Icon sizes");
     put(batch_policy_, {260, 84, 480, 28});
     for (std::size_t index = 0; index < std::size(batch_sizes); ++index) {
         const std::shared_ptr<gf::CheckBox> size =
@@ -113,13 +113,13 @@ void EditorDialog::initialize_icon_batch() {
         batch_settings_.push_back(size);
     }
     batch_preset_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-preset"));
-    (*batch_preset_).items = {tr("Normal"), tr("Hot"), tr("Disabled")};
+    (*batch_preset_).items = {tr("normal", "Normal"), tr("hot", "Hot"), tr("disabled", "Disabled")};
     (*batch_preset_).selected_index = stxlib::Optional<std::size_t>::of(2);
-    (*batch_preset_).accessible_name = tr("Preset");
+    (*batch_preset_).accessible_name = tr("preset", "Preset");
     put(batch_preset_, {260, 156, 220, 28});
-    label("batch-saturation-label", tr("Saturation %"), {260, 188, 150, 24});
-    label("batch-brightness-label", tr("Brightness %"), {420, 188, 150, 24});
-    label("batch-opacity-label", tr("Opacity %"), {580, 188, 150, 24});
+    label("batch-saturation-label", tr("saturation", "Saturation %"), {260, 188, 150, 24});
+    label("batch-brightness-label", tr("brightness-percent", "Brightness %"), {420, 188, 150, 24});
+    label("batch-opacity-label", tr("opacity-percent", "Opacity %"), {580, 188, 150, 24});
     batch_saturation_ = gf::make_control<gf::NumericUpDown>(gf::StableId("batch-saturation"));
     batch_brightness_ = gf::make_control<gf::NumericUpDown>(gf::StableId("batch-brightness"));
     batch_opacity_ = gf::make_control<gf::NumericUpDown>(gf::StableId("batch-opacity"));
@@ -127,44 +127,44 @@ void EditorDialog::initialize_icon_batch() {
     (*batch_brightness_).set_range(-100, 100);
     (*batch_opacity_).set_range(0, 100);
     (*batch_opacity_).value = 55;
-    (*batch_saturation_).accessible_name = tr("Saturation %");
-    (*batch_brightness_).accessible_name = tr("Brightness %");
-    (*batch_opacity_).accessible_name = tr("Opacity %");
-    (*batch_operation_).accessible_name = tr("Operation");
+    (*batch_saturation_).accessible_name = tr("saturation", "Saturation %");
+    (*batch_brightness_).accessible_name = tr("brightness-percent", "Brightness %");
+    (*batch_opacity_).accessible_name = tr("opacity-percent", "Opacity %");
+    (*batch_operation_).accessible_name = tr("operation", "Operation");
     put(batch_saturation_, {260, 212, 145, 28});
     put(batch_brightness_, {420, 212, 145, 28});
     put(batch_opacity_, {580, 212, 160, 28});
     batch_normal_controls_.assign(controls_.begin() + normal_begin, controls_.end());
-    label("batch-destination-label", tr("Destination folder"), {20, 246, 140, 28});
+    label("batch-destination-label", tr("destination-folder", "Destination folder"), {20, 246, 140, 28});
     batch_destination_ = gf::make_control<gf::TextBox>(gf::StableId("batch-destination"));
-    (*batch_destination_).accessible_name = tr("Destination folder");
+    (*batch_destination_).accessible_name = tr("destination-folder", "Destination folder");
     put(batch_destination_, {165, 246, 375, 28});
     const std::shared_ptr<gf::Button> folder =
-        button("batch-folder", tr("Choose folder…"), {550, 246, 190, 28});
-    label("batch-collision-label", tr("Output"), {20, 282, 140, 28});
+        button("batch-folder", tr("choose-folder", "Choose folder…"), {550, 246, 190, 28});
+    label("batch-collision-label", tr("output", "Output"), {20, 282, 140, 28});
     batch_collision_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-collision"));
-    (*batch_collision_).items = {tr("New output folder"), tr("Skip existing"), tr("Rename outputs"), tr("Replace existing")};
+    (*batch_collision_).items = {tr("new-output-folder", "New output folder"), tr("skip-existing", "Skip existing"), tr("rename-outputs", "Rename outputs"), tr("replace-existing", "Replace existing")};
     (*batch_collision_).selected_index = stxlib::Optional<std::size_t>::of(0);
-    (*batch_collision_).accessible_name = tr("Output");
+    (*batch_collision_).accessible_name = tr("output", "Output");
     put(batch_collision_, {165, 282, 280, 28});
     const std::shared_ptr<gf::Button> review =
-        button("batch-review", tr("Review outputs"), {550, 282, 190, 28});
+        button("batch-review", tr("review-outputs", "Review outputs"), {550, 282, 190, 28});
     batch_manifest_ = gf::make_control<gf::TextBox>(gf::StableId("batch-manifest"));
     (*batch_manifest_).multiline = true;
     (*batch_manifest_).read_only = true;
     (*batch_manifest_).word_wrap = false;
     (*batch_manifest_).auto_scroll = true;
-    (*batch_manifest_).accessible_name = tr("Output manifest");
+    (*batch_manifest_).accessible_name = tr("output-manifest", "Output manifest");
     put(batch_manifest_, {20, 318, 720, 80});
     batch_status_ = gf::make_control<gf::Label>(gf::StableId("batch-status"));
     put(batch_status_, {20, 402, 720, 24});
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     (*error_).text_wrapping = gf::TextWrapping::word;
     put(error_, {20, 428, 720, 26});
-    batch_report_ = button("batch-report", tr("Save report…"), {20, 466, 160, 28});
-    batch_run_ = button("batch-run", tr("Run"), {350, 466, 120, 28});
-    batch_cancel_ = button("batch-cancel", tr("Cancel"), {485, 466, 120, 28});
-    button("dialog-cancel", tr("Close"), {620, 466, 120, 28});
+    batch_report_ = button("batch-report", tr("save-report", "Save report…"), {20, 466, 160, 28});
+    batch_run_ = button("batch-run", tr("run", "Run"), {350, 466, 120, 28});
+    batch_cancel_ = button("batch-cancel", tr("cancel", "Cancel"), {485, 466, 120, 28});
+    button("dialog-cancel", tr("close", "Close"), {620, 466, 120, 28});
     (*batch_cancel_).enabled = false;
     batch_settings_.insert(batch_settings_.end(),
                            {batch_sources_, add, remove, batch_operation_, batch_policy_, batch_preset_,
@@ -237,7 +237,7 @@ void EditorDialog::invalidate_batch() {
     (*batch_report_).enabled = false;
     (*batch_manifest_).text = "";
     (*error_).text = "";
-    (*batch_status_).text = tr("Review outputs");
+    (*batch_status_).text = tr("review-outputs", "Review outputs");
     (*batch_stamp_before_).clear_bitmap();
     (*batch_stamp_after_).clear_bitmap();
     update_batch_controls();
@@ -334,7 +334,7 @@ void EditorDialog::start_icon_batch(bool execute) {
     (*batch_report_).enabled = false;
     (*batch_cancel_).enabled = true;
     (*error_).text = "";
-    (*batch_status_).text = execute ? tr("Running") : tr("Preparing preview…");
+    (*batch_status_).text = execute ? tr("running", "Running") : tr("preparing-preview", "Preparing preview…");
     batch_worker_ =
         std::thread(BatchWork{batch_job_, this, std::static_pointer_cast<EditorDialog>(shared_from_this())});
 }
@@ -355,16 +355,16 @@ void EditorDialog::deliver_icon_batch(const std::shared_ptr<IconBatchJob>& job) 
     }
     std::ostringstream text;
     if (!published.directory.empty()) {
-        text << tr(published.create_directory ? "New output folder" : "Destination folder") << ": "
+        text << tr_value(published.create_directory ? "New output folder" : "Destination folder") << ": "
              << path_to_utf8(published.directory) << '\n';
     }
     int completed = 0, failed = 0, skipped = 0, cancelled = 0;
     for (const IconBatchEntry& entry : published.entries) {
         text << '#' << entry.source + 1 << ' '
              << path_to_utf8(path_from_utf8(published.sources[entry.source].path).filename()) << " → "
-             << entry.filename << " · " << tr(icon_export_state_name(entry.state));
+             << entry.filename << " · " << tr_value(icon_export_state_name(entry.state));
         if (entry.replaces_existing) {
-            text << " · " << tr("Replace existing");
+            text << " · " << tr("replace-existing", "Replace existing");
         }
         text << "\n  " << entry.summary;
         if (!entry.diagnostic.empty()) {
@@ -379,9 +379,9 @@ void EditorDialog::deliver_icon_batch(const std::shared_ptr<IconBatchJob>& job) 
     (*batch_manifest_).text = text.str();
     (*batch_manifest_).select(gf::Utf8Offset{0}, gf::Utf8Offset{0});
     (*batch_status_)
-        .text = std::to_string(completed) + " " + tr("Completed") + " · " + std::to_string(failed) + " " +
-                  tr("Failed") + " · " + std::to_string(skipped) + " " + tr("Skipped") + " · " +
-                  std::to_string(cancelled) + " " + tr("Cancelled");
+        .text = std::to_string(completed) + " " + tr("completed", "Completed") + " · " + std::to_string(failed) + " " +
+                  tr("failed", "Failed") + " · " + std::to_string(skipped) + " " + tr("skipped", "Skipped") + " · " +
+                  std::to_string(cancelled) + " " + tr("cancelled", "Cancelled");
     (*error_).text = error;
     if (done) {
         show_batch_stamp(published);

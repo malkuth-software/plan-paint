@@ -8,54 +8,54 @@ namespace gf = gui_forms;
 void EditorDialog::initialize_batch_stamp() {
     const std::size_t first = controls_.size();
     batch_stamp_path_ = gf::make_control<gf::TextBox>(gf::StableId("batch-stamp-path"));
-    (*batch_stamp_path_).accessible_name = tr("Stamp image…");
+    (*batch_stamp_path_).accessible_name = tr("stamp-image", "Stamp image…");
     put(batch_stamp_path_, {260, 84, 325, 28});
     const std::shared_ptr<gf::Button> browse =
-        button("batch-stamp-browse", tr("Stamp image…"), {595, 84, 145, 28});
+        button("batch-stamp-browse", tr("stamp-image", "Stamp image…"), {595, 84, 145, 28});
     subscriptions_.push_back((*browse).clicked().subscribe(
         *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::batch_clicked>(*this)));
     batch_stamp_anchor_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-stamp-anchor"));
-    (*batch_stamp_anchor_).accessible_name = tr("Anchor");
+    (*batch_stamp_anchor_).accessible_name = tr("anchor", "Anchor");
     (*batch_stamp_anchor_)
-        .items = std::vector<std::string>{tr("Top left"), tr("Top center"), tr("Top right"), tr("Middle left"), tr("Center"),
-                    tr("Middle right"), tr("Bottom left"), tr("Bottom center"), tr("Bottom right")};
+        .items = std::vector<std::string>{tr("top-left", "Top left"), tr("top-center", "Top center"), tr("top-right", "Top right"), tr("middle-left", "Middle left"), tr("center", "Center"),
+                    tr("middle-right", "Middle right"), tr("bottom-left", "Bottom left"), tr("bottom-center", "Bottom center"), tr("bottom-right", "Bottom right")};
     (*batch_stamp_anchor_).selected_index = stxlib::Optional<std::size_t>::of(4);
     put(batch_stamp_anchor_, {260, 120, 150, 28});
     batch_stamp_order_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-stamp-order"));
-    (*batch_stamp_order_).accessible_name = tr("Stamp");
-    (*batch_stamp_order_).items = {tr("Foreground"), tr("Background")};
+    (*batch_stamp_order_).accessible_name = tr("stamp", "Stamp");
+    (*batch_stamp_order_).items = {tr("foreground", "Foreground"), tr("background", "Background")};
     (*batch_stamp_order_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(batch_stamp_order_, {420, 120, 150, 28});
     batch_stamp_scale_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-stamp-scale"));
-    (*batch_stamp_scale_).accessible_name = tr("Scale");
-    (*batch_stamp_scale_).items = {tr("Original size"), tr("Fit image")};
+    (*batch_stamp_scale_).accessible_name = tr("scale", "Scale");
+    (*batch_stamp_scale_).items = {tr("original-size", "Original size"), tr("fit-image", "Fit image")};
     (*batch_stamp_scale_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(batch_stamp_scale_, {580, 120, 160, 28});
     label("batch-stamp-x-label", "X · px", {260, 152, 110, 24});
     label("batch-stamp-y-label", "Y · px", {380, 152, 110, 24});
-    label("batch-stamp-percent-label", tr("Scale") + " %", {500, 152, 110, 24});
-    label("batch-stamp-opacity-label", tr("Opacity %"), {620, 152, 120, 24});
+    label("batch-stamp-percent-label", tr("scale", "Scale") + " %", {500, 152, 110, 24});
+    label("batch-stamp-opacity-label", tr("opacity-percent", "Opacity %"), {620, 152, 120, 24});
     batch_stamp_x_ = number("batch-stamp-x", {260, 178, 110, 28}, -8192, 8192, 0);
     batch_stamp_y_ = number("batch-stamp-y", {380, 178, 110, 28}, -8192, 8192, 0);
     batch_stamp_percent_ = number("batch-stamp-percent", {500, 178, 110, 28}, 1, 800, 100);
     batch_stamp_opacity_ = number("batch-stamp-opacity", {620, 178, 120, 28}, 0, 100, 100);
     (*batch_stamp_x_).accessible_name = "X · px";
     (*batch_stamp_y_).accessible_name = "Y · px";
-    (*batch_stamp_percent_).accessible_name = tr("Scale") + " %";
-    (*batch_stamp_opacity_).accessible_name = tr("Opacity %");
-    batch_stamp_flatten_ = gf::make_control<gf::CheckBox>(gf::StableId("batch-stamp-flatten"), tr("Opaque"));
+    (*batch_stamp_percent_).accessible_name = tr("scale", "Scale") + " %";
+    (*batch_stamp_opacity_).accessible_name = tr("opacity-percent", "Opacity %");
+    batch_stamp_flatten_ = gf::make_control<gf::CheckBox>(gf::StableId("batch-stamp-flatten"), tr("opaque", "Opaque"));
     put(batch_stamp_flatten_, {260, 212, 115, 28});
-    label("batch-stamp-matte-label", tr("Matte RGB"), {385, 212, 130, 28});
+    label("batch-stamp-matte-label", tr("matte-rgb", "Matte RGB"), {385, 212, 130, 28});
     batch_stamp_matte_ = gf::make_control<gf::TextBox>(gf::StableId("batch-stamp-matte"));
-    (*batch_stamp_matte_).accessible_name = tr("Matte RGB");
+    (*batch_stamp_matte_).accessible_name = tr("matte-rgb", "Matte RGB");
     (*batch_stamp_matte_).text = "#FFFFFF";
     put(batch_stamp_matte_, {525, 212, 215, 28});
-    label("batch-stamp-before-label", tr("Original") + " #1", {20, 106, 105, 22});
-    label("batch-stamp-after-label", tr("Preview") + " #1", {135, 106, 105, 22});
+    label("batch-stamp-before-label", tr("original", "Original") + " #1", {20, 106, 105, 22});
+    label("batch-stamp-after-label", tr("preview", "Preview") + " #1", {135, 106, 105, 22});
     batch_stamp_before_ = gf::make_control<gf::RasterCanvas>(gf::StableId("batch-stamp-before"));
     batch_stamp_after_ = gf::make_control<gf::RasterCanvas>(gf::StableId("batch-stamp-after"));
-    (*batch_stamp_before_).accessible_name = tr("Original") + " #1";
-    (*batch_stamp_after_).accessible_name = tr("Preview") + " #1";
+    (*batch_stamp_before_).accessible_name = tr("original", "Original") + " #1";
+    (*batch_stamp_after_).accessible_name = tr("preview", "Preview") + " #1";
     put(batch_stamp_before_, {20, 130, 105, 58});
     put(batch_stamp_after_, {135, 130, 105, 58});
     batch_stamp_controls_.assign(controls_.begin() + first, controls_.end());
@@ -95,7 +95,7 @@ void EditorDialog::read_batch_stamp(IconBatchSettings& settings) const {
     settings.stamp.flatten = (*batch_stamp_flatten_).checked.read();
     if (settings.stamp.flatten &&
         !from_hex(std::string((*batch_stamp_matte_).text.read()), settings.stamp.matte)) {
-        throw std::runtime_error(tr("Enter a matte color as #RRGGBB."));
+        throw std::runtime_error(tr("enter-a-matte-color-as-rrggbb", "Enter a matte color as #RRGGBB."));
     }
 }
 void EditorDialog::show_batch_stamp(const IconBatchPlan& plan) {

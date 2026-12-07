@@ -6,30 +6,30 @@ namespace gf = gui_forms;
 void EditorDialog::initialize_batch_palette() {
     const std::size_t first = controls_.size();
     batch_palette_path_ = gf::make_control<gf::TextBox>(gf::StableId("batch-palette-path"));
-    (*batch_palette_path_).accessible_name = tr("Shared palette");
+    (*batch_palette_path_).accessible_name = tr("shared-palette", "Shared palette");
     put(batch_palette_path_, {260, 84, 305, 28});
     const std::shared_ptr<gf::Button> browse =
-        button("batch-palette-browse", tr("Import palette…"), {575, 84, 165, 28});
+        button("batch-palette-browse", tr("import-palette", "Import palette…"), {575, 84, 165, 28});
     subscriptions_.push_back((*browse).clicked().subscribe(
         *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::batch_clicked>(*this)));
-    label("batch-palette-depth-label", tr("Color depth"), {260, 116, 225, 24});
-    label("batch-palette-dither-label", tr("Dithering"), {505, 116, 235, 24});
+    label("batch-palette-depth-label", tr("color-depth", "Color depth"), {260, 116, 225, 24});
+    label("batch-palette-dither-label", tr("dithering", "Dithering"), {505, 116, 235, 24});
     batch_palette_depth_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-palette-depth"));
-    (*batch_palette_depth_).accessible_name = tr("Color depth");
+    (*batch_palette_depth_).accessible_name = tr("color-depth", "Color depth");
     (*batch_palette_depth_).items = {"1 bpp · 2", "4 bpp · 16", "8 bpp · 256"};
     (*batch_palette_depth_).selected_index = stxlib::Optional<std::size_t>::of(2);
     put(batch_palette_depth_, {260, 142, 225, 28});
     batch_palette_dither_ = gf::make_control<gf::ComboBox>(gf::StableId("batch-palette-dither"));
-    (*batch_palette_dither_).accessible_name = tr("Dithering");
-    (*batch_palette_dither_).items = {tr("None"), "Floyd–Steinberg"};
+    (*batch_palette_dither_).accessible_name = tr("dithering", "Dithering");
+    (*batch_palette_dither_).items = {tr("none", "None"), "Floyd–Steinberg"};
     (*batch_palette_dither_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(batch_palette_dither_, {505, 142, 235, 28});
-    label("batch-palette-threshold-label", tr("Alpha threshold"), {260, 174, 225, 24});
-    label("batch-palette-matte-label", tr("Matte RGB"), {505, 174, 235, 24});
+    label("batch-palette-threshold-label", tr("alpha-threshold", "Alpha threshold"), {260, 174, 225, 24});
+    label("batch-palette-matte-label", tr("matte-rgb", "Matte RGB"), {505, 174, 235, 24});
     batch_palette_threshold_ = number("batch-palette-threshold", {260, 200, 225, 28}, 1, 255, 128);
-    (*batch_palette_threshold_).accessible_name = tr("Alpha threshold");
+    (*batch_palette_threshold_).accessible_name = tr("alpha-threshold", "Alpha threshold");
     batch_palette_matte_ = gf::make_control<gf::TextBox>(gf::StableId("batch-palette-matte"));
-    (*batch_palette_matte_).accessible_name = tr("Matte RGB");
+    (*batch_palette_matte_).accessible_name = tr("matte-rgb", "Matte RGB");
     (*batch_palette_matte_).text = "#FFFFFF";
     put(batch_palette_matte_, {505, 200, 235, 28});
     batch_palette_controls_.assign(controls_.begin() + first, controls_.end());
@@ -64,7 +64,7 @@ void EditorDialog::read_batch_palette(IconBatchSettings& settings) const {
                                   ? IconPaletteDither::None
                                   : IconPaletteDither::FloydSteinberg;
     if (!from_hex(std::string((*batch_palette_matte_).text.read()), settings.palette.matte)) {
-        throw std::runtime_error(tr("Enter a matte color as #RRGGBB."));
+        throw std::runtime_error(tr("enter-a-matte-color-as-rrggbb", "Enter a matte color as #RRGGBB."));
     }
 }
 } // namespace paint::forms

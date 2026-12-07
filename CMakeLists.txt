@@ -148,7 +148,19 @@ if(RAINSTAR_GUI_FORMS)
 endif()
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
-  add_test(NAME paint-language-catalogs COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check-languages.py")
+  # Every message the source declares (tr("name", "English"), and the values
+  # in src/declared_messages.inc) is in the source pack with its English, and
+  # every pack's terms name declared messages with the same placeholders, and
+  # every value declaration's English still appears in the source or a form:
+  # GUI.Forms' tools/message_packs.py, from the pinned GUI.Forms source.
+  if(RAINSTAR_TOOLKIT_SOURCE_DIR)
+    add_test(NAME paint-language-catalogs COMMAND "${Python3_EXECUTABLE}" -B
+      "${RAINSTAR_TOOLKIT_SOURCE_DIR}/tools/message_packs.py" check
+      --source "${CMAKE_CURRENT_SOURCE_DIR}/src" --declarations "${CMAKE_CURRENT_SOURCE_DIR}/src/declared_messages.inc"
+      --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/about.form" --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/english_help.form"
+      --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/tool_size.form"
+      --packs "${CMAKE_CURRENT_SOURCE_DIR}/languages" --built-in en-us --base "${CMAKE_CURRENT_SOURCE_DIR}")
+  endif()
   add_test(NAME paint-toolkit-cache COMMAND "${Python3_EXECUTABLE}" -m unittest discover
     -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_toolkit_cache.py)
   add_test(NAME paint-publication COMMAND "${Python3_EXECUTABLE}" -m unittest discover

@@ -116,10 +116,10 @@ void EditorDialog::initialize_carpet() {
         carpet_ = (*editor).carpet_parameters;
     }
     carpet_presets_ = gf::make_control<gf::ComboBox>(gf::StableId("carpet-presets"));
-    (*carpet_presets_).accessible_name = tr("Fabric preset");
-    (*carpet_presets_).items.append(tr("Current settings"));
+    (*carpet_presets_).accessible_name = tr("fabric-preset", "Fabric preset");
+    (*carpet_presets_).items.append(tr("current-settings", "Current settings"));
     for (int i = 0; i < carpet_preset_count; ++i) {
-        (*carpet_presets_).items.append(tr(carpet_preset_name(i)));
+        (*carpet_presets_).items.append(tr_value(carpet_preset_name(i)));
     }
     (*carpet_presets_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(carpet_presets_, {22, 47, 505, 30});
@@ -130,10 +130,10 @@ void EditorDialog::initialize_carpet() {
                                   EditorDialog, &EditorDialog::carpet_preset_changed>(*this)));
     for (int i = 0; i < 10; ++i) {
         const double y = 92 + i * 43;
-        label("carpet-label-" + std::to_string(i), tr(names[i]), {22, y, 208, 25});
+        label("carpet-label-" + std::to_string(i), tr_value(names[i]), {22, y, 208, 25});
         const std::shared_ptr<gf::TrackBar> slider =
             gf::make_control<gf::TrackBar>(gf::StableId("carpet-slider-" + std::to_string(i)));
-        (*slider).accessible_name = tr(names[i]);
+        (*slider).accessible_name = tr_value(names[i]);
         (*slider).set_range(low[i], high[i]);
         (*slider).small_change = (high[i] - low[i]) / 100;
         (*slider).large_change = (high[i] - low[i]) / 10;
@@ -146,9 +146,9 @@ void EditorDialog::initialize_carpet() {
         put(value, {469, y, 66, 26});
         carpet_values_.push_back(value);
     }
-    label("carpet-dye-label", tr("Dye color (hex)"), {22, 529, 180, 28});
+    label("carpet-dye-label", tr("dye-color-hex", "Dye color (hex)"), {22, 529, 180, 28});
     carpet_color_ = gf::make_control<gf::TextBox>(gf::StableId("carpet-color"));
-    (*carpet_color_).accessible_name = tr("Dye color, hex RGB");
+    (*carpet_color_).accessible_name = tr("dye-color-hex-rgb", "Dye color, hex RGB");
     put(carpet_color_, {236, 527, 150, 30});
     subscriptions_.push_back(
         (*carpet_color_)
@@ -158,19 +158,19 @@ void EditorDialog::initialize_carpet() {
                 gf::Delegate<const std::string&>::bind<EditorDialog, &EditorDialog::carpet_color_changed>(
                     *this)));
     carpet_preview_ = gf::make_control<gf::RasterCanvas>(gf::StableId("carpet-preview"));
-    (*carpet_preview_).accessible_name = tr("Generated carpet texture preview");
+    (*carpet_preview_).accessible_name = tr("generated-carpet-texture-preview", "Generated carpet texture preview");
     put(carpet_preview_, {576, 92, 320, 320});
     (*carpet_preview_).zoom = .625;
-    carpet_hillshade_ = gf::make_control<gf::CheckBox>(gf::StableId("carpet-hillshade"), tr("Hillshade relief"));
+    carpet_hillshade_ = gf::make_control<gf::CheckBox>(gf::StableId("carpet-hillshade"), tr("hillshade-relief", "Hillshade relief"));
     put(carpet_hillshade_, {576, 435, 290, 28});
     subscriptions_.push_back(
         (*carpet_hillshade_)
             .clicked()
             .subscribe(*this,
                        gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::clicked>(*this)));
-    button("carpet-seed", tr("New fibers"), {576, 483, 145, 30});
+    button("carpet-seed", tr("new-fibers", "New fibers"), {576, 483, 145, 30});
     label("carpet-hint",
-          tr("The generated texture follows your brush.\nLighting and dye are part of the texture."),
+          tr("the-generated-texture-follows-your-brush", "The generated texture follows your brush.\nLighting and dye are part of the texture."),
           {576, 527, 315, 42});
     sync_carpet();
 }
@@ -228,7 +228,7 @@ void EditorDialog::carpet_color_changed(const std::string& value) {
     } else {
         stop_carpet();
         carpet_image_ = {};
-        (*error_).text = tr("Enter a hex RGB color, such as #1645C5.");
+        (*error_).text = tr("enter-a-hex-rgb-color-such", "Enter a hex RGB color, such as #1645C5.");
         if (attached_window()) {
             (*(*attached_window()).find("dialog-ok")).enabled = false;
         }
@@ -248,7 +248,7 @@ void EditorDialog::render_carpet_preview() {
     }
     stop_carpet();
     carpet_image_ = {};
-    (*error_).text = tr("Rendering fibers…");
+    (*error_).text = tr("rendering-fibers", "Rendering fibers…");
     (*(*attached_window()).find("dialog-ok")).enabled = false;
     carpet_job_ = std::make_shared<CarpetRenderJob>();
     (*carpet_job_).parameters = carpet_;

@@ -29,10 +29,10 @@ void EditorDialog::initialize_icon_effects() {
     effect_epoch_ = document.atlas_epoch;
     effect_current_ = document.atlas.active;
     label("effect-scope",
-          tr("Current image") + " · " + std::to_string(effect_source_.width) + " × " +
+          tr("current-image", "Current image") + " · " + std::to_string(effect_source_.width) + " × " +
               std::to_string(effect_source_.height),
           {20, 48, 195, 28});
-    effect_advanced_ = gf::make_control<gf::CheckBox>(gf::StableId("effect-advanced"), tr("Advanced"));
+    effect_advanced_ = gf::make_control<gf::CheckBox>(gf::StableId("effect-advanced"), tr("advanced", "Advanced"));
     put(effect_advanced_, {220, 48, 120, 28});
     subscriptions_.push_back(
         (*effect_advanced_)
@@ -43,17 +43,17 @@ void EditorDialog::initialize_icon_effects() {
                     *this)));
     effect_choice_ = gf::make_control<gf::ComboBox>(gf::StableId("effect-choice"));
     (*effect_choice_)
-        .items = std::vector<std::string>{tr("Brightness / contrast"), tr("Hue / saturation"), tr("Grayscale"), tr("Opacity %"),
-                    tr("Blur"), tr("Sharpen"), tr("Shadow"), tr("Fit artwork within image")};
+        .items = std::vector<std::string>{tr("brightness-contrast", "Brightness / contrast"), tr("hue-saturation", "Hue / saturation"), tr("grayscale", "Grayscale"), tr("opacity-percent", "Opacity %"),
+                    tr("blur", "Blur"), tr("sharpen", "Sharpen"), tr("shadow", "Shadow"), tr("fit-artwork-within-image", "Fit artwork within image")};
     (*effect_choice_).selected_index = stxlib::Optional<std::size_t>::of(0);
-    (*effect_choice_).accessible_name = tr("Effects");
+    (*effect_choice_).accessible_name = tr("effects", "Effects");
     put(effect_choice_, {350, 48, 410, 28});
-    label("effect-before-label", tr("Original"), {20, 84, 355, 24});
-    label("effect-after-label", tr("Preview"), {405, 84, 355, 24});
+    label("effect-before-label", tr("original", "Original"), {20, 84, 355, 24});
+    label("effect-after-label", tr("preview", "Preview"), {405, 84, 355, 24});
     effect_before_ = gf::make_control<gf::RasterCanvas>(gf::StableId("effect-before"));
     effect_after_ = gf::make_control<gf::RasterCanvas>(gf::StableId("effect-after"));
-    (*effect_before_).accessible_name = tr("Original");
-    (*effect_after_).accessible_name = tr("Preview");
+    (*effect_before_).accessible_name = tr("original", "Original");
+    (*effect_after_).accessible_name = tr("preview", "Preview");
     put(effect_before_, {20, 112, 355, 192});
     put(effect_after_, {405, 112, 355, 192});
     for (int index = 0; index < 5; ++index) {
@@ -68,26 +68,26 @@ void EditorDialog::initialize_icon_effects() {
         subscriptions_.push_back((*value).value_changed().subscribe(
             *this, gf::Delegate<double>::bind<EditorDialog, &EditorDialog::effect_number_changed>(*this)));
     }
-    label("effect-color-label", tr("Color"), {20, 378, 80, 28});
+    label("effect-color-label", tr("color", "Color"), {20, 378, 80, 28});
     effect_color_ = gf::make_control<gf::TextBox>(gf::StableId("effect-color"));
     (*effect_color_).text = "#000000";
-    (*effect_color_).accessible_name = tr("Color");
+    (*effect_color_).accessible_name = tr("color", "Color");
     put(effect_color_, {110, 378, 140, 28});
     effect_status_ = gf::make_control<gf::TextBox>(gf::StableId("effect-status"));
     (*effect_status_).read_only = true;
     (*effect_status_).multiline = true;
     (*effect_status_).word_wrap = true;
-    (*effect_status_).accessible_name = tr("Preview");
+    (*effect_status_).accessible_name = tr("preview", "Preview");
     put(effect_status_, {270, 378, 490, 64});
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     (*error_).text_wrapping = gf::TextWrapping::word;
     put(error_, {20, 444, 740, 26});
-    const std::shared_ptr<gf::Button> reset = button("effect-reset", tr("Reset"), {20, 474, 125, 28});
+    const std::shared_ptr<gf::Button> reset = button("effect-reset", tr("reset", "Reset"), {20, 474, 125, 28});
     const std::shared_ptr<gf::Button> repeat =
-        button("effect-repeat", tr("Repeat effect…"), {155, 474, 180, 28});
+        button("effect-repeat", tr("repeat-effect", "Repeat effect…"), {155, 474, 180, 28});
     (*repeat).enabled = (*editor).last_icon_effect.has_value();
-    effect_apply_ = button("effect-apply", tr("Apply"), {550, 474, 100, 28});
-    button("dialog-cancel", tr("Close"), {660, 474, 100, 28});
+    effect_apply_ = button("effect-apply", tr("apply", "Apply"), {550, 474, 100, 28});
+    button("dialog-cancel", tr("close", "Close"), {660, 474, 100, 28});
     for (const std::shared_ptr<gf::Button>& control : {reset, repeat, effect_apply_}) {
         subscriptions_.push_back((*control).clicked().subscribe(
             *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::effect_clicked>(*this)));
@@ -149,10 +149,10 @@ void EditorDialog::effect_choice_changed(stxlib::Optional<std::size_t>) {
                                     {},       {100},         {100}, {100}, {100}};
     for (int index = 0; index < 5; ++index) {
         const bool visible = names[choice][index][0] != 0;
-        (*effect_labels_[index]).text = tr(names[choice][index]);
+        (*effect_labels_[index]).text = tr_value(names[choice][index]);
         (*effect_labels_[index]).visible = visible;
         (*effect_values_[index]).visible = visible;
-        (*effect_values_[index]).accessible_name = tr(names[choice][index]);
+        (*effect_values_[index]).accessible_name = tr_value(names[choice][index]);
         const bool fractional = (choice == 8 && index == 0) || (choice == 9 && index == 2);
         (*effect_values_[index]).decimal_places = fractional ? 2 : 0;
         (*effect_values_[index]).increment = fractional ? 0.01 : 1;
@@ -166,18 +166,18 @@ void EditorDialog::effect_choice_changed(stxlib::Optional<std::size_t>) {
 }
 void EditorDialog::effect_advanced_changed(gf::ButtonBase&) {
     const std::size_t previous = (*effect_choice_).selected_index.read().value_or(0);
-    std::vector<std::string> choices = {tr("Brightness / contrast"),
-                                        tr("Hue / saturation"),
-                                        tr("Grayscale"),
-                                        tr("Opacity %"),
-                                        tr("Blur"),
-                                        tr("Sharpen"),
-                                        tr("Shadow"),
-                                        tr("Fit artwork within image")};
+    std::vector<std::string> choices = {tr("brightness-contrast", "Brightness / contrast"),
+                                        tr("hue-saturation", "Hue / saturation"),
+                                        tr("grayscale", "Grayscale"),
+                                        tr("opacity-percent", "Opacity %"),
+                                        tr("blur", "Blur"),
+                                        tr("sharpen", "Sharpen"),
+                                        tr("shadow", "Shadow"),
+                                        tr("fit-artwork-within-image", "Fit artwork within image")};
     if ((*effect_advanced_).checked.read()) {
-        const std::vector<std::string> advanced = {tr("Gamma"),      tr("Levels"),        tr("Invert"),
-                                                   tr("Find edges"), tr("Enhance edges"), tr("Contour"),
-                                                   tr("Emboss")};
+        const std::vector<std::string> advanced = {tr("gamma", "Gamma"),      tr("levels", "Levels"),        tr("invert", "Invert"),
+                                                   tr("find-edges", "Find edges"), tr("enhance-edges", "Enhance edges"), tr("contour", "Contour"),
+                                                   tr("emboss", "Emboss")};
         choices.insert(choices.end(), advanced.begin(), advanced.end());
     }
     const std::size_t selected = previous < choices.size() ? previous : 0;
@@ -289,7 +289,7 @@ void EditorDialog::render_icon_effects() {
             settings.offset_y = static_cast<int>((*effect_values_[2]).value.read());
             settings.opacity = (*effect_values_[3]).value.read();
             if (!from_hex(std::string((*effect_color_).text.read()), settings.shadow)) {
-                throw std::runtime_error(tr("Invalid color"));
+                throw std::runtime_error(tr("invalid-color", "Invalid color"));
             }
             break;
         case IconEffect::Fit:
@@ -344,9 +344,9 @@ void EditorDialog::render_icon_effects() {
     publish_image(effect_preview(after, zoom), *effect_after_);
     (*effect_status_)
         .text = effect_result_.overflow.pixels.empty()
-                      ? tr("Current image") + " · " + std::to_string(effect_source_.width) + " × " +
+                      ? tr("current-image", "Current image") + " · " + std::to_string(effect_source_.width) + " × " +
                             std::to_string(effect_source_.height)
-                      : tr("Pink border: image bounds. Pixels outside are clipped.") + " " +
+                      : tr("pink-border-image-bounds-pixels-outside", "Pink border: image bounds. Pixels outside are clipped.") + " " +
                             std::to_string(effect_result_.clipped_pixels);
 }
 void EditorDialog::effect_clicked(gf::ButtonBase& control) {
@@ -376,7 +376,7 @@ void EditorDialog::effect_clicked(gf::ButtonBase& control) {
             document.image.height != effect_source_.height ||
             !std::equal(document.image.pixels.begin(), document.image.pixels.end(),
                         effect_source_.pixels.begin(), effect_source_.pixels.end(), equal)) {
-            throw std::runtime_error(tr("Image changed. Reopen Effects."));
+            throw std::runtime_error(tr("image-changed-reopen-effects", "Image changed. Reopen Effects."));
         }
         document.require_rgba_transform();
         document.checkpoint();

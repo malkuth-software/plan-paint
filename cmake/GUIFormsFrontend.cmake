@@ -187,11 +187,13 @@ if(EMSCRIPTEN)
     list(APPEND paint_shell_outputs "${paint_site}/${file}")
     list(APPEND paint_shell_commands COMMAND ${CMAKE_COMMAND} -E copy_if_different "${paint_web_shell}/${file}" "${paint_site}/${file}")
   endforeach()
-  file(GLOB paint_web_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/*.json")
-  # The translations are not packed (owner ruling 2026-12-06): the pack
-  # carries their index, and the program fetches the one the user chose from
-  # the site's languages/ folder (src/localization_platform.cpp,
-  # fetch_language_file). English is the program's own text.
+  # The translations (the locale XML, languages/locales-<tag>.xml) are not
+  # packed (owner ruling 2026-12-06): the pack carries their index, and the
+  # program fetches the one the user chose from the site's languages/ folder
+  # (src/localization_platform.cpp, fetch_language_file). English is the
+  # program's own text; its source pack, locales-en-us.xml, stays out.
+  file(GLOB paint_web_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/locales-*.xml")
+  list(REMOVE_ITEM paint_web_languages "${PROJECT_SOURCE_DIR}/languages/locales-en-us.xml")
   set(paint_language_index "${paint_web_stage}/languages/languages.index")
   string(REPLACE ";" "|" paint_language_list "${paint_web_languages}")
   add_custom_command(
@@ -416,8 +418,10 @@ if(EXISTS "${PROJECT_SOURCE_DIR}/astra/ribbon-export.cpp")
   target_link_libraries(paint-export-ribbon-icons PRIVATE paint_core)
 endif()
 
-# External translations are optional at runtime. English lives in the binary.
-file(GLOB paint_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/*.json")
+# External translations are optional at runtime. English lives in the binary;
+# locales-en-us.xml beside the translations is its source pack, the template a
+# translator starts from.
+file(GLOB paint_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/locales-*.xml")
 if(APPLE)
   set_source_files_properties(${paint_languages} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/languages")
   target_sources(plan-paint PRIVATE ${paint_languages})
@@ -427,7 +431,7 @@ else()
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${PROJECT_SOURCE_DIR}/languages" "$<TARGET_FILE_DIR:plan-paint>/languages"
     VERBATIM)
   add_dependencies(plan-paint paint-language-packs)
-  install(DIRECTORY "${PROJECT_SOURCE_DIR}/languages/" DESTINATION languages FILES_MATCHING PATTERN "*.json")
+  install(DIRECTORY "${PROJECT_SOURCE_DIR}/languages/" DESTINATION languages FILES_MATCHING PATTERN "locales-*.xml")
 endif()
 
 if(Python3_Interpreter_FOUND)

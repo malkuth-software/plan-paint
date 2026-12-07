@@ -73,34 +73,34 @@ void EditorDialog::initialize_icon_export() {
         document.output_container(document.atlas.kind == AtlasKind::Cursor));
     export_selected_ = document.atlas.sequence;
     export_current_ = document.atlas.active;
-    label("export-scope-label", tr("Images"), {20, 52, 135, 28});
+    label("export-scope-label", tr("images", "Images"), {20, 52, 135, 28});
     export_scope_ = gf::make_control<gf::ComboBox>(gf::StableId("export-scope"));
     for (const std::string& name :
-         {tr("All representations"), tr("Current image"), tr("Selected sequence")}) {
+         {tr("all-representations", "All representations"), tr("current-image", "Current image"), tr("selected-sequence", "Selected sequence")}) {
         (*export_scope_).items.append(name);
     }
     (*export_scope_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(export_scope_, {165, 52, 300, 28});
-    label("export-prefix-label", tr("Filename prefix"), {20, 94, 135, 28});
+    label("export-prefix-label", tr("filename-prefix", "Filename prefix"), {20, 94, 135, 28});
     export_prefix_ = gf::make_control<gf::TextBox>(gf::StableId("export-prefix"));
     (*export_prefix_).text = icon_export_stem(document.filename);
     put(export_prefix_, {165, 94, 380, 28});
-    export_folder_ = button("export-folder", tr("Choose folder…"), {560, 94, 200, 28});
-    label("export-destination-label", tr("Destination folder"), {20, 136, 145, 28});
+    export_folder_ = button("export-folder", tr("choose-folder", "Choose folder…"), {560, 94, 200, 28});
+    label("export-destination-label", tr("destination-folder", "Destination folder"), {20, 136, 145, 28});
     export_destination_ = gf::make_control<gf::TextBox>(gf::StableId("export-destination"));
     put(export_destination_, {175, 136, 585, 28});
-    label("export-collision-label", tr("Existing files"), {20, 180, 135, 28});
+    label("export-collision-label", tr("existing-files", "Existing files"), {20, 180, 135, 28});
     export_collision_ = gf::make_control<gf::ComboBox>(gf::StableId("export-collision"));
-    for (const std::string& name : {tr("Skip existing"), tr("Rename outputs"), tr("Replace existing")}) {
+    for (const std::string& name : {tr("skip-existing", "Skip existing"), tr("rename-outputs", "Rename outputs"), tr("replace-existing", "Replace existing")}) {
         (*export_collision_).items.append(name);
     }
     (*export_collision_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(export_collision_, {165, 178, 300, 28});
-    export_review_ = button("export-review", tr("Review outputs"), {560, 178, 200, 28});
-    label("export-hint", tr("RGBA PNG at original dimensions. Cursor hotspots are not included."),
+    export_review_ = button("export-review", tr("review-outputs", "Review outputs"), {560, 178, 200, 28});
+    label("export-hint", tr("rgba-png-at-original-dimensions-cursor", "RGBA PNG at original dimensions. Cursor hotspots are not included."),
           {20, 218, 740, 28});
     export_manifest_ = gf::make_control<gf::TextBox>(gf::StableId("export-manifest"));
-    (*export_manifest_).accessible_name = tr("Output manifest");
+    (*export_manifest_).accessible_name = tr("output-manifest", "Output manifest");
     (*export_manifest_).multiline = true;
     (*export_manifest_).auto_scroll = true;
     (*export_manifest_).read_only = true;
@@ -111,11 +111,11 @@ void EditorDialog::initialize_icon_export() {
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     (*error_).text_wrapping = gf::TextWrapping::word;
     put(error_, {20, 414, 740, 44});
-    const std::shared_ptr<gf::Button> strip = button("export-strip", tr("Toolbar strip"), {185,474,145,28});
-    export_report_ = button("export-report", tr("Save report…"), {20, 474, 150, 28});
-    export_run_ = button("export-run", tr("Export PNG…"), {345, 474, 150, 28});
-    export_cancel_ = button("export-cancel", tr("Cancel"), {510, 474, 110, 28});
-    button("dialog-cancel", tr("Close"), {635, 474, 125, 28});
+    const std::shared_ptr<gf::Button> strip = button("export-strip", tr("toolbar-strip", "Toolbar strip"), {185,474,145,28});
+    export_report_ = button("export-report", tr("save-report", "Save report…"), {20, 474, 150, 28});
+    export_run_ = button("export-run", tr("export-png-ellipsis-title", "Export PNG…"), {345, 474, 150, 28});
+    export_cancel_ = button("export-cancel", tr("cancel", "Cancel"), {510, 474, 110, 28});
+    button("dialog-cancel", tr("close", "Close"), {635, 474, 125, 28});
     (*export_run_).enabled = false;
     (*export_cancel_).enabled = false;
     (*export_report_).enabled = false;
@@ -142,7 +142,7 @@ void EditorDialog::initialize_icon_export() {
             .text_changed()
             .subscribe(*this, gf::Delegate<const std::string&>::bind<
                                   EditorDialog, &EditorDialog::icon_export_destination_changed>(*this)));
-    (*export_status_).text = tr("Choose a folder to review outputs.");
+    (*export_status_).text = tr("choose-a-folder-to-review-outputs", "Choose a folder to review outputs.");
 }
 void EditorDialog::stop_icon_export() {
     if (export_job_) {
@@ -218,7 +218,7 @@ void EditorDialog::start_icon_export(bool execute) {
         if (strip) { (*strip).enabled = !execute; }
     }
     (*export_cancel_).enabled = true;
-    (*export_status_).text = execute ? tr("Exporting…") : tr("Preparing preview…");
+    (*export_status_).text = execute ? tr("exporting", "Exporting…") : tr("preparing-preview", "Preparing preview…");
     export_worker_ = std::thread(
         IconExportWork{export_job_, this, std::static_pointer_cast<EditorDialog>(shared_from_this())});
 }
@@ -245,9 +245,9 @@ void EditorDialog::deliver_icon_export() {
         failed += entry.state == IconExportState::Failed;
         cancelled += entry.state == IconExportState::Cancelled;
         manifest << '#' << entry.source_index + 1 << "  " << entry.width << " × " << entry.height << "  →  "
-                 << entry.filename << "\n    " << tr(icon_export_state_name(entry.state));
+                 << entry.filename << "\n    " << tr_value(icon_export_state_name(entry.state));
         if (entry.replaces_existing) {
-            manifest << " · " << tr("Replace existing");
+            manifest << " · " << tr("replace-existing", "Replace existing");
         }
         if (!entry.diagnostic.empty()) {
             manifest << " · " << entry.diagnostic;
@@ -259,10 +259,10 @@ void EditorDialog::deliver_icon_export() {
     (*error_).text = error;
     const bool running = (*export_job_).execute && !done;
     (*export_status_)
-        .text = (running ? tr("Exporting…") + " · " : "") + std::to_string(completed) + " " +
-                  tr("Completed") + " · " + std::to_string(skipped) + " " + tr("Skipped") + " · " +
-                  std::to_string(failed) + " " + tr("Failed") + " · " + std::to_string(cancelled) + " " +
-                  tr("Cancelled");
+        .text = (running ? tr("exporting", "Exporting…") + " · " : "") + std::to_string(completed) + " " +
+                  tr("completed", "Completed") + " · " + std::to_string(skipped) + " " + tr("skipped", "Skipped") + " · " +
+                  std::to_string(failed) + " " + tr("failed", "Failed") + " · " + std::to_string(cancelled) + " " +
+                  tr("cancelled", "Cancelled");
     (*export_run_)
         .enabled = done && error.empty() && icon_export_ready(published) && !(*export_job_).execute;
     (*export_report_).enabled = done && !published.entries.empty();
