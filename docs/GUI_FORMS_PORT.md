@@ -31,19 +31,19 @@ and Windows do.
 
 | Platform | Compiler distribution | Build/runtime contract |
 | --- | --- | --- |
-| Windows x64 | MSYS2 CLANG64 | Windows 10, clang/libc++ and winpthreads |
+| Windows x64 | LLVM 22.1.8's own windows-msvc archive (template_harness `windows_toolchain.json`) | Windows 10, x86_64-pc-windows-msvc on STXlib's own runtime with static libc++ |
 | macOS arm64 | Homebrew llvm@22 | macOS 14 target with GUI.Forms' matched LLVM runtime |
 | Linux x64 / arm64 | apt.llvm.org LLVM 22 on Ubuntu 24.04 | Ubuntu 24.04 system ABI, X11/XWayland |
 
 Put the selected compiler first in PATH and use `clang`/`clang++` for C,
 C++ and Objective-C++. A new compiler requires a fresh build directory.
-Do not mix MINGW64 GCC headers with CLANG64 libc++ headers.
+No MinGW, MSYS2, Visual C++ tools or Windows SDK headers enter the Windows build.
 
-Windows CI restores GUI.Forms' published, hash-checked CLANG64 toolchain
-with the harness (`template_harness/harness/windows_toolchain.py restore`,
-bootstrap Python 3.14), which extracts it and writes the MSYS2 shell wrapper. Codec installation does not
-upgrade the compiler. Rolling MSYS2 compiler packages may have moved beyond
-the required LLVM version and must not replace this pinned toolchain.
+Windows CI restores the tools template_harness pins in
+`harness/windows_toolchain.json` (LLVM's, CMake's, Ninja's and ccache's own
+release archives, checked by size and sha256) with its
+`.github/actions/windows-tools`, and runs the steps on the runner's Git Bash.
+Meson and NASM, which dav1d's build needs, come from PyPI and Chocolatey.
 
 The build tools shared with the other Malkuth products (the Windows toolchain
 extraction, the macOS runtime builder and validators, and the LLVM 22 CMake

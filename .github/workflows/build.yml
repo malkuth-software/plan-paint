@@ -58,7 +58,7 @@ jobs:
         include:
           - runner: windows-2022
             platform: windows-x64
-            shell: 'msys2 {0}'
+            shell: bash
           - runner: macos-15
             platform: macos-arm64
             shell: bash
@@ -108,29 +108,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # Stdlib zstd unpacks the Windows toolchain; the build keeps 3.12.
-      - uses: actions/setup-python@v5
-        id: toolchain-python
+      # The Windows tools the harness pins (harness/windows_toolchain.json: LLVM
+      # 22.1.8's, CMake's, Ninja's and ccache's own release archives), checked by
+      # sha256 and put on PATH; the steps run on the runner's Git Bash.
+      - name: Restore the pinned Windows tools
         if: runner.os == 'Windows'
-        with:
-          python-version: '3.14'
-          update-environment: false
-      # GUI.Forms' published CLANG64 toolchain (the project's [toolchain]),
-      # restored without MSYS2 mirrors; it puts msys2.cmd on PATH.
-      - name: Restore the published Windows toolchain
-        if: runner.os == 'Windows'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TOOLCHAIN_PYTHON: ${{ steps.toolchain-python.outputs.python-path }}
-        run: '"$TOOLCHAIN_PYTHON" template_harness/harness/windows_toolchain.py restore'
+        uses: ./template_harness/.github/actions/windows-tools
       # The codecs build statically from pinned sources; dav1d's local build
       # (libavif AVIF_CODEC_DAV1D=LOCAL) needs Meson and, on x86-64, NASM.
-      # These packages give only those tools: the codecs compile for
-      # x86_64-pc-windows-msvc on the own runtime (cmake/ImportFormats.cmake).
-      - name: Install Windows codec build tools without upgrading the compiler
+      # They are build tools only: the codecs compile for x86_64-pc-windows-msvc
+      # on the own runtime (cmake/ImportFormats.cmake). Meson from PyPI, NASM from
+      # Chocolatey's package of the nasm.us release (no MSYS2).
+      - name: Install Windows codec build tools
         if: runner.os == 'Windows'
-        run: pacman -Sy --needed --noconfirm mingw-w64-clang-x86_64-pkgconf mingw-w64-clang-x86_64-meson mingw-w64-clang-x86_64-nasm
+        run: |
+          python -m pip install --disable-pip-version-check meson
+          choco install nasm --no-progress -y
+          echo "C:/Program Files/NASM" >> "$GITHUB_PATH"
       - name: Install macOS compiler and codecs
         if: runner.os == 'macOS'
         env:
@@ -199,7 +193,7 @@ jobs:
         run: python3 scripts/fetch-gui-forms.py
       # Windows builds x86_64-pc-windows-msvc on STXlib's own runtime, as
       # GUI.Forms 1.0 does (no MinGW runtime, Visual C++ tools or Windows
-      # SDK): the CLANG64 package gives only clang, lld and the shell, and
+      # SDK): the pinned LLVM archive gives only the compiler (clang, lld), and
       # GUI.Forms' tools/own_runtime.py builds static libc++ 22.1.8 and
       # STXlib's C and Windows runtime from the STXlib commit its stx pin
       # names, and sets the toolchain's three locations in the environment.
@@ -241,12 +235,12 @@ jobs:
           python3 template_harness/harness/macos_runtime_manifest.py "$GUI_FORMS_LLVM_RUNTIME"
       - name: Configure compiler cache
         run: |
-          cache_dir="$PWD/.ccache"
           cache_base="$PWD"
-          if command -v cygpath >/dev/null; then
-            cache_dir="$(cygpath -m "$cache_dir")"
-            cache_base="$(cygpath -m "$cache_base")"
+          if [ "$RUNNER_OS" = Windows ]; then
+            # As Windows programs read it (D:/a/x), not as Git Bash spells it (/d/a/x).
+            cache_base="$(pwd -W)"
           fi
+          cache_dir="$cache_base/.ccache"
           echo "CCACHE_DIR=$cache_dir" >> "$GITHUB_ENV"
           echo "CCACHE_BASEDIR=$cache_base" >> "$GITHUB_ENV"
           echo "CCACHE_COMPILERCHECK=content" >> "$GITHUB_ENV"

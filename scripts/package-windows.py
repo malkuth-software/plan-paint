@@ -20,8 +20,10 @@ def main():
     parser.add_argument("--build", type=Path, default=ROOT / "build-forms-windows")
     parser.add_argument("--gui-forms-sdk", type=Path, required=True)
     parser.add_argument("--runtime-dir", type=Path, action="append", default=[])
-    parser.add_argument("--objdump", default="objdump")
-    parser.add_argument("--strip", default="strip", help="Target GNU strip; removes unneeded symbols from packaged copies")
+    # LLVM's own tools, which the pinned Windows LLVM carries: a bare objdump or strip on PATH can be
+    # the runner's MinGW binutils.
+    parser.add_argument("--objdump", default="llvm-objdump")
+    parser.add_argument("--strip", default="llvm-strip", help="Removes unneeded symbols from packaged copies")
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
     parser.add_argument("--version", default=project_version())
     args = parser.parse_args()
