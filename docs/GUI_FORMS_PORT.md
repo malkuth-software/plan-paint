@@ -33,7 +33,7 @@ and Windows do.
 | --- | --- | --- |
 | Windows x64 | MSYS2 CLANG64 | Windows 10, clang/libc++ and winpthreads |
 | macOS arm64 | Homebrew llvm@23 | macOS 14 target with GUI.Forms' matched LLVM runtime |
-| Linux x64 / arm64 | apt.llvm.org LLVM 23 on Ubuntu 24.04 | Ubuntu 24.04 system ABI, X11/XWayland |
+| Linux x64 / arm64 | LLVM's own 23.1.7 release archive (template_harness `harness/linux_llvm.py`) on Ubuntu 24.04 | Ubuntu 24.04 system ABI, X11/XWayland |
 
 Put the selected compiler first in PATH and use `clang`/`clang++` for C,
 C++ and Objective-C++. A new compiler requires a fresh build directory.

@@ -149,7 +149,7 @@ jobs:
           # harness toolchain file reads HARNESS_LLVM_RUNTIME.
           echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
           echo "HARNESS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
-      # The project file's [linux_packages.paint] and apt.llvm.org's clang-23;
+      # The project file's [linux_packages.paint] and the pinned LLVM release archive;
       # the downloaded packages are kept per runner image.
       - name: Name the Linux package cache
         id: linux-image
