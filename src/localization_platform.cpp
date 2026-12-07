@@ -1,6 +1,7 @@
 #include "localization.hpp"
 #include "paths.hpp"
 #include "safe_file.hpp"
+#include <chrono>
 #include <cstdlib>
 #include <cstddef>
 #include <cstdint>
@@ -92,15 +93,18 @@ std::vector<std::string> system_languages() {
 bool fetch_language_file(const std::filesystem::path& file) {
 #if defined(__EMSCRIPTEN__)
     // The page's pack holds only the index (cmake/GUIFormsFrontend.cmake):
-    // the chosen translation is fetched from the site's languages/ folder
-    // the first time it is loaded, before the first window, and kept in the
-    // program's file system for the run.
+    // the chosen translation is asked of the site's languages/ folder before
+    // the first window, which is built in it, and kept in the program's file
+    // system for the run. The program waits for the arrival, not on a fetch:
+    // the page fetches and retries on its own timers meanwhile. A file that
+    // has not arrived in 10 s leaves the built-in English for this run.
     std::error_code error;
     if (std::filesystem::is_regular_file(file, error)) { return true; }
-    const std::vector<std::byte> fetched = gui_forms::fetch_page_file("languages/" + path_to_utf8(file.filename()));
-    if (fetched.empty()) { return false; }
-    std::vector<std::uint8_t> bytes(fetched.size());
-    for (std::size_t index = 0; index < fetched.size(); ++index) { bytes[index] = static_cast<std::uint8_t>(fetched[index]); }
+    const std::string path = "languages/" + path_to_utf8(file.filename());
+    const gui_forms::PageFileAnswer answer = gui_forms::await_page_file(path, std::chrono::seconds(10));
+    if (answer.status != gui_forms::PageFileStatus::arrived) { return false; }
+    std::vector<std::uint8_t> bytes(answer.bytes.size());
+    for (std::size_t index = 0; index < answer.bytes.size(); ++index) { bytes[index] = static_cast<std::uint8_t>(answer.bytes[index]); }
     try {
         write_file_atomic(bytes, path_to_utf8(file), "Cannot keep the language pack.");
     } catch (const std::exception&) { return false; }
