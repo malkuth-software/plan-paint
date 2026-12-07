@@ -6,7 +6,7 @@
 Run from the workspace root (Plan Paint's checkout). Configures
 .build/native-<platform>/plan-paint-smoke with PLAN_PAINT_SMOKE=ON (no image
 codecs, no GUI.Forms), builds it with clang and ccache when present, and runs
-paint-warp. It needs only CMake, Ninja and the LLVM 22.1.8 toolchain the
+paint-warp. It needs only CMake, Ninja and the LLVM 23.1.7 toolchain the
 bootstrap restores. The warp kernel and the canvas surface read stxlib::conv:
 put STXlib on CMAKE_PREFIX_PATH (a GUI.Forms SDK prefix) to build and run
 paint-warp; without it only the image code is compiled and there is no
@@ -25,7 +25,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLCHAIN_FILE = ROOT / "template_harness" / "harness" / "cmake" / "llvm22.cmake"
+TOOLCHAIN_FILE = ROOT / "template_harness" / "harness" / "cmake" / "llvm.cmake"
 
 
 def host_platform():

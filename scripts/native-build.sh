@@ -44,13 +44,13 @@ case "$action" in
     # Windows: GUI.Forms' own-runtime toolchain for x86_64- or
     # aarch64-pc-windows-msvc (gui_forms/tools/toolkit_configure.py
     # toolchain, after own_runtime.py build has set its locations; both read
-    # the target from HARNESS_WINDOWS_ARCH). Elsewhere the harness's llvm22.cmake.
+    # the target from HARNESS_WINDOWS_ARCH). Elsewhere the harness's llvm.cmake.
     if [ "$platform" = windows-x64 ] || [ "$platform" = windows-arm64 ]; then
       HARNESS_WINDOWS_ARCH=${platform#windows-}
       export HARNESS_WINDOWS_ARCH
       toolchain=$(python3 gui_forms/tools/toolkit_configure.py toolchain)
     else
-      toolchain="-DCMAKE_TOOLCHAIN_FILE=$PWD/template_harness/harness/cmake/llvm22.cmake"
+      toolchain="-DCMAKE_TOOLCHAIN_FILE=$PWD/template_harness/harness/cmake/llvm.cmake"
     fi
     # shellcheck disable=SC2086 # the toolchain options are words
     cmake -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release \

@@ -2,7 +2,7 @@ name: Native builds
 # Plan Paint's CI through template_harness (projects/plan-paint.toml, pinned
 # by harness.lock). Plan Paint is its harness workspace's root, so the
 # harness is checked out at template_harness/ inside the checkout. Each host
-# restores its LLVM 22.1.8 toolchain with the harness's tools, builds the
+# restores its LLVM 23.1.7 toolchain with the harness's tools, builds the
 # pinned GUI.Forms source (third_party/gui-forms.lock.json) and Plan Paint
 # and packages; tests are not run (compile-only release CI, 2026-11-17).
 # "Plan Paint CI summary" always reports and is the check branch protection
@@ -143,13 +143,13 @@ jobs:
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
-          brew install cmake ninja llvm@22 lld@22 ccache pkgconf meson
-          echo "$(brew --prefix llvm@22)/bin" >> "$GITHUB_PATH"
+          brew install cmake ninja llvm@23 lld@23 ccache pkgconf meson
+          echo "$(brew --prefix llvm@23)/bin" >> "$GITHUB_PATH"
           # GUI.Forms and the packager read GUI_FORMS_LLVM_RUNTIME; the
           # harness toolchain file reads HARNESS_LLVM_RUNTIME.
-          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-22.1.8-macos14" >> "$GITHUB_ENV"
-          echo "HARNESS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-22.1.8-macos14" >> "$GITHUB_ENV"
-      # The project file's [linux_packages.paint] and apt.llvm.org's clang-22;
+          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
+          echo "HARNESS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
+      # The project file's [linux_packages.paint] and apt.llvm.org's clang-23;
       # the downloaded packages are kept per runner image.
       - name: Name the Linux package cache
         id: linux-image
@@ -170,10 +170,10 @@ jobs:
       - name: Install meson and nasm
         if: runner.os == 'Linux'
         run: sudo apt-get install -y --no-install-recommends meson nasm
-      # GUI.Forms links the harness's static LLVM 22.1.8 runtime on Linux (one
-      # module, GUI.Forms 2026-11-15; gui_forms/cmake/llvm22.cmake refuses a
+      # GUI.Forms links the harness's static LLVM 23.1.7 runtime on Linux (one
+      # module, GUI.Forms 2026-11-15; gui_forms/cmake/llvm.cmake refuses a
       # build without GUI_FORMS_LLVM_RUNTIME): restore it, or build it with the
-      # packages' clang 22 as GUI.Forms' own CI does.
+      # packages' clang 23 as GUI.Forms' own CI does.
       - name: Select the Linux LLVM runtime
         id: linux-runtime
         if: runner.os == 'Linux'
@@ -206,7 +206,7 @@ jobs:
       # Windows builds x86_64-pc-windows-msvc on STXlib's own runtime, as
       # GUI.Forms 1.0 does (no MinGW runtime, Visual C++ tools or Windows
       # SDK): the CLANG64 package gives only clang, lld and the shell, and
-      # GUI.Forms' tools/own_runtime.py builds static libc++ 22.1.8 and
+      # GUI.Forms' tools/own_runtime.py builds static libc++ 23.1.7 and
       # STXlib's C and Windows runtime from the STXlib commit its stx pin
       # names, and sets the toolchain's three locations in the environment.
       # Cached per pin and recipe, with the key GUI.Forms' CI uses.
@@ -215,7 +215,7 @@ jobs:
         if: runner.os == 'Windows'
         with:
           path: .ci/own-runtime
-          key: gui-own-runtime-v1-${{ steps.compiler.outputs.identity }}-${{ hashFiles('gui_forms/stx.lock', 'gui_forms/tools/own_runtime.py', 'gui_forms/cmake/llvm22-windows-msvc.cmake', 'gui_forms/cmake/llvm22-windows-msvc-own.cmake') }}
+          key: gui-own-runtime-v1-${{ steps.compiler.outputs.identity }}-${{ hashFiles('gui_forms/stx.lock', 'gui_forms/tools/own_runtime.py', 'gui_forms/cmake/llvm-windows-msvc.cmake', 'gui_forms/cmake/llvm-windows-msvc-own.cmake') }}
       - name: Build STXlib's own runtime and libc++ for the Windows target
         id: own-runtime-build
         if: runner.os == 'Windows'

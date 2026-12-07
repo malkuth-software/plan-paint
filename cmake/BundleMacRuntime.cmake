@@ -1,7 +1,7 @@
 # Makes a built macOS application bundle self-contained: the shared LLVM C++
 # runtime (libc++, libc++abi and libunwind) that the harness toolchain links
 # through an absolute rpath into its LLVM tree (template_harness
-# harness/cmake/llvm22.cmake, while HARNESS_STATIC_CXX_RUNTIME is OFF) is
+# harness/cmake/llvm.cmake, while HARNESS_STATIC_CXX_RUNTIME is OFF) is
 # copied into Contents/Frameworks, the program's absolute rpaths are replaced
 # by @executable_path/../Frameworks, the published bundle's Info.plist keys
 # are set, and the bundle is signed ad hoc again. With a static runtime only

@@ -13,7 +13,7 @@ import tempfile
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNTIME = Path(".build/toolchain/llvm-22.1.8-macos14")
+RUNTIME = Path(".build/toolchain/llvm-23.1.7-macos14")
 
 
 def validated_members(bundle, revision):

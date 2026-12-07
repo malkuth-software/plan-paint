@@ -131,7 +131,7 @@ tests were not reached). Not compiled.
        by aggregate, and its wheel handlers (canvas zoom and pan, the colour plane, the dialogs, the gradient
        strip) treat every phase alike;
      - the static libc++ Linux link (66556d959) comes through the toolchain file, `template_harness`'s
-       `harness/cmake/llvm22.cmake`, which `scripts/native-build.sh` and `scripts/smoke-build.py` pass. Its
+       `harness/cmake/llvm.cmake`, which `scripts/native-build.sh` and `scripts/smoke-build.py` pass. Its
        Linux block is added on template_harness's prep branch. Plan Paint's Linux package keeps its musl closure;
        `scripts/package-linux.py` copies whatever the loader resolves, so a static C++ runtime simply leaves
        libc++ out of it.
@@ -443,14 +443,14 @@ rendering (stb_truetype: content, not interface).
 
 ## How the integrator builds it
 
-Against a local GUI.Forms SDK of the target commit, on the M4 (LLVM 22, the GUI.Forms build recipe):
+Against a local GUI.Forms SDK of the target commit, on the M4 (LLVM 23, the GUI.Forms build recipe):
 
 ```sh
 # 1. The SDK, from a GUI.Forms checkout at #483 (claude/conformance-port) or 96d36969 (conformance-prep):
 python3 -B tools/build_sdk.py --target macos-arm64 --prefix <sdk> --features all
 # 2. Plan Paint against it (GUIFormsFrontend.cmake takes the find_package path):
 cmake -S <plan-paint> -B <plan-paint>/build -G Ninja \
-  -DCMAKE_PREFIX_PATH=<sdk> -DCMAKE_CXX_COMPILER=<llvm22>/bin/clang++
+  -DCMAKE_PREFIX_PATH=<sdk> -DCMAKE_CXX_COMPILER=<llvm23>/bin/clang++
 cmake --build <plan-paint>/build -j5
 ctest --test-dir <plan-paint>/build --output-on-failure
 ```
@@ -591,7 +591,7 @@ closure); `tests/test_system_libraries.py` covers the classification, run by `na
 
 **Open, for the coordinator.**
 
-1. Decided (coordinator, option a): the harness `llvm22.cmake` follows GUI.Forms' selection (a15257db0) and
+1. Decided (coordinator, option a): the harness `llvm.cmake` follows GUI.Forms' selection (a15257db0) and
    links the runtime's `libc++.a`, `libc++abi.a` and `libunwind.a` when present, setting
    `HARNESS_STATIC_CXX_RUNTIME` (template_harness claude/conformance-prep 04b22df). `package-macos.py` admits
    the shared trio only while that entry is OFF. **Dependency:** the archives come from Coder A's

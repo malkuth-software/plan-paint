@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 project(PlanPaint VERSION 1.2.0 LANGUAGES C CXX)
 # Every shipped program imports only system DLLs (scripts/check_system_libraries.py).
 # On Windows GUI.Forms' toolchain (x86_64-pc-windows-msvc on STXlib's own runtime,
-# gui_forms/cmake/llvm22-windows-msvc-own.cmake) links libc++ and the runtime
+# gui_forms/cmake/llvm-windows-msvc-own.cmake) links libc++ and the runtime
 # statically, so the program imports Windows system DLLs and ucrtbase only.
 set(PAINT_RELEASE_VERSION "${PROJECT_VERSION}" CACHE STRING "Tested publication version")
 if(NOT PAINT_RELEASE_VERSION MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
