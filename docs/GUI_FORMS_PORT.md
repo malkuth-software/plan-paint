@@ -43,7 +43,9 @@ Windows CI restores the tools template_harness pins in
 `harness/windows_toolchain.json` (LLVM's, CMake's, Ninja's and ccache's own
 release archives, checked by size and sha256) with its
 `.github/actions/windows-tools`, and runs the steps on the runner's Git Bash.
-Meson and NASM, which dav1d's build needs, come from PyPI and Chocolatey.
+Meson and NASM, which dav1d's build needs, are their projects' own release
+files pinned by size and sha256 in `scripts/windows_build_tools.json`
+(`scripts/windows_build_tools.py restore`).
 
 The build tools shared with the other Malkuth products (the Windows toolchain
 extraction, the macOS runtime builder and validators, and the LLVM 22 CMake

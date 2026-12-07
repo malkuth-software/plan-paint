@@ -117,14 +117,21 @@ jobs:
       # The codecs build statically from pinned sources; dav1d's local build
       # (libavif AVIF_CODEC_DAV1D=LOCAL) needs Meson and, on x86-64, NASM.
       # They are build tools only: the codecs compile for x86_64-pc-windows-msvc
-      # on the own runtime (cmake/ImportFormats.cmake). Meson from PyPI, NASM from
-      # Chocolatey's package of the nasm.us release (no MSYS2).
-      - name: Install Windows codec build tools
+      # on the own runtime (cmake/ImportFormats.cmake). Each is its project's own
+      # release file, pinned by size and sha256 in scripts/windows_build_tools.json
+      # and kept in an Actions cache named by the pins (no MSYS2).
+      - name: Name the pinned Windows codec build tools
+        id: build-tools
         if: runner.os == 'Windows'
-        run: |
-          python -m pip install --disable-pip-version-check meson
-          choco install nasm --no-progress -y
-          echo "C:/Program Files/NASM" >> "$GITHUB_PATH"
+        run: python scripts/windows_build_tools.py key
+      - uses: actions/cache@v4
+        if: runner.os == 'Windows'
+        with:
+          path: ${{ steps.build-tools.outputs.path }}
+          key: ${{ steps.build-tools.outputs.key }}
+      - name: Restore the pinned Windows codec build tools
+        if: runner.os == 'Windows'
+        run: python scripts/windows_build_tools.py restore
       - name: Install macOS compiler and codecs
         if: runner.os == 'macOS'
         env:
