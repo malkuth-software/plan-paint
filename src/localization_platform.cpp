@@ -2,7 +2,6 @@
 #include "paths.hpp"
 #include "safe_file.hpp"
 #include <chrono>
-#include <cstdlib>
 #include <cstddef>
 #include <cstdint>
 #include <exception>
@@ -12,7 +11,6 @@
 #include <gui_forms/platform/page_files.hpp>
 #endif
 #if defined(__APPLE__)
-#include <CoreFoundation/CoreFoundation.h>
 #include <mach-o/dyld.h>
 #elif defined(_WIN32)
 #ifndef NOMINMAX
@@ -22,74 +20,10 @@
 #else
 #include <unistd.h>
 #endif
+// The host OS's preferred languages are read by GUI.Forms' surface
+// (gui_forms::Application::host_locale, src/localization.cpp); what stays here
+// is where Plan Paint keeps its packs and how the browser copy fetches one.
 namespace paint {
-namespace {
-void append_language_list(std::vector<std::string>& output, const char* list) {
-    if (!list) { return; }
-    const std::string text(list);
-    std::size_t start = 0;
-    while (start < text.size()) {
-        const std::size_t end = text.find(':', start);
-        const std::string normalized = normalize_language_tag(text.substr(start, end == std::string::npos ? end : end - start));
-        if (!normalized.empty()) { output.push_back(normalized); }
-        if (end == std::string::npos) { break; }
-        start = end + 1;
-    }
-}
-} // namespace
-std::vector<std::string> system_languages() {
-    std::vector<std::string> result;
-#if defined(__APPLE__)
-    CFArrayRef preferred = CFLocaleCopyPreferredLanguages();
-    if (preferred) {
-        const CFIndex count = CFArrayGetCount(preferred);
-        for (CFIndex i = 0; i < count && i < 128; ++i) {
-            CFStringRef language = static_cast<CFStringRef>(CFArrayGetValueAtIndex(preferred, i));
-            char name[256] = {};
-            if (language && CFGetTypeID(language) == CFStringGetTypeID() &&
-                CFStringGetCString(language, name, sizeof(name), kCFStringEncodingUTF8)) {
-                append_language_list(result, name);
-            }
-        }
-        CFRelease(preferred);
-    }
-#elif defined(_WIN32)
-    ULONG count = 0, size = 0;
-    if (GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &count, nullptr, &size) && size > 0 && size < 65536) {
-        std::vector<wchar_t> names(size);
-        if (GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &count, names.data(), &size)) {
-            std::size_t index = 0;
-            while (index < names.size() && names[index]) {
-                std::string name;
-                while (index < names.size() && names[index]) { name.push_back(static_cast<char>(names[index++])); }
-                append_language_list(result, name.c_str());
-                ++index;
-            }
-        }
-    }
-    if (result.empty()) {
-        wchar_t name[LOCALE_NAME_MAX_LENGTH] = {};
-        if (GetUserDefaultLocaleName(name, LOCALE_NAME_MAX_LENGTH)) {
-            const std::wstring wide(name);
-            const std::string narrow(wide.begin(), wide.end());
-            append_language_list(result, narrow.c_str());
-        }
-    }
-#else
-    const char* locale = std::getenv("LC_ALL");
-    if (!locale || !*locale) { locale = std::getenv("LC_MESSAGES"); }
-    if (!locale || !*locale) { locale = std::getenv("LANG"); }
-    const std::string normalized = locale ? normalize_language_tag(locale) : "";
-    // GNU LANGUAGE is an ordered message-language preference unless the process
-    // explicitly requests the C/POSIX locale.
-    if (normalized != "en-us" || (locale && std::string_view(locale).starts_with("en"))) {
-        append_language_list(result, std::getenv("LANGUAGE"));
-    }
-    append_language_list(result, locale);
-#endif
-    if (result.empty()) { result.push_back("en-us"); }
-    return result;
-}
 bool fetch_language_file(const std::filesystem::path& file) {
 #if defined(__EMSCRIPTEN__)
     // The page's pack holds only the index (cmake/GUIFormsFrontend.cmake):

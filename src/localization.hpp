@@ -1,6 +1,7 @@
 #pragma once
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -10,17 +11,31 @@ struct LanguageInfo {
     bool right_to_left = false;
     std::filesystem::path file;
 };
+// One language's messages, held by GUI.Forms' MessageCatalog
+// (gui_forms/text/messages/messages.hpp): a refused pack leaves English, and
+// a refused entry (a placeholder mismatch, a control character) shows its
+// English text.
 class LanguageCatalog {
   public:
+    LanguageCatalog();
+    ~LanguageCatalog();
+    LanguageCatalog(LanguageCatalog&&) noexcept;
+    LanguageCatalog& operator=(LanguageCatalog&&) noexcept;
     bool load(const std::filesystem::path& file, std::string_view expected_tag, std::string& error);
     std::string text(std::string_view english) const;
+    // text(english) with each {name} an argument names replaced, once.
+    std::string format(std::string_view english, const std::map<std::string, std::string, std::less<>>& arguments) const;
     const LanguageInfo& info() const noexcept { return info_; }
-    std::size_t size() const noexcept { return strings_.size(); }
+    std::size_t size() const noexcept;
   private:
-    LanguageInfo info_{"en-us", "English (built in)", false, {}};
-    std::map<std::string, std::string, std::less<>> strings_;
+    struct Messages;
+    std::unique_ptr<Messages> messages_;
+    LanguageInfo info_;
 };
+// GUI.Forms' one spelling of a language tag (gui_forms::normalize_language_tag).
 std::string normalize_language_tag(std::string_view tag);
+// The host OS's preferred languages, as GUI.Forms reads them in its surface
+// (gui_forms::Application::host_locale); English when it names none.
 std::vector<std::string> system_languages();
 std::filesystem::path application_language_directory();
 std::string match_language(const std::vector<std::string>& preferences, const std::vector<LanguageInfo>& available);

@@ -31,7 +31,6 @@ void run() {
         R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":"\u0000"})",
         R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":2})",
         R"({"@language":"fr-fr","@name":"F","@direction":"ltr","x":""})",
-        R"({"@language":"fr-fr","@name":"F","@direction":"ltr","File {name}":"Fichier {other}"})",
         R"({"@language":"fr-fr","@name":"F","@direction":"bad","x":"yes"})",
         R"({"@language":"en-us","@name":"F","@direction":"ltr","x":"yes"})",
         R"({"@language":"fr-fr","@name":"F","@direction":"ltr"}garbage)",
@@ -42,6 +41,14 @@ void run() {
         require(!catalog.load(pack, "fr-fr", error) && !error.empty(), "reject malformed pack");
         require(catalog.text("Open…") == "Open…" && catalog.info().tag == "en-us", "failed load clears previous language");
     }
+    // A translation whose placeholders differ from its English message is
+    // refused on its own (GUI.Forms' locale system): the pack loads, and that
+    // message shows its English text with the value in place.
+    write(pack, R"({"@language":"fr-fr","@name":"F","@direction":"ltr","File {name}":"Fichier {other}","Open…":"Ouvrir…"})");
+    require(catalog.load(pack, "fr-fr", error), "a pack with a placeholder mismatch still loads");
+    require(catalog.text("File {name}") == "File {name}" && catalog.text("Open…") == "Ouvrir…",
+            "the mismatched entry shows English, the others are translated");
+    require(catalog.format("File {name}", {{"name", "a.png"}}) == "File a.png", "no broken sentence is shown");
     write(pack, valid);
     require(!catalog.load(pack, "de-de", error), "reject identity mismatch");
     const std::vector<LanguageInfo> languages{{"en-us", "English", false, {}}, {"fr-fr", "Français", false, {}},
