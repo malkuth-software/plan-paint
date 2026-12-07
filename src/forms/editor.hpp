@@ -7,6 +7,7 @@
 #include <span>
 #include <thread>
 #include <gui_forms/timer.hpp>
+#include <gui_forms/controls/settings.hpp>
 #include "forms/interface_theme.hpp"
 #include "forms/pattern_canvas.hpp"
 #include "color_tools.hpp"
@@ -323,6 +324,10 @@ class Editor final : public gui_forms::Control {
     std::string startup_open_error;
 
     RecentFiles recent;
+    // GUI.Forms' settings store (forms/stored_settings.hpp): the editor
+    // settings and recent files beside the older files; invalid when it
+    // could not open.
+    gui_forms::Settings stored;
     int jpeg_quality = 92;
     // Superimpose (superimpose.hpp, Document::superimposed): the paste
     // option, and how the superimposed image is drawn. Both last for the
@@ -377,6 +382,10 @@ class Editor final : public gui_forms::Control {
     bool show_rulers = false, show_grid = false, show_status = true, full_screen = false;
     void open_editor_dialog(EditorDialogKind kind, bool secondary = false);
     void close_editor_dialog();
+    // Writes settings to the settings store and their older file. The
+    // settings already apply: a failure leaves them in force for this run
+    // and is reported (error), never dropped, and never undoes the change.
+    void persist_settings();
     std::optional<IconEffectSettings> last_icon_effect;
     bool export_toolbar_strip(const Image& image, bool bmp, const std::string& source_path);
     bool export_png_image(const Image& image, const std::string& suggested_name);
