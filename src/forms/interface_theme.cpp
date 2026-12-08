@@ -2,7 +2,7 @@
 #include "color_tools.hpp"
 #include "forms/editor.hpp"
 #include <cmath>
-#include <gui_forms/engine/authored_gradient/authored_gradient.hpp>
+#include <gui_forms/theme/authored_gradient/authored_gradient.hpp>
 #include <gui_forms/engine/theme_rules/theme_rules.hpp>
 namespace paint::forms {
 namespace gf = gui_forms;
