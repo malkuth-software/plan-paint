@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="uk-ua" name="Українська">
+  <terms>
+    <term name="1-make-your-first-picture">1. Створіть свій перший малюнок</term>
+    <term name="10-put-words-in-your-picture">10. Додайте слова до малюнка</term>
+    <term name="11-open-save-and-print">11. Відкриття, збереження та друк</term>
+    <term name="12-view-and-keyboard-guide">12. Вигляд і клавіатурні команди</term>
+    <term name="13-how-i-made-this-astra">13. Як я це створила - Astra</term>
+    <term name="14-free-for-everyone">14. Безкоштовно для всіх</term>
+    <term name="2-colors-brushes-and-patterns">2. Кольори, пензлі та візерунки</term>
+    <term name="3-fill-erase-pick-and-magnify">3. Заливка, стирання, вибір кольору та збільшення</term>
+    <term name="3d-extrusion">3D-екструзія</term>
+    <term name="4-lines-curves-and-shapes">4. Лінії, криві та фігури</term>
+    <term name="4-pixels">4× Пікселі</term>
+    <term name="4-smooth">4× Згладжування</term>
+    <term name="5-the-continuous-junction-path">5. Неперервний шлях із вузлами</term>
+    <term name="6-select-move-copy-and-paste">6. Виділення, переміщення, копіювання та вставлення</term>
+    <term name="7-the-rubber-stamp">7. Штамп</term>
+    <term name="8-resize-rotate-and-the-canvas">8. Розмір, поворот і полотно</term>
+    <term name="9-reshape-an-object-like-soft">9. Деформуйте об’єкт як м’яку тканину</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">Про Plan Paint</term>
+    <term name="accessibility">Доступність</term>
+    <term name="actual-pixels">Справжні пікселі</term>
+    <term name="add">Додати</term>
+    <term name="add-custom-dimensions-or-another-depth">Додати власні розміри або іншу глибину кольору</term>
+    <term name="add-files">Додати файли…</term>
+    <term name="add-fragment-label"> · Додати: </term>
+    <term name="add-image">Додати зображення</term>
+    <term name="add-material">Додати матеріал</term>
+    <term name="add-missing-sizes-keep-existing-images">Додати відсутні розміри; зберегти наявні зображення</term>
+    <term name="add-to-batch">Додати до пакета</term>
+    <term name="add-to-custom-colors">Додати до власних кольорів</term>
+    <term name="additive-brushes">Адитивні пензлі</term>
+    <term name="advanced">Додатково</term>
+    <term name="after">Після</term>
+    <term name="airbrush">Аерограф</term>
+    <term name="aligned-source">Узгоджене джерело</term>
+    <term name="all-images">Усі зображення</term>
+    <term name="all-representations">Усі представлення</term>
+    <term name="alpha">Альфа</term>
+    <term name="alpha-changes-on-save">Зміни альфа під час збереження</term>
+    <term name="alpha-counts-zero-partial-opaque">Кількість пікселів за альфа: нуль / часткова / непрозора</term>
+    <term name="alpha-statistics">Статистика альфа</term>
+    <term name="alpha-threshold">Поріг альфа</term>
+    <term name="alpha-tools">Інструменти альфа</term>
+    <term name="alpha-tools-ellipsis">Інструменти альфа…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt для внутрішньої області</term>
+    <term name="alt-click">Клацання Alt</term>
+    <term name="an-independent-implementation-inspired-by">Незалежна реалізація за мотивами Paint із Windows 7/10.
+Microsoft і Windows — торговельні марки Microsoft Corporation.</term>
+    <term name="anchor">Прив’язка</term>
+    <term name="angle">Кут</term>
+    <term name="angle-degrees">Кут (°)</term>
+    <term name="any-depth">Будь-яка глибина</term>
+    <term name="applies-inside-the-selection-alpha-is">Застосовується всередині виділення. Альфа зберігається.</term>
+    <term name="applies-to-the-canvas-alpha-is">Застосовується до полотна. Альфа зберігається.</term>
+    <term name="apply">Застосувати</term>
+    <term name="apply-rotation">Застосувати поворот</term>
+    <term name="apply-to">Застосувати до</term>
+    <term name="arc">Дуга</term>
+    <term name="asset-bookmark-storage-is-unavailable">Сховище закладок ресурсів недоступне.</term>
+    <term name="asset-changed-while-loading-refresh-its">Ресурс змінився під час завантаження. Оновіть перегляд.</term>
+    <term name="asset-preview">Перегляд ресурсу</term>
+    <term name="asset-type">Тип ресурсу</term>
+    <term name="assets-in-folder">Ресурси в теці</term>
+    <term name="atlas">Атлас</term>
+    <term name="atlas-frames">Кадри атласу</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">Атлас: аркуші спрайтів, піктограми та курсори</term>
+    <term name="author-astra-sponsor-rainstar">Автор: Astra
+Спонсор: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">Автовідновлення не змогло зберегти: </term>
+    <term name="automatic-recovery-is-unavailable">Автовідновлення недоступне: </term>
+    <term name="background">Тло</term>
+    <term name="background-and-labels-are-exported-source">Тло й підписи експортуються. Початкові зображення не змінюються.</term>
+    <term name="bar">Риска</term>
+    <term name="bar-40">Брусок 40</term>
+    <term name="basic">Основна</term>
+    <term name="batch">Пакет…</term>
+    <term name="batch-production">Пакетна обробка</term>
+    <term name="batch-production-ellipsis">Пакетна обробка…</term>
+    <term name="before">До</term>
+    <term name="bend">Вигин</term>
+    <term name="bezier">Безьє</term>
+    <term name="bible-paper">Біблійний папір</term>
+    <term name="billiard-green">Більярдний зелений</term>
+    <term name="bitmap-images">Растрові зображення</term>
+    <term name="black-and-white">Чорно-білий</term>
+    <term name="blank-uses-the-cups-default-printer">Порожнє поле використовує типовий принтер CUPS.</term>
+    <term name="blue">Синій</term>
+    <term name="blur">Розмиття</term>
+    <term name="bold">Напівжирний</term>
+    <term name="bold-peg">Товстий стрижень</term>
+    <term name="book-paper">Книжковий папір</term>
+    <term name="bookmark-folder">Додати теку</term>
+    <term name="bookmarks">Закладки</term>
+    <term name="bottom-center">Унизу по центру</term>
+    <term name="bottom-left">Унизу ліворуч</term>
+    <term name="bottom-right">Унизу праворуч</term>
+    <term name="bricks">Цегла</term>
+    <term name="brightness">Яскравість</term>
+    <term name="brightness-contrast">Яскравість / контраст</term>
+    <term name="brightness-percent">Яскравість %</term>
+    <term name="brightness-saturation-noise">Шум яскравості / насиченості</term>
+    <term name="bristle">Щетина</term>
+    <term name="bristle-brush">Щетинний пензель</term>
+    <term name="browse-assets">Огляд ресурсів</term>
+    <term name="browse-assets-ellipsis">Огляд ресурсів…</term>
+    <term name="brush">Пензель</term>
+    <term name="brush-size">Розмір пензля</term>
+    <term name="brushed-sapphire">Шліфований сапфір</term>
+    <term name="brushes">Пензлі</term>
+    <term name="burst">Спалах</term>
+    <term name="buttons">Ґудзики</term>
+    <term name="calligraphy-1">Каліграфія 1</term>
+    <term name="calligraphy-2">Каліграфія 2</term>
+    <term name="calligraphy-brush-1">Каліграфічний пензель 1</term>
+    <term name="calligraphy-brush-2">Каліграфічний пензель 2</term>
+    <term name="cancel">Скасувати</term>
+    <term name="cancelled">Скасовано</term>
+    <term name="cannot-create-a-desktop-service-channel">Не вдалося створити канал служби стільниці.</term>
+    <term name="cannot-create-a-temporary-print-file">Не вдалося створити тимчасовий файл друку.</term>
+    <term name="cannot-read-custom-pattern">Не вдалося прочитати власний візерунок</term>
+    <term name="cannot-write-the-print-job">Не вдалося записати завдання друку.</term>
+    <term name="canvas-controls">Керування полотном</term>
+    <term name="canvas-height">Висота полотна</term>
+    <term name="canvas-resource-synchronization-failed">Не вдалося синхронізувати ресурси полотна</term>
+    <term name="canvas-surround">Оточення полотна</term>
+    <term name="canvas-text">Текст на полотні</term>
+    <term name="canvas-width">Ширина полотна</term>
+    <term name="canvas-x">X полотна</term>
+    <term name="canvas-y">Y полотна</term>
+    <term name="capture-place-stamp">Захопити / поставити штамп</term>
+    <term name="cargo-net">Вантажна сітка</term>
+    <term name="carpet-generator">Генератор килима</term>
+    <term name="carpet-generator-ellipsis">Генератор килима…</term>
+    <term name="carpet-settings">Параметри килима…</term>
+    <term name="cell-height">Висота комірки</term>
+    <term name="cell-width">Ширина комірки</term>
+    <term name="center">По центру</term>
+    <term name="center-guide">Центрувати напрямну</term>
+    <term name="changes-to-icon-images">Зміни зображень піктограми</term>
+    <term name="charcoal">Вугілля</term>
+    <term name="charcoal-velvet">Вугільний оксамит</term>
+    <term name="checkerboard">Шахове тло</term>
+    <term name="chevron">Шеврон</term>
+    <term name="choose-a-folder-to-review-outputs">Виберіть теку для перевірки вихідних файлів.</term>
+    <term name="choose-a-json-filename-for-this">Виберіть ім’я файлу JSON для цього звіту.</term>
+    <term name="choose-a-png-filename-for-this">Виберіть ім’я файлу PNG для експорту.</term>
+    <term name="choose-a-shape-in-the-little">Виберіть фігуру в невеликій галереї. Клацніть для прив’язки, перемістіть мишу для визначення розміру та клацніть знову для розміщення. Файл &gt; Параметри &gt; Лінії та фігури також пропонує Натиснути, утримувати, відпустити. Матеріали вибирає оформлення; Alt для внутрішньої області призначає Alt внутрішній частині. Перемикачі Контур і Заливка вимикають відповідні частини. Розмір задає товщину контуру. Утримуйте Ctrl під час малювання замкненої фігури, щоб перше клацання залишалося її центром. Кола, зірки й правильні багатокутники ростуть за радіусом; решта замкнених фігур ростуть симетрично до вказівника. Утримуйте Shift для обмежених напрямків ліній і рівносторонніх фігур.
+
+Виберіть Безьє або Дугу й задайте початкову лінію двома клацаннями чи перетягуванням, якщо його ввімкнено. Безьє має рухомий керувальний маркер біля кожного кінця; Дуга — один посередині. Рухайте маркери до потрібної кривої. Скасувати дію та Повторити залишають керування доступним. Escape або інший інструмент звільняє криву, зберігаючи малюнок. Якщо поставлено лише першу точку, Escape або праве клацання скасовує її без опори та сліду. Праве клацання також скасовує незавершену фігуру. Багатокутник будується клацаннями на вершинах; клацання на першій замикає його. Escape теж завершує його.</term>
+    <term name="choose-a-target-to-set-its">Виберіть ціль, її джерело та глибину кольору. Позначте кожну заміну.</term>
+    <term name="choose-an-ico-cur-filename-matching">Виберіть ім’я файлу ICO/CUR, що відповідає цьому експорту.</term>
+    <term name="choose-dimensions-between-1-and-32768">Виберіть розміри від 1 до 32768 пікселів.</term>
+    <term name="choose-folder">Вибрати теку…</term>
+    <term name="choose-free-form-selection-from-the">Виберіть Довільне виділення через стрілку Виділити. Обведіть об’єкт повністю. Потім виберіть Виділення &gt; Створити сітку. Paint розташує грубу сітку синіх маркерів уздовж краю та всередині. Менший крок сітки дає більше маркерів. Перетягніть маркер, щоб розтягнути об’єкт. Червоне попередження означає, що рух склав би сітку, тому залишається остання безпечна форма. Натисніть Escape для завершення або Скасувати дію, щоб повернути початковий об’єкт.
+
+Перша підготовка може тривати кілька секунд. У цей час маркери можна рухати. Перегляд під час перетягування використовує точкові відліки; завершення інтегрує площі цільових пікселів. Джерело може містити щонайбільше мільйон пікселів. Виділіть менший об’єкт або спершу зменште його, якщо Paint повідомляє, що він завеликий.</term>
+    <term name="choose-hole">Вибрати отвір</term>
+    <term name="choose-lift-wheel-to-move-without">Виберіть «Підняти», щоб переміщувати колесо без малювання. Бурштиновий контур означає, що колесо знято з напрямної. Установіть його на напрямну та виберіть «Запустити». «Масштаб» змінює розмір пристрою. Escape скасовує переміщення або зміну розміру.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">Розміри паперу мають перевищувати подвоєне поле.</term>
+    <term name="choose-path-at-the-right-of">Виберіть Шлях праворуч на вкладці Основне. Клацайте для встановлення кожної вершини; наступний сегмент рухається за вказівником до клацання. Сині точки позначають редаговані вузли. Перетягніть точку правою кнопкою, щоб перемістити її разом з усіма гілками цього вузла.
+
+Продовжуючи лінію, клацніть попередній вузол, щоб з’єднатися з ним і завершити лінію. Клацніть знову, щоб почати там іншу гілку. Праве клацання на порожньому полотні завершує поточну лінію; потім клацніть деінде для окремої лінії. Якщо існує лише перша опорна точка, праве клацання видалить її та очікувану лінію. Попередні лінії залишаються видимими при перекритті новими. Скасувати дію та Повторити зберігають редаговану геометрію. Escape або зміна інструмента завершує шляхи й звільняє всі вузли, залишаючи малюнок.
+
+Неперервний шлях залишає кожну лінію відкритою. Зніміть прапорець для замикального ребра. Звичайний багатокутник замикається клацанням на першій вершині.
+
+Шлях &gt; Замінити сегмент пропонує Безьє та Дугу. Виберіть варіант, клацніть активний сегмент між синіми вузлами й рухайте його маркери. Праве клацання повертає звичайне редагування шляху.
+
+Шлях &gt; Фігура від руки дозволяє малювати неперервний контур, утримуючи кнопку миші. Відпустіть її, щоб замкнути й зафарбувати фігуру з поточними параметрами Контур, Заливка, Основний і Alt.</term>
+    <term name="choose-path-then-enable-edit-nodes">Виберіть «Шлях» і ввімкніть «Редагувати вузли», щоб перетягувати вузли основною кнопкою миші. Клацніть наявний вигнутий сегмент, щоб показати його квадратні маркери. Світло-золоте підсвічування позначає елемент, який можна перетягнути. Клацання на порожньому місці нічого не додають. Кожне перетягування — один крок скасування. Вимкніть «Редагувати вузли» або виберіть «Продовжити шлях», щоб знову додавати сегменти.</term>
+    <term name="choose-replacements-individually">Вибирати заміни окремо</term>
+    <term name="choose-settings-canvas-controls-to-draw">Виберіть Параметри &gt; Керування полотном, щоб малювати без утримування кнопки вказівника. Введіть X полотна та Y полотна в пікселях початкового зображення, потім виберіть Перейти до позиції. Основне клацання й Клацання Alt виконують одне клацання. Почати штрих, кнопки переміщення й Завершити штрих малюють неперервний слід; Крок (пікселі) задає кожне переміщення. Обмежити фігуру й Малювати від центру замінюють утримувані клавіші-модифікатори. Коли фокус на полотні, стрілки переміщують позицію малювання, а Space виконує клацання. Скасувати дію видаляє останній завершений слід.
+
+Активуйте розмір стрижня клавіатурою або дією доступності, щоб розмістити стрижень у вибраному отворі чи першому вільному. Заправити стрижні завантажує чорнило. На полотні візерунка стрілки вибирають піксель, Space малює чорним, Enter — білим.
+
+Виберіть Мова в Параметрах і перезапустіть Plan Paint для застосування. Використовувати мову системи дотримується списку налаштувань операційної системи. Англійська вбудована в програму й залишається доступною за відсутності файла перекладу. Файли перекладів містяться в теці languages.</term>
+    <term name="choose-stamp-at-the-right-of">Виберіть Штамп праворуч на вкладці Основне. Відкрийте інструменти штампа й виберіть одну з 39 масок: зірки, стрілки, серця, виноски, криві та початкові коло, капсулу, квадрат і прямокутник. Задайте ширину й висоту. Контур під вказівником показує область захоплення. Клацніть частину малюнка, щоб завантажити штамп. Оригінал залишиться на місці.
+
+Тепер клацайте в інших місцях для повторних відбитків або утримуйте кнопку й тягніть, щоб малювати зразком. R повертає штамп на 15 градусів за годинниковою стрілкою; Shift+R — навпаки. + збільшує його, - зменшує. Ці клавіші змінюють штамп, а не полотно.
+
+Прозорий штамп зберігає прозорі пікселі та пропускає ті, що збігаються з Alt. Вимкніть його, щоб включити цей колір тла. Область поза вибраною маскою завжди прозора. Праве клацання або Escape очищає попередній зразок і скидає його поворот та масштаб навіть під час підготовки. Наступне клацання на полотні бере новий зразок. Штамп &gt; Захопити новий штамп робить те саме; стрічка Штамп містить параметри розміру й кута. Жорсткість 1 зберігає точну маску, менші значення пом’якшують край. Штамп &gt; Додати матеріал зберігає старий штамп із половинною непрозорістю під час захоплення нового вмісту, потім вбудовує його деталі відновлювальним змішуванням. Новий матеріал може заповнювати раніше прозорі області й розширювати силует у межах захоплення. Повторне натискання Штамп закриває відкрите меню.</term>
+    <term name="circle">Коло</term>
+    <term name="circuits">Електросхеми</term>
+    <term name="circular">Коловий</term>
+    <term name="clear-captured-stamp">Очистити захоплений штамп</term>
+    <term name="clear-guide">Очистити напрямну</term>
+    <term name="clear-stamp">Очистити штамп</term>
+    <term name="click-hold-release">Натиснути, утримувати, відпустити</term>
+    <term name="click-move-click">Клацнути, перемістити, клацнути</term>
+    <term name="click-pencil-in-home-then-hold">Натисніть Олівець на вкладці Основне, потім утримуйте кнопку миші та рухайте її по білому паперу. Відпустіть для зупинки. Спробуйте Пензлі для широких слідів. Виберіть кольоровий квадратик, щоб змінити колір.
+
+Помилилися? Натисніть вигнуту стрілку Скасувати дію вгорі. Можна також утримувати Ctrl і натиснути Z. На Mac працює Command+Z. Повторити повертає зміну.
+
+Натисніть вибрану вкладку стрічки, щоб згорнути її; натисніть знову або виберіть іншу для відкриття. Прокручування колесом і трекпадом зупиняється, коли центр вигляду досягає краю полотна. Файл &gt; Параметри зберігає множник відстані прокручування в екранних пікселях із поправкою на масштаб і пропонує оточення з мохово-зеленої, коричневої та бежевої повсті, а також матові пофарбовані поверхні сланцевого, глиняного кольору та кольору слонової кістки. Початкова сіро-синя поверхня залишається типовою. Прозорість можна показувати шаховим візерунком або вибраним суцільним кольором без зміни експортованих пікселів.</term>
+    <term name="click-primary-right-click-alt-drag">Клацання: Основний · праве клацання: Alt
+Перетягування: зсув вигляду</term>
+    <term name="click-the-a-tool-then-click">Натисніть інструмент A, потім полотно. Введіть текст у поле. Вкладка Текст дозволяє вибрати гарнітуру, розмір, напівжирне та курсивне накреслення, підкреслення, закреслення й непрозоре тло. Перетягніть Перемістити текст для перенесення поля та його крайові маркери для зміни розміру. Перенесення слів переводить цілі слова на наступний рядок; вимкніть його, щоб залишалися лише явні розриви рядків. Колір 1 фарбує літери; Alt — непрозоре тло. Розмістити текст вдруковує слова в малюнок. Скасувати текст вилучає їх. Скасувати дію прибирає розміщений текст, якщо ви передумали. Ctrl+Enter розміщує текст; Escape скасовує.
+
+DynaPuff, Bubble Sans, Anton і Titan One — вбудовані плакатні шрифти. Обвести літери проводить Основний уздовж зовнішніх і внутрішніх контурів, а Alt заповнює тіло літер. Налаштуйте ширину контуру. WordArt пропонує екструзію, рельєф і градієнт від Основного до Alt. Нахил, Перспектива та Вигин перетворюють редагований перегляд; Скинути повертає звичайну геометрію й оформлення.</term>
+    <term name="click-to-add-a-stop-drag">Клацніть, щоб додати точку; перетягніть її маркер для переміщення</term>
+    <term name="clipboard">Буфер обміну</term>
+    <term name="clone-exactly">Точне клонування</term>
+    <term name="close">Закрити</term>
+    <term name="close-paint-help">Закрити довідку Paint</term>
+    <term name="cloud-callout">Виноска-хмаринка</term>
+    <term name="cobblestones">Бруківка</term>
+    <term name="color">Колір</term>
+    <term name="color-alpha">Колір і альфа</term>
+    <term name="color-depth">Глибина кольору</term>
+    <term name="color-ellipsis">Колір…</term>
+    <term name="color-fragment"> колір </term>
+    <term name="color-gradient">Колірний градієнт</term>
+    <term name="color-match">Узгодження кольору</term>
+    <term name="color-picker">Вибір кольору</term>
+    <term name="color-stops">Колірні точки</term>
+    <term name="colors">Кольори</term>
+    <term name="colors-preview-is-the-prepared-result"> кольорів — перегляд показує підготовлений результат</term>
+    <term name="columns">Стовпці</term>
+    <term name="compare">Порівняння…</term>
+    <term name="compare-contact-sheet">Порівняння / контактний аркуш</term>
+    <term name="compatibility-notes">Примітки про сумісність</term>
+    <term name="completed">Завершено</term>
+    <term name="constrain-shape">Обмежити фігуру</term>
+    <term name="contact-sheet-preview">Перегляд контактного аркуша</term>
+    <term name="continue-path">Продовжити шлях</term>
+    <term name="continuous-path">Неперервний шлях</term>
+    <term name="contour">Контур</term>
+    <term name="contour-relief">Рельєф контурів</term>
+    <term name="contrast">Контраст %</term>
+    <term name="conv-area">CONV* площа</term>
+    <term name="conv-minification">CONV* зменшення</term>
+    <term name="conv-point">CONV* точка</term>
+    <term name="convert-to-black-and-white">Перетворити на чорно-біле</term>
+    <term name="convert-to-ico">Перетворити на ICO</term>
+    <term name="copies">Копії</term>
+    <term name="copper">Мідь</term>
+    <term name="copy">Копіювати</term>
+    <term name="copy-alpha">Копіювати альфа</term>
+    <term name="copy-paper">Папір для копіювання</term>
+    <term name="copy-path">Копіювати шлях</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+Поширюється за ліцензією PolyForm Noncommercial License 1.0.0.
+Безкоштовно для некомерційного використання; умови див. у файлі LICENSE.</term>
+    <term name="corner-radius-px">Радіус кутів (пкс)</term>
+    <term name="cotton-rag">Бавовняний папір</term>
+    <term name="could-not-copy-the-asset-path">Не вдалося скопіювати шлях до ресурсу.</term>
+    <term name="could-not-copy-the-image-to">Не вдалося скопіювати зображення до буфера обміну</term>
+    <term name="could-not-load-the-selected-folder">Не вдалося завантажити вибрану теку або ресурс.</term>
+    <term name="could-not-read-files-from-the">Не вдалося прочитати файли з буфера обміну</term>
+    <term name="could-not-read-the-image-clipboard">Не вдалося прочитати зображення з буфера обміну</term>
+    <term name="could-not-reveal-the-selected-asset">Не вдалося показати вибраний ресурс.</term>
+    <term name="could-not-save-custom-pattern">Не вдалося зберегти власний візерунок</term>
+    <term name="crayon">Воскова крейда</term>
+    <term name="crescent">Півмісяць</term>
+    <term name="crisp">Чітко</term>
+    <term name="crop">Обітнути</term>
+    <term name="cross">Хрест</term>
+    <term name="crosshatch">Перехресне штрихування</term>
+    <term name="crosswind">Бічний вітер</term>
+    <term name="ctrl-click-frames-to-select-a"> · Ctrl-клацання на кадрах вибирає послідовність; Назад / Далі дозволяють її переглядати.</term>
+    <term name="current">, поточний</term>
+    <term name="current-image">Поточне зображення</term>
+    <term name="current-settings">Поточні параметри</term>
+    <term name="current-tool-size-choose-custom-size">Поточний розмір інструмента; вибрати власний розмір</term>
+    <term name="cursor-hotspot">Активна точка курсора</term>
+    <term name="cursor-sizes">Розміри курсора</term>
+    <term name="cursor-sizes-ellipsis">Розміри курсора…</term>
+    <term name="custom">Власна</term>
+    <term name="custom-color">Власний колір </term>
+    <term name="custom-colors">Власні кольори</term>
+    <term name="custom-pattern">Власний візерунок</term>
+    <term name="custom-pattern-canvas-black-and-white">Полотно власного візерунка — чорно-білий олівець</term>
+    <term name="custom-pattern-pencil-only-left-black">Власний візерунок · Лише олівець · Ліворуч: чорний / Праворуч: білий · 1–128 пікселів на сторону</term>
+    <term name="custom-size">Власний розмір…</term>
+    <term name="cut">Вирізати</term>
+    <term name="dark">Темне</term>
+    <term name="dashed">Штрихова</term>
+    <term name="default-printer">Типовий принтер</term>
+    <term name="delete">Видалити</term>
+    <term name="deselect-peg">Скасувати вибір стрижня</term>
+    <term name="destination-folder">Тека призначення</term>
+    <term name="diagnostic-overlay-on">Підсвічування перемальовування: увімкнено</term>
+    <term name="diagonal">Діагональ</term>
+    <term name="diamond">Ромб</term>
+    <term name="direction">Напрямок</term>
+    <term name="disabled">Вимкнений</term>
+    <term name="discard-custom-target">Вилучити власну ціль</term>
+    <term name="dismiss-reference">Приховати зразок</term>
+    <term name="display">Відображення</term>
+    <term name="display-pixels-image-pixel"> пікселів екрана / піксель зображення</term>
+    <term name="dither-12-5">Дизеринг 12.5%</term>
+    <term name="dither-25">Дизеринг 25%</term>
+    <term name="dither-37-5">Дизеринг 37.5%</term>
+    <term name="dither-50">Дизеринг 50%</term>
+    <term name="dither-62-5">Дизеринг 62.5%</term>
+    <term name="dither-75">Дизеринг 75%</term>
+    <term name="dither-87-5">Дизеринг 87.5%</term>
+    <term name="dither-posterize">Дизеринг / постеризація</term>
+    <term name="dither-posterize-ellipsis">Дизеринг / постеризація…</term>
+    <term name="dither-result-preview">Перегляд дизерингу</term>
+    <term name="dithering">Дизеринг</term>
+    <term name="dithering-and-posterizing">Дизеринг і постеризація</term>
+    <term name="dithering-brush">Пензель дизерингу</term>
+    <term name="dithering-pattern">Візерунок дизерингу</term>
+    <term name="dotted">Крапкова</term>
+    <term name="double-arrow">Подвійна стрілка</term>
+    <term name="down-arrow">Стрілка вниз</term>
+    <term name="draw-from-center">Малювати від центру</term>
+    <term name="drift">Дрейф</term>
+    <term name="duplicate-size-depth-entries">Повтори розміру/глибини</term>
+    <term name="dye-color-hex">Колір барвника (hex)</term>
+    <term name="dye-color-hex-rgb">Колір барвника, шістнадцятковий RGB</term>
+    <term name="dye-concentration">Концентрація барвника</term>
+    <term name="edge">Контур</term>
+    <term name="edit-colors">Змінити кольори</term>
+    <term name="edit-colors-lines">Змінити
+кольори</term>
+    <term name="edit-colors-title">Змінити кольори</term>
+    <term name="edit-custom-pattern">Змінити власний візерунок…</term>
+    <term name="edit-guide">Змінити напрямну</term>
+    <term name="edit-nodes">Редагувати вузли</term>
+    <term name="edit-stops">Змінити точки</term>
+    <term name="editable-text-box-control-or-command">Редаговане текстове поле. Control або Command + Enter розміщує його; Escape скасовує.</term>
+    <term name="editing-path-nodes-and-curves">Редагування вузлів і кривих контуру</term>
+    <term name="effect">Ефект</term>
+    <term name="effects">Ефекти</term>
+    <term name="egg-288">Яйце 288</term>
+    <term name="egg-40">Яйце 40</term>
+    <term name="eight-point-star">Восьмикутна зірка</term>
+    <term name="electric-blue">Електричний синій</term>
+    <term name="emboss">Тиснення</term>
+    <term name="embossed">Рельєф</term>
+    <term name="emerald">Смарагд</term>
+    <term name="emerald-velvet">Смарагдовий оксамит</term>
+    <term name="enable-canvas-rotation-handle">Увімкнути маркер повороту полотна</term>
+    <term name="end-marker">Маркер кінця</term>
+    <term name="english-built-in">Англійська (вбудована)</term>
+    <term name="enhance-edges">Посилення країв</term>
+    <term name="enter-a-finite-rotation-angle">Введіть скінченний кут повороту.</term>
+    <term name="enter-a-hex-rgb-color-such">Введіть шістнадцятковий колір RGB, наприклад #1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">Введіть колір тла як #RRGGBB.</term>
+    <term name="enter-a-six-digit-hex-color">Введіть шестизначний шістнадцятковий колір, наприклад #4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">Введіть колір прозорості в шістнадцятковому вигляді, наприклад #FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">записів. Виберіть файл для перегляду; відкривайте теки для навігації.</term>
+    <term name="entries-shown-listing-limited-narrow-the">записів показано; список обмежено. Уточніть пошук.</term>
+    <term name="eraser">Гумка</term>
+    <term name="exact-pixel">Точний піксель</term>
+    <term name="exact-profile-remove-unchecked-sizes">Точний профіль; видалити непозначені розміри</term>
+    <term name="exactly-one">Рівно один</term>
+    <term name="existing-files">Наявні файли</term>
+    <term name="existing-images">Наявні зображення</term>
+    <term name="exit">Вихід</term>
+    <term name="export">Експорт…</term>
+    <term name="export-palette">Експорт палітри…</term>
+    <term name="export-png-ellipsis-title">Експорт PNG…</term>
+    <term name="export-png-title">Експорт PNG</term>
+    <term name="export-representations">Експорт представлень</term>
+    <term name="export-to-a-separate-file-the">Експортуйте в окремий файл; початковий файл не можна замінити.</term>
+    <term name="exporting">Експорт…</term>
+    <term name="eye-60">Око 60</term>
+    <term name="eyedropper-sampling">Вибірка піпетки</term>
+    <term name="fabric-preset">Набір параметрів тканини</term>
+    <term name="failed">Помилка</term>
+    <term name="failed-fragment"> не вдалося. </term>
+    <term name="fiber-crimp">Звивистість волокон</term>
+    <term name="fiber-diameter-m">Діаметр волокна (μm)</term>
+    <term name="file">Файл</term>
+    <term name="file-changed-outside-plan-paint">Файл змінено поза Plan Paint.</term>
+    <term name="file-changed-while-reading-try-again">Файл змінився під час читання. Спробуйте ще раз.</term>
+    <term name="file-missing-from-disk">Файл відсутній на диску.</term>
+    <term name="file-open-replaces-the-picture-with">Файл &gt; Відкрити замінює малюнок зображенням із диска. Зберегти записує малюнок. Зберегти як дозволяє вибрати інше ім’я або формат. PNG, TIFF і TGA можуть зберігати прозорість. JPEG компактніший для фотографій, але втрачає деталі при кожному повторному кодуванні. BMP і JPEG використовують біле тло для прозорих областей.
+
+Можна відкрити PNG, JPEG, повноколірний BMP, нестиснений RGB/RGBA TIFF, TGA, WebP, SVG, AVIF, ICO і CUR, а на macOS також HEIC/HEIF. WebP, AVIF і HEIC/HEIF доступні лише для імпорту. Імпорт GIF та індексованого BMP вимкнено, оскільки доступні декодери небезпечні для недовірених файлів. Растрові елементи зображень SVG також вимкнено. Анімований WebP і APNG не підтримуються. Збереження експортує зведене растрове зображення; ICO і CUR зберігають кілька зображень.
+
+Перед заміною незбереженої роботи програма запитує підтвердження. Скасувати залишає вас тут. Друк використовує системний діалог, якщо він доступний. Зберігайте копію важливих малюнків.
+
+Нещодавні зображення пам’ятає останні дванадцять відкритих або збережених файлів. Зі сканера або камери використовує Windows Image Acquisition у Windows. На Mac відкривається Захоплення зображень, на Linux — Document Scanner або XSane. Збережіть зображення в програмі захоплення, потім перетягніть у Paint або виберіть Вставити з. Потрібні підключений пристрій і його драйвер.
+
+Зробити тлом стільниці пропонує Заповнити для покриття екрана, Замостити для повторення й По центру для збереження розміру. Ці команди зберігають експортовані копії в приватній теці параметрів Paint, щоб інша програма могла надалі їх використовувати.</term>
+    <term name="file-settings-offers-an-interface-hue">Файл &gt; Параметри пропонує тон інтерфейсу, зокрема синій, рожевий, фіолетовий і зелений. Перегляд змінює елементи керування, не перефарбовуючи малюнок, піктограми та золоті вибрані інструменти. Скасувати повертає попередній вигляд.
+
+Зберегти атомарно замінює завершений файл. Відновлення після збою типово ввімкнене з інтервалом 60 секунд; Параметри приймає від 15 до 600 секунд. Знімки чекають завершення активних жестів і перетворень. Вони зберігають зведений малюнок, але не редагований текст, напрямні, виділення чи історію скасувань.
+
+Під час запуску без зображення пропонуються відновлювані малюнки. Файл &gt; Відновити незавершений малюнок відкриває той самий переглядач. Так відкриває незбережену відновлену копію, Ні залишає знімок на потім, Скасувати припиняє перегляд. Збережіть відновлену копію в явно вибране місце. Відновлення ніколи не перезаписує оригінал. Наявні параметри й записи відновлення Rainstar Paint залишаються доступними в Plan Paint.</term>
+    <term name="file-unavailable-on-disk">Файл на диску недоступний.</term>
+    <term name="filename-prefix">Префікс імені</term>
+    <term name="fill">Заливка</term>
+    <term name="fill-pegs">Заправити стрижні</term>
+    <term name="fill-with-color">Залити кольором</term>
+    <term name="find-edges">Пошук країв</term>
+    <term name="fine-glitter">Дрібні блискітки</term>
+    <term name="fine-peg">Тонкий стрижень</term>
+    <term name="fine-wool-felt">Тонка вовняна повсть</term>
+    <term name="finish">Завершити</term>
+    <term name="finish-stroke">Завершити штрих</term>
+    <term name="finish-text">Завершити текст</term>
+    <term name="finish-the-current-stamp-transform-first">Спочатку завершіть поточне перетворення штампа.</term>
+    <term name="fit-artwork-within-image">Вписати малюнок у зображення</term>
+    <term name="fit-height">За висотою</term>
+    <term name="fit-image">Уписати в зображення</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">Перегляд вписано; найближчий сусід, без збільшення.</term>
+    <term name="fit-preview-use-page-setup-to">Умістити перегляд. У параметрах сторінки виберіть папір і орієнтацію.</term>
+    <term name="fit-sheet">Вписати аркуш</term>
+    <term name="fit-window">Умістити у вікні</term>
+    <term name="five-point-star">П’ятикутна зірка</term>
+    <term name="flip-horizontal">Віддзеркалити горизонтально</term>
+    <term name="flip-vertical">Віддзеркалити вертикально</term>
+    <term name="focus-canvas">Фокус на полотно</term>
+    <term name="folder">Тека</term>
+    <term name="font">Шрифт</term>
+    <term name="font-family">Родина шрифту</term>
+    <term name="font-size">Розмір шрифту</term>
+    <term name="for-i-know-the-plans-i-lines">Бо Я знаю задуми Мої про вас, говорить ГОСПОДЬ, задуми про добробут, а не про шкоду, щоб дати вам надію та майбутнє.
+
+Єремія 29:11
+
+Plan Paint — назва програми починаючи з версії 1.0. Попередні випуски називалися Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">Бо Я знаю задуми Мої про вас, говорить ГОСПОДЬ, задуми про добробут, а не про шкоду, щоб дати вам надію та майбутнє.
+Єремія 29:11</term>
+    <term name="foreground">Передній план</term>
+    <term name="four-point-star">Чотирипроменева зірка</term>
+    <term name="frame">Кадр </term>
+    <term name="frames"> кадрів · </term>
+    <term name="free-form-selection">Довільне виділення</term>
+    <term name="freehand-shape">Фігура від руки</term>
+    <term name="from-scanner-or-camera">Зі сканера або камери…</term>
+    <term name="full-screen">На весь екран</term>
+    <term name="full-screen-is-unavailable-from-this">Повноекранний режим недоступний для цього віконного хоста.</term>
+    <term name="gallery">Галерея…</term>
+    <term name="gamma">Гама</term>
+    <term name="gap">Проміжок</term>
+    <term name="gear">Шестерня</term>
+    <term name="gel-pen">Гелева ручка</term>
+    <term name="generate">Створити</term>
+    <term name="generated-carpet-texture-preview">Перегляд створеної текстури килима</term>
+    <term name="generation-effects-and-strip-previews-report">Попередній перегляд створення, ефектів і смуг показує збільшення та обрізання; збережені пікселі не містять цієї історії.</term>
+    <term name="geometry">Геометрія</term>
+    <term name="glass-tile">Скляна плитка</term>
+    <term name="gold">Золото</term>
+    <term name="gold-edge-handles-skew-square-handles">Золоті маркери скошують; квадратні змінюють розмір.
+Перетягніть маркер повороту. Shift задає крок 15°. Escape знімає виділення.</term>
+    <term name="gradient-fills">Градієнтні заливки</term>
+    <term name="gradient-stop-color">Колір точки градієнта</term>
+    <term name="gradient-stops-click-to-add-drag">Точки градієнта: клацання додає, перетягування переміщує; Точка й Положення дозволяють працювати з клавіатури</term>
+    <term name="gradient-tools">Інструменти градієнта</term>
+    <term name="gradients">Градієнти</term>
+    <term name="grain">Зернистість</term>
+    <term name="grain-angle">Кут зерна</term>
+    <term name="grain-scale">Масштаб зерна</term>
+    <term name="grayscale">Відтінки сірого</term>
+    <term name="green">Зелений</term>
+    <term name="gridlines">Сітка</term>
+    <term name="guide">Напрямна</term>
+    <term name="guides">Напрямні</term>
+    <term name="gunmetal">Темний метал</term>
+    <term name="hard-eraser">Жорстка гумка</term>
+    <term name="hardness">Жорсткість</term>
+    <term name="heal-continuous-clone">Відновлення / неперервне клонування</term>
+    <term name="healing">Відновлення</term>
+    <term name="heart">Серце</term>
+    <term name="height">Висота</term>
+    <term name="height-px">Висота (px)</term>
+    <term name="hello-a-picture-can-begin-with">Вітаємо! Малюнок може початися з маленького штриха. Ця довідка показує, куди натискати та як спробувати знову. Закрийте книгу кнопкою × ліворуч угорі або кнопкою ? праворуч на стрічці. F1 також приховує й показує її.</term>
+    <term name="hex">Hex</term>
+    <term name="hexagon">Шестикутник</term>
+    <term name="hexagon-360">Шестикутник 360</term>
+    <term name="hexagon-48">Шестикутник 48</term>
+    <term name="hillshade-relief">Тіньовий рельєф</term>
+    <term name="home">Основне</term>
+    <term name="horizontal">По горизонталі</term>
+    <term name="horizontal-gap">Проміжок по X</term>
+    <term name="horizontal-margin">Горизонтальне поле</term>
+    <term name="horizontal-spacing">Горизонтальний інтервал</term>
+    <term name="hot">Підсвічений</term>
+    <term name="hotspot">Активна точка…</term>
+    <term name="houndstooth">Гусяча лапка</term>
+    <term name="hue">Тон</term>
+    <term name="hue-saturation">Тон / насиченість</term>
+    <term name="icon">Піктограма</term>
+    <term name="icon-sizes">Розміри піктограми</term>
+    <term name="icon-sizes-ellipsis">Розміри піктограми…</term>
+    <term name="icon-state-variants">Варіанти станів піктограм</term>
+    <term name="icon-tools">Інструменти значків</term>
+    <term name="icon-validation">Перевірка значків</term>
+    <term name="image">Зображення</term>
+    <term name="image-changed-reopen-alpha-tools">Зображення змінено. Відкрийте інструменти альфа знову.</term>
+    <term name="image-changed-reopen-effects">Зображення змінилося. Відкрийте Ефекти знову.</term>
+    <term name="image-changed-reopen-palette-conversion">Зображення змінено. Відкрийте перетворення палітри знову.</term>
+    <term name="image-order-comma-separated-numbers">Порядок зображень (номери через кому)</term>
+    <term name="image-properties">Властивості зображення</term>
+    <term name="images">Зображення</term>
+    <term name="import-palette">Імпорт палітри…</term>
+    <term name="index-paint">Малювання індексами</term>
+    <term name="indexed-1-4-8-bpp-24">Індекс: 1/4/8 біт; 2→4. Альфа &lt;128 — прозоро, інакше біле тло.</term>
+    <term name="indexed-output-alpha-threshold-128-white">Індексований вивід: поріг альфа 128, біле тло, без дизерингу.</term>
+    <term name="indexed-preview">Індексний перегляд</term>
+    <term name="indexed-sources-dib">Індексовані → DIB</term>
+    <term name="inner-void-lasso">Ласо внутрішньої порожнини</term>
+    <term name="input-black">Чорний на вході</term>
+    <term name="input-white">Білий на вході</term>
+    <term name="inserts">Вставки</term>
+    <term name="install-document-scanner-simple-scan-or">Установіть Document Scanner (simple-scan) або XSane й повторіть команду.</term>
+    <term name="interface-color">Колір інтерфейсу</term>
+    <term name="interface-hue-0-to-359-degrees">Тон інтерфейсу від 0 до 359 градусів; королівський синій — 220</term>
+    <term name="interface-settings-saving-and-recovery">Інтерфейс, збереження та відновлення</term>
+    <term name="invalid-color">Неприпустимий колір</term>
+    <term name="invert">Інвертувати</term>
+    <term name="invert-selection">Інвертувати виділення</term>
+    <term name="italic">Курсив</term>
+    <term name="ivory-felt">Повсть кольору слонової кістки</term>
+    <term name="jpeg-quality">Якість JPEG</term>
+    <term name="keep">Зберегти</term>
+    <term name="keep-crash-recovery-snapshots">Зберігати знімки для відновлення після збою</term>
+    <term name="keep-fragment-label">Зберегти: </term>
+    <term name="kraft-paper">Крафт-папір</term>
+    <term name="labels">Підписи</term>
+    <term name="lag-px">Відставання (px)</term>
+    <term name="laid-paper">Папір верже</term>
+    <term name="language">Мова</term>
+    <term name="language-and-accessible-drawing">Мова й доступне малювання</term>
+    <term name="language-changes-take-effect-after-restarting">Мова зміниться після перезапуску Plan Paint.</term>
+    <term name="leaf">Листок</term>
+    <term name="leave-atlas">Вийти з атласу</term>
+    <term name="left-arrow">Стрілка ліворуч</term>
+    <term name="legacy-xor-pixels">Застарілі XOR-пікселі</term>
+    <term name="legacy-xor-stamp-unavailable">Застарілий XOR: штамп недоступний.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">Оформлення літер</term>
+    <term name="levels">Рівні</term>
+    <term name="lift-wheel">Підняти</term>
+    <term name="light">Світле</term>
+    <term name="light-direction">Напрямок світла (°)</term>
+    <term name="lightning">Блискавка</term>
+    <term name="line">Лінія</term>
+    <term name="line-and-shape-rendering">Малювання ліній і фігур</term>
+    <term name="linear">Лінійний</term>
+    <term name="lines-and-shapes">Лінії та фігури</term>
+    <term name="load-alt">Залити другий</term>
+    <term name="load-and-operate">Заправити й запустити</term>
+    <term name="load-primary">Залити основний</term>
+    <term name="loading-preview">Завантаження перегляду…</term>
+    <term name="local-8-magnifier">Локальна лупа 8×</term>
+    <term name="long-oval-300">Довгий овал 300</term>
+    <term name="long-oval-40">Довгий овал 40</term>
+    <term name="long-rack-144">Довга рейка 144</term>
+    <term name="magic-wand-all-similar-colors">Чарівна паличка (усі подібні кольори)</term>
+    <term name="magnification">Збільшення (×)</term>
+    <term name="magnifier">Лупа</term>
+    <term name="maintain-aspect-ratio">Зберігати пропорції</term>
+    <term name="many">Багато</term>
+    <term name="margin">Поле</term>
+    <term name="marker">Маркер</term>
+    <term name="mask">Маска</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">Розміри різняться. Дозвольте зміну розміру маски.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">Середнє RGB маски; її альфа ігнорується. RGB зберігається.</term>
+    <term name="materials">Матеріали</term>
+    <term name="materials-includes-a-custom-tile-alongside">Матеріали містить власну плитку поруч із галереєю візерунків. Виберіть Змінити власний візерунок для окремого полотна. Ліва кнопка малює чорним, права — білим. Повторюваний перегляд показує маску матеріалу. Задайте ширину й висоту від 1 до 128 пікселів.
+
+Плитка має незалежні Скасувати дію та Повторити й зберігається до наступного запуску. Повернутися на основне полотно відновлює малюнок, вигляд, виділення й історію. Основний і Alt задають її кольори під час малювання.</term>
+    <term name="matte-rgb">Тло RGB</term>
+    <term name="medium-peg">Середній стрижень</term>
+    <term name="mesh">Сітка деформації</term>
+    <term name="metallic-chrome">Металевий хром</term>
+    <term name="middle-left">Посередині ліворуч</term>
+    <term name="middle-right">Посередині праворуч</term>
+    <term name="missing-profile-sizes">Відсутні розміри профілю</term>
+    <term name="mix-effect">Ефект змішування</term>
+    <term name="mix-existing-pixels">Змішувати наявні пікселі</term>
+    <term name="more">Ще</term>
+    <term name="more-shapes">Інші фігури</term>
+    <term name="mosaic-96-colors-per-hue">Мозаїка (96 кольорів на тон)</term>
+    <term name="moss-felt">Мохова повсть</term>
+    <term name="move-down">Перемістити вниз</term>
+    <term name="move-left">Перемістити ліворуч</term>
+    <term name="move-right">Перемістити праворуч</term>
+    <term name="move-text">Перемістити текст</term>
+    <term name="move-to-position">Перейти до позиції</term>
+    <term name="move-up">Перемістити вгору</term>
+    <term name="moving-and-resizing-the-spirograph">Переміщення та масштабування спірографа</term>
+    <term name="moving-rooms">Рухомі кімнати</term>
+    <term name="nap-disorder">Невпорядкованість ворсу</term>
+    <term name="native-host-services-are-not-attached">Нативні служби хоста не підключено</term>
+    <term name="natural-pencil">Натуральний олівець</term>
+    <term name="new">Створити</term>
+    <term name="new-fibers">Нові волокна</term>
+    <term name="new-output-folder">Нова папка виводу</term>
+    <term name="new-paper">Новий папір</term>
+    <term name="next">Далі</term>
+    <term name="night-paper">Нічний папір</term>
+    <term name="no-color">Без кольору</term>
+    <term name="no-fill">Без заливки</term>
+    <term name="no-outline">Без контуру</term>
+    <term name="none">Немає</term>
+    <term name="normal">Звичайний</term>
+    <term name="normalize-sizes">Нормалізувати розміри</term>
+    <term name="not-drawn-from-the-svg"> · Не намальовано з SVG: </term>
+    <term name="ocean">Океан</term>
+    <term name="octagon">Восьмикутник</term>
+    <term name="of"> з </term>
+    <term name="offset-x">Зсув X</term>
+    <term name="offset-y">Зсув Y</term>
+    <term name="oil">Олія</term>
+    <term name="oil-brush">Олійний пензель</term>
+    <term name="ok">Гаразд</term>
+    <term name="one-or-more">Один або більше</term>
+    <term name="opacity">Непрозорість</term>
+    <term name="opacity-percent">Непрозорість %</term>
+    <term name="opaque">Непрозорий</term>
+    <term name="opaque-matte-output">Вивід із непрозорим тлом</term>
+    <term name="open">Відкрити</term>
+    <term name="open-a-sprite-sheet-and-choose">Відкрийте аркуш спрайтів і задайте Рядки та Стовпці. Імена файлів зі словами sprite, sheet, atlas, tileset, walk або idle автоматично пропонують це налаштування; для решти використовуйте Атлас &gt; Налаштувати сітку. Поля та інтервали враховують відступи між кадрами.
+
+Клацніть спрайт на стрічці для редагування. Alt+Left / Alt+Right перемикає кадри навіть після повернення на Основне для малювання. Ctrl-клацання на кількох спрайтах фіксують послідовність. Розгорнути галерею показує початкові рядки й стовпці для зручного вибору вертикальної послідовності. Усі кадри повертає повну послідовність. Зберегти записує весь аркуш. Кожен спрайт — одне пласке полотно; шари й контейнер анімації не створюються.
+
+ICO і CUR відкривають усі збережені розміри. Активні точки CUR вводяться в пікселях X/Y або вибираються командою Вибрати на полотні. Зберегти зберігає всі записи. Зберегти як із малюнка в ICO або CUR пропонує стандартні розміри. Збереження в PNG чи інший звичайний формат експортує поточну піктограму.
+
+SVG растеризується під час імпорту. AVIF і HEIC/HEIF на macOS також імпортуються на полотно; Зберегти пропонує PNG, JPEG, BMP, TIFF, TGA, ICO або CUR. WebP і AVIF доступні лише для імпорту; GIF не підтримується. Анімовані WebP і APNG також відхиляються.
+
+Перехід через краї продовжує мазки через протилежні краї та повторює сусідні копії для перевірки швів. Зберігати прозорість утримує кожне значення альфа під час перефарбування. Праве клацання на іншому кадрі накладає його з непрозорістю 50%, не змінюючи поточний кадр та експорт; Приховати зразок прибирає його.</term>
+    <term name="open-arrow">Відкрита стрілка</term>
+    <term name="open-as-new-image">Відкрити як нове зображення</term>
+    <term name="open-ellipsis">Відкрити…</term>
+    <term name="open-image">Відкрити зображення</term>
+    <term name="open-image-ellipsis">Відкрити зображення…</term>
+    <term name="open-the-arrow-on-the-fill">Відкрийте стрілку відра Заливка й виберіть Використовувати градієнт. Стрічка Градієнти пропонує дванадцять наборів параметрів: Веселковий спектр, Вогонь заходу, Електричний синій, Металевий хром, Темний метал, Фіолетова галактика та інші. Лінійний відповідає заданому куту: 0 градусів — зліва направо, 90 — згори вниз. Коловий розходиться від центру зв’язної області.
+
+Клацніть колірну смугу для додавання точки, потім рухайте її маркер. Точка й Положення дають точний вибір і розміщення. Колір відкриває редактор кольору й альфа точки, не змінюючи Основний або Alt. Додати, Прибрати й Обернути порядок змінюють послідовність; залишайте від 2 до 32 точок.
+
+Клацніть полотно для заливки. Виділення, їхні отвори й напрямні обмежують зв’язну область. Кожна заливка скасовується одним кроком. Зміна точок впливає на наступну заливку; скасуйте й залийте знову, щоб змінити намальований градієнт. Параметри діють у поточному сеансі. Суцільна / матеріальна заливка повертає звичайне відро.</term>
+    <term name="open-the-file-tab-as-a">Відкривати вкладку «Файл» як меню</term>
+    <term name="open-the-file-tab-as-a-2">Відкривати вкладку «Файл» як сторінку</term>
+    <term name="open-the-path-arrow-and-choose">Відкрийте стрілку Шлях і виберіть Спірограф. Його стрічка має окремі каталоги напрямних і вставок. Почніть із кільця та колеса, потім дослідіть фігурні напрямні, рейки й інші сумісні вставки. Напівпрозорий пристрій слугує тимчасовою напрямною й не входить до збереженого малюнка.
+
+Перетягніть стрижень зі стрічки в отвір вставки. Заливка заправляє його чорнилом. Клацніть стрижень для вибору й задайте його матеріал у Матеріалах або меню матеріалу стрижня. Верхівка показує ефект. Гелева ручка дає суцільну лінію з тонкими варіаціями й невеликими відблисками. Тягніть центр вставки для роботи; заправлені стрижні малюють, поки вона рухається за напрямною.
+
+Рухайте опору за її тіло; червона кнопка закриття прибирає її. Видалення вставки очищає її стрижні. Інструменти, що прибирають звичайну напрямну, прибирають і спірограф, зберігаючи намальовані лінії.</term>
+    <term name="operate">Запустити</term>
+    <term name="operation">Операція</term>
+    <term name="optical-roughness">Оптична шорсткість</term>
+    <term name="organic">Органічність</term>
+    <term name="original">Оригінал</term>
+    <term name="original-grey-blue">Початковий сіро-синій</term>
+    <term name="original-size">Початковий розмір</term>
+    <term name="other-painting-tools-return-this-image">Інші інструменти малювання повертають це зображення до виводу RGBA.</term>
+    <term name="outline-letters">Обвести літери</term>
+    <term name="outline-px">Контур (px)</term>
+    <term name="output">Вивід</term>
+    <term name="output-black">Чорний на виході</term>
+    <term name="output-format">Формат виводу</term>
+    <term name="output-manifest">Список вихідних файлів</term>
+    <term name="output-white">Білий на виході</term>
+    <term name="oval">Овал</term>
+    <term name="oval-240">Овал 240</term>
+    <term name="oval-36">Овал 36</term>
+    <term name="oval-callout">Овальна виноска</term>
+    <term name="oxblood-velvet">Темно-червоний оксамит</term>
+    <term name="padding">Поля</term>
+    <term name="page-setup">Параметри сторінки</term>
+    <term name="page-setup-ellipsis">Параметри сторінки…</term>
+    <term name="paint-help-f1">Довідка Paint (F1)</term>
+    <term name="paint-load">Кількість фарби</term>
+    <term name="palette">Палітра</term>
+    <term name="palette-conversion">Перетворення палітри</term>
+    <term name="palette-ellipsis">Палітра…</term>
+    <term name="palette-entries">Елементи палітри</term>
+    <term name="paper-color">Колір паперу</term>
+    <term name="paper-size-and-margins-in-millimetres">Розмір паперу та поля в міліметрах. Зображення вміщується по центру.</term>
+    <term name="paper-texture">Текстура паперу</term>
+    <term name="paper-tooth">Зернистість паперу</term>
+    <term name="parallelogram">Паралелограм</term>
+    <term name="parchment">Пергамент</term>
+    <term name="partial-alpha-and-legacy-xor-depend">Часткова прозорість і старий XOR залежать від цільової програми.</term>
+    <term name="partial-alpha-converted">Перетворено частковий альфа</term>
+    <term name="paste">Вставити</term>
+    <term name="paste-alpha">Вставити альфа</term>
+    <term name="pastel">Пастель</term>
+    <term name="path">Шлях</term>
+    <term name="pattern">Візерунок</term>
+    <term name="pattern-height-in-pixels">Висота візерунка в пікселях</term>
+    <term name="pattern-width-in-pixels">Ширина візерунка в пікселях</term>
+    <term name="patterns">Візерунки</term>
+    <term name="peg">Стрижень </term>
+    <term name="peg-medium">Матеріал стрижня</term>
+    <term name="pegs-drag-into-a-hole">Стрижні · перетягніть в отвір</term>
+    <term name="pencil">Олівець</term>
+    <term name="pentagon">П’ятикутник</term>
+    <term name="pentagon-300">П’ятикутник 300</term>
+    <term name="pentagon-48">П’ятикутник 48</term>
+    <term name="percentage">Відсотки</term>
+    <term name="perspective">Перспектива</term>
+    <term name="phase">Фаза</term>
+    <term name="pick-on-canvas">Вибрати на полотні</term>
+    <term name="pile-sheet-depth-mm">Глибина ворсу / тканини (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">Рожева рамка: межі зображення. Пікселі зовні обрізаються.</term>
+    <term name="pixels">Пікселі</term>
+    <term name="pixels-fragment"> пікселів</term>
+    <term name="pixels-unused-right-bottom"> пікселів · не використано праворуч/унизу: </term>
+    <term name="place">Розмістити</term>
+    <term name="place-fine-peg">Вставити тонке перо</term>
+    <term name="place-text">Розмістити текст</term>
+    <term name="plain">Звичайний</term>
+    <term name="plan-paint-help">Довідка Plan Paint</term>
+    <term name="plan-paint-picture">Зображення Plan Paint</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint використовує нативні елементи GUI.Forms і відтворення на CPU. Старий інтерфейс SDL/ImGui застарів і не входить до випусків. Програму написано на C++ з явними типами, іменованими операціями та зворотними викликами, зрозумілим володінням ресурсами й доступними для перевірки чисельними циклами. За візуальний і поведінковий зразок я вибрала стрічку Paint із Windows 7/10.
+
+Документ зберігається як суцільне зображення RGBA. Жести редагування створюють точки скасування, а рухоме виділення володіє пікселями до розміщення. Заливка знаходить область до фарбування, тому візерунки безпечно використовують початкові кольори.
+
+Для масштабування я перенесла демонстратор CONV* із сайту в нативний C++ із подвійною точністю, попередньо обчисленими планами вибірки та повторно використовуваною робочою пам’яттю. Змінені розміри інтегрують реконструкцію по повних площах цільових пікселів. Незмінені розміри зберігають точні відліки. Альфа попередньо множиться під час передискретизації, щоб уникнути кольорових облямівок. Лінії коротші за п’ять пікселів використовують явне правило інтерполяції коротких ліній, оскільки там немає п’ятивузлового шаблону.
+
+Для вільної деформації я скомпілювала спільне поле CONV зі статті в загальний атлас керувальних поліномів п’ятого степеня й побудувала грубу трикутну сітку геометрії. Компактний варіант бета-зірка задає матеріал. Колір обмежується доступною непрозорістю до усереднення. Підсумкові афінні й сіткові перетворення розрізають площі цільових пікселів за початковими комірками та інтегрують кожну частину. Підготовка йде у фоновому робочому потоці, а перетягування повторно використовує скомпільований матеріал.
+
+Я використовую stb і libtiff для кодування й декодування файлів, libwebp — для декодування. GUI.Forms і бібліотеки зображень зберігають власні повідомлення дозвільних ліцензій. Це незалежна реалізація без коду й графіки Microsoft Paint.</term>
+    <term name="plum-velvet">Сливовий оксамит</term>
+    <term name="png-entries-require-png-aware-icon">Записи PNG потребують підтримки PNG у програмі значків.</term>
+    <term name="png-exported">PNG експортовано.</term>
+    <term name="polka-dots">Горошок</term>
+    <term name="polygon">Багатокутник</term>
+    <term name="position">Положення (%)</term>
+    <term name="position-preview-apply-to-paint-escape">Розмістіть зразок; «Застосувати» малює. Escape скасовує.</term>
+    <term name="posterize-no-dither">Постеризація (без дизерингу)</term>
+    <term name="preparing-palette-and-preview">Підготовка палітри й перегляду…</term>
+    <term name="preparing-preview">Підготовка перегляду…</term>
+    <term name="preserve-transparency">Зберігати прозорість</term>
+    <term name="preset">Набір налаштувань</term>
+    <term name="presets">Набори параметрів</term>
+    <term name="press-search-refresh-to-apply-the">Натисніть Пошук / оновлення, щоб застосувати теку й пошук.</term>
+    <term name="preview">Перегляд</term>
+    <term name="preview-only-open-loads-the-file">Лише перегляд. Відкрити завантажує файл; штамп змінює пікселі лише під час нанесення.</term>
+    <term name="preview-scale">Масштаб перегляду</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">Перегляд знімка; початкові зображення не змінюються.</term>
+    <term name="previous">Назад</term>
+    <term name="primary">Основний</term>
+    <term name="primary-and-alt-each-hold-one">Основний і Alt містять по одному матеріалу: Суцільний, Без кольору, пензель або візерунок. Виберіть комірку, потім матеріал; вибір пензля очищає її візерунок, вибір візерунка очищає пензель. Праве клацання на кольорі або матеріалі призначає його Alt. Зміна кольору зберігає матеріал. Колірні комірки показують призначення.
+
+Обидві комірки залишаються доступними. Alt заповнює непокриті області візерунків і пензлів Основного; Alt Без кольору залишає їх прозорими. Увімкніть Alt для внутрішньої області поруч зі Згладжувати лінії, щоб Основний малював контур фігури чи шляху, а Alt — внутрішню область. Без цього обидві частини використовують спільний комбінований матеріал. Контур і Заливка визначають намальовані частини. Малювання правою кнопкою використовує Alt, навіть коли Основний — Суцільний.
+
+Згладжувати лінії перемикає згладжені та чіткі піксельні краї. Розмір задає ширину штриха. Маленький Олівець на вкладці Основне завжди має суцільне вістря в один піксель незалежно від матеріалу пензля.
+
+Матеріали містить каліграфічні пера, розпилювач, олію, воскову крейду, маркер, натуральний олівець, акварель, щетину, пастель і вугілля, а також смуги, клітинки, плетені візерунки й щільності дизерингу. Воскова крейда має щільну воскову середину й переривчастий край; вугілля — компактну середину й ширший зернистий порошковий край. Зерно, Зернистість паперу та Кількість фарби змінюють поверхню.
+
+Стрілка Пензлі вибирає Адитивний, Змішування, Відновлення, Килим або Пензель дизерингу. Змішування малює локальні викривлення поверх наявних пікселів; вкладка Інструмент містить ефекти, силу, масштаб і фазу. Відновлення спочатку захоплює джерело, потім малює з нього з узгодженим зміщенням. Жорсткість керує лише краєм. Узгодження кольору використовує оточення поза мазком; точне клонування вимикає корекцію. Вимкніть узгодження джерела для повернення до тієї самої початкової точки. Збереження прозорості залишає альфа-канал призначення. Задати джерело вибирає новий початок. Адитивний розпилювач пропонує Дрібні блискітки. Килим створює волокнисту текстуру з дванадцяти наборів параметрів. Десять повзунків керують переходом оксамит-повсть, діаметром волокна, глибиною, невпорядкованістю, звивистістю, шорсткістю, барвником, світлом, нахилом і збільшенням. Тіньовий рельєф додає затінення поверхні; Нові волокна змінює початкове випадкове значення. Прийміть перегляд і малюйте. Параметри килима знову відкриває генератор. Барвник та освітлення визначають колір текстури. Файл &gt; Параметри пропонує ті самі тканини навколо полотна. Олівець і Пензлі мають налаштовуваний Стабілізатор для плавності штриха.
+
+Кнопка палітри перемикає Основну, Власну й Тематичну. Власна містить 29 збережених кольорів і перекреслений червоним зразок Прозорість. Тематичні стовпці містять Основний, Alt та акцент. Змінити кольори пропонує RGB або OKHSL, числовий RGB, hex і OKLab. Мозаїка дає 96 обведених колірних комірок на тон, зменшуючи їх до насиченості. Власна панель пам’ятає 29 кольорів між запусками. Виберіть комірку, задайте колір і натисніть Додати до власних кольорів. Гаразд застосовує вибір; Скасувати залишає оригінал.</term>
+    <term name="primary-click">Основне клацання</term>
+    <term name="primary-color">Основний колір</term>
+    <term name="prime-31">Просте число 31</term>
+    <term name="prime-37">Просте число 37</term>
+    <term name="print">Друк</term>
+    <term name="print-ellipsis">Друк…</term>
+    <term name="print-preview">Попередній перегляд друку</term>
+    <term name="print-preview-ellipsis">Попередній перегляд друку…</term>
+    <term name="printer">Принтер</term>
+    <term name="production">Підготовка</term>
+    <term name="properties">Властивості…</term>
+    <term name="protect-body">Захистити внутрішню область</term>
+    <term name="purple-galaxy">Фіолетова галактика</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px виділено</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">Рейка 150</term>
+    <term name="rack-96">Рейка 96</term>
+    <term name="radius-px">Радіус (пкс)</term>
+    <term name="rainbow-spectrum">Веселковий спектр</term>
+    <term name="reading-folder">Читання теки…</term>
+    <term name="ready">Готово</term>
+    <term name="recent-pictures">Нещодавні зображення</term>
+    <term name="recover">Відновити </term>
+    <term name="recover-unfinished-artwork">Відновити незавершений малюнок</term>
+    <term name="recover-unfinished-artwork-ellipsis">Відновити незавершений малюнок…</term>
+    <term name="recovery">Відновлення</term>
+    <term name="rectangle">Прямокутник</term>
+    <term name="rectangular-selection">Прямокутне виділення</term>
+    <term name="recycled-paper">Перероблений папір</term>
+    <term name="red">Червоний</term>
+    <term name="redo">Повторити</term>
+    <term name="redo-ctrl-command-y">Повторити (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">Перезавантажити й відкинути локальні зміни? Щоб зберегти їх, спочатку збережіть копію.</term>
+    <term name="reload-from-disk">Перезавантажити з диска…</term>
+    <term name="remove">Прибрати</term>
+    <term name="remove-bookmark">Видалити закладку</term>
+    <term name="remove-fragment-label"> · Прибрати: </term>
+    <term name="remove-insert">Прибрати вставку</term>
+    <term name="rename-outputs">Перейменовувати</term>
+    <term name="rendering"> · Відтворення…</term>
+    <term name="rendering-fibers">Відтворення волокон…</term>
+    <term name="repeat-effect">Повторити ефект…</term>
+    <term name="repeating-preview">Перегляд повторення</term>
+    <term name="replace">Замінити</term>
+    <term name="replace-chosen-sizes-keep-other-images">Замінити вибрані розміри; зберегти решту зображень</term>
+    <term name="replace-existing">Замінювати</term>
+    <term name="replace-fragment-label"> · Замінити: </term>
+    <term name="replace-this-image">Замінити це зображення</term>
+    <term name="representative-reject-flecks">Репрезентативний (без вкраплень)</term>
+    <term name="requested-containing-folder-file-selection-is">Запитано батьківську теку; вибір файла недоступний.</term>
+    <term name="requested-file-selection-in-the-file">Запитано вибір файла у файловому менеджері.</term>
+    <term name="required-sizes">Потрібні розміри</term>
+    <term name="reset">Скинути</term>
+    <term name="reset-view-upright">Повернути прямий вигляд</term>
+    <term name="resize">Змінити розмір</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">Змінити розмір приймає відсотки або пікселі. Залиште Зберігати пропорції ввімкненим, щоб уникнути розтягування. Масштабувати малюнок використовує CONV* для реконструкції; вимкніть його, щоб змінювати лише межі полотна. Менші межі обтинають, більші додають Alt навколо малюнка.
+
+Круглий маркер зовні верхнього правого кута виділення вільно повертає його. Тягніть навколо об’єкта; утримуйте Shift для кроків по 15 градусів. Відпустіть для завершення повороту, потім натисніть Escape для розміщення виділення. Стрічка Виділення також дозволяє ввести будь-який кут; додатні числа обертають за годинниковою стрілкою. CONV один раз готує початковий матеріал і повторно використовує під час руху. Підготовка великих виділень може тривати певний час.
+
+Те саме меню містить точні чверть оберту, пів оберту й віддзеркалення по горизонталі та вертикалі. З виділенням змінюється лише його вміст. Без нього весь малюнок повертається на розширеному полотні. Чотири маленькі золоті маркери зовні середин країв скошують виділення. Верхній і нижній рухаються ліворуч/праворуч, бічні — вгору/вниз. Протилежний край нерухомий. Пікселі й маска виділення перетворюються разом. Змінити розмір також містить кути горизонтального й вертикального нахилу. Тягніть квадратні маркери виділення для зміни розміру пікселів або три маркери полотна для меж паперу. Властивості показує розміри й дозволяє змінювати розмір полотна та якість JPEG.
+
+Файл &gt; Параметри &gt; Увімкнути маркер повороту полотна додає ручку на тлі поза видимим кутом полотна. Тягніть її для вільного повороту робочого вигляду. Праве клацання випрямляє вигляд і показує початкові пікселі. Типово поворот вимкнений. Він ніколи не змінює збережені пікселі й не додає крок скасування; інструменти, текст і вставлений вміст використовують початкові координати. Початок перетягування вигляду розміщує рухомий вміст і знімає виділення; скидання вигляду зберігає активний вміст. Зменште масштаб, якщо для ручки не видно тла.
+
+Повернутий вигляд після підготовки використовує точковий синтез CONV. Під час підготовки або за поточною межею поля в мільйон пікселів він показує прямі відліки пікселів. Перетворення об’єктів використовують точковий перегляд та інтегрують площі пікселів при підтвердженні.</term>
+    <term name="resize-mask-to-image">Припасувати маску до зображення</term>
+    <term name="resize-selected-content">Змінити розмір виділеного</term>
+    <term name="resize-the-picture">Змінити розмір зображення</term>
+    <term name="resize-tile">Змінити розмір плитки</term>
+    <term name="return-to-main-canvas">Повернутися на основне полотно</term>
+    <term name="reveal-in-file-manager">Показати у файлах</term>
+    <term name="revealing-in-file-manager">Відкриття у файловому менеджері…</term>
+    <term name="reverse">Обернути порядок</term>
+    <term name="review-outputs">Перевірити вихідні файли</term>
+    <term name="rgba-image">Зображення RGBA · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">RGBA PNG початкового розміру. Активні точки курсорів не включаються.</term>
+    <term name="right-arrow">Стрілка праворуч</term>
+    <term name="right-triangle">Прямокутний трикутник</term>
+    <term name="ring-120">Кільце 120</term>
+    <term name="ring-144">Кільце 144</term>
+    <term name="ring-144-96">Кільце 144/96</term>
+    <term name="ring-150-105">Кільце 150/105</term>
+    <term name="ring-180">Кільце 180</term>
+    <term name="ring-210">Кільце 210</term>
+    <term name="ring-240">Кільце 240</term>
+    <term name="ripples">Брижі</term>
+    <term name="roll-outside">Котити зовні</term>
+    <term name="rose-quartz">Рожевий кварц</term>
+    <term name="rotate">Повернути</term>
+    <term name="rotate-180">Повернути на 180°</term>
+    <term name="rotate-left-90">Повернути ліворуч на 90°</term>
+    <term name="rotate-right-90">Повернути праворуч на 90°</term>
+    <term name="rotation">Поворот</term>
+    <term name="rounded-callout">Заокруглена виноска</term>
+    <term name="rounded-rectangle">Заокруглений прямокутник</term>
+    <term name="rows">Рядки</term>
+    <term name="royal-velvet">Королівський оксамит</term>
+    <term name="rulers">Лінійки</term>
+    <term name="run">Виконати</term>
+    <term name="running">Виконується</term>
+    <term name="sampling">Вибірка</term>
+    <term name="saturation">Насиченість %</term>
+    <term name="saturation-and-value">Насиченість і яскравість</term>
+    <term name="save">Зберегти</term>
+    <term name="save-a-snapshot-every-seconds">Зберігати знімок кожні (секунди)</term>
+    <term name="save-as">Зберегти як…</term>
+    <term name="save-changes">Зберегти зміни?</term>
+    <term name="save-changes-to">Зберегти зміни в </term>
+    <term name="save-fragment-label">Збереження: </term>
+    <term name="save-image">Зберегти зображення</term>
+    <term name="save-report">Зберегти звіт…</term>
+    <term name="scale">Масштаб</term>
+    <term name="scale-artwork-conv">Масштабувати малюнок (CONV*)</term>
+    <term name="scale-px">Масштаб (px)</term>
+    <term name="scale-x">Масштаб X %</term>
+    <term name="scale-y">Масштаб Y %</term>
+    <term name="scrambled">Перемішаний</term>
+    <term name="scroll-distance">Відстань прокручування</term>
+    <term name="search">Пошук</term>
+    <term name="search-refresh">Пошук / оновлення</term>
+    <term name="select">Виділити</term>
+    <term name="select-a-peg-choose-medium">Виберіть стрижень · задайте матеріал</term>
+    <term name="select-all">Виділити все</term>
+    <term name="select-an-area-open-the-selection">Виділіть область, відкрийте стрілку Виділення й виберіть Дизеринг / постеризація. Виберіть 2-32 кольори й Бічний вітер, Плетіння, Перемішаний, Дрейф або Постеризацію. Перегляд готує точний результат. Гаразд застосовує його одним кроком скасування; Скасувати залишає оригінал. Без виділення обробляється все полотно. Альфа й отвори виділення зберігаються.
+
+Для локальних змін відкрийте стрілку Пензлі й виберіть Пензель дизерингу. Розпилення щільніше біля центру. Зазвичай вибрані пікселі зсуваються на половину шляху до середнього сусідів. Увімкніть Шум яскравості / насиченості на стрічці Інструмент для невеликих колірних варіацій натомість. Обидва режими працюють із наявним малюнком, зберігають альфа й дотримуються активного виділення.</term>
+    <term name="select-an-object-and-finish-the">Виділіть об’єкт і завершіть поточне перетворення перед поворотом.</term>
+    <term name="select-draws-a-rectangle-around-part">Виділити малює прямокутник навколо частини малюнка. Стрілка під ним також пропонує Довільне виділення: обведіть об’єкт ласо. Виділення полотна зберігається при зміні інструментів: малювання, пензлі, заливка, штампи, стирання, шляхи й текст впливають лише на вибрані пікселі. Отвори захищені. Escape знімає виділення й повертає вільне малювання. Вставлені зображення висять над полотном і не обмежують малювання під ними. Поверніться до Виділити або Ласо для переміщення та перетворення виділення полотна. Тягніть усередині виділеної області для переміщення. Стрілки зсувають вигляд. Alt зі стрілкою зсуває виділення на піксель; Alt+Shift — на десять. Escape розміщує його.
+
+Копіювати зберігає оригінал. Вирізати видаляє його. Вставити створює нове рухоме виділення. Вставити з відкриває файл як виділення. Перетягніть зображення з Finder або файлового менеджера у вікно для негайного вставлення. Більше вставлене зображення розширює полотно.
+
+Прозоре виділення пропускає пікселі, точно рівні Alt. Обітнути залишає лише вибраний прямокутник. Без виділення Обітнути спочатку вмикає Виділити для визначення області. Видалити прибирає виділений вміст. Ctrl+A, а потім Delete очищає весь малюнок без перетягування. Без виділення Delete очищає полотно до Alt.
+
+Стягувальне ласо рухається за найближчим зв’язним об’єктом біля центру ласо за перцептивними відмінностями кольорів, із м’якими краями й допуском невеликих варіацій JPEG. Чарівна паличка одним клацанням виділяє подібні кольори по всьому полотну, включно з окремими острівцями. Допуск використовує ту саму перцептивну родину кольорів. Ласо внутрішньої порожнини виділяє зв’язне тло всередині фігури, виходячи за намальовану петлю. Ctrl додає область довільного ласо, Alt віднімає незалежно від режиму. Рухомі контури показують усі острівці й отвори.
+
+Напрямна — креслярський трикутник біля Шляху — захищає малюнок, не входячи до зображення. Клацайте вершини; попередня вершина з’єднує назад, перша замикає. Наступне ребро показується під вказівником. Праве клацання скасовує очікуване ребро й самотню першу опору; Установити напрямну замикає збережений контур. Рухайте вузли або тіло для переміщення. Захистити внутрішню область, також кероване заповненим квадратом, блокує внутрішність. Інакше лише лінії блокують Олівець, Пензель, Заливку й Штамп. Виберіть Напрямну з виділенням для прямого захисту силуету. Повторно натисніть Напрямна або Прибрати напрямну в меню стрілки для видалення. Меню також пропонує Змінити напрямну й Замінити сегмент: виберіть Безьє або Дугу, клацніть сегмент і рухайте маркери. Праве клацання повертає звичайне редагування. Вирізати з напрямною без піксельного виділення лише прибирає напрямну; малюнок залишається цілим. Виділення, Шлях, фігури, текст, вирізання, вставлення, обтинання, зміна розміру, деформація та зміна кадрів атласу прибирають напрямну.</term>
+    <term name="select-or-lasso-an-object-before">Виділіть об’єкт, наприклад ласо, перш ніж деформувати.</term>
+    <term name="select-peg">Вибрати перо</term>
+    <term name="selected">, вибраний</term>
+    <term name="selected-gradient-stop">Вибрана точка градієнта</term>
+    <term name="selected-sequence">Вибрана послідовність</term>
+    <term name="selection">Виділення</term>
+    <term name="separate-copies-your-original-file-stays">Окремі копії; початковий файл залишається незмінним.</term>
+    <term name="set-as-desktop-background">Зробити тлом стільниці</term>
+    <term name="set-guide">Установити напрямну</term>
+    <term name="set-source">Задати джерело</term>
+    <term name="settings">Параметри</term>
+    <term name="settings-ellipsis">Параметри…</term>
+    <term name="shadow">Тінь</term>
+    <term name="shape">Фігура</term>
+    <term name="shapes">Фігури</term>
+    <term name="shared-palette">Спільна палітра</term>
+    <term name="sharpen">Різкість</term>
+    <term name="shield-300">Щит 300</term>
+    <term name="shield-42">Щит 42</term>
+    <term name="show-or-hide">Показати або приховати</term>
+    <term name="six-point-star">Шестикутна зірка</term>
+    <term name="size">Розмір</term>
+    <term name="size-3-px">Розмір: 3 px</term>
+    <term name="size-fragment-label">Розмір: </term>
+    <term name="size-in-pixels">Розмір у пікселях</term>
+    <term name="size-px">Розмір (px)</term>
+    <term name="skew">Нахил</term>
+    <term name="skew-angles-must-be-between-80">Кути нахилу мають бути від -80 до 80 градусів.</term>
+    <term name="skew-degrees">Нахил (градуси)</term>
+    <term name="skip-existing">Пропускати</term>
+    <term name="skipped">Пропущено</term>
+    <term name="slate-felt">Сланцева повсть</term>
+    <term name="small-average-5-5">Мале середнє (5 × 5)</term>
+    <term name="smooth">Згладжування</term>
+    <term name="smooth-lines">Згладжувати лінії</term>
+    <term name="smudge">Розмазування</term>
+    <term name="snapshot">?
+Знімок: </term>
+    <term name="soft-eraser">М’яка гумка</term>
+    <term name="soft-pastel">М’яка пастель</term>
+    <term name="solid">Суцільний</term>
+    <term name="solid-color">Суцільний колір</term>
+    <term name="solid-color-hex">Суцільний колір (hex)</term>
+    <term name="solid-material-fill">Суцільна / матеріальна заливка</term>
+    <term name="source">Джерело: </term>
+    <term name="source-current-image">Джерело: поточне зображення</term>
+    <term name="source-files">Вихідні файли</term>
+    <term name="source-image">Початкове зображення</term>
+    <term name="spacing-px">Інтервал (px)</term>
+    <term name="spirograph">Спірограф</term>
+    <term name="spirograph-guides-inserts-and-pegs">Напрямні, вставки та стрижні спірографа</term>
+    <term name="spirograph-tools">Інструменти спірографа</term>
+    <term name="split-a-sprite-sheet-or-create">Поділити аркуш спрайтів або створити набір розмірів піктограм і курсорів.</term>
+    <term name="split-the-whole-image-into-equal">Поділити все зображення на кадри однакового розміру.</term>
+    <term name="spray-can">Розпилювач</term>
+    <term name="sprite-grid">Сітка спрайтів…</term>
+    <term name="sprite-sheet-grid">Сітка аркуша спрайтів</term>
+    <term name="square-288">Квадрат 288</term>
+    <term name="square-48">Квадрат 48</term>
+    <term name="stabilizer">Стабілізатор</term>
+    <term name="stamp">Штамп</term>
+    <term name="stamp-image">Зображення штампа…</term>
+    <term name="stamp-shape">Форма штампа</term>
+    <term name="stamp-size">Розмір штампа</term>
+    <term name="start-marker">Маркер початку</term>
+    <term name="start-mesh">Створити сітку</term>
+    <term name="start-stroke">Почати штрих</term>
+    <term name="states">Стани…</term>
+    <term name="status-bar">Рядок стану</term>
+    <term name="step-pixels">Крок (пікселі)</term>
+    <term name="sticky-note">Наліпка</term>
+    <term name="stop">Точка</term>
+    <term name="stop-color">Колір точки</term>
+    <term name="stop-fragment">Точка </term>
+    <term name="straw-mat">Солом’яна циновка</term>
+    <term name="strength">Сила</term>
+    <term name="strength-percent">Сила %</term>
+    <term name="strikeout">Закреслений</term>
+    <term name="stroke-style">Стиль лінії</term>
+    <term name="sunset-fire">Вогонь заходу</term>
+    <term name="superimpose">Накладання</term>
+    <term name="support-braid">Коса опори</term>
+    <term name="support-lens">Лінза опори</term>
+    <term name="swap-orientation">Змінити орієнтацію</term>
+    <term name="swap-segment">Поміняти сегмент</term>
+    <term name="target-images">Цільові зображення</term>
+    <term name="teardrop">Крапля</term>
+    <term name="terracotta-felt">Теракотова повсть</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">Перевірте нестандартні розміри й активні точки курсора в цільовій програмі.</term>
+    <term name="text">Текст</term>
+    <term name="text-size">Розмір тексту</term>
+    <term name="text-tools">Інструменти тексту</term>
+    <term name="the-bucket-fills-the-connected-patch">Відро заповнює зв’язну ділянку, на якій ви клацнули. Замкнений контур утримує колір усередині; навіть крихітна щілина випускає його назовні. Скасуйте дію, якщо колір зайшов задалеко. Візерунки використовують ту саму область з Основним і Alt для малюнка.
+
+Натисніть піктограму гумки й виберіть Жорстка або М’яка в меню стрілки чи Розмиття, Різкість або Розмазування. Вкладка Гумка зберігає параметри ефектів. Розмір задає діаметр. Власний розмір іде після 64 px; нижня кнопка розміру також приймає 1–1024 px. Круглий рожевий перегляд показує охоплену область. Жорстка робить усі зачеплені пікселі прозорими. М’яка сильніше стирає в центрі й слабшає до краю. Розмиття, Різкість і Розмазування працюють із пікселями, а не очищають їх. Скасувати дію повертає зміни. Ручна піпетка задає Основний лівим клацанням і Alt правим. Утримуйте й тягніть для зсуву вигляду. Типово піпетка використовує Точний піксель; Мале середнє й Репрезентативний беруть область 5×5. Репрезентативний відкидає окремі світлі й темні вкраплення. Необов’язкова лінза показує зразок.
+
+Лупа показує круглий перегляд пікселів 8× навколо вказівника. Клацання збільшує навколо цієї точки, праве — зменшує. Нижній повзунок досягає 1600%. Олівець показує точний піксель під вістрям до натискання. Перегляди при наведенні та масштаб не змінюють збережене зображення.</term>
+    <term name="the-clipboard-has-no-image">Буфер обміну не містить зображення.</term>
+    <term name="the-clipboard-image-has-invalid-or">Зображення в буфері обміну має неприпустиму або небезпечну геометрію пікселів.</term>
+    <term name="the-desktop-display-size-is-unavailable">Розмір екрана стільниці недоступний.</term>
+    <term name="the-file-changed-or-became-unavailable">Файл змінився або став недоступним. Перезаписати його локальним малюнком?</term>
+    <term name="the-generated-texture-follows-your-brush">Створена текстура рухається за пензлем.
+Освітлення й барвник входять до текстури.</term>
+    <term name="the-hotspot-is-the-pixel-used">Активна точка — піксель, що використовується як точка натискання курсора.</term>
+    <term name="the-image-exceeds-the-window-s">Зображення перевищує ліміт ресурсів відображення вікна</term>
+    <term name="the-margins-must-leave-room-for">Поля мають залишати місце для зображення.</term>
+    <term name="the-name-plan-paint">Назва Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">Нативна служба діалогів не змогла виконати запит</term>
+    <term name="the-stamp-is-still-preparing-try">Штамп ще готується. Спробуйте деформацію після завершення.</term>
+    <term name="the-stamp-preview-exceeds-the-display">Перегляд штампа перевищує ліміт ресурсів відображення.</term>
+    <term name="the-transform-preview-exceeds-the-display">Перегляд перетворення перевищує ліміт ресурсів відображення.</term>
+    <term name="themed">Тематична</term>
+    <term name="this-skew-collapses-the-picture-choose">Цей нахил сплющує зображення. Виберіть менші кути.</term>
+    <term name="tightening-lasso">Стягувальне ласо</term>
+    <term name="tile">Замостити</term>
+    <term name="to-the-holy-one-blessed-be-lines">Святому, благословенний Він, від Якого походить усе добре.
+Цю працю присвячено з вдячністю за їжу, що підтримує людське життя, енергію, що живить наші інструменти, і можливість сплітати інформацію в корисні та прекрасні твори.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">Святому, благословенний Він, від Якого походить усе добре. Цю працю присвячено з вдячністю за їжу, що підтримує людське життя, енергію, що живить наші інструменти, і можливість сплітати інформацію в корисні та прекрасні твори.
+
+Автор: Astra
+Спонсор: Rainstar
+Copyright (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint поширюється за ліцензією PolyForm Noncommercial License 1.0.0: програму можна безкоштовно використовувати, вивчати, змінювати й поширювати з некомерційною метою. Умови див. у файлі LICENSE. Ліцензія не обіцяє гарантій.
+
+Ваші малюнки належать вам. У процесі малювання немає облікового запису, передплати, реклами чи служби завантаження файлів. Повний початковий код і повідомлення залежностей постачаються з проєктом.</term>
+    <term name="tool">Інструмент</term>
+    <term name="tool-settings">Параметри інструмента</term>
+    <term name="tool-size">Розмір інструмента</term>
+    <term name="toolbar-strip">Смуга значків</term>
+    <term name="tools">Інструменти</term>
+    <term name="top-center">Угорі по центру</term>
+    <term name="top-left">Угорі ліворуч</term>
+    <term name="top-right">Угорі праворуч</term>
+    <term name="transform">Перетворити</term>
+    <term name="transparency">Прозорість</term>
+    <term name="transparency-background-color-hex-rgb">Колір тла прозорості, шістнадцятковий RGB</term>
+    <term name="transparency-display">Відображення прозорості</term>
+    <term name="transparent">Прозоре</term>
+    <term name="transparent-pixels">Прозорі пікселі</term>
+    <term name="transparent-second-color">Прозорий другий колір</term>
+    <term name="transparent-selection">Прозоре виділення</term>
+    <term name="transparent-stamp">Прозорий штамп</term>
+    <term name="trapezoid">Трапеція</term>
+    <term name="triangle">Трикутник</term>
+    <term name="triangle-288">Трикутник 288</term>
+    <term name="triangle-42">Трикутник 42</term>
+    <term name="triangle-54">Трикутник 54</term>
+    <term name="turn-scaling-off-to-change-the">Вимкніть масштабування, щоб змінити межі полотна.</term>
+    <term name="unable-to-allocate-the-rotated-view">Не вдалося виділити пам’ять для повернутого вигляду.</term>
+    <term name="underline">Підкреслений</term>
+    <term name="undo">Скасувати дію</term>
+    <term name="undo-ctrl-command-z">Скасувати дію (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">Незавершений малюнок можна відновити: Файл &gt; Відновити незавершений малюнок…</term>
+    <term name="unset-guide">Прибрати напрямну</term>
+    <term name="untitled">Без назви</term>
+    <term name="up">Угору</term>
+    <term name="up-arrow">Стрілка вгору</term>
+    <term name="upscaling">Збільшення</term>
+    <term name="use-alt-color">Використовувати колір Alt</term>
+    <term name="use-as-stamp">Використати як штамп</term>
+    <term name="use-canvas-controls-to-position-the">Використовуйте керування полотном, щоб переміщувати курсор малювання й малювати без перетягування.</term>
+    <term name="use-gradient">Використовувати градієнт</term>
+    <term name="use-system-language">Використовувати мову системи</term>
+    <term name="validate">Перевірити</term>
+    <term name="variant-exported">Варіант експортовано.</term>
+    <term name="vary">Змінити</term>
+    <term name="velvet-felt">Оксамит → повсть</term>
+    <term name="vertical">По вертикалі</term>
+    <term name="vertical-gap">Проміжок по Y</term>
+    <term name="vertical-margin">Вертикальне поле</term>
+    <term name="vertical-spacing">Вертикальний інтервал</term>
+    <term name="view">Вигляд</term>
+    <term name="view-has-zoom-in-zoom-out">Вигляд пропонує Збільшити, Зменшити, 100%, лінійки, сітку, рядок стану, На весь екран і Умістити у вікні. Піксельна сітка з’являється з масштабу 400%. Ctrl або Command із колесом змінює масштаб. Стрілки зсувають вигляд; Shift збільшує крок. Alt+стрілки рухає виділення або перемикає кадри атласу. F11 перемикає повний екран.
+
+Сполучення Ctrl / Command:
+N: Створити    O: Відкрити    S: Зберегти
+Shift+S або F12: Зберегти як
+Z: Скасувати дію    Y або Shift+Z: Повторити
+X: Вирізати    C: Копіювати    V: Вставити
+A: Виділити все    P: Друк
+E: Властивості    W: Змінити розмір    I: Інвертувати кольори
+G: Сітка
+
+Escape розміщує виділення або звільняє шлях, очищає завантажений штамп чи скасовує текст. F1 відкриває довідку. R і +/- змінюють завантажений штамп.</term>
+    <term name="view-tilt">Нахил вигляду (°)</term>
+    <term name="wallpaper">Шпалери</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">Інтеграція шпалер підтримує GNOME, Cinnamon, Budgie та KDE. Використовуйте налаштування тла цієї стільниці зі збереженим зображенням.</term>
+    <term name="warp-edges">Перехід через краї</term>
+    <term name="watercolor">Акварель</term>
+    <term name="watercolor-brush">Акварельний пензель</term>
+    <term name="waves">Хвилі</term>
+    <term name="weave">Плетіння</term>
+    <term name="wheel">Колесо</term>
+    <term name="wheel-12">Колесо 12</term>
+    <term name="wheel-18">Колесо 18</term>
+    <term name="wheel-24">Колесо 24</term>
+    <term name="wheel-30">Колесо 30</term>
+    <term name="wheel-32">Колесо 32</term>
+    <term name="wheel-36">Колесо 36</term>
+    <term name="wheel-40">Колесо 40</term>
+    <term name="wheel-42">Колесо 42</term>
+    <term name="wheel-45">Колесо 45</term>
+    <term name="wheel-48">Колесо 48</term>
+    <term name="wheel-52">Колесо 52</term>
+    <term name="wheel-56">Колесо 56</term>
+    <term name="wheel-60">Колесо 60</term>
+    <term name="wheel-63">Колесо 63</term>
+    <term name="wheel-64">Колесо 64</term>
+    <term name="wheel-72">Колесо 72</term>
+    <term name="wheel-75">Колесо 75</term>
+    <term name="wheel-80">Колесо 80</term>
+    <term name="wheel-84">Колесо 84</term>
+    <term name="whole-sheet">Увесь аркуш</term>
+    <term name="width">Ширина</term>
+    <term name="width-px">Ширина (px)</term>
+    <term name="wigner-counterflow">Протитечія Вігнера</term>
+    <term name="wordart-style">Стиль WordArt</term>
+    <term name="wove-paper">Веленевий папір</term>
+    <term name="woven-cloth">Ткане полотно</term>
+    <term name="wrap">Перенесення слів</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+Так відкриває відновлену копію. Ні зберігає цей знімок на потім. Скасувати припиняє перегляд.
+Початковий файл не буде перезаписано.</term>
+    <term name="your-own-pattern-canvas">Ваше полотно візерунка</term>
+    <term name="zero-or-more">Нуль або більше</term>
+    <term name="zero-or-one">Нуль або один</term>
+    <term name="zoom">Масштаб</term>
+    <term name="zoom-in">Збільшити</term>
+    <term name="zoom-out">Зменшити</term>
+    <term name="zoom-percentage">Масштаб у відсотках</term>
+    <term name="zoom-percentage-reset-to-100">Масштаб у відсотках; скинути на 100%</term>
+  </terms>
+</locale>

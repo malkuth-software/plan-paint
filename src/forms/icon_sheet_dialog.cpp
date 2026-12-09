@@ -52,39 +52,39 @@ void EditorDialog::initialize_icon_sheet() {
     sheet_selected_ = document.atlas.sequence;
     sheet_current_ = document.atlas.active;
     sheet_custom_ = document.ink.primary;
-    label("sheet-scope-label", tr("Images"), {20, 52, 115, 28});
+    label("sheet-scope-label", tr("images", "Images"), {20, 52, 115, 28});
     sheet_scope_ = gf::make_control<gf::ComboBox>(gf::StableId("sheet-scope"));
-    (*sheet_scope_).accessible_name = tr("Images");
+    (*sheet_scope_).accessible_name = tr("images", "Images");
     for (const std::string& text :
-         {tr("All representations"), tr("Current image"), tr("Selected sequence")}) {
+         {tr("all-representations", "All representations"), tr("current-image", "Current image"), tr("selected-sequence", "Selected sequence")}) {
         (*sheet_scope_).items.append(text);
     }
     (*sheet_scope_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(sheet_scope_, {145, 52, 240, 28});
-    label("sheet-background-label", tr("Background"), {405, 52, 115, 28});
+    label("sheet-background-label", tr("background", "Background"), {405, 52, 115, 28});
     sheet_background_ = gf::make_control<gf::ComboBox>(gf::StableId("sheet-background"));
-    (*sheet_background_).accessible_name = tr("Background");
+    (*sheet_background_).accessible_name = tr("background", "Background");
     for (const std::string& text :
-         {tr("Light"), tr("Dark"), tr("Checkerboard"), tr("Transparent"), tr("Primary color")}) {
+         {tr("light", "Light"), tr("dark", "Dark"), tr("checkerboard", "Checkerboard"), tr("transparent", "Transparent"), tr("primary-color", "Primary color")}) {
         (*sheet_background_).items.append(text);
     }
     (*sheet_background_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(sheet_background_, {528, 52, 232, 28});
-    label("sheet-columns-label", tr("Columns"), {20, 95, 76, 28});
+    label("sheet-columns-label", tr("columns", "Columns"), {20, 95, 76, 28});
     sheet_columns_ = number("sheet-columns", {98, 94, 64, 28}, 1, 16, 4);
-    label("sheet-padding-label", tr("Padding"), {176, 95, 70, 28});
+    label("sheet-padding-label", tr("padding", "Padding"), {176, 95, 70, 28});
     sheet_padding_ = number("sheet-padding", {246, 94, 64, 28}, 0, 64, 12);
-    label("sheet-gap-label", tr("Gap"), {324, 95, 50, 28});
+    label("sheet-gap-label", tr("gap", "Gap"), {324, 95, 50, 28});
     sheet_gap_ = number("sheet-gap", {378, 94, 64, 28}, 0, 64, 16);
-    sheet_labels_ = gf::make_control<gf::CheckBox>(gf::StableId("sheet-labels"), tr("Labels"));
+    sheet_labels_ = gf::make_control<gf::CheckBox>(gf::StableId("sheet-labels"), tr("labels", "Labels"));
     (*sheet_labels_).checked = true;
     put(sheet_labels_, {460, 94, 90, 28});
-    label("sheet-font-label", tr("Text size"), {568, 95, 110, 28});
+    label("sheet-font-label", tr("text-size", "Text size"), {568, 95, 110, 28});
     sheet_font_ = number("sheet-font", {686, 94, 74, 28}, 8, 24, 12);
-    label("sheet-zoom-label", tr("Preview"), {20, 137, 115, 28});
+    label("sheet-zoom-label", tr("preview", "Preview"), {20, 137, 115, 28});
     sheet_zoom_ = gf::make_control<gf::ComboBox>(gf::StableId("sheet-zoom"));
-    (*sheet_zoom_).accessible_name = tr("Preview scale");
-    for (const std::string& text : {tr("Fit sheet"), tr("Actual pixels"), tr("4× pixels")}) {
+    (*sheet_zoom_).accessible_name = tr("preview-scale", "Preview scale");
+    for (const std::string& text : {tr("fit-sheet", "Fit sheet"), tr("actual-pixels", "Actual pixels"), tr("4-pixels", "4× pixels")}) {
         (*sheet_zoom_).items.append(text);
     }
     (*sheet_zoom_).selected_index = stxlib::Optional<std::size_t>::of(0);
@@ -100,22 +100,22 @@ void EditorDialog::initialize_icon_sheet() {
     sheet_viewport_ = viewport;
     put(viewport, {20, 176, 740, 210});
     sheet_preview_ = gf::make_control<gf::RasterCanvas>(gf::StableId("sheet-preview"));
-    (*sheet_preview_).accessible_name = tr("Contact sheet preview");
+    (*sheet_preview_).accessible_name = tr("contact-sheet-preview", "Contact sheet preview");
     (*sheet_preview_).sampling = gf::ImageSampling::nearest;
     (*sheet_preview_).set_requested_bounds({0, 0, 1, 1});
     (*viewport).add_child(sheet_preview_);
-    label("sheet-hint", tr("Background and labels are exported. Source images stay unchanged."),
+    label("sheet-hint", tr("background-and-labels-are-exported-source", "Background and labels are exported. Source images stay unchanged."),
           {20, 392, 740, 24});
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     (*error_).text_wrapping = gf::TextWrapping::word;
     put(error_, {20, 420, 740, 32});
-    sheet_open_ = button("sheet-open", tr("Open as new image"), {20, 469, 220, 28});
+    sheet_open_ = button("sheet-open", tr("open-as-new-image", "Open as new image"), {20, 469, 220, 28});
     (*sheet_open_).enabled = false;
     subscriptions_.push_back((*sheet_open_).clicked().subscribe(
         *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::icon_sheet_clicked>(*this)));
-    sheet_export_ = button("sheet-export", tr("Export PNG…"), {510, 469, 135, 28});
+    sheet_export_ = button("sheet-export", tr("export-png-ellipsis-title", "Export PNG…"), {510, 469, 135, 28});
     (*sheet_export_).enabled = false;
-    button("dialog-cancel", tr("Close"), {660, 469, 100, 28});
+    button("dialog-cancel", tr("close", "Close"), {660, 469, 100, 28});
     subscriptions_.push_back(
         (*sheet_export_)
             .clicked()
@@ -169,7 +169,7 @@ void EditorDialog::render_icon_sheet_preview() {
     (*sheet_export_).enabled = false;
     (*sheet_open_).enabled = false;
     (*sheet_preview_).clear_bitmap();
-    (*sheet_status_).text = tr("Preparing preview…");
+    (*sheet_status_).text = tr("preparing-preview", "Preparing preview…");
     (*error_).text = "";
     sheet_job_ = std::make_shared<IconSheetJob>();
     IconSheetJob& job = *sheet_job_;
@@ -231,7 +231,7 @@ void EditorDialog::icon_sheet_zoom_changed(stxlib::Optional<std::size_t>) {
     (*sheet_preview_).view_origin = {0, 0};
     std::ostringstream status;
     status << image.width << " × " << image.height << " px · " << std::fixed << std::setprecision(2)
-           << zoom * scale << tr(" display pixels / image pixel");
+           << zoom * scale << tr("display-pixels-image-pixel", " display pixels / image pixel");
     (*sheet_status_).text = status.str();
 }
 void EditorDialog::icon_sheet_clicked(gf::ButtonBase& control) {
@@ -255,7 +255,7 @@ void EditorDialog::icon_sheet_clicked(gf::ButtonBase& control) {
             return;
         }
         if ((*editor).export_png_image((*sheet_job_).result, "icon-contact-sheet.png")) {
-            (*error_).text = tr("PNG exported.");
+            (*error_).text = tr("png-exported", "PNG exported.");
         }
     } catch (const std::exception& error) {
         (*error_).text = error.what();

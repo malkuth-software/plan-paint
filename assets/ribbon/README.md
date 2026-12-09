@@ -1,8 +1,9 @@
 # Ribbon artwork
 
 These SVGs derive from Rainstar Paint's existing `classic_icon` vector artwork,
-with optical-size shape contours for the GUI.Forms ribbon. The application uses
-embedded PNG rasters at 2x density for 16, 24 and 32 logical pixel ImageLists.
+with optical-size shape contours for the GUI.Forms ribbon. The build reads them
+once with stx_svg's pack tool into one pack embedded in the program; the ribbon
+bakes each icon at the window's scale for its 16, 24 or 32 logical pixel slot.
 The shape drawer uses the 24-pixel set; small ribbon slots use the 16-pixel set.
 
 Regenerate from the repository root after configuring the GUI.Forms build:
@@ -15,6 +16,6 @@ build-forms/paint-export-ribbon-icons "$PWD"
 cmake --build build-forms
 ```
 
-LunaSVG rasterizes the SVG contours through the existing Paint format engine.
-Normal application builds consume `src/forms/ribbon_icons.hpp` and do not need
-the source SVG files at runtime.
+The pack is regenerated whenever an SVG here changes
+(`<build>/generated/ribbon/ribbon_icon_pack.inc`); the program needs no asset
+paths at run time.

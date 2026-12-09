@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Extract the original Paint vector art for the offline SVG/PNG exporter.
-Run this, build target paint-export-ribbon-icons, then run that executable.
-The resulting PNG bytes are embedded; the app requires no asset paths.
+"""Extract the original Paint vector art for the offline SVG exporter.
+Run this, build target paint-export-ribbon-icons, then run that executable:
+it rewrites assets/ribbon/<size>/<icon>.svg, which the build packs with
+stx_svg's pack tool into the program (src/forms/ribbon_icon_pack.hpp).
 """
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
@@ -61,9 +62,6 @@ output += r'''
 int main(int argc, char** argv) {
     if (argc != 2) return 2;
     std::filesystem::path root(argv[1]);
-    std::filesystem::create_directories(root / "assets/ribbon");
-    std::ofstream header(root / "src/forms/ribbon_icons.hpp");
-    header << "// Generated from the original vector art by scripts/export-ribbon-icons.py.\n#pragma once\n#include <cstddef>\n#include <span>\nnamespace paint::forms {\n";
     for(int logical : {16,24,32}) {
         std::filesystem::path directory=root/"assets/ribbon"/std::to_string(logical);
         std::filesystem::create_directories(directory);
@@ -71,25 +69,9 @@ int main(int argc, char** argv) {
             int icon=index<25?index:100+index-25;
             SvgIcon drawing(logical);
             classic_icon(drawing,icon,{0,0},static_cast<float>(logical),icon_rgba(34,62,89,255));
-            std::filesystem::path svg=directory/(std::to_string(icon)+".svg");
-            std::ofstream(svg)<<drawing.svg();
-            Image image=rasterize_svg(svg.string(),logical*2,logical*2);
-            std::vector<std::uint8_t> png=encode_png(image);
-            header<<"inline constexpr unsigned char icon_"<<icon<<"_"<<logical<<"[] = {";
-            for(std::size_t i=0;i<png.size();++i) header<<(i%24==0?"\n":"")<<static_cast<unsigned>(png[i])<<",";
-            header<<"\n};\n";
+            std::ofstream(directory/(std::to_string(icon)+".svg"))<<drawing.svg();
         }
     }
-    header<<"inline std::span<const std::byte> ribbon_icon_png(int icon,int size=32) {\n";
-    for(int logical : {16,24,32}) {
-        header<<"if(size=="<<logical<<") { switch(icon) {\n";
-        for(int index=0;index<25+shape_count;++index) {
-            int icon=index<25?index:100+index-25;
-            header<<"case "<<icon<<": return std::as_bytes(std::span(icon_"<<icon<<"_"<<logical<<"));\n";
-        }
-        header<<"default: return {};\n} }\n";
-    }
-    header<<"return {};\n}\n}\n";
 }
 '''
 output = '#include <filesystem>\n' + output

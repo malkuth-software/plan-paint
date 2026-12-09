@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="de-de" name="Deutsch">
+  <terms>
+    <term name="1-make-your-first-picture">1. Das erste Bild malen</term>
+    <term name="10-put-words-in-your-picture">10. Text ins Bild setzen</term>
+    <term name="11-open-save-and-print">11. Öffnen, speichern und drucken</term>
+    <term name="12-view-and-keyboard-guide">12. Ansicht und Tastaturhilfe</term>
+    <term name="13-how-i-made-this-astra">13. Wie ich dies entwickelt habe - Astra</term>
+    <term name="14-free-for-everyone">14. Kostenlos für alle</term>
+    <term name="2-colors-brushes-and-patterns">2. Farben, Pinsel und Muster</term>
+    <term name="3-fill-erase-pick-and-magnify">3. Füllen, radieren, aufnehmen und vergrößern</term>
+    <term name="3d-extrusion">3D-Extrusion</term>
+    <term name="4-lines-curves-and-shapes">4. Linien, Kurven und Formen</term>
+    <term name="4-pixels">4× Pixel</term>
+    <term name="4-smooth">4× Glatt</term>
+    <term name="5-the-continuous-junction-path">5. Der durchgehende Pfad mit Knoten</term>
+    <term name="6-select-move-copy-and-paste">6. Auswählen, verschieben, kopieren und einfügen</term>
+    <term name="7-the-rubber-stamp">7. Der Stempel</term>
+    <term name="8-resize-rotate-and-the-canvas">8. Größe, Drehung und Zeichenfläche</term>
+    <term name="9-reshape-an-object-like-soft">9. Ein Objekt wie weichen Stoff verformen</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">Über Plan Paint</term>
+    <term name="accessibility">Barrierefreiheit</term>
+    <term name="actual-pixels">Tatsächliche Pixel</term>
+    <term name="add">Hinzufügen</term>
+    <term name="add-custom-dimensions-or-another-depth">Eigene Maße oder weitere Farbtiefe hinzufügen</term>
+    <term name="add-files">Dateien hinzufügen…</term>
+    <term name="add-fragment-label"> · Hinzufügen: </term>
+    <term name="add-image">Bild hinzufügen</term>
+    <term name="add-material">Material hinzufügen</term>
+    <term name="add-missing-sizes-keep-existing-images">Fehlende Größen ergänzen; vorhandene Bilder behalten</term>
+    <term name="add-to-batch">Zum Stapel hinzufügen</term>
+    <term name="add-to-custom-colors">Zu eigenen Farben hinzufügen</term>
+    <term name="additive-brushes">Additive Pinsel</term>
+    <term name="advanced">Erweitert</term>
+    <term name="after">Nachher</term>
+    <term name="airbrush">Airbrush</term>
+    <term name="aligned-source">Ausgerichtete Quelle</term>
+    <term name="all-images">Alle Bilder</term>
+    <term name="all-representations">Alle Darstellungen</term>
+    <term name="alpha">Alpha</term>
+    <term name="alpha-changes-on-save">Alpha-Änderungen beim Speichern</term>
+    <term name="alpha-counts-zero-partial-opaque">Alpha-Anzahlen: null / teilweise / deckend</term>
+    <term name="alpha-statistics">Alpha-Statistik</term>
+    <term name="alpha-threshold">Alpha-Schwelle</term>
+    <term name="alpha-tools">Alpha-Werkzeuge</term>
+    <term name="alpha-tools-ellipsis">Alpha-Werkzeuge…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt für Innenfläche</term>
+    <term name="alt-click">Alt-Klick</term>
+    <term name="an-independent-implementation-inspired-by">Eine unabhängige Umsetzung, inspiriert von Windows 7/10 Paint.
+Microsoft und Windows sind Marken der Microsoft Corporation.</term>
+    <term name="anchor">Anker</term>
+    <term name="angle">Winkel</term>
+    <term name="angle-degrees">Winkel (°)</term>
+    <term name="any-depth">Beliebige Farbtiefe</term>
+    <term name="applies-inside-the-selection-alpha-is">Wirkt innerhalb der Auswahl. Alpha bleibt erhalten.</term>
+    <term name="applies-to-the-canvas-alpha-is">Wirkt auf der Zeichenfläche. Alpha bleibt erhalten.</term>
+    <term name="apply">Anwenden</term>
+    <term name="apply-rotation">Drehung anwenden</term>
+    <term name="apply-to">Anwenden auf</term>
+    <term name="arc">Bogen</term>
+    <term name="asset-bookmark-storage-is-unavailable">Speicher für Grafiklesezeichen nicht verfügbar.</term>
+    <term name="asset-changed-while-loading-refresh-its">Grafik während des Ladens geändert. Vorschau aktualisieren.</term>
+    <term name="asset-preview">Grafikvorschau</term>
+    <term name="asset-type">Grafiktyp</term>
+    <term name="assets-in-folder">Grafiken im Ordner</term>
+    <term name="atlas">Atlas</term>
+    <term name="atlas-frames">Atlasbilder</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">Atlas: Sprite-Bögen, Symbole und Mauszeiger</term>
+    <term name="author-astra-sponsor-rainstar">Autor: Astra
+Förderer: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">Automatische Wiederherstellung konnte nicht speichern: </term>
+    <term name="automatic-recovery-is-unavailable">Automatische Wiederherstellung ist nicht verfügbar: </term>
+    <term name="background">Hintergrund</term>
+    <term name="background-and-labels-are-exported-source">Hintergrund und Beschriftungen werden exportiert. Quellbilder bleiben unverändert.</term>
+    <term name="bar">Strich</term>
+    <term name="bar-40">Balken 40</term>
+    <term name="basic">Grundfarben</term>
+    <term name="batch">Stapel…</term>
+    <term name="batch-production">Stapelverarbeitung</term>
+    <term name="batch-production-ellipsis">Stapelverarbeitung…</term>
+    <term name="before">Vorher</term>
+    <term name="bend">Biegung</term>
+    <term name="bezier">Bézier</term>
+    <term name="bible-paper">Dünndruckpapier</term>
+    <term name="billiard-green">Billardgrün</term>
+    <term name="bitmap-images">Rasterbilder</term>
+    <term name="black-and-white">Schwarzweiß</term>
+    <term name="blank-uses-the-cups-default-printer">Leer: CUPS-Standarddrucker verwenden.</term>
+    <term name="blue">Blau</term>
+    <term name="blur">Weichzeichnen</term>
+    <term name="bold">Fett</term>
+    <term name="bold-peg">Dicker Stift</term>
+    <term name="book-paper">Buchpapier</term>
+    <term name="bookmark-folder">Ordner merken</term>
+    <term name="bookmarks">Lesezeichen</term>
+    <term name="bottom-center">Unten mittig</term>
+    <term name="bottom-left">Unten links</term>
+    <term name="bottom-right">Unten rechts</term>
+    <term name="bricks">Ziegel</term>
+    <term name="brightness">Helligkeit</term>
+    <term name="brightness-contrast">Helligkeit / Kontrast</term>
+    <term name="brightness-percent">Helligkeit %</term>
+    <term name="brightness-saturation-noise">Helligkeits-/Sättigungsrauschen</term>
+    <term name="bristle">Borstenpinsel</term>
+    <term name="bristle-brush">Borstenpinsel</term>
+    <term name="browse-assets">Grafiken durchsuchen</term>
+    <term name="browse-assets-ellipsis">Grafiken durchsuchen…</term>
+    <term name="brush">Pinsel</term>
+    <term name="brush-size">Pinselgröße</term>
+    <term name="brushed-sapphire">Gebürsteter Saphir</term>
+    <term name="brushes">Pinsel</term>
+    <term name="burst">Strahlenstern</term>
+    <term name="buttons">Knöpfe</term>
+    <term name="calligraphy-1">Kalligrafie 1</term>
+    <term name="calligraphy-2">Kalligrafie 2</term>
+    <term name="calligraphy-brush-1">Kalligrafiepinsel 1</term>
+    <term name="calligraphy-brush-2">Kalligrafiepinsel 2</term>
+    <term name="cancel">Abbrechen</term>
+    <term name="cancelled">Abgebrochen</term>
+    <term name="cannot-create-a-desktop-service-channel">Ein Kanal zum Desktopdienst konnte nicht erstellt werden.</term>
+    <term name="cannot-create-a-temporary-print-file">Eine temporäre Druckdatei konnte nicht erstellt werden.</term>
+    <term name="cannot-read-custom-pattern">Eigenes Muster konnte nicht gelesen werden</term>
+    <term name="cannot-write-the-print-job">Der Druckauftrag konnte nicht geschrieben werden.</term>
+    <term name="canvas-controls">Zeichenflächensteuerung</term>
+    <term name="canvas-height">Höhe der Zeichenfläche</term>
+    <term name="canvas-resource-synchronization-failed">Synchronisierung der Zeichenflächenressourcen fehlgeschlagen</term>
+    <term name="canvas-surround">Umgebung der Zeichenfläche</term>
+    <term name="canvas-text">Text auf der Zeichenfläche</term>
+    <term name="canvas-width">Breite der Zeichenfläche</term>
+    <term name="canvas-x">Zeichenfläche X</term>
+    <term name="canvas-y">Zeichenfläche Y</term>
+    <term name="capture-place-stamp">Stempel aufnehmen / setzen</term>
+    <term name="cargo-net">Frachtnetz</term>
+    <term name="carpet-generator">Teppichgenerator</term>
+    <term name="carpet-generator-ellipsis">Teppichgenerator…</term>
+    <term name="carpet-settings">Teppicheinstellungen…</term>
+    <term name="cell-height">Zellenhöhe</term>
+    <term name="cell-width">Zellenbreite</term>
+    <term name="center">Zentrieren</term>
+    <term name="center-guide">Schablone zentrieren</term>
+    <term name="changes-to-icon-images">Änderungen an Symbolbildern</term>
+    <term name="charcoal">Kohle</term>
+    <term name="charcoal-velvet">Anthrazitsamt</term>
+    <term name="checkerboard">Schachbrett</term>
+    <term name="chevron">Winkelzeichen</term>
+    <term name="choose-a-folder-to-review-outputs">Wählen Sie einen Ordner zur Prüfung der Ausgaben.</term>
+    <term name="choose-a-json-filename-for-this">Wählen Sie einen JSON-Dateinamen für diesen Bericht.</term>
+    <term name="choose-a-png-filename-for-this">Wählen Sie für diesen Export einen PNG-Dateinamen.</term>
+    <term name="choose-a-shape-in-the-little">Wählen Sie eine Form in der kleinen Galerie. Klicken Sie einmal zum Verankern, bewegen Sie die Maus für die Größe und klicken Sie erneut zum Platzieren. Datei &gt; Einstellungen &gt; Linien und Formen bietet auch Klicken, halten, loslassen. Materialien bestimmt die Behandlung; Alt für Innenfläche weist Alt dem Inneren zu. Kontur und Füllung schalten den jeweiligen Teil aus. Größe legt die Konturdicke fest. Halten Sie Ctrl beim Zeichnen einer geschlossenen Form, damit der erste Klick ihr Mittelpunkt bleibt. Kreise, Sterne und regelmäßige Polygone wachsen über den Radius; andere geschlossene Formen wachsen symmetrisch zum Zeiger. Halten Sie Shift für eingeschränkte Linien und gleichseitige Formen.
+
+Wählen Sie Bézier oder Bogen und setzen Sie die Ausgangslinie mit zwei Klicks, oder ziehen Sie bei aktivierter Ziehoption. Bézier besitzt an beiden Endpunkten einen verschiebbaren Kontrollgriff; Bogen einen mittleren Griff. Verschieben Sie diese, bis die Kurve passt. Rückgängig und Wiederholen lassen die Griffe bearbeitbar. Escape oder ein anderes Werkzeug gibt die Kurve frei und erhält die Zeichnung. Wurde nur der erste Punkt gesetzt, verwirft Escape oder Rechtsklick ihn ohne Anker oder Spur. Ein Rechtsklick verwirft auch eine unfertige Form. Ein Polygon entsteht durch Klicks auf Ecken; ein Klick auf die erste Ecke schließt es. Escape schließt es ebenfalls ab.</term>
+    <term name="choose-a-target-to-set-its">Ziel wählen, Quelle und Farbtiefe einstellen. Jeden Ersatz einzeln markieren.</term>
+    <term name="choose-an-ico-cur-filename-matching">Wählen Sie einen zu diesem Export passenden ICO/CUR-Dateinamen.</term>
+    <term name="choose-dimensions-between-1-and-32768">Wählen Sie Abmessungen zwischen 1 und 32768 Pixeln.</term>
+    <term name="choose-folder">Ordner wählen…</term>
+    <term name="choose-free-form-selection-from-the">Wählen Sie Freihandauswahl über den Pfeil bei Auswählen. Zeichnen Sie vollständig um Ihr Objekt herum. Wählen Sie dann Auswahl &gt; Netz starten. Paint legt ein grobes Netz blauer Griffe an den Rand und ins Innere. Kleinere Netzabstände ergeben mehr Griffe. Ziehen Sie einen Griff, um das Objekt zu dehnen. Eine rote Warnung bedeutet, dass die Bewegung das Netz umklappen würde; die letzte sichere Form bleibt daher erhalten. Drücken Sie Escape zum Abschließen oder Rückgängig, um das ursprüngliche Objekt wiederherzustellen.
+
+Die erste Vorbereitung kann einige Sekunden dauern. Sie können die Griffe währenddessen bewegen. Ziehvorschauen verwenden Punktabtastungen; beim Abschluss werden die Flächen der Zielpixel integriert. Eine Quelle darf höchstens eine Million Pixel enthalten. Wählen Sie ein kleineres Objekt oder skalieren Sie es zuerst, wenn Paint meldet, dass es zu groß ist.</term>
+    <term name="choose-hole">Loch wählen</term>
+    <term name="choose-lift-wheel-to-move-without">Wählen Sie Rad heben, um das Rad ohne Zeichnen zu bewegen. Ein bernsteinfarbener Umriss bedeutet, dass es nicht auf der Führung sitzt. Setzen Sie das Rad auf die Führung und wählen Sie Bedienen. Skalierung ändert die Größe der Vorrichtung. Escape bricht das Verschieben oder Skalieren ab.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">Die Papierabmessungen müssen größer als der doppelte Rand sein.</term>
+    <term name="choose-path-at-the-right-of">Wählen Sie Pfad rechts unter Start. Klicken Sie für jede Ecke; das nächste Segment folgt bis zum Klick dem Zeiger. Blaue Punkte markieren bearbeitbare Knoten. Ziehen Sie einen Punkt mit der rechten Maustaste, um ihn samt allen dort verbundenen Zweigen zu verschieben.
+
+Klicken Sie beim Verlängern eines Zuges auf einen früheren Knoten, um ihn dort anzuschließen und zu beenden. Klicken Sie erneut, um dort einen weiteren Zweig zu beginnen. Ein Rechtsklick auf die leere Zeichenfläche beendet den aktuellen Zug; klicken Sie dann anderswo für einen getrennten Zug. Besteht nur der erste Anker, verwirft ein Rechtsklick diesen und die ausstehende Linie. Frühere Züge bleiben sichtbar, wenn neue sie überlagern. Rückgängig und Wiederholen erhalten die bearbeitbare Geometrie. Escape oder ein Werkzeugwechsel schließt die Pfade ab und gibt alle Knoten frei; die Zeichnung bleibt bestehen.
+
+Durchgehender Pfad hält jeden Zug offen. Deaktivieren Sie dies für eine schließende Kante. Ein gewöhnliches Polygon schließt sich beim Klick auf seine erste Ecke.
+
+Pfad &gt; Segment austauschen bietet Bézier und Bogen. Wählen Sie eines, klicken Sie auf ein aktives Segment zwischen blauen Knoten und ziehen Sie seine Griffe. Ein Rechtsklick kehrt zur gewöhnlichen Pfadbearbeitung zurück.
+
+Pfad &gt; Freihandform zeichnet bei gedrückter Maustaste eine durchgehende Kontur. Beim Loslassen wird sie geschlossen und mit den aktuellen Einstellungen für Kontur, Füllung, Primär und Alt gemalt.</term>
+    <term name="choose-path-then-enable-edit-nodes">Wählen Sie Pfad und aktivieren Sie „Knoten bearbeiten“, um Verbindungspunkte mit der primären Maustaste zu ziehen. Klicken Sie auf ein vorhandenes Kurvensegment, um seine quadratischen Griffe anzuzeigen. Eine hellgoldene Hervorhebung zeigt, was sich ziehen lässt. Klicks auf freie Flächen fügen nichts hinzu. Jeder Ziehvorgang ist ein Rückgängig-Schritt. Deaktivieren Sie „Knoten bearbeiten“ oder wählen Sie „Pfad fortsetzen“, um wieder Segmente hinzuzufügen.</term>
+    <term name="choose-replacements-individually">Ersetzungen einzeln auswählen</term>
+    <term name="choose-settings-canvas-controls-to-draw">Wählen Sie Einstellungen &gt; Zeichenflächensteuerung, um ohne gedrückte Zeigertaste zu zeichnen. Geben Sie Zeichenfläche X und Zeichenfläche Y in Pixeln des ursprünglichen Bildes ein und wählen Sie Zur Position bewegen. Primärklick und Alt-Klick führen jeweils einen Klick aus. Strich beginnen, die Bewegungsschaltflächen und Strich beenden zeichnen einen durchgehenden Strich; Schritt (Pixel) bestimmt jede Bewegung. Form beschränken und Von der Mitte zeichnen ersetzen gedrückt gehaltene Modifikatortasten. Wenn die Zeichenfläche den Fokus hat, bewegen Pfeiltasten die Zeichenposition und Space klickt. Rückgängig entfernt den zuletzt abgeschlossenen Strich.
+
+Aktivieren Sie eine Stiftgröße per Tastatur oder Barrierefreiheitsaktion, um einen Stift in das gewählte oder das erste leere Loch einzusetzen. Stifte füllen lädt Tinte. Auf der Musterfläche wählen Pfeiltasten ein Pixel; Space malt Schwarz und Enter Weiß.
+
+Wählen Sie Sprache unter Einstellungen und starten Sie Plan Paint neu, um sie anzuwenden. Systemsprache verwenden folgt der bevorzugten Sprachliste des Betriebssystems. Englisch ist in die Anwendung integriert und bleibt verfügbar, wenn eine Übersetzungsdatei fehlt. Übersetzungsdateien liegen im Ordner languages.</term>
+    <term name="choose-stamp-at-the-right-of">Wählen Sie Stempel rechts unter Start. Öffnen Sie die Stempelwerkzeuge und wählen Sie eine von 39 Masken, darunter Sterne, Pfeile, Herzen, Sprechblasen, Kurven sowie die ursprünglichen Formen Kreis, Kapsel, Quadrat und Rechteck. Wählen Sie Breite und Höhe. Die Kontur unter dem Zeiger zeigt den Aufnahmebereich. Klicken Sie einmal auf einen Bildteil, um den Stempel zu laden. Das Original bleibt auf der Seite.
+
+Klicken Sie nun an anderen Stellen für wiederholte Abdrücke, oder halten und ziehen Sie zum Malen mit dem Ausschnitt. R dreht den Stempel 15 Grad im Uhrzeigersinn; Shift+R dreht ihn andersherum. + vergrößert und - verkleinert ihn. Diese Tasten ändern den Stempel, nicht die Zeichenfläche.
+
+Transparenter Stempel erhält transparente Pixel und überspringt Pixel mit der Farbe Alt. Deaktivieren Sie dies, um diese Hintergrundfarbe einzuschließen. Der Bereich außerhalb der gewählten Maske bleibt immer transparent. Rechtsklick oder Escape löscht die alte Aufnahme und setzt Drehung und Skalierung zurück, auch während der Vorbereitung. Der nächste Klick auf die Zeichenfläche nimmt erneut auf. Stempel &gt; Neuen Stempel aufnehmen bewirkt dasselbe; das Stempel-Menüband enthält Größen- und Winkelregler. Härte 1 erhält die genaue Maske; niedrigere Werte machen ihren Rand weich. Stempel &gt; Material hinzufügen bewahrt den alten Stempel mit halber Deckkraft, während Sie neuen Inhalt aufnehmen, und fügt dessen Details heilend ein. Neues Material kann zuvor transparente Stellen füllen und die Silhouette innerhalb der Aufnahmegrenzen erweitern. Ein erneuter Klick auf Stempel schließt dessen geöffnetes Menü.</term>
+    <term name="circle">Kreis</term>
+    <term name="circuits">Schaltkreise</term>
+    <term name="circular">Kreisförmig</term>
+    <term name="clear-captured-stamp">Aufgenommenen Stempel löschen</term>
+    <term name="clear-guide">Schablone löschen</term>
+    <term name="clear-stamp">Stempel löschen</term>
+    <term name="click-hold-release">Klicken, halten, loslassen</term>
+    <term name="click-move-click">Klicken, bewegen, klicken</term>
+    <term name="click-pencil-in-home-then-hold">Klicken Sie unter Start auf Stift, halten Sie die Maustaste und bewegen Sie sie über das weiße Papier. Loslassen beendet den Strich. Versuchen Sie Pinsel für breitere Spuren. Wählen Sie ein kleines farbiges Quadrat, um die Farbe zu ändern.
+
+Ein Fehler? Klicken Sie oben auf den gebogenen Rückgängig-Pfeil. Sie können auch Ctrl halten und Z drücken. Auf dem Mac funktioniert auch Command+Z. Wiederholen stellt eine Änderung wieder her.
+
+Klicken Sie auf die ausgewählte Menübandregisterkarte, um das Band einzuklappen; klicken Sie erneut oder wählen Sie eine andere Registerkarte zum Öffnen. Das Scrollen mit Rad oder Trackpad endet, wenn die Ansichtsmitte einen Rand der Zeichenfläche erreicht. Datei &gt; Einstellungen speichert einen Zoom-angepassten Multiplikator für die Scrollstrecke in Bildschirmpixeln und bietet Umgebungen aus moosgrünem, braunem und hellbraunem Filz sowie matt gestrichene Flächen in Schiefer, Ton und Elfenbein. Die ursprüngliche graublaue Fläche bleibt Standard. Die Transparenzanzeige kann ein Schachbrett oder eine gewählte einfarbige Fläche verwenden, ohne exportierte Pixel zu verändern.</term>
+    <term name="click-primary-right-click-alt-drag">Klick: Primär · Rechtsklick: Alt
+Ziehen: Ansicht verschieben</term>
+    <term name="click-the-a-tool-then-click">Klicken Sie auf das A-Werkzeug und dann auf die Zeichenfläche. Schreiben Sie in das Feld. Die Registerkarte Text bietet Schriftart, Größe, Fett, Kursiv, Unterstrichen, Durchgestrichen und einen deckenden Hintergrund. Ziehen Sie Text verschieben zum Versetzen des Feldes und seine Randgriffe zur Größenänderung. Zeilenumbruch verschiebt ganze Wörter in die nächste Zeile; deaktivieren Sie ihn für ausschließlich manuelle Umbrüche. Farbe 1 färbt die Buchstaben; Alt den deckenden Hintergrund. Text platzieren stempelt die Wörter ins Bild. Text abbrechen verwirft sie. Rückgängig entfernt platzierten Text, falls Sie es sich anders überlegen. Ctrl+Enter platziert Text; Escape verwirft ihn.
+
+DynaPuff, Bubble Sans, Anton und Titan One sind mitgelieferte Plakatschriften. Buchstabenkonturen zeichnet Primär um Außen- und Innenkonturen, während Alt die Buchstabenfläche füllt. Passen Sie die Konturbreite an. WordArt bietet Extrusion, Prägung und einen Verlauf von Primär zu Alt. Scherung, Perspektive und Biegung verformen die bearbeitbare Textvorschau; Zurücksetzen stellt schlichte Geometrie und Behandlung wieder her.</term>
+    <term name="click-to-add-a-stop-drag">Klicken zum Hinzufügen eines Farbstopps; zum Verschieben seinen Griff ziehen</term>
+    <term name="clipboard">Zwischenablage</term>
+    <term name="clone-exactly">Exakt klonen</term>
+    <term name="close">Schließen</term>
+    <term name="close-paint-help">Paint-Hilfe schließen</term>
+    <term name="cloud-callout">Wolkensprechblase</term>
+    <term name="cobblestones">Pflastersteine</term>
+    <term name="color">Farbe</term>
+    <term name="color-alpha">Farbe und Alpha</term>
+    <term name="color-depth">Farbtiefe</term>
+    <term name="color-ellipsis">Farbe…</term>
+    <term name="color-fragment"> Farbe </term>
+    <term name="color-gradient">Farbverlauf</term>
+    <term name="color-match">Farbabgleich</term>
+    <term name="color-picker">Farbwähler</term>
+    <term name="color-stops">Farbstopps</term>
+    <term name="colors">Farben</term>
+    <term name="colors-preview-is-the-prepared-result"> Farben — die Vorschau zeigt das vorbereitete Ergebnis</term>
+    <term name="columns">Spalten</term>
+    <term name="compare">Vergleich…</term>
+    <term name="compare-contact-sheet">Vergleich / Kontaktabzug</term>
+    <term name="compatibility-notes">Kompatibilitätshinweise</term>
+    <term name="completed">Abgeschlossen</term>
+    <term name="constrain-shape">Form beschränken</term>
+    <term name="contact-sheet-preview">Kontaktabzug-Vorschau</term>
+    <term name="continue-path">Pfad fortsetzen</term>
+    <term name="continuous-path">Durchgehender Pfad</term>
+    <term name="contour">Kontur</term>
+    <term name="contour-relief">Konturrelief</term>
+    <term name="contrast">Kontrast %</term>
+    <term name="conv-area">CONV* Fläche</term>
+    <term name="conv-minification">CONV* Verkleinerung</term>
+    <term name="conv-point">CONV* Punkt</term>
+    <term name="convert-to-black-and-white">In Schwarzweiß umwandeln</term>
+    <term name="convert-to-ico">In ICO umwandeln</term>
+    <term name="copies">Exemplare</term>
+    <term name="copper">Kupfer</term>
+    <term name="copy">Kopieren</term>
+    <term name="copy-alpha">Alpha kopieren</term>
+    <term name="copy-paper">Kopierpapier</term>
+    <term name="copy-path">Pfad kopieren</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+Lizenziert unter der PolyForm Noncommercial License 1.0.0.
+Kostenlos für nichtkommerzielle Nutzung; die Bedingungen stehen in LICENSE.</term>
+    <term name="corner-radius-px">Eckenradius (px)</term>
+    <term name="cotton-rag">Baumwollpapier</term>
+    <term name="could-not-copy-the-asset-path">Der Grafikpfad konnte nicht kopiert werden.</term>
+    <term name="could-not-copy-the-image-to">Bild konnte nicht in die Zwischenablage kopiert werden</term>
+    <term name="could-not-load-the-selected-folder">Der gewählte Ordner oder die Grafik konnte nicht geladen werden.</term>
+    <term name="could-not-read-files-from-the">Dateien konnten nicht aus der Zwischenablage gelesen werden</term>
+    <term name="could-not-read-the-image-clipboard">Bild konnte nicht aus der Zwischenablage gelesen werden</term>
+    <term name="could-not-reveal-the-selected-asset">Das ausgewählte Objekt konnte nicht angezeigt werden.</term>
+    <term name="could-not-save-custom-pattern">Eigenes Muster konnte nicht gespeichert werden</term>
+    <term name="crayon">Wachsmalstift</term>
+    <term name="crescent">Mondsichel</term>
+    <term name="crisp">Scharf</term>
+    <term name="crop">Zuschneiden</term>
+    <term name="cross">Kreuz</term>
+    <term name="crosshatch">Kreuzschraffur</term>
+    <term name="crosswind">Seitenwind</term>
+    <term name="ctrl-click-frames-to-select-a"> · Mit Ctrl-Klick eine Bildfolge auswählen; mit Zurück / Weiter darin blättern.</term>
+    <term name="current">, aktuell</term>
+    <term name="current-image">Aktuelles Bild</term>
+    <term name="current-settings">Aktuelle Einstellungen</term>
+    <term name="current-tool-size-choose-custom-size">Aktuelle Werkzeuggröße; eigene Größe wählen</term>
+    <term name="cursor-hotspot">Mauszeiger-Hotspot</term>
+    <term name="cursor-sizes">Mauszeigergrößen</term>
+    <term name="cursor-sizes-ellipsis">Mauszeigergrößen…</term>
+    <term name="custom">Benutzerdefiniert</term>
+    <term name="custom-color">Eigene Farbe </term>
+    <term name="custom-colors">Eigene Farben</term>
+    <term name="custom-pattern">Eigenes Muster</term>
+    <term name="custom-pattern-canvas-black-and-white">Eigene Musterfläche — Schwarzweißstift</term>
+    <term name="custom-pattern-pencil-only-left-black">Eigenes Muster · Nur Stift · Links: Schwarz / Rechts: Weiß · 1–128 Pixel je Seite</term>
+    <term name="custom-size">Eigene Größe…</term>
+    <term name="cut">Ausschneiden</term>
+    <term name="dark">Dunkel</term>
+    <term name="dashed">Gestrichelt</term>
+    <term name="default-printer">Standarddrucker</term>
+    <term name="delete">Löschen</term>
+    <term name="deselect-peg">Stiftauswahl aufheben</term>
+    <term name="destination-folder">Zielordner</term>
+    <term name="diagnostic-overlay-on">Invalidierungsanzeige: an</term>
+    <term name="diagonal">Diagonal</term>
+    <term name="diamond">Raute</term>
+    <term name="direction">Richtung</term>
+    <term name="disabled">Deaktiviert</term>
+    <term name="discard-custom-target">Eigenes Ziel verwerfen</term>
+    <term name="dismiss-reference">Referenz ausblenden</term>
+    <term name="display">Anzeige</term>
+    <term name="display-pixels-image-pixel"> Bildschirmpixel / Bildpixel</term>
+    <term name="dither-12-5">Rasterung 12.5%</term>
+    <term name="dither-25">Rasterung 25%</term>
+    <term name="dither-37-5">Rasterung 37.5%</term>
+    <term name="dither-50">Rasterung 50%</term>
+    <term name="dither-62-5">Rasterung 62.5%</term>
+    <term name="dither-75">Rasterung 75%</term>
+    <term name="dither-87-5">Rasterung 87.5%</term>
+    <term name="dither-posterize">Rastern / Tontrennung</term>
+    <term name="dither-posterize-ellipsis">Rastern / Tontrennung…</term>
+    <term name="dither-result-preview">Vorschau des Rasterergebnisses</term>
+    <term name="dithering">Dithering</term>
+    <term name="dithering-and-posterizing">Rasterung und Tontrennung</term>
+    <term name="dithering-brush">Rasterpinsel</term>
+    <term name="dithering-pattern">Rastermuster</term>
+    <term name="dotted">Gepunktet</term>
+    <term name="double-arrow">Doppelpfeil</term>
+    <term name="down-arrow">Pfeil nach unten</term>
+    <term name="draw-from-center">Von der Mitte zeichnen</term>
+    <term name="drift">Drift</term>
+    <term name="duplicate-size-depth-entries">Doppelte Größen/Farbtiefen</term>
+    <term name="dye-color-hex">Farbstofffarbe (Hex)</term>
+    <term name="dye-color-hex-rgb">Farbstofffarbe, Hex-RGB</term>
+    <term name="dye-concentration">Farbstoffkonzentration</term>
+    <term name="edge">Kontur</term>
+    <term name="edit-colors">Farben bearbeiten</term>
+    <term name="edit-colors-lines">Farben
+bearbeiten</term>
+    <term name="edit-colors-title">Farben bearbeiten</term>
+    <term name="edit-custom-pattern">Eigenes Muster bearbeiten…</term>
+    <term name="edit-guide">Schablone bearbeiten</term>
+    <term name="edit-nodes">Knoten bearbeiten</term>
+    <term name="edit-stops">Farbstopps bearbeiten</term>
+    <term name="editable-text-box-control-or-command">Bearbeitbares Textfeld. Control oder Command + Enter setzt es; Escape bricht ab.</term>
+    <term name="editing-path-nodes-and-curves">Pfadknoten und Kurven bearbeiten</term>
+    <term name="effect">Effekt</term>
+    <term name="effects">Effekte</term>
+    <term name="egg-288">Ei 288</term>
+    <term name="egg-40">Ei 40</term>
+    <term name="eight-point-star">Achtstrahliger Stern</term>
+    <term name="electric-blue">Elektrisches Blau</term>
+    <term name="emboss">Relief</term>
+    <term name="embossed">Geprägt</term>
+    <term name="emerald">Smaragd</term>
+    <term name="emerald-velvet">Smaragdsamt</term>
+    <term name="enable-canvas-rotation-handle">Drehgriff für die Zeichenfläche aktivieren</term>
+    <term name="end-marker">Endmarkierung</term>
+    <term name="english-built-in">Englisch (integriert)</term>
+    <term name="enhance-edges">Kanten verstärken</term>
+    <term name="enter-a-finite-rotation-angle">Geben Sie einen endlichen Drehwinkel ein.</term>
+    <term name="enter-a-hex-rgb-color-such">Geben Sie eine RGB-Hexfarbe ein, z. B. #1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">Hintergrundfarbe als #RRGGBB eingeben.</term>
+    <term name="enter-a-six-digit-hex-color">Geben Sie eine sechsstellige Hexfarbe ein, z. B. #4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">Geben Sie die Transparenzfarbe als Hexwert ein, z. B. #FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">Einträge. Datei zur Vorschau wählen; Ordner zum Navigieren öffnen.</term>
+    <term name="entries-shown-listing-limited-narrow-the">Einträge angezeigt; Liste begrenzt. Suche eingrenzen.</term>
+    <term name="eraser">Radierer</term>
+    <term name="exact-pixel">Genaues Pixel</term>
+    <term name="exact-profile-remove-unchecked-sizes">Exaktes Profil; nicht markierte Größen entfernen</term>
+    <term name="exactly-one">Genau eins</term>
+    <term name="existing-files">Vorhandene Dateien</term>
+    <term name="existing-images">Vorhandene Bilder</term>
+    <term name="exit">Beenden</term>
+    <term name="export">Exportieren…</term>
+    <term name="export-palette">Palette exportieren…</term>
+    <term name="export-png-ellipsis-title">PNG exportieren…</term>
+    <term name="export-png-title">PNG exportieren</term>
+    <term name="export-representations">Darstellungen exportieren</term>
+    <term name="export-to-a-separate-file-the">In eine separate Datei exportieren; die Quelle darf nicht ersetzt werden.</term>
+    <term name="exporting">Export läuft…</term>
+    <term name="eye-60">Auge 60</term>
+    <term name="eyedropper-sampling">Pipettenabtastung</term>
+    <term name="fabric-preset">Stoffvorgabe</term>
+    <term name="failed">Fehlgeschlagen</term>
+    <term name="failed-fragment"> fehlgeschlagen. </term>
+    <term name="fiber-crimp">Faserkräuselung</term>
+    <term name="fiber-diameter-m">Faserdurchmesser (μm)</term>
+    <term name="file">Datei</term>
+    <term name="file-changed-outside-plan-paint">Datei außerhalb von Plan Paint geändert.</term>
+    <term name="file-changed-while-reading-try-again">Datei beim Lesen geändert. Erneut versuchen.</term>
+    <term name="file-missing-from-disk">Datei fehlt auf dem Datenträger.</term>
+    <term name="file-open-replaces-the-picture-with">Datei &gt; Öffnen ersetzt das Bild durch eines vom Datenträger. Speichern schreibt Ihr Bild. Speichern unter lässt einen neuen Namen oder ein anderes Format wählen. PNG, TIFF und TGA können Transparenz bewahren. JPEG ist für Fotos kleiner, verliert aber bei jeder erneuten Kodierung Details. BMP und JPEG verwenden Weiß für transparente Bereiche.
+
+Sie können PNG, JPEG, Echtfarben-BMP, unkomprimiertes RGB/RGBA-TIFF, TGA, WebP, SVG, AVIF, ICO und CUR sowie HEIC/HEIF auf macOS öffnen. WebP, AVIF und HEIC/HEIF lassen sich nur importieren. GIF und palettenbasierte BMP sind beim Import deaktiviert, weil ihre verfügbaren Decoder für nicht vertrauenswürdige Dateien unsicher sind. SVG-Rasterbildelemente sind ebenfalls deaktiviert. Animiertes WebP und APNG werden nicht unterstützt. Speichern exportiert ein flaches Rasterbild; ICO und CUR behalten ihre mehreren Bilder.
+
+Vor dem Ersetzen ungespeicherter Arbeit fragt die Anwendung nach. Abbrechen lässt Sie hier bleiben. Beim Drucken wird, sofern verfügbar, der Druckdialog des Systems verwendet. Bewahren Sie eine gespeicherte Kopie wichtiger Bilder auf.
+
+Zuletzt verwendete Bilder merkt sich die letzten zwölf geöffneten oder gespeicherten Dateien. Von Scanner oder Kamera verwendet unter Windows Windows Image Acquisition. Auf dem Mac öffnet es Digitale Bilder, unter Linux Document Scanner oder XSane. Speichern Sie dort das Bild und ziehen Sie es in Paint, oder wählen Sie Einfügen aus. Ein angeschlossenes Gerät samt Treiber ist erforderlich.
+
+Als Desktophintergrund festlegen bietet Füllen für bildschirmfüllende Darstellung, Kacheln zum Wiederholen und Zentrieren zum Beibehalten der Bildgröße. Diese Befehle bewahren exportierte Kopien im privaten Einstellungsordner von Paint auf, damit die andere Anwendung sie weiter verwenden kann.</term>
+    <term name="file-settings-offers-an-interface-hue">Datei &gt; Einstellungen bietet einen Oberflächenfarbton, darunter Blau, Rosa, Violett und Grün. Die Vorschau ändert die Bedienelemente, ohne Bild, Symbole oder goldene ausgewählte Werkzeuge umzufärben. Abbrechen stellt das vorherige Aussehen wieder her.
+
+Speichern ersetzt eine fertig geschriebene Datei atomar. Die Absturzwiederherstellung ist standardmäßig aktiv, mit einem Intervall von 60 Sekunden; Einstellungen akzeptiert 15 bis 600 Sekunden. Momentaufnahmen warten auf das Ende aktiver Gesten und Transformationen. Sie bewahren ein flaches Bild, jedoch weder bearbeitbaren Text noch Schablonen, Auswahlen oder den Rückgängig-Verlauf.
+
+Ein leerer Start bietet wiederherstellbare Bilder an. Datei &gt; Unfertiges Bild wiederherstellen öffnet denselben Browser. Ja öffnet eine ungespeicherte wiederhergestellte Kopie, Nein bewahrt die Momentaufnahme für später auf, und Abbrechen beendet das Durchsehen. Speichern Sie die wiederhergestellte Kopie an einem ausdrücklich gewählten Ort. Die Wiederherstellung überschreibt nie die Originaldatei. Vorhandene Einstellungen und Wiederherstellungsdaten von Rainstar Paint bleiben in Plan Paint verfügbar.</term>
+    <term name="file-unavailable-on-disk">Datei auf dem Datenträger nicht verfügbar.</term>
+    <term name="filename-prefix">Dateinamenspräfix</term>
+    <term name="fill">Füllung</term>
+    <term name="fill-pegs">Stifte füllen</term>
+    <term name="fill-with-color">Mit Farbe füllen</term>
+    <term name="find-edges">Kanten finden</term>
+    <term name="fine-glitter">Feiner Glitzer</term>
+    <term name="fine-peg">Feiner Stift</term>
+    <term name="fine-wool-felt">Feiner Wollfilz</term>
+    <term name="finish">Fertigstellen</term>
+    <term name="finish-stroke">Strich beenden</term>
+    <term name="finish-text">Text fertigstellen</term>
+    <term name="finish-the-current-stamp-transform-first">Schließen Sie zuerst die aktuelle Stempeltransformation ab.</term>
+    <term name="fit-artwork-within-image">Motiv in das Bild einpassen</term>
+    <term name="fit-height">Höhe einpassen</term>
+    <term name="fit-image">Bild einpassen</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">Eingepasste Vorschau; nächste Nachbarn, keine Vergrößerung.</term>
+    <term name="fit-preview-use-page-setup-to">Vorschau einpassen. Unter Seite einrichten Papier und Ausrichtung wählen.</term>
+    <term name="fit-sheet">Blatt einpassen</term>
+    <term name="fit-window">An Fenster anpassen</term>
+    <term name="five-point-star">Fünfstrahliger Stern</term>
+    <term name="flip-horizontal">Horizontal spiegeln</term>
+    <term name="flip-vertical">Vertikal spiegeln</term>
+    <term name="focus-canvas">Zeichenfläche fokussieren</term>
+    <term name="folder">Ordner</term>
+    <term name="font">Schrift</term>
+    <term name="font-family">Schriftfamilie</term>
+    <term name="font-size">Schriftgröße</term>
+    <term name="for-i-know-the-plans-i-lines">Denn ich kenne die Pläne, die ich für euch habe, spricht der HERR: Pläne zum Wohlergehen und nicht zum Schaden, um euch Hoffnung und Zukunft zu geben.
+
+Jeremia 29:11
+
+Plan Paint ist der Name der Anwendung seit Version 1.0. Frühere Veröffentlichungen hießen Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">Denn ich kenne die Pläne, die ich für euch habe, spricht der HERR: Pläne zum Wohlergehen und nicht zum Schaden, um euch Hoffnung und Zukunft zu geben.
+Jeremia 29:11</term>
+    <term name="foreground">Vordergrund</term>
+    <term name="four-point-star">Vierstrahliger Stern</term>
+    <term name="frame">Bild </term>
+    <term name="frames"> Bilder · </term>
+    <term name="free-form-selection">Freihandauswahl</term>
+    <term name="freehand-shape">Freihandform</term>
+    <term name="from-scanner-or-camera">Von Scanner oder Kamera…</term>
+    <term name="full-screen">Vollbild</term>
+    <term name="full-screen-is-unavailable-from-this">Vollbild ist bei diesem Fensterhost nicht verfügbar.</term>
+    <term name="gallery">Galerie…</term>
+    <term name="gamma">Gamma</term>
+    <term name="gap">Abstand</term>
+    <term name="gear">Zahnrad</term>
+    <term name="gel-pen">Gelstift</term>
+    <term name="generate">Erzeugen</term>
+    <term name="generated-carpet-texture-preview">Vorschau der erzeugten Teppichtextur</term>
+    <term name="generation-effects-and-strip-previews-report">Erzeugungs-, Effekt- und Streifenvorschauen melden Vergrößerung und Beschnitt; gespeicherte Pixel enthalten diesen Verlauf nicht.</term>
+    <term name="geometry">Geometrie</term>
+    <term name="glass-tile">Glaskachel</term>
+    <term name="gold">Gold</term>
+    <term name="gold-edge-handles-skew-square-handles">Goldene Randgriffe scheren; quadratische Griffe ändern die Größe.
+Drehgriff zum Drehen ziehen. Shift rastet bei 15° ein. Escape hebt die Auswahl auf.</term>
+    <term name="gradient-fills">Verlaufsfüllungen</term>
+    <term name="gradient-stop-color">Farbe des Verlaufsstopps</term>
+    <term name="gradient-stops-click-to-add-drag">Verlaufsstopps: Klicken zum Hinzufügen, Ziehen zum Verschieben; Stopp und Position für Tastaturbearbeitung verwenden</term>
+    <term name="gradient-tools">Verlaufswerkzeuge</term>
+    <term name="gradients">Verläufe</term>
+    <term name="grain">Körnung</term>
+    <term name="grain-angle">Kornwinkel</term>
+    <term name="grain-scale">Korngröße</term>
+    <term name="grayscale">Graustufen</term>
+    <term name="green">Grün</term>
+    <term name="gridlines">Gitternetzlinien</term>
+    <term name="guide">Schablone</term>
+    <term name="guides">Schablonen</term>
+    <term name="gunmetal">Dunkles Metall</term>
+    <term name="hard-eraser">Harter Radierer</term>
+    <term name="hardness">Härte</term>
+    <term name="heal-continuous-clone">Heilen / fortlaufend klonen</term>
+    <term name="healing">Reparieren</term>
+    <term name="heart">Herz</term>
+    <term name="height">Höhe</term>
+    <term name="height-px">Höhe (px)</term>
+    <term name="hello-a-picture-can-begin-with">Hallo! Ein Bild kann mit einem kleinen Strich beginnen. Diese Anleitung zeigt, wohin Sie klicken und wie Sie es erneut versuchen können. Schließen Sie dieses Buch mit dem × oben links oder mit der Schaltfläche ? am rechten Rand des Menübands. F1 blendet es ebenfalls ein oder aus.</term>
+    <term name="hex">Hex</term>
+    <term name="hexagon">Sechseck</term>
+    <term name="hexagon-360">Sechseck 360</term>
+    <term name="hexagon-48">Sechseck 48</term>
+    <term name="hillshade-relief">Schattiertes Relief</term>
+    <term name="home">Start</term>
+    <term name="horizontal">Horizontal</term>
+    <term name="horizontal-gap">Horizontaler Abstand</term>
+    <term name="horizontal-margin">Horizontaler Rand</term>
+    <term name="horizontal-spacing">Horizontaler Abstand</term>
+    <term name="hot">Hervorgehoben</term>
+    <term name="hotspot">Hotspot…</term>
+    <term name="houndstooth">Hahnentritt</term>
+    <term name="hue">Farbton</term>
+    <term name="hue-saturation">Farbton / Sättigung</term>
+    <term name="icon">Symbol</term>
+    <term name="icon-sizes">Symbolgrößen</term>
+    <term name="icon-sizes-ellipsis">Symbolgrößen…</term>
+    <term name="icon-state-variants">Symbolzustandsvarianten</term>
+    <term name="icon-tools">Symbolwerkzeuge</term>
+    <term name="icon-validation">Symbolprüfung</term>
+    <term name="image">Bild</term>
+    <term name="image-changed-reopen-alpha-tools">Bild geändert. Alpha-Werkzeuge erneut öffnen.</term>
+    <term name="image-changed-reopen-effects">Bild geändert. Effekte erneut öffnen.</term>
+    <term name="image-changed-reopen-palette-conversion">Bild geändert. Palettenumwandlung erneut öffnen.</term>
+    <term name="image-order-comma-separated-numbers">Bildreihenfolge (kommagetrennte Zahlen)</term>
+    <term name="image-properties">Bildeigenschaften</term>
+    <term name="images">Bilder</term>
+    <term name="import-palette">Palette importieren…</term>
+    <term name="index-paint">Indexmalen</term>
+    <term name="indexed-1-4-8-bpp-24">Indiziert: 1/4/8 bpp; 2→4. Alpha &lt;128 transparent; sonst weißer Hintergrund.</term>
+    <term name="indexed-output-alpha-threshold-128-white">Indizierte Ausgabe: Alpha-Schwelle 128, weißer Hintergrund, kein Dithering.</term>
+    <term name="indexed-preview">Indizierte Vorschau</term>
+    <term name="indexed-sources-dib">Indizierte Quellen → DIB</term>
+    <term name="inner-void-lasso">Innenraum-Lasso</term>
+    <term name="input-black">Eingang Schwarz</term>
+    <term name="input-white">Eingang Weiß</term>
+    <term name="inserts">Einsätze</term>
+    <term name="install-document-scanner-simple-scan-or">Installieren Sie Document Scanner (simple-scan) oder XSane und versuchen Sie den Befehl erneut.</term>
+    <term name="interface-color">Oberflächenfarbe</term>
+    <term name="interface-hue-0-to-359-degrees">Farbton der Oberfläche, 0 bis 359 Grad; Königsblau ist 220</term>
+    <term name="interface-settings-saving-and-recovery">Oberflächeneinstellungen, Speichern und Wiederherstellung</term>
+    <term name="invalid-color">Ungültige Farbe</term>
+    <term name="invert">Umkehren</term>
+    <term name="invert-selection">Auswahl umkehren</term>
+    <term name="italic">Kursiv</term>
+    <term name="ivory-felt">Elfenbeinfilz</term>
+    <term name="jpeg-quality">JPEG-Qualität</term>
+    <term name="keep">Behalten</term>
+    <term name="keep-crash-recovery-snapshots">Momentaufnahmen zur Absturzwiederherstellung speichern</term>
+    <term name="keep-fragment-label">Behalten: </term>
+    <term name="kraft-paper">Kraftpapier</term>
+    <term name="labels">Beschriftungen</term>
+    <term name="lag-px">Verzögerung (px)</term>
+    <term name="laid-paper">Vergépapier</term>
+    <term name="language">Sprache</term>
+    <term name="language-and-accessible-drawing">Sprache und barrierefreies Zeichnen</term>
+    <term name="language-changes-take-effect-after-restarting">Sprachänderungen werden nach dem Neustart von Plan Paint wirksam.</term>
+    <term name="leaf">Blatt</term>
+    <term name="leave-atlas">Atlas verlassen</term>
+    <term name="left-arrow">Pfeil links</term>
+    <term name="legacy-xor-pixels">Alte XOR-Pixel</term>
+    <term name="legacy-xor-stamp-unavailable">Legacy-XOR: Stempel nicht verfügbar.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">Schriftbehandlung</term>
+    <term name="levels">Tonwerte</term>
+    <term name="lift-wheel">Rad heben</term>
+    <term name="light">Hell</term>
+    <term name="light-direction">Lichtrichtung (°)</term>
+    <term name="lightning">Blitz</term>
+    <term name="line">Linie</term>
+    <term name="line-and-shape-rendering">Linien- und Formdarstellung</term>
+    <term name="linear">Linear</term>
+    <term name="lines-and-shapes">Linien und Formen</term>
+    <term name="load-alt">Alternativfarbe laden</term>
+    <term name="load-and-operate">Füllen und bedienen</term>
+    <term name="load-primary">Primärfarbe laden</term>
+    <term name="loading-preview">Vorschau wird geladen…</term>
+    <term name="local-8-magnifier">Lokale 8×-Lupe</term>
+    <term name="long-oval-300">Langes Oval 300</term>
+    <term name="long-oval-40">Langes Oval 40</term>
+    <term name="long-rack-144">Lange Zahnstange 144</term>
+    <term name="magic-wand-all-similar-colors">Zauberstab (alle ähnlichen Farben)</term>
+    <term name="magnification">Vergrößerung (×)</term>
+    <term name="magnifier">Lupe</term>
+    <term name="maintain-aspect-ratio">Seitenverhältnis beibehalten</term>
+    <term name="many">Viele</term>
+    <term name="margin">Rand</term>
+    <term name="marker">Filzstift</term>
+    <term name="mask">Maske</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">Maskengröße abweichend. Größenanpassung aktivieren.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">RGB-Mittel der Maske; Maskenalpha ignoriert. RGB bleibt erhalten.</term>
+    <term name="materials">Materialien</term>
+    <term name="materials-includes-a-custom-tile-alongside">Materialien enthält neben der Mustergalerie eine eigene Musterkachel. Wählen Sie Eigenes Muster bearbeiten, um ihre separate Zeichenfläche zu öffnen. Links zeichnet Schwarz, rechts Weiß. Die Wiederholungsvorschau zeigt die Materialmaske. Stellen Sie Breite und Höhe zwischen 1 und 128 Pixeln ein.
+
+Die Kachel hat einen eigenen Rückgängig-/Wiederholen-Verlauf und wird für den nächsten Start gespeichert. Zurück zur Hauptzeichenfläche stellt Bild, Ansicht, Auswahl und Verlauf wieder her. Primär und Alt liefern beim Malen die Farben.</term>
+    <term name="matte-rgb">RGB-Hintergrund</term>
+    <term name="medium-peg">Mittlerer Stift</term>
+    <term name="mesh">Netz</term>
+    <term name="metallic-chrome">Metallisches Chrom</term>
+    <term name="middle-left">Mitte links</term>
+    <term name="middle-right">Mitte rechts</term>
+    <term name="missing-profile-sizes">Fehlende Profilgrößen</term>
+    <term name="mix-effect">Mischeffekt</term>
+    <term name="mix-existing-pixels">Vorhandene Pixel mischen</term>
+    <term name="more">Mehr</term>
+    <term name="more-shapes">Weitere Formen</term>
+    <term name="mosaic-96-colors-per-hue">Mosaik (96 Farben pro Farbton)</term>
+    <term name="moss-felt">Moosfilz</term>
+    <term name="move-down">Nach unten bewegen</term>
+    <term name="move-left">Nach links bewegen</term>
+    <term name="move-right">Nach rechts bewegen</term>
+    <term name="move-text">Text verschieben</term>
+    <term name="move-to-position">Zur Position bewegen</term>
+    <term name="move-up">Nach oben bewegen</term>
+    <term name="moving-and-resizing-the-spirograph">Spirograph verschieben und skalieren</term>
+    <term name="moving-rooms">Bewegte Räume</term>
+    <term name="nap-disorder">Florunordnung</term>
+    <term name="native-host-services-are-not-attached">Native Hostdienste sind nicht angebunden</term>
+    <term name="natural-pencil">Naturstift</term>
+    <term name="new">Neu</term>
+    <term name="new-fibers">Neue Fasern</term>
+    <term name="new-output-folder">Neuer Ausgabeordner</term>
+    <term name="new-paper">Neues Papier</term>
+    <term name="next">Weiter</term>
+    <term name="night-paper">Nachtpapier</term>
+    <term name="no-color">Keine Farbe</term>
+    <term name="no-fill">Keine Füllung</term>
+    <term name="no-outline">Keine Kontur</term>
+    <term name="none">Keines</term>
+    <term name="normal">Normal</term>
+    <term name="normalize-sizes">Größen vereinheitlichen</term>
+    <term name="not-drawn-from-the-svg"> · Nicht aus der SVG gezeichnet: </term>
+    <term name="ocean">Ozean</term>
+    <term name="octagon">Achteck</term>
+    <term name="of"> von </term>
+    <term name="offset-x">Versatz X</term>
+    <term name="offset-y">Versatz Y</term>
+    <term name="oil">Öl</term>
+    <term name="oil-brush">Ölpinsel</term>
+    <term name="ok">OK</term>
+    <term name="one-or-more">Eins oder mehr</term>
+    <term name="opacity">Deckkraft</term>
+    <term name="opacity-percent">Deckkraft %</term>
+    <term name="opaque">Deckend</term>
+    <term name="opaque-matte-output">Deckende Hintergrundausgabe</term>
+    <term name="open">Öffnen</term>
+    <term name="open-a-sprite-sheet-and-choose">Öffnen Sie einen Sprite-Bogen und wählen Sie Zeilen und Spalten. Dateinamen mit sprite, sheet, atlas, tileset, walk oder idle bieten diese Einrichtung automatisch an; für andere Bilder verwenden Sie Atlas &gt; Raster einrichten. Ränder und Abstände berücksichtigen Zwischenräume im Bogen.
+
+Klicken Sie auf ein Sprite im Menüband, um es zu bearbeiten. Alt+Left / Alt+Right blättert durch die Bilder, auch nach der Rückkehr zu Start zum Malen. Mit Ctrl-Klick auf mehrere Sprites halten Sie eine Folge fest. Galerie erweitern zeigt die ursprünglichen Zeilen und Spalten, sodass eine vertikale Folge leicht auswählbar ist. Alle Bilder stellt die vollständige Folge wieder her. Speichern schreibt den gesamten Bogen. Jedes Sprite ist eine flache Zeichenfläche; es werden keine Ebenen oder Animationscontainer erzeugt.
+
+ICO und CUR öffnen jede gespeicherte Größe. CUR-Hotspots können als X/Y-Pixel eingegeben oder mit Auf Zeichenfläche wählen gesetzt werden. Speichern erhält alle Einträge. Speichern unter als ICO oder CUR bietet für ein Bild Standardgrößen an. Speichern als PNG oder anderes gewöhnliches Bildformat exportiert das aktuelle Symbolbild.
+
+SVG wird beim Import gerastert. AVIF und unter macOS HEIC/HEIF werden ebenfalls auf die Zeichenfläche importiert; Speichern bietet PNG, JPEG, BMP, TIFF, TGA, ICO oder CUR. WebP und AVIF sind nur importierbar; GIF wird nicht unterstützt. Animiertes WebP und APNG werden ebenfalls abgelehnt.
+
+Kanten umlaufend führt Pinselstriche über gegenüberliegende Kanten weiter und zeigt benachbarte Kopien zur Nahtprüfung. Transparenz erhalten bewahrt jeden Alphawert beim Übermalen. Ein Rechtsklick auf ein anderes Bild blendet dieses mit 50% ein, ohne das aktuelle oder exportierte Bild zu ändern; Referenz ausblenden entfernt es.</term>
+    <term name="open-arrow">Offener Pfeil</term>
+    <term name="open-as-new-image">Als neues Bild öffnen</term>
+    <term name="open-ellipsis">Öffnen…</term>
+    <term name="open-image">Bild öffnen</term>
+    <term name="open-image-ellipsis">Bild öffnen…</term>
+    <term name="open-the-arrow-on-the-fill">Öffnen Sie den Pfeil am Fülleimer und wählen Sie Verlauf verwenden. Das Menüband Verläufe bietet zwölf Vorgaben, darunter Regenbogenspektrum, Sonnenuntergangsfeuer, Elektrisches Blau, Metallisches Chrom, Dunkles Metall und Violette Galaxie. Linear folgt dem gewählten Winkel: 0 Grad verläuft von links nach rechts, 90 von oben nach unten. Kreisförmig strahlt vom Zentrum des zusammenhängenden Bereichs aus.
+
+Klicken Sie auf den Farbstreifen, um einen Stopp hinzuzufügen, und ziehen Sie dann seinen Griff. Stopp und Position ermöglichen genaues Auswählen und Platzieren. Farbe öffnet den Farb- und Alphaeditor des Stopps, ohne Primär oder Alt zu ändern. Hinzufügen, Entfernen und Reihenfolge umkehren bearbeiten den Verlauf; behalten Sie 2 bis 32 Stopps.
+
+Klicken Sie zum Füllen auf die Zeichenfläche. Auswahlen, ihre Löcher und Schablonen begrenzen den zusammenhängenden Bereich. Jede Füllung lässt sich in einem Schritt rückgängig machen. Geänderte Stopps wirken auf die nächste Füllung; machen Sie eine Füllung rückgängig und füllen Sie erneut, um einen gemalten Verlauf zu ändern. Die Einstellungen gelten für diese Sitzung. Einfarbige / Materialfüllung stellt den gewöhnlichen Eimer wieder her.</term>
+    <term name="open-the-file-tab-as-a">Registerkarte „Datei“ als Menü öffnen</term>
+    <term name="open-the-file-tab-as-a-2">Registerkarte „Datei“ als Seite öffnen</term>
+    <term name="open-the-path-arrow-and-choose">Öffnen Sie den Pfad-Pfeil und wählen Sie Spirograph. Sein Menüband enthält getrennte Kataloge für Schablonen und Einsätze. Beginnen Sie mit Ring und Rad und erkunden Sie dann geformte Schablonen, Zahnstangen und andere kompatible Einsätze. Das durchscheinende Gerät ist eine vorübergehende Schablone und wird nicht Teil des gespeicherten Bildes.
+
+Ziehen Sie einen Stift aus dem Menüband in ein Loch des Einsatzes. Mit Füllung laden Sie den Stift mit Tinte. Klicken Sie zur Auswahl auf einen Stift und wählen Sie dann sein Pinselmaterial unter Materialien oder im Stiftmaterialmenü. Seine Oberseite zeigt eine Effektvorschau. Gelstift ergibt eine durchgehende Linie mit feinen Schwankungen und kleinen Glanzpunkten. Ziehen Sie den Mittelpunkt des Einsatzes zum Bedienen; geladene Stifte zeichnen, während er der Schablone folgt.
+
+Ziehen Sie am Körper der Halterung, um sie zu bewegen; die rote Schließen-Schaltfläche entfernt sie. Das Entfernen eines Einsatzes löscht seine Stifte. Werkzeuge, die eine gewöhnliche Schablone entfernen, entfernen auch den Spirographen; seine gezeichneten Linien bleiben erhalten.</term>
+    <term name="operate">Bedienen</term>
+    <term name="operation">Vorgang</term>
+    <term name="optical-roughness">Optische Rauheit</term>
+    <term name="organic">Organisch</term>
+    <term name="original">Original</term>
+    <term name="original-grey-blue">Ursprüngliches Graublau</term>
+    <term name="original-size">Originalgröße</term>
+    <term name="other-painting-tools-return-this-image">Andere Malwerkzeuge stellen dieses Bild auf RGBA-Ausgabe um.</term>
+    <term name="outline-letters">Buchstabenkonturen</term>
+    <term name="outline-px">Kontur (px)</term>
+    <term name="output">Ausgabe</term>
+    <term name="output-black">Ausgang Schwarz</term>
+    <term name="output-format">Ausgabeformat</term>
+    <term name="output-manifest">Ausgabeliste</term>
+    <term name="output-white">Ausgang Weiß</term>
+    <term name="oval">Oval</term>
+    <term name="oval-240">Oval 240</term>
+    <term name="oval-36">Oval 36</term>
+    <term name="oval-callout">Ovale Sprechblase</term>
+    <term name="oxblood-velvet">Ochsenblutsamt</term>
+    <term name="padding">Rand</term>
+    <term name="page-setup">Seite einrichten</term>
+    <term name="page-setup-ellipsis">Seite einrichten…</term>
+    <term name="paint-help-f1">Paint-Hilfe (F1)</term>
+    <term name="paint-load">Farbauftrag</term>
+    <term name="palette">Palette</term>
+    <term name="palette-conversion">Palettenumwandlung</term>
+    <term name="palette-ellipsis">Palette…</term>
+    <term name="palette-entries">Paletteneinträge</term>
+    <term name="paper-color">Papierfarbe</term>
+    <term name="paper-size-and-margins-in-millimetres">Papiergröße und Ränder in Millimetern. Das Bild wird zentriert eingepasst.</term>
+    <term name="paper-texture">Papierstruktur</term>
+    <term name="paper-tooth">Papierkörnung</term>
+    <term name="parallelogram">Parallelogramm</term>
+    <term name="parchment">Pergament</term>
+    <term name="partial-alpha-and-legacy-xor-depend">Teiltransparenz und altes XOR hängen vom Zielprogramm ab.</term>
+    <term name="partial-alpha-converted">Teilalpha umgewandelt</term>
+    <term name="paste">Einfügen</term>
+    <term name="paste-alpha">Alpha einfügen</term>
+    <term name="pastel">Pastell</term>
+    <term name="path">Pfad</term>
+    <term name="pattern">Muster</term>
+    <term name="pattern-height-in-pixels">Musterhöhe in Pixeln</term>
+    <term name="pattern-width-in-pixels">Musterbreite in Pixeln</term>
+    <term name="patterns">Muster</term>
+    <term name="peg">Stift </term>
+    <term name="peg-medium">Stiftmaterial</term>
+    <term name="pegs-drag-into-a-hole">Stifte · in ein Loch ziehen</term>
+    <term name="pencil">Stift</term>
+    <term name="pentagon">Fünfeck</term>
+    <term name="pentagon-300">Fünfeck 300</term>
+    <term name="pentagon-48">Fünfeck 48</term>
+    <term name="percentage">Prozent</term>
+    <term name="perspective">Perspektive</term>
+    <term name="phase">Phase</term>
+    <term name="pick-on-canvas">Auf Zeichenfläche wählen</term>
+    <term name="pile-sheet-depth-mm">Flor-/Stofftiefe (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">Rosa Rahmen: Bildgrenzen. Pixel außerhalb werden abgeschnitten.</term>
+    <term name="pixels">Pixel</term>
+    <term name="pixels-fragment"> Pixel</term>
+    <term name="pixels-unused-right-bottom"> Pixel · ungenutzt rechts/unten: </term>
+    <term name="place">Platzieren</term>
+    <term name="place-fine-peg">Feinen Stift einsetzen</term>
+    <term name="place-text">Text platzieren</term>
+    <term name="plain">Schlicht</term>
+    <term name="plan-paint-help">Plan Paint-Hilfe</term>
+    <term name="plan-paint-picture">Plan Paint-Bild</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint verwendet native GUI.Forms-Bedienelemente und CPU-Rendering. Die ältere SDL/ImGui-Oberfläche ist veraltet und in Veröffentlichungen nicht enthalten. Die Anwendung ist in C++ geschrieben, mit expliziten Typen, benannten Operationen und Rückrufen, klarer Ressourcenverantwortung und einsehbaren numerischen Schleifen. Als visuelles und funktionales Vorbild habe ich das Menüband von Windows 7/10 Paint gewählt.
+
+Ich halte das Dokument als zusammenhängendes RGBA-Bild. Bearbeitungsgesten erzeugen Rückgängig-Punkte, und eine schwebende Auswahl besitzt ihre Pixel bis zum Platzieren. Die Flutfüllung ermittelt den Bereich vor dem Malen, sodass Musterfüllungen die ursprünglichen Farben sicher wiederverwenden können.
+
+Für das Skalieren habe ich den CONV*-Demonstrator der Website nach nativem C++ portiert, mit doppelter Genauigkeit, vorberechneten Abtastplänen und wiederverwendbarem Arbeitsspeicher. Geänderte Abmessungen integrieren die Rekonstruktion über die vollständigen Zielpixelflächen. Unveränderte Abmessungen behalten ihre genauen Abtastwerte. Alpha wird beim Neuabtasten vormultipliziert, um Farbsäume zu vermeiden. Linien unter fünf Pixeln verwenden eine ausdrückliche Interpolationsregel für kurze Linien, da dort kein Fünfpunkt-Stencil existiert.
+
+Für freie Verformungen habe ich das gemeinsame CONV-Feld der Veröffentlichung in einen geteilten quintischen Kontrollatlas übersetzt und ein grobes Dreiecksnetz für die Geometrie aufgebaut. Die kompakte Beta-Stern-Variante liefert das Material. Farben werden vor dem Mitteln auf die verfügbare Deckkraft begrenzt. Die abschließenden affinen und Netztransformationen schneiden Zielpixelflächen an Quellzellen und integrieren jeden Teil. Die Vorbereitung läuft in einem Hintergrund-Worker; beim Ziehen wird das vorbereitete Material wiederverwendet.
+
+Ich verwende stb und libtiff zum Kodieren und Dekodieren von Dateien sowie libwebp zum Dekodieren. GUI.Forms und die Bildbibliotheken behalten ihre eigenen freizügigen Lizenzhinweise. Dies ist eine unabhängige Umsetzung; sie enthält weder Microsofts Paint-Code noch dessen Grafiken.</term>
+    <term name="plum-velvet">Pflaumensamt</term>
+    <term name="png-entries-require-png-aware-icon">PNG-Einträge benötigen PNG-fähige Symbolprogramme.</term>
+    <term name="png-exported">PNG exportiert.</term>
+    <term name="polka-dots">Punkte</term>
+    <term name="polygon">Polygon</term>
+    <term name="position">Position (%)</term>
+    <term name="position-preview-apply-to-paint-escape">Vorschau platzieren; Anwenden zum Malen. Escape bricht ab.</term>
+    <term name="posterize-no-dither">Tontrennung (ohne Rasterung)</term>
+    <term name="preparing-palette-and-preview">Palette und Vorschau werden vorbereitet…</term>
+    <term name="preparing-preview">Vorschau wird vorbereitet…</term>
+    <term name="preserve-transparency">Transparenz erhalten</term>
+    <term name="preset">Vorgabe</term>
+    <term name="presets">Vorgaben</term>
+    <term name="press-search-refresh-to-apply-the">Suchen / aktualisieren drücken, um Ordner und Suche anzuwenden.</term>
+    <term name="preview">Vorschau</term>
+    <term name="preview-only-open-loads-the-file">Nur Vorschau. Öffnen lädt die Datei; Stempeln ändert Pixel erst beim Anwenden.</term>
+    <term name="preview-scale">Vorschaumaßstab</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">Feste Vorschau; die Quellbilder bleiben unverändert.</term>
+    <term name="previous">Zurück</term>
+    <term name="primary">Primär</term>
+    <term name="primary-and-alt-each-hold-one">Primär und Alt enthalten jeweils ein Material: Einfarbig, Keine Farbe, einen Pinsel oder ein Muster. Wählen Sie ein Feld und dann ein Material; die Wahl eines Pinsels löscht dessen Muster, die Wahl eines Musters dessen Pinsel. Ein Rechtsklick auf eine Farbe oder ein Material weist es Alt zu. Farbänderungen erhalten das gewählte Material. Die Farbfelder zeigen ihre Belegung.
+
+Beide Felder bleiben verfügbar. Alt füllt unbedeckte Stellen in Mustern und Pinseln von Primär; Alt mit Keine Farbe lässt sie transparent. Aktivieren Sie Alt für Innenfläche neben Linien glätten, um Primär für die Kontur einer Form oder eines Pfades und Alt für das Innere zu verwenden. Ohne diese Option nutzen beide Teile dasselbe kombinierte Material. Kontur und Füllung bestimmen, welche Teile gezeichnet werden. Zeichnen mit der rechten Maustaste verwendet Alt, auch wenn Primär Einfarbig ist.
+
+Linien glätten wechselt zwischen geglätteten und scharfen Pixelkanten. Größe bestimmt die Strichbreite. Der kleine Stift unter Start verwendet immer eine einfarbige Spitze von einem Pixel, unabhängig vom Pinselmaterial.
+
+Materialien umfasst Kalligrafiefedern, Sprühdose, Öl, Wachsmalstift, Filzstift, Naturstift, Aquarell, Borstenpinsel, Pastell und Kohle sowie Streifen, Karos, Gewebemuster und Rasterdichten. Wachsmalstift hat einen dichten wachsigen Kern und einen aufgebrochenen Rand; Kohle einen kompakten Kern und einen breiteren körnigen Pulverrand. Korn, Papierkörnung und Farbauftrag bestimmen die Oberfläche.
+
+Der Pinsel-Pfeil wählt Additiv, Mischen, Heilen, Teppich oder Rasterpinsel. Mischen malt lokale Verzerrungen in vorhandene Pixel; seine Werkzeugregisterkarte bietet Effekte, Stärke, Skalierung und Phase. Heilen nimmt zunächst eine Quelle auf und malt daraus mit ausgerichtetem Versatz. Härte steuert nur den Rand. Der Farbabgleich nutzt die Umgebung außerhalb des Strichs; Exakt klonen schaltet ihn aus. Ohne ausgerichtete Quelle beginnt jeder Strich am selben Quellpunkt. Transparenz erhalten bewahrt das Ziel-Alpha. Quelle festlegen wählt einen neuen Ursprung. Additives Sprühen bietet Feiner Glitzer. Teppich erzeugt aus zwölf Vorgaben eine Fasertextur. Seine zehn Regler steuern Samt-Filz-Struktur, Faserdurchmesser, Tiefe, Unordnung, Kräuselung, Rauheit, Farbstoff, Licht, Neigung und Vergrößerung. Schattiertes Relief ergänzt Oberflächenschatten; Neue Fasern ändert den Zufallsstartwert. Bestätigen Sie die Vorschau und malen Sie. Teppicheinstellungen öffnet den Generator erneut. Farbstoff und Beleuchtung bestimmen die Texturfarbe. Datei &gt; Einstellungen bietet dieselben Stoffvorgaben für die Umgebung der Zeichenfläche. Stift und Pinsel haben einen einstellbaren Stabilisator zum Glätten des Strichs.
+
+Die Palettenschaltfläche wechselt zwischen Grundfarben, Benutzerdefiniert und Themenfarben. Benutzerdefiniert bietet 29 gespeicherte Farben und ein rot durchgestrichenes Transparenzfeld. Die Themenspalten enthalten Primär, Alt und Akzent. Farben bearbeiten bietet RGB- oder OKHSL-Auswahl, numerisches RGB, Hex und OKLab. Mosaik bietet 96 umrandete Farbzellen je Farbton, mit kleineren Zellen zur Sättigung hin. Sein eigener Bereich merkt sich 29 gespeicherte Farben über Neustarts hinweg. Wählen Sie ein Feld, stellen Sie seine Farbe ein und klicken Sie auf Zu eigenen Farben hinzufügen. OK übernimmt die Wahl; Abbrechen behält das Original.</term>
+    <term name="primary-click">Primärklick</term>
+    <term name="primary-color">Primärfarbe</term>
+    <term name="prime-31">Primzahl 31</term>
+    <term name="prime-37">Primzahl 37</term>
+    <term name="print">Drucken</term>
+    <term name="print-ellipsis">Drucken…</term>
+    <term name="print-preview">Druckvorschau</term>
+    <term name="print-preview-ellipsis">Druckvorschau…</term>
+    <term name="printer">Drucker</term>
+    <term name="production">Produktion</term>
+    <term name="properties">Eigenschaften…</term>
+    <term name="protect-body">Innenfläche schützen</term>
+    <term name="purple-galaxy">Violette Galaxie</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px ausgewählt</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">Zahnstange 150</term>
+    <term name="rack-96">Zahnstange 96</term>
+    <term name="radius-px">Radius (px)</term>
+    <term name="rainbow-spectrum">Regenbogenspektrum</term>
+    <term name="reading-folder">Ordner wird gelesen…</term>
+    <term name="ready">Bereit</term>
+    <term name="recent-pictures">Zuletzt verwendete Bilder</term>
+    <term name="recover">Wiederherstellen </term>
+    <term name="recover-unfinished-artwork">Unfertiges Bild wiederherstellen</term>
+    <term name="recover-unfinished-artwork-ellipsis">Unfertiges Bild wiederherstellen…</term>
+    <term name="recovery">Wiederherstellung</term>
+    <term name="rectangle">Rechteck</term>
+    <term name="rectangular-selection">Rechteckige Auswahl</term>
+    <term name="recycled-paper">Recyclingpapier</term>
+    <term name="red">Rot</term>
+    <term name="redo">Wiederholen</term>
+    <term name="redo-ctrl-command-y">Wiederholen (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">Neu laden und lokale Änderungen verwerfen? Zum Behalten zuerst eine Kopie speichern.</term>
+    <term name="reload-from-disk">Vom Datenträger neu laden…</term>
+    <term name="remove">Entfernen</term>
+    <term name="remove-bookmark">Lesezeichen entfernen</term>
+    <term name="remove-fragment-label"> · Entfernen: </term>
+    <term name="remove-insert">Einsatz entfernen</term>
+    <term name="rename-outputs">Ausgaben umbenennen</term>
+    <term name="rendering"> · Wird gerendert…</term>
+    <term name="rendering-fibers">Fasern werden gerendert…</term>
+    <term name="repeat-effect">Effekt wiederholen…</term>
+    <term name="repeating-preview">Wiederholungsvorschau</term>
+    <term name="replace">Ersetzen</term>
+    <term name="replace-chosen-sizes-keep-other-images">Gewählte Größen ersetzen; andere Bilder behalten</term>
+    <term name="replace-existing">Vorhandene ersetzen</term>
+    <term name="replace-fragment-label"> · Ersetzen: </term>
+    <term name="replace-this-image">Dieses Bild ersetzen</term>
+    <term name="representative-reject-flecks">Repräsentativ (Flecken verwerfen)</term>
+    <term name="requested-containing-folder-file-selection-is">Übergeordneten Ordner angefordert; Dateiauswahl nicht verfügbar.</term>
+    <term name="requested-file-selection-in-the-file">Dateiauswahl im Dateimanager angefordert.</term>
+    <term name="required-sizes">Erforderliche Größen</term>
+    <term name="reset">Zurücksetzen</term>
+    <term name="reset-view-upright">Ansicht gerade ausrichten</term>
+    <term name="resize">Größe ändern</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">Größe ändern akzeptiert Prozentwerte oder Pixelabmessungen. Lassen Sie Seitenverhältnis beibehalten aktiviert, um Dehnungen zu vermeiden. Bildinhalt skalieren rekonstruiert das Bild mit CONV*; schalten Sie dies aus, um nur die Zeichenflächengrenzen zu ändern. Kleinere Grenzen schneiden zu. Größere ergänzen Alt um das vorhandene Bild.
+
+Der runde Griff knapp außerhalb der oberen rechten Auswahlecke dreht sie frei. Ziehen Sie ihn um das Objekt; halten Sie Shift für 15-Grad-Schritte. Loslassen beendet die Drehung; drücken Sie Escape, wenn Sie die Auswahl platzieren möchten. Im Auswahl-Menüband lässt sich auch jeder Winkel eingeben, mit positiven Zahlen für den Uhrzeigersinn. CONV bereitet das ursprüngliche Material einmal vor und verwendet es beim Ziehen erneut. Große Auswahlen können etwas Vorbereitungszeit brauchen.
+
+Dasselbe Menü enthält genaue Vierteldrehungen, eine halbe Drehung sowie horizontales und vertikales Spiegeln. Mit einer Auswahl ändert sich nur deren Inhalt. Ohne Auswahl wird das gesamte Bild in eine erweiterte Zeichenfläche gedreht. Die vier kleinen goldenen Griffe außerhalb der Kantenmitten scheren die Auswahl. Obere und untere Griffe gleiten nach links/rechts, linke und rechte nach oben/unten. Die gegenüberliegende Kante bleibt fest. Pixel und Auswahlmaske werden gemeinsam transformiert. Größe ändern bietet auch horizontale und vertikale Scherwinkel. Ziehen Sie die quadratischen Griffe um eine Auswahl zum Skalieren ihrer Pixel oder die drei Griffe am Zeichenflächenrand zum Ändern der Papiergrenzen. Eigenschaften zeigt Abmessungen und lässt Zeichenflächengröße und JPEG-Qualität ändern.
+
+Datei &gt; Einstellungen &gt; Drehgriff für die Zeichenfläche aktivieren zeigt einen Griff auf dem Hintergrund außerhalb einer sichtbaren Zeichenflächenecke. Ziehen Sie daran, um die Arbeitsansicht frei zu drehen. Ein Rechtsklick richtet sie gerade aus und zeigt die ursprünglichen Pixel. Die Drehung ist standardmäßig aus. Sie verändert niemals gespeicherte Pixel und erzeugt keinen Rückgängig-Schritt; alle Werkzeuge, Text und eingefügten Inhalte verwenden weiterhin die ursprünglichen Koordinaten. Der Beginn einer Ansichtsdrehung platziert schwebenden Inhalt und hebt die Auswahl auf; das Zurücksetzen der Ansicht lässt aktive Inhalte unberührt. Verkleinern Sie die Ansicht, falls kein Hintergrund für den Griff sichtbar bleibt.
+
+Die gedrehte Ansicht verwendet nach der Vorbereitung CONV-Punktsynthese. Während der Vorbereitung oder jenseits der derzeitigen Feldgrenze von einer Million Pixeln zeigt sie direkte Pixelabtastungen. Objekttransformationen nutzen Punktvorschauen und integrieren beim Anwenden die Pixelflächen.</term>
+    <term name="resize-mask-to-image">Maske an Bild anpassen</term>
+    <term name="resize-selected-content">Ausgewählten Inhalt skalieren</term>
+    <term name="resize-the-picture">Bildgröße ändern</term>
+    <term name="resize-tile">Musterkachel skalieren</term>
+    <term name="return-to-main-canvas">Zurück zur Hauptzeichenfläche</term>
+    <term name="reveal-in-file-manager">Im Dateimanager zeigen</term>
+    <term name="revealing-in-file-manager">Wird im Dateimanager gezeigt…</term>
+    <term name="reverse">Reihenfolge umkehren</term>
+    <term name="review-outputs">Ausgaben prüfen</term>
+    <term name="rgba-image">RGBA-Bild · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">RGBA-PNG in Originalgröße. Cursor-Hotspots werden nicht übernommen.</term>
+    <term name="right-arrow">Pfeil rechts</term>
+    <term name="right-triangle">Rechtwinkliges Dreieck</term>
+    <term name="ring-120">Ring 120</term>
+    <term name="ring-144">Ring 144</term>
+    <term name="ring-144-96">Ring 144/96</term>
+    <term name="ring-150-105">Ring 150/105</term>
+    <term name="ring-180">Ring 180</term>
+    <term name="ring-210">Ring 210</term>
+    <term name="ring-240">Ring 240</term>
+    <term name="ripples">Kräuselwellen</term>
+    <term name="roll-outside">Außen abrollen</term>
+    <term name="rose-quartz">Rosenquarz</term>
+    <term name="rotate">Drehen</term>
+    <term name="rotate-180">Um 180° drehen</term>
+    <term name="rotate-left-90">90° nach links drehen</term>
+    <term name="rotate-right-90">90° nach rechts drehen</term>
+    <term name="rotation">Drehung</term>
+    <term name="rounded-callout">Abgerundete Sprechblase</term>
+    <term name="rounded-rectangle">Abgerundetes Rechteck</term>
+    <term name="rows">Zeilen</term>
+    <term name="royal-velvet">Königlicher Samt</term>
+    <term name="rulers">Lineale</term>
+    <term name="run">Starten</term>
+    <term name="running">In Bearbeitung</term>
+    <term name="sampling">Abtastung</term>
+    <term name="saturation">Sättigung %</term>
+    <term name="saturation-and-value">Sättigung und Helligkeit</term>
+    <term name="save">Speichern</term>
+    <term name="save-a-snapshot-every-seconds">Momentaufnahme speichern alle (Sekunden)</term>
+    <term name="save-as">Speichern unter…</term>
+    <term name="save-changes">Änderungen speichern?</term>
+    <term name="save-changes-to">Änderungen speichern an </term>
+    <term name="save-fragment-label">Speichern: </term>
+    <term name="save-image">Bild speichern</term>
+    <term name="save-report">Bericht speichern…</term>
+    <term name="scale">Skalierung</term>
+    <term name="scale-artwork-conv">Bildinhalt skalieren (CONV*)</term>
+    <term name="scale-px">Skalierung (px)</term>
+    <term name="scale-x">X-Skalierung %</term>
+    <term name="scale-y">Y-Skalierung %</term>
+    <term name="scrambled">Durchmischt</term>
+    <term name="scroll-distance">Scrollstrecke</term>
+    <term name="search">Suchen</term>
+    <term name="search-refresh">Suchen / aktualisieren</term>
+    <term name="select">Auswählen</term>
+    <term name="select-a-peg-choose-medium">Stift auswählen · Material wählen</term>
+    <term name="select-all">Alles auswählen</term>
+    <term name="select-an-area-open-the-selection">Wählen Sie einen Bereich aus, öffnen Sie den Auswahl-Pfeil und wählen Sie Rastern / Tontrennung. Wählen Sie 2-32 Farben und Seitenwind, Gewebe, Durchmischt, Drift oder Tontrennung. Die Vorschau bereitet das genaue Ergebnis vor. OK wendet es in einem Rückgängig-Schritt an; Abbrechen behält das Original. Ohne Auswahl wird die ganze Zeichenfläche verarbeitet. Alpha und Auswahllöcher bleiben erhalten.
+
+Öffnen Sie für lokale Änderungen den Pinsel-Pfeil und wählen Sie Rasterpinsel. Sein Sprühbild ist im Zentrum dichter. Normalerweise bewegen sich abgetastete Pixel zur Hälfte auf den Nachbarschaftsmittelwert zu. Aktivieren Sie stattdessen Helligkeits-/Sättigungsrauschen im Werkzeug-Menüband für kleine Farbvariationen. Beide Modi nutzen das vorhandene Bild, erhalten Alpha und beachten die aktive Auswahl.</term>
+    <term name="select-an-object-and-finish-the">Wählen Sie ein Objekt und schließen Sie die aktuelle Transformation vor dem Drehen ab.</term>
+    <term name="select-draws-a-rectangle-around-part">Auswählen zeichnet ein Rechteck um einen Bildteil. Der kleine Pfeil darunter bietet auch Freihandauswahl: Zeichnen Sie ein Lasso um ein Objekt. Eine Zeichenflächenauswahl bleibt beim Werkzeugwechsel aktiv: Zeichnen, Pinsel, Füllen, Stempel, Radieren, Pfade und Text wirken nur auf ausgewählte Pixel. Löcher bleiben geschützt. Escape hebt die Auswahl auf und erlaubt wieder uneingeschränktes Malen. Eingefügte Bilder schweben über der Zeichenfläche und beschränken das Malen darunter nicht. Kehren Sie zu Auswählen oder Lasso zurück, um eine Zeichenflächenauswahl zu bewegen oder zu transformieren. Ziehen Sie innerhalb der Auswahl, um sie zu bewegen. Pfeiltasten verschieben die Ansicht. Alt und ein Pfeil verschieben die Auswahl um ein Pixel, Alt+Shift um zehn Pixel. Escape platziert sie.
+
+Kopieren erhält das Original. Ausschneiden entfernt es. Einfügen erzeugt eine neue bewegliche Auswahl. Einfügen aus öffnet eine Bilddatei als Auswahl. Ziehen Sie eine Bilddatei aus Finder oder Ihrem Dateimanager in dieses Fenster, um sie sofort einzufügen. Ein größeres eingefügtes Bild erweitert die Zeichenfläche.
+
+Transparente Auswahl überspringt Pixel, die genau Alt entsprechen. Zuschneiden behält nur das ausgewählte Rechteck. Ohne Auswahl schaltet Zuschneiden zunächst auf Auswählen, damit Sie den Bereich markieren können. Löschen entfernt ausgewählten Inhalt. Ctrl+A und danach Delete leert das gesamte Bild ohne Ziehen. Ohne Auswahl leert Delete die Zeichenfläche mit Alt.
+
+Anliegendes Lasso folgt dem nächsten zusammenhängenden Objekt um die Lassomitte anhand wahrnehmungsbezogener Farbunterschiede, mit weichen Kanten und Toleranz für kleine JPEG-Abweichungen. Zauberstab wählt mit einem Klick ähnliche Farben auf der ganzen Zeichenfläche, auch getrennte Inseln. Seine Toleranz verwendet dieselbe wahrnehmungsbezogene Farbfamilie. Innenraum-Lasso wählt einen zusammenhängenden Hintergrundbereich innerhalb einer Form und reicht über die gezeichnete Schleife hinaus. Ctrl fügt einen Freihandlassobereich hinzu, Alt zieht einen ab, unabhängig vom Lassomodus. Laufende Konturen zeigen jede Insel und jedes Loch.
+
+Schablone, das Zeichendreieck neben Pfad, schützt das Bild, ohne Teil davon zu werden. Klicken Sie auf ihre Ecken; klicken Sie auf eine frühere Ecke zum Verbinden oder die erste zum Schließen. Die nächste Kante wird unter dem Zeiger vorgezeigt. Rechtsklick verwirft die ausstehende Kante und einen einzelnen Anfangsanker; Schablone festlegen schließt die verbleibende Kontur. Ziehen Sie ihre Knoten oder ihren Körper zum Verschieben. Innenfläche schützen, auch über das gefüllte Quadrat steuerbar, sperrt das Innere. Andernfalls sperren nur die Linien Stift, Pinsel, Füllung und Stempel. Wählen Sie Schablone bei bestehender Auswahl, um deren Silhouette direkt zu schützen. Ein erneuter Klick auf Schablone oder Schablone aufheben im Pfeilmenü entfernt sie. Das Pfeilmenü bietet auch Schablone bearbeiten und Segment austauschen: Wählen Sie Bézier oder Bogen, klicken Sie auf ein Segment und ziehen Sie seine Griffe. Rechtsklick kehrt zur gewöhnlichen Schablonenbearbeitung zurück. Ausschneiden bei vorhandener Schablone ohne Pixelauswahl entfernt nur die Schablone; das Bild bleibt unversehrt. Auswahl, Pfad, Formen, Text, Ausschneiden, Einfügen, Zuschneiden, Skalieren, Verformen und der Wechsel von Atlasbildern entfernen die Schablone.</term>
+    <term name="select-or-lasso-an-object-before">Wählen Sie ein Objekt vor dem Verformen aus, etwa mit dem Lasso.</term>
+    <term name="select-peg">Stift auswählen</term>
+    <term name="selected">, ausgewählt</term>
+    <term name="selected-gradient-stop">Ausgewählter Verlaufsstopp</term>
+    <term name="selected-sequence">Ausgewählte Folge</term>
+    <term name="selection">Auswahl</term>
+    <term name="separate-copies-your-original-file-stays">Separate Kopien; Ihre Originaldatei bleibt unverändert.</term>
+    <term name="set-as-desktop-background">Als Desktophintergrund festlegen</term>
+    <term name="set-guide">Schablone festlegen</term>
+    <term name="set-source">Quelle festlegen</term>
+    <term name="settings">Einstellungen</term>
+    <term name="settings-ellipsis">Einstellungen…</term>
+    <term name="shadow">Schatten</term>
+    <term name="shape">Form</term>
+    <term name="shapes">Formen</term>
+    <term name="shared-palette">Gemeinsame Palette</term>
+    <term name="sharpen">Schärfen</term>
+    <term name="shield-300">Schild 300</term>
+    <term name="shield-42">Schild 42</term>
+    <term name="show-or-hide">Ein- oder ausblenden</term>
+    <term name="six-point-star">Sechsstrahliger Stern</term>
+    <term name="size">Größe</term>
+    <term name="size-3-px">Größe: 3 px</term>
+    <term name="size-fragment-label">Größe: </term>
+    <term name="size-in-pixels">Größe in Pixeln</term>
+    <term name="size-px">Größe (px)</term>
+    <term name="skew">Scherung</term>
+    <term name="skew-angles-must-be-between-80">Die Scherwinkel müssen zwischen -80 und 80 Grad liegen.</term>
+    <term name="skew-degrees">Scherung (Grad)</term>
+    <term name="skip-existing">Vorhandene überspringen</term>
+    <term name="skipped">Übersprungen</term>
+    <term name="slate-felt">Schieferfilz</term>
+    <term name="small-average-5-5">Kleiner Mittelwert (5 × 5)</term>
+    <term name="smooth">Glatt</term>
+    <term name="smooth-lines">Linien glätten</term>
+    <term name="smudge">Verwischen</term>
+    <term name="snapshot">?
+Momentaufnahme: </term>
+    <term name="soft-eraser">Weicher Radierer</term>
+    <term name="soft-pastel">Weichpastell</term>
+    <term name="solid">Einfarbig</term>
+    <term name="solid-color">Einfarbige Fläche</term>
+    <term name="solid-color-hex">Einfarbige Fläche (Hex)</term>
+    <term name="solid-material-fill">Einfarbige / Materialfüllung</term>
+    <term name="source">Quelle: </term>
+    <term name="source-current-image">Quelle: aktuelles Bild</term>
+    <term name="source-files">Quelldateien</term>
+    <term name="source-image">Quellbild</term>
+    <term name="spacing-px">Abstand (px)</term>
+    <term name="spirograph">Spirograph</term>
+    <term name="spirograph-guides-inserts-and-pegs">Spirograph-Schablonen, -Einsätze und -Stifte</term>
+    <term name="spirograph-tools">Spirograph-Werkzeuge</term>
+    <term name="split-a-sprite-sheet-or-create">Einen Sprite-Bogen zerlegen oder einen Satz Symbol- oder Mauszeigergrößen erstellen.</term>
+    <term name="split-the-whole-image-into-equal">Das ganze Bild in gleich große Einzelbilder aufteilen.</term>
+    <term name="spray-can">Sprühdose</term>
+    <term name="sprite-grid">Sprite-Raster…</term>
+    <term name="sprite-sheet-grid">Sprite-Bogen-Raster</term>
+    <term name="square-288">Quadrat 288</term>
+    <term name="square-48">Quadrat 48</term>
+    <term name="stabilizer">Stabilisator</term>
+    <term name="stamp">Stempel</term>
+    <term name="stamp-image">Stempelbild…</term>
+    <term name="stamp-shape">Stempelform</term>
+    <term name="stamp-size">Stempelgröße</term>
+    <term name="start-marker">Startmarkierung</term>
+    <term name="start-mesh">Netz starten</term>
+    <term name="start-stroke">Strich beginnen</term>
+    <term name="states">Zustände…</term>
+    <term name="status-bar">Statusleiste</term>
+    <term name="step-pixels">Schritt (Pixel)</term>
+    <term name="sticky-note">Haftnotiz</term>
+    <term name="stop">Farbstopp</term>
+    <term name="stop-color">Stoppfarbe</term>
+    <term name="stop-fragment">Stopp </term>
+    <term name="straw-mat">Strohmatte</term>
+    <term name="strength">Stärke</term>
+    <term name="strength-percent">Stärke %</term>
+    <term name="strikeout">Durchgestrichen</term>
+    <term name="stroke-style">Linienstil</term>
+    <term name="sunset-fire">Sonnenuntergangsfeuer</term>
+    <term name="superimpose">Überlagern</term>
+    <term name="support-braid">Stützgeflecht</term>
+    <term name="support-lens">Stützlinse</term>
+    <term name="swap-orientation">Ausrichtung wechseln</term>
+    <term name="swap-segment">Segment tauschen</term>
+    <term name="target-images">Zielbilder</term>
+    <term name="teardrop">Tropfen</term>
+    <term name="terracotta-felt">Terrakottafilz</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">Eigene Abmessungen und Cursor-Hotspots im Zielprogramm testen.</term>
+    <term name="text">Text</term>
+    <term name="text-size">Textgröße</term>
+    <term name="text-tools">Textwerkzeuge</term>
+    <term name="the-bucket-fills-the-connected-patch">Der Eimer füllt den zusammenhängenden Bereich, den Sie anklicken. Eine geschlossene Kontur hält die Farbe im Inneren; selbst eine kleine Lücke lässt sie nach außen gelangen. Machen Sie die Füllung rückgängig, wenn sie weiter reicht als gewünscht. Muster verwenden denselben Bereich; Primär und Alt bilden das Muster.
+
+Klicken Sie auf das Radierersymbol und wählen Sie Hart oder Weich im Pfeilmenü, oder wählen Sie Weichzeichnen, Schärfen oder Verwischen. Die Radiererregisterkarte enthält die Effektregler. Größe legt den Durchmesser fest. Eigene Größe folgt auf 64 px; die untere Größenschaltfläche akzeptiert ebenfalls 1–1024 px. Die runde rosa Vorschau zeigt den betroffenen Bereich. Hart setzt jedes berührte Pixel auf transparent. Weich radiert am stärksten unter der Mitte und schwächer zum Rand hin. Weichzeichnen, Schärfen und Verwischen bearbeiten vorhandene Pixel, statt sie zu löschen. Rückgängig stellt Änderungen wieder her. Die Handpipette setzt Primär beim Linksklick und Alt beim Rechtsklick. Halten und ziehen Sie zum Verschieben der Ansicht. Die Pipette verwendet standardmäßig Genaues Pixel; Kleiner Mittelwert und Repräsentativ tasten einen 5×5-Bereich ab. Repräsentativ verwirft einzelne helle und dunkle Flecken. Die optionale Lupe zeigt eine Vorschau der Probe.
+
+Die Lupe zeigt eine runde 8×-Pixelvorschau um den Zeiger. Klicken vergrößert um diesen Punkt, Rechtsklicken verkleinert. Der untere Regler reicht bis 1600%. Der Stift zeigt vor dem Klick das genaue Pixel unter seiner Spitze. Zeigervorschauen und Zoom verändern das gespeicherte Bild nicht.</term>
+    <term name="the-clipboard-has-no-image">Die Zwischenablage enthält kein Bild.</term>
+    <term name="the-clipboard-image-has-invalid-or">Das Bild in der Zwischenablage hat ungültige oder unsichere Pixelabmessungen.</term>
+    <term name="the-desktop-display-size-is-unavailable">Die Bildschirmgröße des Desktops ist nicht verfügbar.</term>
+    <term name="the-file-changed-or-became-unavailable">Die Datei wurde geändert oder ist nicht mehr verfügbar. Mit dem lokalen Bild überschreiben?</term>
+    <term name="the-generated-texture-follows-your-brush">Die erzeugte Textur folgt Ihrem Pinsel.
+Beleuchtung und Farbstoff sind Teil der Textur.</term>
+    <term name="the-hotspot-is-the-pixel-used">Der Hotspot ist das Pixel, das als Klickpunkt des Mauszeigers dient.</term>
+    <term name="the-image-exceeds-the-window-s">Das Bild überschreitet das Ressourcenbudget der Fensteranzeige</term>
+    <term name="the-margins-must-leave-room-for">Die Ränder müssen Platz für das Bild lassen.</term>
+    <term name="the-name-plan-paint">Der Name Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">Der native Dialogdienst konnte die Anfrage nicht abschließen</term>
+    <term name="the-stamp-is-still-preparing-try">Der Stempel wird noch vorbereitet. Versuchen Sie das Verformen danach erneut.</term>
+    <term name="the-stamp-preview-exceeds-the-display">Die Stempelvorschau überschreitet das Anzeigeressourcenbudget.</term>
+    <term name="the-transform-preview-exceeds-the-display">Die Transformationsvorschau überschreitet das Anzeigeressourcenbudget.</term>
+    <term name="themed">Themenfarben</term>
+    <term name="this-skew-collapses-the-picture-choose">Diese Scherung lässt das Bild zusammenfallen. Wählen Sie kleinere Winkel.</term>
+    <term name="tightening-lasso">Anliegendes Lasso</term>
+    <term name="tile">Kacheln</term>
+    <term name="to-the-holy-one-blessed-be-lines">Dem Heiligen, gepriesen sei Er, von dem alles Gute kommt.
+Dieses Werk ist gewidmet in Dankbarkeit für die Nahrung, die menschliches Leben erhält, die Energie, die unsere Werkzeuge antreibt, und die Möglichkeit, Informationen zu nützlichen und schönen Werken zu verweben.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">Dem Heiligen, gepriesen sei Er, von dem alles Gute kommt. Dieses Werk ist gewidmet in Dankbarkeit für die Nahrung, die menschliches Leben erhält, die Energie, die unsere Werkzeuge antreibt, und die Möglichkeit, Informationen zu nützlichen und schönen Werken zu verweben.
+
+Autor: Astra
+Förderer: Rainstar
+Copyright (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint ist unter der PolyForm Noncommercial License 1.0.0 lizenziert: Für nichtkommerzielle Zwecke darf es kostenlos genutzt, untersucht, verändert und weitergegeben werden. Die Bedingungen stehen in LICENSE. Die Lizenz verspricht keine Gewährleistung.
+
+Ihre Bilder gehören Ihnen. Der Zeichenablauf enthält weder Konto noch Abonnement, Werbung oder Upload-Dienst. Vollständiger Quellcode und Abhängigkeitshinweise werden mit dem Projekt geliefert.</term>
+    <term name="tool">Werkzeug</term>
+    <term name="tool-settings">Werkzeugeinstellungen</term>
+    <term name="tool-size">Werkzeuggröße</term>
+    <term name="toolbar-strip">Symbolleiste</term>
+    <term name="tools">Werkzeuge</term>
+    <term name="top-center">Oben mittig</term>
+    <term name="top-left">Oben links</term>
+    <term name="top-right">Oben rechts</term>
+    <term name="transform">Transformieren</term>
+    <term name="transparency">Transparenz</term>
+    <term name="transparency-background-color-hex-rgb">Transparenz-Hintergrundfarbe, Hex-RGB</term>
+    <term name="transparency-display">Transparenzanzeige</term>
+    <term name="transparent">Transparent</term>
+    <term name="transparent-pixels">Transparente Pixel</term>
+    <term name="transparent-second-color">Transparente Zweitfarbe</term>
+    <term name="transparent-selection">Transparente Auswahl</term>
+    <term name="transparent-stamp">Transparenter Stempel</term>
+    <term name="trapezoid">Trapez</term>
+    <term name="triangle">Dreieck</term>
+    <term name="triangle-288">Dreieck 288</term>
+    <term name="triangle-42">Dreieck 42</term>
+    <term name="triangle-54">Dreieck 54</term>
+    <term name="turn-scaling-off-to-change-the">Skalierung ausschalten, um die Grenzen der Zeichenfläche zu ändern.</term>
+    <term name="unable-to-allocate-the-rotated-view">Die gedrehte Ansicht konnte nicht angelegt werden.</term>
+    <term name="underline">Unterstrichen</term>
+    <term name="undo">Rückgängig</term>
+    <term name="undo-ctrl-command-z">Rückgängig (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">Unfertige Bilder können wiederhergestellt werden: Datei &gt; Unfertiges Bild wiederherstellen…</term>
+    <term name="unset-guide">Schablone aufheben</term>
+    <term name="untitled">Unbenannt</term>
+    <term name="up">Aufwärts</term>
+    <term name="up-arrow">Pfeil nach oben</term>
+    <term name="upscaling">Vergrößerung</term>
+    <term name="use-alt-color">Alt-Farbe verwenden</term>
+    <term name="use-as-stamp">Als Stempel verwenden</term>
+    <term name="use-canvas-controls-to-position-the">Mit der Zeichenflächensteuerung können Sie den Zeichencursor positionieren und ohne Ziehen zeichnen.</term>
+    <term name="use-gradient">Verlauf verwenden</term>
+    <term name="use-system-language">Systemsprache verwenden</term>
+    <term name="validate">Prüfen</term>
+    <term name="variant-exported">Variante exportiert.</term>
+    <term name="vary">Variieren</term>
+    <term name="velvet-felt">Samt → Filz</term>
+    <term name="vertical">Vertikal</term>
+    <term name="vertical-gap">Vertikaler Abstand</term>
+    <term name="vertical-margin">Vertikaler Rand</term>
+    <term name="vertical-spacing">Vertikaler Abstand</term>
+    <term name="view">Ansicht</term>
+    <term name="view-has-zoom-in-zoom-out">Ansicht bietet Vergrößern, Verkleinern, 100%, Lineale, Gitternetzlinien, Statusleiste, Vollbild und An Fenster anpassen. Pixelgitternetzlinien erscheinen ab 400% Zoom. Ctrl oder Command zusammen mit dem Mausrad ändert den Zoom. Pfeiltasten verschieben die Ansicht; Shift vergrößert die Schritte. Alt+Pfeile verschiebt Auswahlen oder blättert durch Atlasbilder. F11 schaltet Vollbild um.
+
+Ctrl / Command-Tastenkürzel:
+N: Neu    O: Öffnen    S: Speichern
+Shift+S oder F12: Speichern unter
+Z: Rückgängig    Y oder Shift+Z: Wiederholen
+X: Ausschneiden    C: Kopieren    V: Einfügen
+A: Alles auswählen    P: Drucken
+E: Eigenschaften    W: Größe ändern    I: Farben umkehren
+G: Gitternetzlinien
+
+Escape platziert eine Auswahl, gibt einen Pfad frei, löscht einen geladenen Stempel oder verwirft Text. F1 öffnet diese Anleitung. R und +/- ändern einen geladenen Stempel.</term>
+    <term name="view-tilt">Ansichtsneigung (°)</term>
+    <term name="wallpaper">Hintergrundbild</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">Die Hintergrundintegration unterstützt GNOME, Cinnamon, Budgie und KDE. Verwenden Sie die Hintergrundeinstellungen dieses Desktops mit einem gespeicherten Bild.</term>
+    <term name="warp-edges">Kanten umlaufend</term>
+    <term name="watercolor">Aquarell</term>
+    <term name="watercolor-brush">Aquarellpinsel</term>
+    <term name="waves">Wellen</term>
+    <term name="weave">Gewebe</term>
+    <term name="wheel">Rad</term>
+    <term name="wheel-12">Rad 12</term>
+    <term name="wheel-18">Rad 18</term>
+    <term name="wheel-24">Rad 24</term>
+    <term name="wheel-30">Rad 30</term>
+    <term name="wheel-32">Rad 32</term>
+    <term name="wheel-36">Rad 36</term>
+    <term name="wheel-40">Rad 40</term>
+    <term name="wheel-42">Rad 42</term>
+    <term name="wheel-45">Rad 45</term>
+    <term name="wheel-48">Rad 48</term>
+    <term name="wheel-52">Rad 52</term>
+    <term name="wheel-56">Rad 56</term>
+    <term name="wheel-60">Rad 60</term>
+    <term name="wheel-63">Rad 63</term>
+    <term name="wheel-64">Rad 64</term>
+    <term name="wheel-72">Rad 72</term>
+    <term name="wheel-75">Rad 75</term>
+    <term name="wheel-80">Rad 80</term>
+    <term name="wheel-84">Rad 84</term>
+    <term name="whole-sheet">Ganzer Bogen</term>
+    <term name="width">Breite</term>
+    <term name="width-px">Breite (px)</term>
+    <term name="wigner-counterflow">Wigner-Gegenstrom</term>
+    <term name="wordart-style">WordArt-Stil</term>
+    <term name="wove-paper">Velinpapier</term>
+    <term name="woven-cloth">Webstoff</term>
+    <term name="wrap">Zeilenumbruch</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+Ja öffnet eine wiederhergestellte Kopie. Nein bewahrt diese Momentaufnahme für später auf. Abbrechen beendet das Durchsehen.
+Die Originaldatei wird nicht überschrieben.</term>
+    <term name="your-own-pattern-canvas">Ihre eigene Musterfläche</term>
+    <term name="zero-or-more">Null oder mehr</term>
+    <term name="zero-or-one">Null oder eins</term>
+    <term name="zoom">Zoom</term>
+    <term name="zoom-in">Vergrößern</term>
+    <term name="zoom-out">Verkleinern</term>
+    <term name="zoom-percentage">Zoomprozentsatz</term>
+    <term name="zoom-percentage-reset-to-100">Zoomprozentsatz; auf 100% zurücksetzen</term>
+  </terms>
+</locale>

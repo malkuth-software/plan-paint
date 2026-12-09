@@ -25,7 +25,7 @@ gf::Color ui_color(Color color) {
 ColorPlane::ColorPlane(gf::StableId id, std::weak_ptr<EditorDialog> dialog, bool hue_strip)
     : Control(std::move(id)), dialog_(std::move(dialog)), hue_strip_(hue_strip) {
     cursor = stxlib::Optional<gf::CursorKind>::of(gf::CursorKind::crosshair);
-    accessible_name = hue_strip ? tr("Hue") : tr("Saturation and value");
+    accessible_name = hue_strip ? tr("hue", "Hue") : tr("saturation-and-value", "Saturation and value");
 }
 void ColorPlane::on_paint(gf::Painter& painter, gf::Rect) {
     std::shared_ptr<EditorDialog> dialog = dialog_.lock();
@@ -228,7 +228,7 @@ void EditorDialog::label(const std::string& id, const std::string& text, gf::Rec
 // Moves a form document's controls out of its root into the dialog, in
 // document order, at their bounds in the dialog panel. A label is styled as
 // label() styles one (the heading is `heading_id`), and with `translate` its
-// text, the catalogue's English key, is translated. The form's root is left
+// text, a declared message's English (src/declared_messages.inc), is translated. The form's root is left
 // empty; the caller keeps its typed members.
 void EditorDialog::adopt_form(gf::Control& form, const std::string& heading_id, bool translate) {
     const std::vector<gf::Control::Ptr> children(form.children().begin(), form.children().end());
@@ -238,7 +238,7 @@ void EditorDialog::adopt_form(gf::Control& form, const std::string& heading_id, 
         if (text) {
             style_label(*text, (*text).stable_id().value() == heading_id);
             if (translate) {
-                (*text).text = tr((*text).text.read());
+                (*text).text = tr_value((*text).text.read());
             }
         }
         put(child, (*child).requested_bounds());
@@ -334,7 +334,7 @@ void EditorDialog::initialize_control_tree() {
                 (*text).text_wrapping = gf::TextWrapping::word;
             }
         }
-        std::shared_ptr<gf::Button> close = button("dialog-ok", tr("Close"), {480, panel_.height - 41, 90, 28});
+        std::shared_ptr<gf::Button> close = button("dialog-ok", tr("close", "Close"), {480, panel_.height - 41, 90, 28});
         (*close).default_button = true;
         return;
     }
@@ -364,28 +364,28 @@ void EditorDialog::initialize_control_tree() {
         if (kind_ == EditorDialogKind::gradient_color) {
             original_ = (*editor).fill_gradient.stops[(*editor).gradient_stop].color;
         }
-        primary_tab_ = button("dialog-color1", tr("Primary"), {18, 48, 90, 28});
-        secondary_tab_ = button("dialog-color2", tr("Alt"), {112, 48, 90, 28});
+        primary_tab_ = button("dialog-color1", tr("primary", "Primary"), {18, 48, 90, 28});
+        secondary_tab_ = button("dialog-color2", tr("alt", "Alt"), {112, 48, 90, 28});
         if (kind_ == EditorDialogKind::gradient_color) {
-            (*primary_tab_).text = tr("Stop color");
+            (*primary_tab_).text = tr("stop-color", "Stop color");
             (*primary_tab_).enabled = false;
             (*secondary_tab_).visible = false;
         }
-        label("custom-colors-label", tr("Custom colors"), {20, 91, 245, 22}, true);
+        label("custom-colors-label", tr("custom-colors", "Custom colors"), {20, 91, 245, 22}, true);
         for (int i = 0; i < 30; ++i) {
             std::shared_ptr<SwatchButton> swatch = gf::make_control<SwatchButton>(
                 gf::StableId("dialog-custom-" + std::to_string(i)), "",
                 i == 29 ? Color{255, 255, 255, 0}
                         : (*editor).custom_colors.colors[static_cast<std::size_t>(i)]);
-            (*swatch).accessible_name = i == 29 ? tr("Transparency") : tr("Custom color ") + std::to_string(i + 1);
+            (*swatch).accessible_name = i == 29 ? tr("transparency", "Transparency") : tr("custom-color", "Custom color ") + std::to_string(i + 1);
             subscriptions_.push_back((*swatch).clicked().subscribe(
                 *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::clicked>(*this)));
             put(swatch, {18 + (i % 10) * 25.0, 120 + (i / 10) * 31.0, 24, 29});
             custom_.push_back(swatch);
         }
-        button("dialog-add-custom", tr("Add to custom colors"), {20, 224, 245, 30});
-        label("original-label", tr("Original"), {20, 368, 118, 23});
-        label("new-label", tr("New"), {150, 368, 118, 23});
+        button("dialog-add-custom", tr("add-to-custom-colors", "Add to custom colors"), {20, 224, 245, 30});
+        label("original-label", tr("original", "Original"), {20, 368, 118, 23});
+        label("new-label", tr("new", "New"), {150, 368, 118, 23});
         old_ = gf::make_control<SwatchButton>(gf::StableId("dialog-original"), "", original_);
         preview_ = gf::make_control<SwatchButton>(gf::StableId("dialog-preview"), "", original_);
         put(old_, {20, 397, 115, 50});
@@ -395,7 +395,7 @@ void EditorDialog::initialize_control_tree() {
         rgb_tab_ = button("color-space-rgb", "RGB", {296, 48, 84, 28});
         okhsl_tab_ = button("color-space-okhsl", "OKHSL", {382, 48, 84, 28});
         (*rgb_tab_).selected = true;
-        mosaic_ = gf::make_control<gf::CheckBox>(gf::StableId("color-mosaic"), tr("Mosaic (96 colors per hue)"));
+        mosaic_ = gf::make_control<gf::CheckBox>(gf::StableId("color-mosaic"), tr("mosaic-96-colors-per-hue", "Mosaic (96 colors per hue)"));
         put(mosaic_, {296, 457, 300, 26});
         subscriptions_.push_back((*mosaic_).clicked().subscribe(
             *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::clicked>(*this)));
@@ -409,18 +409,18 @@ void EditorDialog::initialize_control_tree() {
         const char* field_ids[] = {"color-red", "color-green", "color-blue", "color-alpha"};
         std::shared_ptr<gf::NumericUpDown>* fields[] = {&red_, &green_, &blue_, &alpha_};
         for (int i = 0; i < 4; ++i) {
-            label("channel-label-" + std::to_string(i), tr(names[i]), {296 + i * 84.0, 325, 78, 20});
+            label("channel-label-" + std::to_string(i), tr_value(names[i]), {296 + i * 84.0, 325, 78, 20});
             *fields[i] = number(std::string(field_ids[i]), {296 + i * 84.0, 348, 77, 28}, 0, 255, 0);
-            (**fields[i]).accessible_name = tr(names[i]);
+            (**fields[i]).accessible_name = tr_value(names[i]);
             subscriptions_.push_back(
                 (**fields[i])
                     .value_changed()
                     .subscribe(*this,
                                gf::Delegate<double>::bind<EditorDialog, &EditorDialog::rgb_changed>(*this)));
         }
-        label("hex-label", tr("Hex"), {296, 387, 42, 25});
+        label("hex-label", tr("hex", "Hex"), {296, 387, 42, 25});
         hex_ = gf::make_control<gf::TextBox>(gf::StableId("color-hex"));
-        (*hex_).accessible_name = tr("Hex");
+        (*hex_).accessible_name = tr("hex", "Hex");
         put(hex_, {340, 386, 122, 28});
         subscriptions_.push_back((*hex_).text_changed().subscribe(
             *this, gf::Delegate<const std::string&>::bind<EditorDialog, &EditorDialog::hex_changed>(*this)));
@@ -435,12 +435,12 @@ void EditorDialog::initialize_control_tree() {
         set_color(original_);
     } else if (kind_ == EditorDialogKind::settings) {
         panel_ = {0, 0, 770, 510};
-        label("settings-language-label", tr("Language"), {530, 58, 216, 28}, true);
+        label("settings-language-label", tr("language", "Language"), {530, 58, 216, 28}, true);
         language_ = gf::make_control<gf::ComboBox>(gf::StableId("settings-language"));
-        (*language_).accessible_name = tr("Language");
+        (*language_).accessible_name = tr("language", "Language");
         (*language_).maximum_drop_down_items = 64;
         (*language_).drop_down_width = 300;
-        (*language_).items.append(tr("Use system language"));
+        (*language_).items.append(tr("use-system-language", "Use system language"));
         std::size_t language_index = 0;
         const std::vector<LanguageInfo>& choices = available_languages();
         for (std::size_t index = 0; index < choices.size(); ++index) {
@@ -449,79 +449,79 @@ void EditorDialog::initialize_control_tree() {
         }
         (*language_).selected_index = stxlib::Optional<std::size_t>::of(language_index);
         put(language_, {530, 96, 216, 32});
-        label("settings-language-hint", tr("Language changes take effect after restarting Plan Paint."), {530, 143, 216, 88});
+        label("settings-language-hint", tr("language-changes-take-effect-after-restarting", "Language changes take effect after restarting Plan Paint."), {530, 143, 216, 88});
         (*std::static_pointer_cast<gf::Label>(controls_.back())).text_wrapping = gf::TextWrapping::word;
-        label("settings-accessibility-label", tr("Accessibility"), {530, 248, 216, 28}, true);
-        canvas_controls_ = gf::make_control<gf::CheckBox>(gf::StableId("settings-canvas-controls"), tr("Canvas controls"));
+        label("settings-accessibility-label", tr("accessibility", "Accessibility"), {530, 248, 216, 28}, true);
+        canvas_controls_ = gf::make_control<gf::CheckBox>(gf::StableId("settings-canvas-controls"), tr("canvas-controls", "Canvas controls"));
         (*canvas_controls_).checked = (*editor).settings.canvas_controls;
         put(canvas_controls_, {530, 286, 216, 32});
-        label("settings-accessibility-hint", tr("Use canvas controls to position the drawing cursor and draw without dragging."), {530, 334, 216, 105});
+        label("settings-accessibility-hint", tr("use-canvas-controls-to-position-the", "Use canvas controls to position the drawing cursor and draw without dragging."), {530, 334, 216, 105});
         (*std::static_pointer_cast<gf::Label>(controls_.back())).text_wrapping = gf::TextWrapping::word;
         // Read-only: the business card's gesture (D held, a right-click on
         // its vendor name) is the only switch, on and off.
         if (gf::diagnostic_overlay()) {
-            label("settings-invalidation-overlay", tr("Diagnostic overlay: on"),
+            label("settings-invalidation-overlay", tr("diagnostic-overlay-on", "Diagnostic overlay: on"),
                   {530, 446, 216, 52});
             (*std::static_pointer_cast<gf::Label>(controls_.back())).text_wrapping = gf::TextWrapping::word;
         }
-        label("settings-scroll-label", tr("Scroll distance"), {24, 58, 220, 28});
+        label("settings-scroll-label", tr("scroll-distance", "Scroll distance"), {24, 58, 220, 28});
         atlas_numbers_.push_back(
             number("settings-scroll", {280, 57, 180, 30}, 0.1, 100, (*editor).settings.scroll_distance, 1));
-        label("settings-background-label", tr("Canvas surround"), {24, 96, 220, 28});
+        label("settings-background-label", tr("canvas-surround", "Canvas surround"), {24, 96, 220, 28});
         background_ = gf::make_control<gf::ComboBox>(gf::StableId("settings-background"));
         for (int index = 0; index < canvas_backing_count; ++index) {
-            (*background_).items.append(tr(canvas_backing_name(static_cast<CanvasBacking>(index))));
+            (*background_).items.append(tr_value(canvas_backing_name(static_cast<CanvasBacking>(index))));
         }
         (*background_).selected_index = stxlib::Optional<std::size_t>::of(static_cast<std::size_t>((*editor).settings.canvas_backing));
         put(background_, {230, 96, 230, 30});
-        label("settings-alpha-label", tr("Transparency display"), {24, 134, 200, 28});
+        label("settings-alpha-label", tr("transparency-display", "Transparency display"), {24, 134, 200, 28});
         alpha_background_ = gf::make_control<gf::ComboBox>(gf::StableId("settings-alpha-background"));
-        (*alpha_background_).items.append(tr("Checkerboard"));
-        (*alpha_background_).items.append(tr("Solid color"));
+        (*alpha_background_).items.append(tr("checkerboard", "Checkerboard"));
+        (*alpha_background_).items.append(tr("solid-color", "Solid color"));
         (*alpha_background_).selected_index = stxlib::Optional<std::size_t>::of((*editor).settings.solid_transparency ? 1 : 0);
         put(alpha_background_, {230, 134, 230, 30});
-        label("settings-alpha-color-label", tr("Solid color (hex)"), {24, 172, 200, 28});
+        label("settings-alpha-color-label", tr("solid-color-hex", "Solid color (hex)"), {24, 172, 200, 28});
         alpha_background_color_ = gf::make_control<gf::TextBox>(gf::StableId("settings-alpha-color"));
         (*alpha_background_color_).text = to_hex((*editor).settings.transparency_color);
-        (*alpha_background_color_).accessible_name = tr("Transparency background color, hex RGB");
+        (*alpha_background_color_).accessible_name = tr("transparency-background-color-hex-rgb", "Transparency background color, hex RGB");
         put(alpha_background_color_, {230, 172, 230, 30});
-        label("settings-shape-label", tr("Lines and shapes"), {24, 210, 200, 28});
+        label("settings-shape-label", tr("lines-and-shapes", "Lines and shapes"), {24, 210, 200, 28});
         shape_gesture_ = gf::make_control<gf::ComboBox>(gf::StableId("settings-shape-gesture"));
-        (*shape_gesture_).items.append(tr("Click, move, click"));
-        (*shape_gesture_).items.append(tr("Click, hold, release"));
+        (*shape_gesture_).items.append(tr("click-move-click", "Click, move, click"));
+        (*shape_gesture_).items.append(tr("click-hold-release", "Click, hold, release"));
         (*shape_gesture_).selected_index = stxlib::Optional<std::size_t>::of((*editor).settings.drag_shapes ? 1 : 0);
         put(shape_gesture_, {230, 210, 230, 30});
         rotate_view_ = gf::make_control<gf::CheckBox>(gf::StableId("settings-rotate-view"),
-                                                      tr("Enable canvas rotation handle"));
+                                                      tr("enable-canvas-rotation-handle", "Enable canvas rotation handle"));
         (*rotate_view_).checked = (*editor).settings.rotate_view;
         put(rotate_view_, {24, 248, 430, 30});
-        label("settings-theme-label", tr("Interface color"), {24, 288, 180, 28});
+        label("settings-theme-label", tr("interface-color", "Interface color"), {24, 288, 180, 28});
         theme_hue_ = gf::make_control<gf::TrackBar>(gf::StableId("settings-theme-hue"));
         (*theme_hue_).set_range(0, 359);
         (*theme_hue_).small_change = 1;
         (*theme_hue_).large_change = 30;
         (*theme_hue_).value = (*editor).settings.interface_hue;
-        (*theme_hue_).accessible_name = tr("Interface hue, 0 to 359 degrees; royal blue is 220");
+        (*theme_hue_).accessible_name = tr("interface-hue-0-to-359-degrees", "Interface hue, 0 to 359 degrees; royal blue is 220");
         put(theme_hue_, {230, 288, 270, 28});
         subscriptions_.push_back((*theme_hue_).value_changed().subscribe(
             *this, gf::Delegate<double>::bind<EditorDialog, &EditorDialog::theme_changed>(*this)));
-        recovery_enabled_ = gf::make_control<gf::CheckBox>(gf::StableId("settings-recovery"), tr("Keep crash recovery snapshots"));
+        recovery_enabled_ = gf::make_control<gf::CheckBox>(gf::StableId("settings-recovery"), tr("keep-crash-recovery-snapshots", "Keep crash recovery snapshots"));
         (*recovery_enabled_).checked = (*editor).settings.recovery_enabled;
         put(recovery_enabled_, {24, 334, 450, 28});
-        label("settings-recovery-time-label", tr("Save a snapshot every (seconds)"), {24, 372, 290, 28});
+        label("settings-recovery-time-label", tr("save-a-snapshot-every-seconds", "Save a snapshot every (seconds)"), {24, 372, 290, 28});
         recovery_seconds_ = number("settings-recovery-seconds", {350, 372, 150, 30}, 15, 600,
                                    (*editor).settings.recovery_seconds);
-        label("settings-recovery-hint", tr("Separate copies; your original file stays untouched."), {24, 410, 480, 24});
+        label("settings-recovery-hint", tr("separate-copies-your-original-file-stays", "Separate copies; your original file stays untouched."), {24, 410, 480, 24});
     } else if (kind_ == EditorDialogKind::properties) {
         panel_ = {0, 0, 460, 345};
         Document& document = (*editor).document;
         label("properties-info",
-              tr("RGBA image · ") + std::to_string(document.image.width) + " × " +
-                  std::to_string(document.image.height) + tr(" pixels"),
+              tr("rgba-image", "RGBA image · ") + std::to_string(document.image.width) + " × " +
+                  std::to_string(document.image.height) + tr("pixels-fragment", " pixels"),
               {24, 50, 410, 26});
-        label("properties-width-label", tr("Canvas width"), {24, 95, 200, 28});
-        label("properties-height-label", tr("Canvas height"), {24, 131, 200, 28});
-        label("properties-quality-label", tr("JPEG quality"), {24, 167, 200, 28});
+        label("properties-width-label", tr("canvas-width", "Canvas width"), {24, 95, 200, 28});
+        label("properties-height-label", tr("canvas-height", "Canvas height"), {24, 131, 200, 28});
+        label("properties-quality-label", tr("jpeg-quality", "JPEG quality"), {24, 167, 200, 28});
         atlas_numbers_.push_back(
             number("properties-width", {242, 94, 186, 30}, 1, 32768, document.image.width));
         atlas_numbers_.push_back(
@@ -529,33 +529,33 @@ void EditorDialog::initialize_control_tree() {
         atlas_numbers_.push_back(
             number("properties-quality", {242, 166, 186, 30}, 1, 100, (*editor).jpeg_quality));
         scale_ = gf::make_control<gf::CheckBox>(gf::StableId("properties-monochrome"),
-                                                tr("Convert to black and white"));
+                                                tr("convert-to-black-and-white", "Convert to black and white"));
         put(scale_, {24, 210, 410, 28});
 #if defined(__linux__)
     } else if (kind_ == EditorDialogKind::linux_print || kind_ == EditorDialogKind::linux_page_setup) {
         panel_ = {0, 0, 580, 390};
         const LinuxPrintSettings& settings = linux_print_settings();
-        label("paper-hint", tr("Paper size and margins in millimetres. The image is centered to fit."),
+        label("paper-hint", tr("paper-size-and-margins-in-millimetres", "Paper size and margins in millimetres. The image is centered to fit."),
               {20, 45, 540, 28});
-        label("paper-width-label", tr("Width"), {20, 90, 140, 28});
-        label("paper-height-label", tr("Height"), {20, 130, 140, 28});
-        label("paper-margin-label", tr("Margin"), {20, 170, 140, 28});
+        label("paper-width-label", tr("width", "Width"), {20, 90, 140, 28});
+        label("paper-height-label", tr("height", "Height"), {20, 130, 140, 28});
+        label("paper-margin-label", tr("margin", "Margin"), {20, 170, 140, 28});
         atlas_numbers_.push_back(number("paper-width", {170, 90, 140, 30}, 25, 2000, settings.width_mm, 1));
         atlas_numbers_.push_back(
             number("paper-height", {170, 130, 140, 30}, 25, 2000, settings.height_mm, 1));
         atlas_numbers_.push_back(number("paper-margin", {170, 170, 140, 30}, 0, 200, settings.margin_mm, 1));
-        button("paper-a4", tr("A4"), {350, 90, 90, 30});
-        button("paper-letter", tr("Letter"), {450, 90, 90, 30});
-        button("paper-rotate", tr("Swap orientation"), {350, 130, 190, 30});
+        button("paper-a4", tr("a4", "A4"), {350, 90, 90, 30});
+        button("paper-letter", tr("letter", "Letter"), {450, 90, 90, 30});
+        button("paper-rotate", tr("swap-orientation", "Swap orientation"), {350, 130, 190, 30});
         if (kind_ == EditorDialogKind::linux_print) {
-            label("printer-label", tr("Printer"), {20, 214, 140, 28});
+            label("printer-label", tr("printer", "Printer"), {20, 214, 140, 28});
             printer_ = gf::make_control<gf::ComboBox>(gf::StableId("print-printer"));
             std::vector<std::string> names;
             try {
                 names = linux_printers();
             } catch (const std::exception&) {
             }
-            names.insert(names.begin(), tr("Default printer"));
+            names.insert(names.begin(), tr("default-printer", "Default printer"));
             std::size_t selected = 0;
             for (std::size_t i = 1; i < names.size(); ++i) {
                 if (names[i] == settings.printer) {
@@ -565,17 +565,17 @@ void EditorDialog::initialize_control_tree() {
             (*printer_).items = std::move(names);
             (*printer_).selected_index = stxlib::Optional<std::size_t>::of(selected);
             put(printer_, {170, 214, 370, 30});
-            label("copies-label", tr("Copies"), {20, 258, 140, 28});
+            label("copies-label", tr("copies", "Copies"), {20, 258, 140, 28});
             atlas_numbers_.push_back(number("print-copies", {170, 258, 140, 30}, 1, 999, settings.copies));
-            label("printer-hint", tr("Blank uses the CUPS default printer."), {320, 258, 230, 28});
+            label("printer-hint", tr("blank-uses-the-cups-default-printer", "Blank uses the CUPS default printer."), {320, 258, 230, 28});
         }
 #endif
     } else if (kind_ == EditorDialogKind::print_preview) {
         panel_ = {0, 0, 860, 650};
-        label("print-preview-hint", tr("Fit preview. Use Page setup to choose the paper and orientation."),
+        label("print-preview-hint", tr("fit-preview-use-page-setup-to", "Fit preview. Use Page setup to choose the paper and orientation."),
               {22, 47, 810, 28});
-        button("preview-print", tr("Print…"), {22, 87, 124, 30});
-        button("preview-page-setup", tr("Page setup…"), {156, 87, 144, 30});
+        button("preview-print", tr("print-ellipsis", "Print…"), {22, 87, 124, 30});
+        button("preview-page-setup", tr("page-setup-ellipsis", "Page setup…"), {156, 87, 144, 30});
         std::shared_ptr<gf::RasterCanvas> preview =
             gf::make_control<gf::RasterCanvas>(gf::StableId("print-preview-image"));
         (*preview).canvas_background = gf::Color::rgba(255, 255, 255);
@@ -594,10 +594,10 @@ void EditorDialog::initialize_control_tree() {
     } else if (kind_ == EditorDialogKind::atlas_grid) {
         panel_ = {0, 0, 490, 420};
         const AtlasGrid& grid = (*editor).document.atlas.grid;
-        label("atlas-grid-hint", tr("Split the whole image into equal-sized frames."), {24, 49, 440, 26});
+        label("atlas-grid-hint", tr("split-the-whole-image-into-equal", "Split the whole image into equal-sized frames."), {24, 49, 440, 26});
         const std::string ids[] = {
-            tr("Columns"),         tr("Rows"), tr("Horizontal margin"), tr("Vertical margin"), tr("Horizontal spacing"),
-            tr("Vertical spacing")};
+            tr("columns", "Columns"),         tr("rows", "Rows"), tr("horizontal-margin", "Horizontal margin"), tr("vertical-margin", "Vertical margin"), tr("horizontal-spacing", "Horizontal spacing"),
+            tr("vertical-spacing", "Vertical spacing")};
         int values[] = {grid.columns,  grid.rows,      grid.margin_x,
                         grid.margin_y, grid.spacing_x, grid.spacing_y};
         for (int i = 0; i < 6; ++i) {
@@ -613,7 +613,7 @@ void EditorDialog::initialize_control_tree() {
     } else if (kind_ == EditorDialogKind::icon_sizes || kind_ == EditorDialogKind::cursor_sizes) {
         panel_ = {0, 0, 780, 510};
         label("icon-hint",
-              tr("Source: current image") + " · " + std::to_string((*editor).document.image.width) + " × " +
+              tr("source-current-image", "Source: current image") + " · " + std::to_string((*editor).document.image.width) + " × " +
                   std::to_string((*editor).document.image.height),
               {20, 44, 380, 26});
         const int sizes[] = {16, 24, 32, 48, 64, 96, 128, 256};
@@ -628,12 +628,12 @@ void EditorDialog::initialize_control_tree() {
                 *this,
                 gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::icon_size_clicked>(*this)));
         }
-        label("icon-policy-label", tr("Existing images"), {20, 140, 112, 28});
+        label("icon-policy-label", tr("existing-images", "Existing images"), {20, 140, 112, 28});
         icon_policy_ = gf::make_control<gf::ComboBox>(gf::StableId("icon-size-policy"));
-        (*icon_policy_).accessible_name = tr("Existing images");
-        (*icon_policy_).items.append(tr("Add missing sizes; keep existing images"));
-        (*icon_policy_).items.append(tr("Choose replacements individually"));
-        (*icon_policy_).items.append(tr("Exact profile; remove unchecked sizes"));
+        (*icon_policy_).accessible_name = tr("existing-images", "Existing images");
+        (*icon_policy_).items.append(tr("add-missing-sizes-keep-existing-images", "Add missing sizes; keep existing images"));
+        (*icon_policy_).items.append(tr("choose-replacements-individually", "Choose replacements individually"));
+        (*icon_policy_).items.append(tr("exact-profile-remove-unchecked-sizes", "Exact profile; remove unchecked sizes"));
         (*icon_policy_).selected_index = stxlib::Optional<std::size_t>::of(0);
         put(icon_policy_, {136, 138, 264, 28});
         subscriptions_.push_back(
@@ -642,7 +642,7 @@ void EditorDialog::initialize_control_tree() {
                 .subscribe(*this, gf::Delegate<stxlib::Optional<std::size_t>>::bind<
                                       EditorDialog, &EditorDialog::icon_policy_changed>(*this)));
         label("icon-policy-hint",
-              tr("Choose a target to set its source and depth. Check each replacement explicitly."),
+              tr("choose-a-target-to-set-its", "Choose a target to set its source and depth. Check each replacement explicitly."),
               {20, 176, 380, 38});
         (*std::static_pointer_cast<gf::Label>(controls_.back())).text_wrapping = gf::TextWrapping::word;
         icon_plan_ = gf::make_control<gf::Label>(gf::StableId("icon-size-plan"));
@@ -652,14 +652,14 @@ void EditorDialog::initialize_control_tree() {
         (*icon_manifest_).multiline = true;
         (*icon_manifest_).auto_scroll = true;
         (*icon_manifest_).read_only = true;
-        (*icon_manifest_).accessible_name = tr("Changes to icon images");
+        (*icon_manifest_).accessible_name = tr("changes-to-icon-images", "Changes to icon images");
         put(icon_manifest_, {20, 246, 380, 78});
         initialize_icon_targets();
     } else if (kind_ == EditorDialogKind::hotspot) {
         panel_ = {0, 0, 430, 286};
         const Document& document = (*editor).document;
         const IconFrame& frame = document.atlas.icons[document.atlas.active];
-        label("hotspot-hint", tr("The hotspot is the pixel used as the cursor's click point."),
+        label("hotspot-hint", tr("the-hotspot-is-the-pixel-used", "The hotspot is the pixel used as the cursor's click point."),
               {20, 47, 390, 26});
         label("hotspot-x-label", "X", {25, 94, 30, 28});
         label("hotspot-y-label", "Y", {222, 94, 30, 28});
@@ -667,36 +667,36 @@ void EditorDialog::initialize_control_tree() {
             number("hotspot-x", {59, 92, 134, 30}, 0, document.image.width - 1, frame.hotspot_x));
         atlas_numbers_.push_back(
             number("hotspot-y", {256, 92, 134, 30}, 0, document.image.height - 1, frame.hotspot_y));
-        button("hotspot-pick", tr("Pick on canvas"), {25, 143, 170, 30});
+        button("hotspot-pick", tr("pick-on-canvas", "Pick on canvas"), {25, 143, 170, 30});
     } else {
         panel_ = {0, 0, 450, 500};
         Document& document = (*editor).document;
         original_width_ = document.selection.active ? document.selection.image.width : document.image.width;
         original_height_ =
             document.selection.active ? document.selection.image.height : document.image.height;
-        label("resize-target", document.selection.active ? tr("Resize selected content") : tr("Resize the picture"),
+        label("resize-target", document.selection.active ? tr("resize-selected-content", "Resize selected content") : tr("resize-the-picture", "Resize the picture"),
               {24, 53, 390, 25}, true);
-        percent_tab_ = button("resize-percent", tr("Percentage"), {24, 91, 116, 28});
-        pixel_tab_ = button("resize-pixels", tr("Pixels"), {146, 91, 86, 28});
+        percent_tab_ = button("resize-percent", tr("percentage", "Percentage"), {24, 91, 116, 28});
+        pixel_tab_ = button("resize-pixels", tr("pixels", "Pixels"), {146, 91, 86, 28});
         (*pixel_tab_).selected = true;
-        label("width-label", tr("Horizontal"), {24, 136, 104, 28});
-        label("height-label", tr("Vertical"), {24, 174, 104, 28});
+        label("width-label", tr("horizontal", "Horizontal"), {24, 136, 104, 28});
+        label("height-label", tr("vertical", "Vertical"), {24, 174, 104, 28});
         width_ = number("resize-width", {148, 135, 176, 30}, 1, 32768, original_width_);
         height_ = number("resize-height", {148, 173, 176, 30}, 1, 32768, original_height_);
         subscriptions_.push_back((*width_).value_changed().subscribe(
             *this, gf::Delegate<double>::bind<EditorDialog, &EditorDialog::width_changed>(*this)));
         subscriptions_.push_back((*height_).value_changed().subscribe(
             *this, gf::Delegate<double>::bind<EditorDialog, &EditorDialog::height_changed>(*this)));
-        lock_ = gf::make_control<gf::CheckBox>(gf::StableId("resize-lock"), tr("Maintain aspect ratio"));
+        lock_ = gf::make_control<gf::CheckBox>(gf::StableId("resize-lock"), tr("maintain-aspect-ratio", "Maintain aspect ratio"));
         (*lock_).checked = true;
         put(lock_, {24, 214, 360, 25});
-        scale_ = gf::make_control<gf::CheckBox>(gf::StableId("resize-scale"), tr("Scale artwork (CONV*)"));
+        scale_ = gf::make_control<gf::CheckBox>(gf::StableId("resize-scale"), tr("scale-artwork-conv", "Scale artwork (CONV*)"));
         (*scale_).checked = true;
         put(scale_, {24, 242, 360, 25});
-        label("resize-hint", tr("Turn scaling off to change the canvas boundary."), {24, 269, 394, 22});
-        label("skew-label", tr("Skew (degrees)"), {24, 308, 390, 24}, true);
-        label("skew-horizontal-label", tr("Horizontal"), {24, 341, 112, 28});
-        label("skew-vertical-label", tr("Vertical"), {24, 377, 112, 28});
+        label("resize-hint", tr("turn-scaling-off-to-change-the", "Turn scaling off to change the canvas boundary."), {24, 269, 394, 22});
+        label("skew-label", tr("skew-degrees", "Skew (degrees)"), {24, 308, 390, 24}, true);
+        label("skew-horizontal-label", tr("horizontal", "Horizontal"), {24, 341, 112, 28});
+        label("skew-vertical-label", tr("vertical", "Vertical"), {24, 377, 112, 28});
         skew_horizontal_ = number("skew-horizontal", {148, 340, 176, 30}, -80, 80, 0, 1);
         skew_vertical_ = number("skew-vertical", {148, 376, 176, 30}, -80, 80, 0, 1);
     }
@@ -716,10 +716,10 @@ void EditorDialog::initialize_control_tree() {
     std::shared_ptr<gf::Button> ok = button(
         "dialog-ok",
         kind_ == EditorDialogKind::english_help                                                ? "OK"
-        : kind_ == EditorDialogKind::atlas_gallery || kind_ == EditorDialogKind::print_preview ? tr("Close")
-        : kind_ == EditorDialogKind::linux_print                                               ? tr("Print")
-        : kind_ == EditorDialogKind::icon_sizes || kind_ == EditorDialogKind::cursor_sizes ? tr("Generate")
-                                                                                           : tr("OK"),
+        : kind_ == EditorDialogKind::atlas_gallery || kind_ == EditorDialogKind::print_preview ? tr("close", "Close")
+        : kind_ == EditorDialogKind::linux_print                                               ? tr("print", "Print")
+        : kind_ == EditorDialogKind::icon_sizes || kind_ == EditorDialogKind::cursor_sizes ? tr("generate", "Generate")
+                                                                                           : tr("ok", "OK"),
         {panel_.width - 212, panel_.height - 41, 90, 28});
     (*ok).default_button = true;
     if (kind_ == EditorDialogKind::atlas_grid) {
@@ -729,7 +729,7 @@ void EditorDialog::initialize_control_tree() {
         refresh_icon_plan();
     }
     if (kind_ != EditorDialogKind::atlas_gallery && kind_ != EditorDialogKind::print_preview) {
-        button("dialog-cancel", kind_ == EditorDialogKind::english_help ? "Cancel" : tr("Cancel"), {panel_.width - 110, panel_.height - 41, 90, 28});
+        button("dialog-cancel", kind_ == EditorDialogKind::english_help ? "Cancel" : tr("cancel", "Cancel"), {panel_.width - 110, panel_.height - 41, 90, 28});
     }
 }
 void EditorDialog::set_windowed(bool windowed) {
@@ -857,61 +857,61 @@ std::string EditorDialog::title() const {
     case EditorDialogKind::english_help:
         return "Help! English!";
     case EditorDialogKind::dither:
-        return tr("Dither / posterize");
+        return tr("dither-posterize", "Dither / posterize");
     case EditorDialogKind::tool_size:
-        return tr("Tool size");
+        return tr("tool-size", "Tool size");
     case EditorDialogKind::carpet:
-        return tr("Carpet generator");
+        return tr("carpet-generator", "Carpet generator");
     case EditorDialogKind::about:
-        return tr("About Plan Paint");
+        return tr("about-plan-paint", "About Plan Paint");
     case EditorDialogKind::gradient_color:
-        return tr("Gradient stop color");
+        return tr("gradient-stop-color", "Gradient stop color");
     case EditorDialogKind::color:
-        return tr("Edit Colors");
+        return tr("edit-colors-title", "Edit Colors");
     case EditorDialogKind::resize:
-        return tr("Resize");
+        return tr("resize", "Resize");
     case EditorDialogKind::atlas_grid:
-        return tr("Sprite sheet grid");
+        return tr("sprite-sheet-grid", "Sprite sheet grid");
     case EditorDialogKind::icon_sizes:
-        return tr("Icon sizes");
+        return tr("icon-sizes", "Icon sizes");
     case EditorDialogKind::cursor_sizes:
-        return tr("Cursor sizes");
+        return tr("cursor-sizes", "Cursor sizes");
     case EditorDialogKind::hotspot:
-        return tr("Cursor hotspot");
+        return tr("cursor-hotspot", "Cursor hotspot");
     case EditorDialogKind::atlas_gallery:
-        return tr("Atlas frames");
+        return tr("atlas-frames", "Atlas frames");
     case EditorDialogKind::toolbar_strip:
-        return tr("Toolbar strip");
+        return tr("toolbar-strip", "Toolbar strip");
     case EditorDialogKind::icon_validation:
-        return tr("Icon validation");
+        return tr("icon-validation", "Icon validation");
     case EditorDialogKind::icon_sheet:
-        return tr("Compare / contact sheet");
+        return tr("compare-contact-sheet", "Compare / contact sheet");
     case EditorDialogKind::icon_export:
-        return tr("Export representations");
+        return tr("export-representations", "Export representations");
     case EditorDialogKind::icon_batch:
-        return tr("Batch production");
+        return tr("batch-production", "Batch production");
     case EditorDialogKind::icon_palette:
-        return tr("Palette conversion");
+        return tr("palette-conversion", "Palette conversion");
     case EditorDialogKind::icon_states:
-        return tr("Icon state variants");
+        return tr("icon-state-variants", "Icon state variants");
     case EditorDialogKind::numeric_transform:
-        return tr("Transform");
+        return tr("transform", "Transform");
     case EditorDialogKind::icon_effects:
-        return tr("Effects");
+        return tr("effects", "Effects");
     case EditorDialogKind::alpha_tools:
-        return tr("Alpha tools");
+        return tr("alpha-tools", "Alpha tools");
     case EditorDialogKind::asset_browser:
-        return tr("Browse assets");
+        return tr("browse-assets", "Browse assets");
     case EditorDialogKind::settings:
-        return tr("Settings");
+        return tr("settings", "Settings");
     case EditorDialogKind::properties:
-        return tr("Image properties");
+        return tr("image-properties", "Image properties");
     case EditorDialogKind::print_preview:
-        return tr("Print preview");
+        return tr("print-preview", "Print preview");
     case EditorDialogKind::linux_print:
-        return tr("Print");
+        return tr("print", "Print");
     case EditorDialogKind::linux_page_setup:
-        return tr("Page setup");
+        return tr("page-setup", "Page setup");
     }
     return "";
 }
@@ -954,9 +954,9 @@ void EditorDialog::atlas_changed(double) {
             sheet.width - 2 * grid.margin_x - (grid.columns - 1) * grid.spacing_x - grid.columns * frame.w;
         int unused_y =
             sheet.height - 2 * grid.margin_y - (grid.rows - 1) * grid.spacing_y - grid.rows * frame.h;
-        (*error_).text = std::to_string(grid.columns * grid.rows) + tr(" frames · ") + std::to_string(frame.w) +
-                           " × " + std::to_string(frame.h) + tr(" pixels · unused right/bottom: ") +
-                           std::to_string(unused_x) + "/" + std::to_string(unused_y) + tr(" px");
+        (*error_).text = std::to_string(grid.columns * grid.rows) + tr("frames", " frames · ") + std::to_string(frame.w) +
+                           " × " + std::to_string(frame.h) + tr("pixels-unused-right-bottom", " pixels · unused right/bottom: ") +
+                           std::to_string(unused_x) + "/" + std::to_string(unused_y) + tr("px", " px");
         static_cast<void>((*error_).remove_class("problem"));
     } catch (const std::exception& exception) {
         (*error_).text = exception.what();
@@ -1201,7 +1201,7 @@ void EditorDialog::accept() {
         if (kind_ == EditorDialogKind::color || kind_ == EditorDialogKind::gradient_color) {
             Color parsed;
             if (!from_hex(std::string((*hex_).text.read()), parsed)) {
-                (*error_).text = tr("Enter a six-digit hex color, such as #4F81BD.");
+                (*error_).text = tr("enter-a-six-digit-hex-color", "Enter a six-digit hex color, such as #4F81BD.");
                 return;
             }
             if (kind_ == EditorDialogKind::gradient_color) {
@@ -1223,9 +1223,9 @@ void EditorDialog::accept() {
         } else if (kind_ == EditorDialogKind::english_help) {
             EditorSettings settings = (*editor).settings;
             settings.language = "en-us";
-            settings.save();
             (*editor).settings = settings;
             (*editor).close_editor_dialog();
+            (*editor).persist_settings();
         } else if (kind_ == EditorDialogKind::settings) {
             EditorSettings settings = (*editor).settings;
             settings.scroll_distance = (*atlas_numbers_[0]).value.read();
@@ -1242,10 +1242,9 @@ void EditorDialog::accept() {
             settings.canvas_backing = static_cast<CanvasBacking>((*background_).selected_index.read().value_or(0));
             settings.solid_transparency = (*alpha_background_).selected_index.read().value_or(0) == 1;
             if (!from_hex(std::string((*alpha_background_color_).text.read()), settings.transparency_color)) {
-                throw std::runtime_error(tr("Enter the transparency color as hex, such as #FF80C0."));
+                throw std::runtime_error(tr("enter-the-transparency-color-as-hex", "Enter the transparency color as hex, such as #FF80C0."));
             }
             settings.transparency_color.a = 255;
-            settings.save();
             if ((*editor).settings.canvas_controls && !settings.canvas_controls) { (*editor).canvas_control_action(4); }
             (*editor).settings = settings;
             // A new surround renders on the canvas's worker; the dialog
@@ -1255,6 +1254,9 @@ void EditorDialog::accept() {
                 (*editor).rotate_view(0);
             }
             (*editor).close_editor_dialog();
+            // Saved after they apply: a settings file that cannot be written
+            // is reported and leaves the new settings in force.
+            (*editor).persist_settings();
         } else if (kind_ == EditorDialogKind::properties) {
             Document& document = (*editor).document;
             int width = static_cast<int>((*atlas_numbers_[0]).value.read());
@@ -1280,7 +1282,7 @@ void EditorDialog::accept() {
             settings.height_mm = (*atlas_numbers_[1]).value.read();
             settings.margin_mm = (*atlas_numbers_[2]).value.read();
             if (2 * settings.margin_mm >= std::min(settings.width_mm, settings.height_mm)) {
-                throw std::runtime_error(tr("The margins must leave room for the picture."));
+                throw std::runtime_error(tr("the-margins-must-leave-room-for", "The margins must leave room for the picture."));
             }
             if (kind_ == EditorDialogKind::linux_print) {
                 settings.printer = (*printer_).selected_index.read().value_or(0) == 0
@@ -1313,7 +1315,7 @@ void EditorDialog::accept() {
             double width = (*width_).value.read() * (percent_ ? original_width_ / 100.0 : 1);
             double height = (*height_).value.read() * (percent_ ? original_height_ / 100.0 : 1);
             if (width < 1 || height < 1 || width > 32768 || height > 32768) {
-                (*error_).text = tr("Choose dimensions between 1 and 32768 pixels.");
+                (*error_).text = tr("choose-dimensions-between-1-and-32768", "Choose dimensions between 1 and 32768 pixels.");
                 return;
             }
             if ((*skew_horizontal_).value.read() != 0 || (*skew_vertical_).value.read() != 0) {

@@ -223,8 +223,7 @@ const char* mix_effect_name(MixEffect effect) {
     return names.at(static_cast<std::size_t>(effect));
 }
 void CarpetStroke::clear() {
-    std::unordered_map<int, Deposit> released;
-    deposits_.swap(released);
+    deposits_.release();
 }
 void CarpetStroke::segment(Image& image, Point a, Point b, double diameter, const Image& tile, double opacity,
                            bool wrap) {
@@ -251,10 +250,9 @@ void CarpetStroke::segment(Image& image, Point a, Point b, double diameter, cons
             }
             const int px = (x % image.width + image.width) % image.width,
                       py = (y % image.height + image.height) % image.height;
-            const int index = py * image.width + px;
-            std::pair<std::unordered_map<int, Deposit>::iterator, bool> entry =
-                deposits_.try_emplace(index, Deposit{image.get(px, py), 0});
-            Deposit& deposit = (*entry.first).second;
+            bool inserted = false;
+            Deposit& deposit =
+                deposits_.try_emplace(image.width, image.height, px, py, Deposit{image.get(px, py), 0}, inserted);
             if (coverage <= deposit.coverage) {
                 continue;
             }
@@ -461,12 +459,9 @@ void DynamicBrushStroke::dab(Image& image, Point center, Point direction, const 
                     continue;
                 }
                 const double coverage = ink.alternate ? radius - distance + 2 : color.a / 255.0;
-                const int index = py * image.width + px;
-                std::unordered_map<int, DryDeposit>::iterator found = dry_pixels_.find(index);
-                if (found == dry_pixels_.end()) {
-                    found = dry_pixels_.emplace(index, DryDeposit{image.get(px, py), 0}).first;
-                }
-                DryDeposit& deposited = (*found).second;
+                bool inserted = false;
+                DryDeposit& deposited = dry_pixels_.try_emplace(image.width, image.height, px, py,
+                                                                DryDeposit{image.get(px, py), 0}, inserted);
                 if (coverage <= deposited.coverage) {
                     continue;
                 }

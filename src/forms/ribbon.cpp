@@ -116,7 +116,7 @@ void SwatchButton::set_show_opacity(bool show) {
 }
 void SwatchButton::update_opacity_description() {
     const OpacityIndicator indicator = opacity_indicator(color_);
-    accessible_description = show_opacity_ ? tr("Opacity") + ": " +
+    accessible_description = show_opacity_ ? tr("opacity", "Opacity") + ": " +
         std::to_string(indicator.percent) + "% (" + std::to_string(color_.a) + "/255)" : "";
 }
 static bool same_material(const Ink& left, const Ink& right) {
@@ -134,8 +134,8 @@ static bool same_material(const Ink& left, const Ink& right) {
 void SwatchButton::set_material(const Ink& ink) {
     set_color(ink.primary);
     accessible_name = text.read() + ": " +
-                        (ink.brush == Brush::Round ? tr(pattern_names[static_cast<int>(ink.pattern)])
-                                                   : tr(brush_names[static_cast<int>(ink.brush)]));
+                        (ink.brush == Brush::Round ? tr_value(pattern_names[static_cast<int>(ink.pattern)])
+                                                   : tr_value(brush_names[static_cast<int>(ink.brush)]));
     if (!attached_window() || (material_ink_ && same_material(*material_ink_, ink))) {
         return;
     }
@@ -309,8 +309,8 @@ Ribbon::Ribbon(gf::StableId id, std::weak_ptr<Editor> editor) : Control(std::mov
 
 void Ribbon::initialize_control_tree() {
     bar_ = gf::make_control<gf::Ribbon>(gf::StableId("ribbon-bar"));
-    (*bar_).application_text = tr("File");
-    (*bar_).recent_caption = tr("Recent pictures");
+    (*bar_).application_text = tr("file", "File");
+    (*bar_).recent_caption = tr("recent-pictures", "Recent pictures");
     subscriptions_.push_back((*bar_).drop_down_item_invoked().subscribe(
         *this, gf::Delegate<const gf::RibbonDropDownInvocation&>::bind<Ribbon, &Ribbon::drop_down_chosen>(*this)));
     subscriptions_.push_back((*bar_).recent_item_invoked().subscribe(
@@ -321,16 +321,16 @@ void Ribbon::initialize_control_tree() {
         (*bar_).minimized_changed().subscribe(*this, gf::Delegate<bool>::bind<Ribbon, &Ribbon::minimized_changed>(*this)));
     add_child(bar_);
     quick_access_ = gf::make_control<gf::QuickAccessToolbar>(gf::StableId("quick-access"));
-    (*quick_access_).set_commands({{command("save", tr("Save")), {}, true},
-                                   {command("undo", tr("Undo (Ctrl/Command+Z)")), {}, true},
-                                   {command("redo", tr("Redo (Ctrl/Command+Y)")), {}, true}});
+    (*quick_access_).set_commands({{command("save", tr("save", "Save")), {}, true},
+                                   {command("undo", tr("undo-ctrl-command-z", "Undo (Ctrl/Command+Z)")), {}, true},
+                                   {command("redo", tr("redo-ctrl-command-y", "Redo (Ctrl/Command+Y)")), {}, true}});
     (*quick_access_).visible = false;
     add_child(quick_access_);
     // The help question mark sits at the right of the tab row (RB decisions
     // 41 to 43). The English escape hatch must remain recognizable in every
     // non-English interface.
     help_ = gf::make_control<gf::Button>(gf::StableId("help"), "?");
-    (*help_).accessible_name = tr("Paint Help (F1)");
+    (*help_).accessible_name = tr("paint-help-f1", "Paint Help (F1)");
     subscriptions_.push_back(
         (*help_).clicked().subscribe(*this, gf::Delegate<gf::ButtonBase&>::bind<Ribbon, &Ribbon::help_clicked>(*this)));
     add_child(help_);
@@ -352,10 +352,58 @@ void Ribbon::initialize_control_tree() {
     apply_tabs();
 }
 
+void Ribbon::set_quick_access() {
+    (*quick_access_).set_commands({{command("save", tr("save", "Save")), icon(14, 16), true},
+                                   {command("undo", tr("undo-ctrl-command-z", "Undo (Ctrl/Command+Z)")), icon(15, 16), true},
+                                   {command("redo", tr("redo-ctrl-command-y", "Redo (Ctrl/Command+Y)")), icon(16, 16), true}});
+}
+
+// The settle's scale step, before layout: the icons are rebaked at the new
+// scale and swapped in, so the layout pass that follows only positions.
+void Ribbon::on_scale_settled(double scale) {
+    if (!attached_window() || scale == baked_scale_) {
+        return;
+    }
+    rebake_icons();
+}
+
+// Rebakes the ribbon icons at the window's new scale: the quick access
+// commands, the tabs and the two galleries whose items are icons (shapes
+// and stamp shapes) take icons baked at the new side (their image IDs
+// change, so apply_tabs gives set_tabs the new structure and the galleries
+// get new items), then the icons baked at the old side leave the window.
+// The galleries once kept the old IDs, so after a scale change their items
+// named removed images and drew nothing (the browser copy opens at scale 1
+// and settles at the page's device pixel ratio). Runs from the settle's
+// scale step (on_scale_settled), once per scale change, never per event.
+void Ribbon::rebake_icons() {
+    baked_scale_ = (*attached_window()).scale();
+    set_quick_access();
+    apply_tabs();
+    fill_shapes();
+    fill_stamp_shapes();
+    std::map<std::string, gf::ImageId>::iterator each = images_.begin();
+    while (each != images_.end()) {
+        const std::string& key = (*each).first;
+        const std::size_t slash = key.find('/');
+        const std::size_t at = key.find('@');
+        if (slash == std::string::npos || at == std::string::npos || at < slash) {
+            ++each;
+            continue;
+        }
+        const int size = std::stoi(key.substr(0, slash));
+        if (key.substr(at + 1) == std::to_string(icon_side(size))) {
+            ++each;
+            continue;
+        }
+        static_cast<void>((*attached_window()).remove_image((*each).second));
+        each = images_.erase(each);
+    }
+}
+
 void Ribbon::on_attached_to_window() {
-    (*quick_access_).set_commands({{command("save", tr("Save")), icon(14, 16), true},
-                                   {command("undo", tr("Undo (Ctrl/Command+Z)")), icon(15, 16), true},
-                                   {command("redo", tr("Redo (Ctrl/Command+Y)")), icon(16, 16), true}});
+    baked_scale_ = (*attached_window()).scale();
+    set_quick_access();
     fill_shapes();
     fill_palette();
     fill_patterns();
@@ -451,13 +499,13 @@ void Ribbon::build_backstage(const std::vector<gf::MenuItemSpec>& items,
         retired_subscriptions_.push_back(std::move(token));
     }
     backstage_subscriptions_.clear();
-    const std::shared_ptr<gf::FlexPanel> recent_page = backstage_page("recent", tr("Recent pictures"));
+    const std::shared_ptr<gf::FlexPanel> recent_page = backstage_page("recent", tr("recent-pictures", "Recent pictures"));
     for (const gf::RibbonRecentItem& item : recent) {
         add_backstage_button(*recent_page, item.stable_id, item.text);
     }
-    const std::shared_ptr<gf::FlexPanel> image_page = backstage_page("image", tr("Image"));
-    const std::shared_ptr<gf::FlexPanel> print_page = backstage_page("print", tr("Print"));
-    const std::shared_ptr<gf::FlexPanel> settings_page = backstage_page("settings", tr("Settings"));
+    const std::shared_ptr<gf::FlexPanel> image_page = backstage_page("image", tr("image", "Image"));
+    const std::shared_ptr<gf::FlexPanel> print_page = backstage_page("print", tr("print", "Print"));
+    const std::shared_ptr<gf::FlexPanel> settings_page = backstage_page("settings", tr("settings", "Settings"));
     std::vector<gf::BackstageItemSpec> first;
     std::vector<gf::BackstageItemSpec> last;
     for (const gf::MenuItemSpec& item : items) {
@@ -486,11 +534,11 @@ void Ribbon::build_backstage(const std::vector<gf::MenuItemSpec>& items,
         add_backstage_button(page, item.stable_id, item.text);
     }
     std::vector<gf::BackstageItemSpec> column = std::move(first);
-    column.push_back({.stable_id = "recent", .kind = gf::BackstageItemKind::topic, .text = tr("Recent pictures"),
+    column.push_back({.stable_id = "recent", .kind = gf::BackstageItemKind::topic, .text = tr("recent-pictures", "Recent pictures"),
                       .page = recent_page});
-    column.push_back({.stable_id = "image", .kind = gf::BackstageItemKind::topic, .text = tr("Image"), .page = image_page});
-    column.push_back({.stable_id = "print", .kind = gf::BackstageItemKind::topic, .text = tr("Print"), .page = print_page});
-    column.push_back({.stable_id = "settings", .kind = gf::BackstageItemKind::topic, .text = tr("Settings"),
+    column.push_back({.stable_id = "image", .kind = gf::BackstageItemKind::topic, .text = tr("image", "Image"), .page = image_page});
+    column.push_back({.stable_id = "print", .kind = gf::BackstageItemKind::topic, .text = tr("print", "Print"), .page = print_page});
+    column.push_back({.stable_id = "settings", .kind = gf::BackstageItemKind::topic, .text = tr("settings", "Settings"),
                       .page = settings_page});
     for (gf::BackstageItemSpec& item : last) {
         column.push_back(std::move(item));
@@ -774,7 +822,7 @@ void Ribbon::synchronize_commands() {
     set_checked("material-fill", secondary_color_);
     set_checked("heal-source", (*editor).set_heal_source);
     set_menu_checked("superimpose-paste", (*editor).superimpose_paste);
-    set_text("text-place", (*editor).text.note ? tr("Apply") : tr("Place text"));
+    set_text("text-place", (*editor).text.note ? tr("apply", "Apply") : tr("place-text", "Place text"));
     set_text("stamp-shapes-menu", stamp_shape_name(document.stamp_shape));
     set_enabled("context-stamp-apply", (*editor).can_apply_stamp_placement());
     const bool warp = (*editor).warp_active();
@@ -792,14 +840,14 @@ void Ribbon::synchronize_commands() {
         set_checked(id, spiro.inserted && spiro.insert == insert);
         set_enabled(id, spiro.compatible(spiro.guide, insert));
     }
-    set_text("spiro-guides-menu", tr(spiro_guides()[spiro.guide].name));
-    set_text("spiro-inserts-menu", tr(spiro_inserts()[spiro.insert].name));
+    set_text("spiro-guides-menu", tr_value(spiro_guides()[spiro.guide].name));
+    set_text("spiro-inserts-menu", tr_value(spiro_inserts()[spiro.insert].name));
     const int peg = spiro.selected_peg;
     set_enabled("spiro-brushes-menu", peg >= 0);
     set_text("spiro-brushes-menu",
-             peg < 0 ? tr("Select a peg · choose medium")
-                     : std::string(tr("Peg ")) + std::to_string(peg + 1) + " · " +
-                           tr(brush_names[static_cast<int>(spiro.pegs[peg].effect.brush)]));
+             peg < 0 ? tr("select-a-peg-choose-medium", "Select a peg · choose medium")
+                     : std::string(tr("peg", "Peg ")) + std::to_string(peg + 1) + " · " +
+                           tr_value(brush_names[static_cast<int>(spiro.pegs[peg].effect.brush)]));
     set_enabled("spiro-deselect", peg >= 0);
     set_enabled("spiro-holes-menu", spiro.inserted);
     set_enabled("spiro-load-primary", peg >= 0);
@@ -842,8 +890,8 @@ void Ribbon::update_color_images() {
         }
         primary_shown_ = primary;
         const OpacityIndicator indicator = opacity_indicator(primary.primary);
-        (*command("primary", tr("Primary")))
-            .set_description(tr("Opacity") + ": " + std::to_string(indicator.percent) + "% (" +
+        (*command("primary", tr("primary", "Primary")))
+            .set_description(tr("opacity", "Opacity") + ": " + std::to_string(indicator.percent) + "% (" +
                              std::to_string(primary.primary.a) + "/255)");
     }
     if (!secondary_shown_ || !same_material(*secondary_shown_, secondary)) {
@@ -852,8 +900,8 @@ void Ribbon::update_color_images() {
         }
         secondary_shown_ = secondary;
         const OpacityIndicator indicator = opacity_indicator(secondary.primary);
-        (*command("secondary", tr("Alt")))
-            .set_description(tr("Opacity") + ": " + std::to_string(indicator.percent) + "% (" +
+        (*command("secondary", tr("alt", "Alt")))
+            .set_description(tr("opacity", "Opacity") + ": " + std::to_string(indicator.percent) + "% (" +
                              std::to_string(secondary.primary.a) + "/255)");
     }
 }

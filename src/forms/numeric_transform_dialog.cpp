@@ -65,35 +65,35 @@ void EditorDialog::initialize_numeric_transform() {
         std::make_shared<const NumericTransformSource>(capture_numeric_transform((*editor).document));
     const NumericTransformSource& source = *numeric_source_;
     label("transform-scope",
-          tr(source.selection.active ? "Selection" : "Current image") + " · " +
+          tr_value(source.selection.active ? "Selection" : "Current image") + " · " +
               std::to_string(source.artwork.width) + " × " + std::to_string(source.artwork.height),
           {20, 48, 740, 28});
-    label("transform-before-label", tr("Original"), {20, 84, 355, 24});
-    label("transform-after-label", tr("Preview"), {405, 84, 355, 24});
+    label("transform-before-label", tr("original", "Original"), {20, 84, 355, 24});
+    label("transform-after-label", tr("preview", "Preview"), {405, 84, 355, 24});
     numeric_before_ = gf::make_control<gf::RasterCanvas>(gf::StableId("transform-before"));
     numeric_after_ = gf::make_control<gf::RasterCanvas>(gf::StableId("transform-after"));
-    (*numeric_before_).accessible_name = tr("Original");
-    (*numeric_after_).accessible_name = tr("Preview");
+    (*numeric_before_).accessible_name = tr("original", "Original");
+    (*numeric_after_).accessible_name = tr("preview", "Preview");
     put(numeric_before_, {20, 112, 355, 192});
     put(numeric_after_, {405, 112, 355, 192});
     const char* names[] = {"Offset X", "Offset Y", "Scale X %", "Scale Y %", "Angle (°)"};
     const double lows[] = {-16384, -16384, 1, 1, -360}, highs[] = {16384, 16384, 1600, 1600, 360},
                  defaults[] = {0, 0, 100, 100, 0};
     for (int index = 0; index < 5; ++index) {
-        label("transform-label-" + std::to_string(index), tr(names[index]),
+        label("transform-label-" + std::to_string(index), tr_value(names[index]),
               {20 + index * 148.0, 312, 140, 24});
         const std::shared_ptr<gf::NumericUpDown> value =
             number("transform-value-" + std::to_string(index), {20 + index * 148.0, 340, 140, 28},
                    lows[index], highs[index], defaults[index], 2);
-        (*value).accessible_name = tr(names[index]);
+        (*value).accessible_name = tr_value(names[index]);
         numeric_values_.push_back(value);
         subscriptions_.push_back((*value).value_changed().subscribe(
             *this, gf::Delegate<double>::bind<EditorDialog, &EditorDialog::numeric_transform_number>(*this)));
     }
-    label("transform-sampling-label", tr("Sampling"), {20, 382, 150, 28});
+    label("transform-sampling-label", tr("sampling", "Sampling"), {20, 382, 150, 28});
     numeric_sampling_ = gf::make_control<gf::ComboBox>(gf::StableId("transform-sampling"));
-    (*numeric_sampling_).accessible_name = tr("Sampling");
-    (*numeric_sampling_).items = {tr("CONV* point"), tr("CONV* minification"), tr("CONV* area")};
+    (*numeric_sampling_).accessible_name = tr("sampling", "Sampling");
+    (*numeric_sampling_).items = {tr("conv-point", "CONV* point"), tr("conv-minification", "CONV* minification"), tr("conv-area", "CONV* area")};
     (*numeric_sampling_).selected_index = stxlib::Optional<std::size_t>::of(1);
     put(numeric_sampling_, {175, 382, 380, 28});
     subscriptions_.push_back(
@@ -106,9 +106,9 @@ void EditorDialog::initialize_numeric_transform() {
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     (*error_).text_wrapping = gf::TextWrapping::word;
     put(error_, {20, 442, 740, 28});
-    numeric_preview_ = button("transform-preview", tr("Preview"), {20, 474, 150, 28});
-    numeric_apply_ = button("transform-apply", tr("Apply"), {550, 474, 100, 28});
-    button("dialog-cancel", tr("Close"), {660, 474, 100, 28});
+    numeric_preview_ = button("transform-preview", tr("preview", "Preview"), {20, 474, 150, 28});
+    numeric_apply_ = button("transform-apply", tr("apply", "Apply"), {550, 474, 100, 28});
+    button("dialog-cancel", tr("close", "Close"), {660, 474, 100, 28});
     for (const std::shared_ptr<gf::Button>& control : {numeric_preview_, numeric_apply_}) {
         subscriptions_.push_back((*control).clicked().subscribe(
             *this,
@@ -130,7 +130,7 @@ void EditorDialog::invalidate_numeric_transform() {
     stop_numeric_transform();
     (*numeric_apply_).enabled = false;
     (*numeric_preview_).enabled = true;
-    (*numeric_status_).text = tr("Preview");
+    (*numeric_status_).text = tr("preview", "Preview");
     (*error_).text = "";
     (*numeric_after_).clear_bitmap();
 }
@@ -145,7 +145,7 @@ void EditorDialog::start_numeric_transform() {
     (*numeric_apply_).enabled = false;
     (*numeric_preview_).enabled = false;
     (*error_).text = "";
-    (*numeric_status_).text = tr("Preparing preview…");
+    (*numeric_status_).text = tr("preparing-preview", "Preparing preview…");
     publish_image(transform_proof((*numeric_source_).canvas, (*numeric_source_).selection), *numeric_before_);
     numeric_job_ = std::make_shared<NumericTransformJob>();
     NumericTransformJob& job = *numeric_job_;
@@ -168,7 +168,7 @@ void EditorDialog::deliver_numeric_transform(const std::shared_ptr<NumericTransf
     }
     (*numeric_preview_).enabled = true;
     (*numeric_status_)
-        .text = tr("Current image") + " · " + std::to_string((*numeric_source_).canvas.width) + " × " +
+        .text = tr("current-image", "Current image") + " · " + std::to_string((*numeric_source_).canvas.width) + " × " +
                   std::to_string((*numeric_source_).canvas.height);
     (*error_).text = (*job).error;
     if ((*job).error.empty()) {

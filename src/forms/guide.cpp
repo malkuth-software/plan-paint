@@ -351,6 +351,51 @@ bool Editor::path_swap_pointer(const gf::PointerEvent& event, Point point) {
     }
     return true;
 }
+bool Editor::path_knob_pointer(const gf::PointerEvent& event, Point point) {
+    if (event.action != gf::PointerAction::down || path_swap_kind_ || document.tool != Tool::Path) {
+        return false;
+    }
+    const bool extending = document.path.extending;
+    const int node = hit_path_node(point);
+    if (event.button == gf::PointerButton::secondary) {
+        if (node < 0) {
+            return false;
+        }
+        // A refused removal (the run is at its minimum) leaves the knob.
+        if (document.remove_path_node(static_cast<std::size_t>(node))) {
+            path_swap_segment_ = path_swap_handle_ = -1;
+        }
+        refresh();
+        return true;
+    }
+    if (event.button != gf::PointerButton::primary || (extending && !edit_path_nodes)) {
+        return false;
+    }
+    int dragged = node;
+    Point anchor{};
+    if (dragged >= 0) {
+        anchor = document.path.nodes[static_cast<std::size_t>(dragged)];
+        handle_checkpoint_ = false;
+    } else {
+        const PathEdge edge = document.nearest_straight_path_edge(point, 8 / canvas().zoom.read());
+        if (edge.first == edge.last) {
+            return false;
+        }
+        dragged = document.split_path_edge(edge, point);
+        if (dragged < 0) {
+            return false;
+        }
+        anchor = point;
+        // The split took the undo step the drag belongs to.
+        handle_checkpoint_ = true;
+    }
+    path_node_ = dragged;
+    handle_offset_ = {point.x - anchor.x, point.y - anchor.y};
+    dragging_ = true;
+    canvas().set_pointer_capture(true);
+    refresh();
+    return true;
+}
 void Editor::paint_path_swap(gf::Painter& painter) {
     if ((!path_swap_kind_ && !edit_path_nodes) || path_swap_segment_ < 0 ||
         static_cast<std::size_t>(path_swap_segment_) >= document.path.segments.size()) {

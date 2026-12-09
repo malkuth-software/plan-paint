@@ -2,7 +2,7 @@
 # Shared native source/build/cache contract. Invoke from the repository root.
 set -eu
 action=${1:-all}
-platform=${2:?Supply windows-x64, macos-arm64, linux-x64 or linux-arm64}
+platform=${2:?Supply windows-x64, windows-arm64, macos-arm64, linux-x64 or linux-arm64}
 build=${PAINT_BUILD_DIR:-.build/native/app}
 jobs=${BUILD_JOBS:-2}
 export CC=clang CXX=clang++ OBJCXX=clang++
@@ -38,13 +38,16 @@ case "$action" in
     # The codecs are static archives from pinned sources (cmake/ImportFormats.cmake,
     # RAINSTAR_SYSTEM_CODECS OFF): nothing is installed or prebuilt for them.
     case "$platform" in
-      windows-x64|macos-arm64|linux-x64|linux-arm64) ;;
+      windows-x64|windows-arm64|macos-arm64|linux-x64|linux-arm64) ;;
       *) echo "Unsupported native platform: $platform" >&2; exit 1 ;;
     esac
-    # Windows: GUI.Forms' own-runtime toolchain for x86_64-pc-windows-msvc
-    # (gui_forms/tools/toolkit_configure.py toolchain, after own_runtime.py
-    # build has set its locations). Elsewhere the harness's llvm22.cmake.
-    if [ "$platform" = windows-x64 ]; then
+    # Windows: GUI.Forms' own-runtime toolchain for x86_64- or
+    # aarch64-pc-windows-msvc (gui_forms/tools/toolkit_configure.py
+    # toolchain, after own_runtime.py build has set its locations; both read
+    # the target from HARNESS_WINDOWS_ARCH). Elsewhere the harness's llvm22.cmake.
+    if [ "$platform" = windows-x64 ] || [ "$platform" = windows-arm64 ]; then
+      HARNESS_WINDOWS_ARCH=${platform#windows-}
+      export HARNESS_WINDOWS_ARCH
       toolchain=$(python3 gui_forms/tools/toolkit_configure.py toolchain)
     else
       toolchain="-DCMAKE_TOOLCHAIN_FILE=$PWD/template_harness/harness/cmake/llvm22.cmake"

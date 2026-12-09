@@ -70,7 +70,7 @@ void Editor::sync_canvas_text() {
 void Editor::start_canvas_text() {
     (*canvas_text_).set_text({});
     (*canvas_text_).clear_undo_history();
-    (*canvas_text_).accessible_name = text.note ? tr("Sticky note") : tr("Canvas text");
+    (*canvas_text_).accessible_name = text.note ? tr("sticky-note", "Sticky note") : tr("canvas-text", "Canvas text");
     (*canvas_text_).visible = true;
     sync_canvas_text();
     if (window()) {
@@ -358,7 +358,7 @@ void Editor::paint_text_overlay(gf::Painter& painter) {
     gf::Rect box = canvas().bitmap_to_client({text.bounds.x, text.bounds.y, text.bounds.w, text.bounds.h});
     gf::Color blue = gf::Color::rgba(29, 103, 180);
     painter.fill_rect({box.x, box.y - 22, 92, 20}, gf::Color::rgba(223, 236, 250));
-    painter.draw_text_utf8({box.x + 7, box.y - 8}, tr("Move text"), {gf::FontRole::control, 12, 400, false},
+    painter.draw_text_utf8({box.x + 7, box.y - 8}, tr("move-text", "Move text"), {gf::FontRole::control, 12, 400, false},
                            blue);
     canvas().stroke_outline(painter, {text.bounds.x, text.bounds.y, text.bounds.w, text.bounds.h}, blue, 1);
     const double hx[] = {0, .5, 1, 1, 1, .5, 0, 0}, hy[] = {0, 0, 0, .5, 1, 1, 1, .5};

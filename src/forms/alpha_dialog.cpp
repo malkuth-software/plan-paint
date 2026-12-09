@@ -16,38 +16,38 @@ void EditorDialog::initialize_alpha_tools() {
     alpha_epoch_ = document.atlas_epoch;
     alpha_current_ = document.atlas.active;
     label("alpha-scope",
-          tr("Current image") + " · " + std::to_string(alpha_source_.width) + " × " +
+          tr("current-image", "Current image") + " · " + std::to_string(alpha_source_.width) + " × " +
               std::to_string(alpha_source_.height),
           {20, 48, 400, 28});
     alpha_view_ = gf::make_control<gf::ComboBox>(gf::StableId("alpha-view"));
-    (*alpha_view_).accessible_name = tr("Preview");
-    (*alpha_view_).items = {tr("Alpha"), tr("Color")};
+    (*alpha_view_).accessible_name = tr("preview", "Preview");
+    (*alpha_view_).items = {tr("alpha", "Alpha"), tr("color", "Color")};
     (*alpha_view_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(alpha_view_, {530, 48, 230, 28});
-    label("alpha-before-label", tr("Original"), {20, 88, 355, 24});
-    label("alpha-after-label", tr("Preview"), {405, 88, 355, 24});
+    label("alpha-before-label", tr("original", "Original"), {20, 88, 355, 24});
+    label("alpha-after-label", tr("preview", "Preview"), {405, 88, 355, 24});
     alpha_before_ = gf::make_control<gf::RasterCanvas>(gf::StableId("alpha-before"));
     alpha_after_ = gf::make_control<gf::RasterCanvas>(gf::StableId("alpha-after"));
-    (*alpha_before_).accessible_name = tr("Original");
-    (*alpha_after_).accessible_name = tr("Preview");
+    (*alpha_before_).accessible_name = tr("original", "Original");
+    (*alpha_after_).accessible_name = tr("preview", "Preview");
     put(alpha_before_, {20, 116, 355, 200});
     put(alpha_after_, {405, 116, 355, 200});
     alpha_status_ = gf::make_control<gf::TextBox>(gf::StableId("alpha-status"));
     (*alpha_status_).read_only = true;
     (*alpha_status_).multiline = true;
     (*alpha_status_).auto_scroll = true;
-    (*alpha_status_).accessible_name = tr("Alpha statistics");
+    (*alpha_status_).accessible_name = tr("alpha-statistics", "Alpha statistics");
     put(alpha_status_, {20, 326, 740, 52});
-    alpha_resize_ = gf::make_control<gf::CheckBox>(gf::StableId("alpha-resize"), tr("Resize mask to image"));
+    alpha_resize_ = gf::make_control<gf::CheckBox>(gf::StableId("alpha-resize"), tr("resize-mask-to-image", "Resize mask to image"));
     put(alpha_resize_, {20, 385, 355, 28});
-    label("alpha-contract", tr("Mask RGB mean; mask alpha ignored. RGB is preserved."), {20, 417, 740, 24});
+    label("alpha-contract", tr("mask-rgb-mean-mask-alpha-ignored", "Mask RGB mean; mask alpha ignored. RGB is preserved."), {20, 417, 740, 24});
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     put(error_, {20, 442, 740, 24});
-    const std::shared_ptr<gf::Button> copy = button("alpha-copy", tr("Copy alpha"), {20, 474, 145, 28});
-    const std::shared_ptr<gf::Button> paste = button("alpha-paste", tr("Paste alpha"), {175, 474, 145, 28});
-    const std::shared_ptr<gf::Button> reset = button("alpha-reset", tr("Reset"), {330, 474, 125, 28});
-    alpha_apply_ = button("alpha-apply", tr("Apply"), {550, 474, 100, 28});
-    button("dialog-cancel", tr("Close"), {660, 474, 100, 28});
+    const std::shared_ptr<gf::Button> copy = button("alpha-copy", tr("copy-alpha", "Copy alpha"), {20, 474, 145, 28});
+    const std::shared_ptr<gf::Button> paste = button("alpha-paste", tr("paste-alpha", "Paste alpha"), {175, 474, 145, 28});
+    const std::shared_ptr<gf::Button> reset = button("alpha-reset", tr("reset", "Reset"), {330, 474, 125, 28});
+    alpha_apply_ = button("alpha-apply", tr("apply", "Apply"), {550, 474, 100, 28});
+    button("dialog-cancel", tr("close", "Close"), {660, 474, 100, 28});
     for (const std::shared_ptr<gf::Button>& control : {copy, paste, reset, alpha_apply_}) {
         subscriptions_.push_back((*control).clicked().subscribe(
             *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::alpha_clicked>(*this)));
@@ -78,7 +78,7 @@ void EditorDialog::render_alpha_tools() {
                             ? alpha_source_
                             : with_alpha_mask(alpha_source_, alpha_mask_, (*alpha_resize_).checked.read());
     } catch (const std::exception& exception) {
-        (*error_).text = tr(exception.what());
+        (*error_).text = tr_value(exception.what());
     }
     const Image& after = alpha_result_.pixels.empty() ? alpha_source_ : alpha_result_;
     const bool alpha = (*alpha_view_).selected_index.read().value_or(0) == 0;
@@ -92,12 +92,12 @@ void EditorDialog::render_alpha_tools() {
     const AlphaStatistics stats = alpha_statistics(after);
     const std::uint64_t partial = after.pixels.size() - stats.histogram[0] - stats.histogram[255];
     std::ostringstream text;
-    text << tr("Alpha") << ": " << unsigned(stats.minimum) << "–" << unsigned(stats.maximum)
+    text << tr("alpha", "Alpha") << ": " << unsigned(stats.minimum) << "–" << unsigned(stats.maximum)
          << " · 0: " << stats.histogram[0] << " · 1–254: " << partial << " · 255: " << stats.histogram[255]
          << '\n'
-         << tr("Current image") << ": " << after.width << " × " << after.height;
+         << tr("current-image", "Current image") << ": " << after.width << " × " << after.height;
     if (!alpha_mask_.pixels.empty()) {
-        text << " · " << tr("Mask") << ": " << alpha_mask_.width << " × " << alpha_mask_.height;
+        text << " · " << tr("mask", "Mask") << ": " << alpha_mask_.width << " × " << alpha_mask_.height;
     }
     (*alpha_status_).text = text.str();
     (*alpha_apply_)
@@ -120,7 +120,7 @@ void EditorDialog::alpha_clicked(gf::ButtonBase& control) {
         } else if (id == "alpha-paste") {
             Image mask = (*editor).read_alpha_mask();
             if (mask.pixels.empty()) {
-                throw std::runtime_error(tr("The clipboard has no image."));
+                throw std::runtime_error(tr("the-clipboard-has-no-image", "The clipboard has no image."));
             }
             alpha_mask_ = std::move(mask);
             render_alpha_tools();
@@ -136,7 +136,7 @@ void EditorDialog::alpha_clicked(gf::ButtonBase& control) {
                 document.image.height != alpha_source_.height ||
                 !std::equal(document.image.pixels.begin(), document.image.pixels.end(),
                             alpha_source_.pixels.begin(), alpha_source_.pixels.end(), equal)) {
-                throw std::runtime_error(tr("Image changed. Reopen Alpha tools."));
+                throw std::runtime_error(tr("image-changed-reopen-alpha-tools", "Image changed. Reopen Alpha tools."));
             }
             document.require_rgba_transform();
             document.checkpoint();

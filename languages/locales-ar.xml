@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="ar" name="العربية" direction="rtl">
+  <terms>
+    <term name="1-make-your-first-picture">1. ارسم صورتك الأولى</term>
+    <term name="10-put-words-in-your-picture">10. أضف كلمات إلى صورتك</term>
+    <term name="11-open-save-and-print">11. الفتح والحفظ والطباعة</term>
+    <term name="12-view-and-keyboard-guide">12. دليل العرض ولوحة المفاتيح</term>
+    <term name="13-how-i-made-this-astra">13. كيف صنعت هذا - Astra</term>
+    <term name="14-free-for-everyone">14. مجاني للجميع</term>
+    <term name="2-colors-brushes-and-patterns">2. الألوان والفُرش والأنماط</term>
+    <term name="3-fill-erase-pick-and-magnify">3. التعبئة والمحو والالتقاط والتكبير</term>
+    <term name="3d-extrusion">بثق 3D</term>
+    <term name="4-lines-curves-and-shapes">4. الخطوط والمنحنيات والأشكال</term>
+    <term name="4-pixels">4× بكسل</term>
+    <term name="4-smooth">ناعم 4×</term>
+    <term name="5-the-continuous-junction-path">5. المسار ذو الوصلات المتصلة</term>
+    <term name="6-select-move-copy-and-paste">6. التحديد والتحريك والنسخ واللصق</term>
+    <term name="7-the-rubber-stamp">7. الختم المطاطي</term>
+    <term name="8-resize-rotate-and-the-canvas">8. تغيير الحجم والتدوير ولوحة الرسم</term>
+    <term name="9-reshape-an-object-like-soft">9. أعد تشكيل جسم كأنه قماش مرن</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">حول Plan Paint</term>
+    <term name="accessibility">إمكانية الوصول</term>
+    <term name="actual-pixels">البكسلات الفعلية</term>
+    <term name="add">إضافة</term>
+    <term name="add-custom-dimensions-or-another-depth">إضافة أبعاد مخصصة أو عمق لون آخر</term>
+    <term name="add-files">إضافة ملفات…</term>
+    <term name="add-fragment-label"> · إضافة: </term>
+    <term name="add-image">إضافة صورة</term>
+    <term name="add-material">إضافة خامة</term>
+    <term name="add-missing-sizes-keep-existing-images">إضافة الأحجام المفقودة؛ الاحتفاظ بالصور الموجودة</term>
+    <term name="add-to-batch">إضافة إلى الدفعة</term>
+    <term name="add-to-custom-colors">إضافة إلى الألوان المخصصة</term>
+    <term name="additive-brushes">فُرش إضافية</term>
+    <term name="advanced">متقدم</term>
+    <term name="after">بعد</term>
+    <term name="airbrush">فرشاة هوائية</term>
+    <term name="aligned-source">مصدر محاذى</term>
+    <term name="all-images">كل الصور</term>
+    <term name="all-representations">كل التمثيلات</term>
+    <term name="alpha">ألفا</term>
+    <term name="alpha-changes-on-save">تغييرات ألفا عند الحفظ</term>
+    <term name="alpha-counts-zero-partial-opaque">أعداد ألفا: صفر / جزئي / معتم</term>
+    <term name="alpha-statistics">إحصاءات ألفا</term>
+    <term name="alpha-threshold">عتبة ألفا</term>
+    <term name="alpha-tools">أدوات ألفا</term>
+    <term name="alpha-tools-ellipsis">أدوات ألفا…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt يلوّن الداخل</term>
+    <term name="alt-click">نقرة Alt</term>
+    <term name="an-independent-implementation-inspired-by">تنفيذ مستقل مستوحى من Paint في Windows 7/10.
+Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corporation.</term>
+    <term name="anchor">نقطة الارتكاز</term>
+    <term name="angle">الزاوية</term>
+    <term name="angle-degrees">الزاوية (°)</term>
+    <term name="any-depth">أي عمق</term>
+    <term name="applies-inside-the-selection-alpha-is">يُطبّق داخل التحديد. تُحفظ ألفا.</term>
+    <term name="applies-to-the-canvas-alpha-is">يُطبّق على لوحة الرسم. تُحفظ ألفا.</term>
+    <term name="apply">تطبيق</term>
+    <term name="apply-rotation">تطبيق التدوير</term>
+    <term name="apply-to">تطبيق على</term>
+    <term name="arc">قوس</term>
+    <term name="asset-bookmark-storage-is-unavailable">تخزين إشارات الموارد غير متاح.</term>
+    <term name="asset-changed-while-loading-refresh-its">تغيّر المورد أثناء التحميل. حدّث معاينته.</term>
+    <term name="asset-preview">معاينة المورد</term>
+    <term name="asset-type">نوع المورد</term>
+    <term name="assets-in-folder">موارد المجلد</term>
+    <term name="atlas">أطلس</term>
+    <term name="atlas-frames">إطارات الأطلس</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">الأطلس: أوراق الرسوم والأيقونات والمؤشرات</term>
+    <term name="author-astra-sponsor-rainstar">المؤلف: Astra
+الراعي: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">تعذّر الحفظ للاسترداد التلقائي: </term>
+    <term name="automatic-recovery-is-unavailable">الاسترداد التلقائي غير متاح: </term>
+    <term name="background">الخلفية</term>
+    <term name="background-and-labels-are-exported-source">تُصدّر الخلفية والتسميات. تبقى الصور الأصلية دون تغيير.</term>
+    <term name="bar">شَرطة</term>
+    <term name="bar-40">قضيب 40</term>
+    <term name="basic">أساسي</term>
+    <term name="batch">دفعة…</term>
+    <term name="batch-production">معالجة دفعية</term>
+    <term name="batch-production-ellipsis">معالجة دفعية…</term>
+    <term name="before">قبل</term>
+    <term name="bend">ثني</term>
+    <term name="bezier">بيزيه</term>
+    <term name="bible-paper">ورق رقيق</term>
+    <term name="billiard-green">أخضر البلياردو</term>
+    <term name="bitmap-images">صور نقطية</term>
+    <term name="black-and-white">أبيض وأسود</term>
+    <term name="blank-uses-the-cups-default-printer">تركه فارغًا يستخدم طابعة CUPS الافتراضية.</term>
+    <term name="blue">أزرق</term>
+    <term name="blur">تمويه</term>
+    <term name="bold">عريض</term>
+    <term name="bold-peg">دبوس عريض</term>
+    <term name="book-paper">ورق الكتب</term>
+    <term name="bookmark-folder">إضافة المجلد</term>
+    <term name="bookmarks">الإشارات المرجعية</term>
+    <term name="bottom-center">أسفل الوسط</term>
+    <term name="bottom-left">أسفل اليسار</term>
+    <term name="bottom-right">أسفل اليمين</term>
+    <term name="bricks">طوب</term>
+    <term name="brightness">السطوع</term>
+    <term name="brightness-contrast">السطوع / التباين</term>
+    <term name="brightness-percent">السطوع %</term>
+    <term name="brightness-saturation-noise">ضوضاء السطوع / التشبع</term>
+    <term name="bristle">شعيرات</term>
+    <term name="bristle-brush">فرشاة شعيرات</term>
+    <term name="browse-assets">تصفح الموارد</term>
+    <term name="browse-assets-ellipsis">تصفح الموارد…</term>
+    <term name="brush">فرشاة</term>
+    <term name="brush-size">حجم الفرشاة</term>
+    <term name="brushed-sapphire">ياقوت أزرق ممشط</term>
+    <term name="brushes">فُرش</term>
+    <term name="burst">انفجار شعاعي</term>
+    <term name="buttons">أزرار</term>
+    <term name="calligraphy-1">خطاطية 1</term>
+    <term name="calligraphy-2">خطاطية 2</term>
+    <term name="calligraphy-brush-1">فرشاة خطاطية 1</term>
+    <term name="calligraphy-brush-2">فرشاة خطاطية 2</term>
+    <term name="cancel">إلغاء</term>
+    <term name="cancelled">ملغى</term>
+    <term name="cannot-create-a-desktop-service-channel">تعذّر إنشاء قناة لخدمة سطح المكتب.</term>
+    <term name="cannot-create-a-temporary-print-file">تعذّر إنشاء ملف طباعة مؤقت.</term>
+    <term name="cannot-read-custom-pattern">تعذّرت قراءة النمط المخصص</term>
+    <term name="cannot-write-the-print-job">تعذّرت كتابة مهمة الطباعة.</term>
+    <term name="canvas-controls">عناصر تحكم لوحة الرسم</term>
+    <term name="canvas-height">ارتفاع لوحة الرسم</term>
+    <term name="canvas-resource-synchronization-failed">فشلت مزامنة موارد لوحة الرسم</term>
+    <term name="canvas-surround">محيط لوحة الرسم</term>
+    <term name="canvas-text">نص لوحة الرسم</term>
+    <term name="canvas-width">عرض لوحة الرسم</term>
+    <term name="canvas-x">X لوحة الرسم</term>
+    <term name="canvas-y">Y لوحة الرسم</term>
+    <term name="capture-place-stamp">التقاط / وضع الختم</term>
+    <term name="cargo-net">شبكة شحن</term>
+    <term name="carpet-generator">مولّد السجاد</term>
+    <term name="carpet-generator-ellipsis">مولّد السجاد…</term>
+    <term name="carpet-settings">إعدادات السجاد…</term>
+    <term name="cell-height">ارتفاع الخلية</term>
+    <term name="cell-width">عرض الخلية</term>
+    <term name="center">توسيط</term>
+    <term name="center-guide">توسيط الدليل</term>
+    <term name="changes-to-icon-images">تغييرات صور الأيقونة</term>
+    <term name="charcoal">فحم</term>
+    <term name="charcoal-velvet">مخمل فحمي</term>
+    <term name="checkerboard">رقعة شطرنج</term>
+    <term name="chevron">شارة زاوية</term>
+    <term name="choose-a-folder-to-review-outputs">اختر مجلداً لمراجعة المخرجات.</term>
+    <term name="choose-a-json-filename-for-this">اختر اسم ملف JSON لهذا التقرير.</term>
+    <term name="choose-a-png-filename-for-this">اختر اسم ملف PNG لهذا التصدير.</term>
+    <term name="choose-a-shape-in-the-little">اختر شكلًا من المعرض الصغير. انقر مرة لتثبيته، وحرّك الفأرة لتحديد حجمه، ثم انقر مجددًا لوضعه. يقدّم ملف &gt; الإعدادات &gt; الخطوط والأشكال أيضًا خيار انقر، اضغط، أفلت. تختار الخامات طريقة رسمه؛ ويُسنِد «Alt يلوّن الداخل» خامة Alt إلى الداخل. يعطّل مفتاحا الحافة والتعبئة أيًا من الجزأين. يضبط الحجم سمك الحدود. اضغط Ctrl أثناء رسم شكل مغلق لتبقى النقرة الأولى في مركزه. تنمو الدوائر والنجوم والمضلعات المنتظمة بنصف القطر؛ وتنمو الأشكال المغلقة الأخرى بتناظر نحو المؤشر. اضغط Shift لتقييد الخطوط وجعل الأضلاع متساوية.
+
+اختر بيزيه أو قوس وضع خط البداية بنقرتين (أو اسحبه إذا فُعّل خيار السحب). لبيزيه مقبض تحكم قابل للسحب من كل طرف؛ وللقوس مقبض أوسط واحد. واصل سحب المقابض حتى يرضيك المنحنى. يبقي التراجع والإعادة عناصر التحكم قابلة للتحرير. يحرّر Escape أو اختيار أداة أخرى المنحنى ويحفظ الرسم. إذا وضعت النقطة الأولى فقط، يلغيها Escape أو النقر باليمين دون ترك مرساة أو علامة. يلغي النقر باليمين أيضًا الشكل غير المكتمل. يُنشأ المضلع بنقر زواياه؛ ويغلقه نقر الزاوية الأولى. يُنهيه Escape أيضًا.</term>
+    <term name="choose-a-target-to-set-its">اختر الهدف ومصدره وعمق اللون. حدّد كل استبدال على حدة.</term>
+    <term name="choose-an-ico-cur-filename-matching">اختر اسم ملف ICO/CUR مطابقًا لهذا التصدير.</term>
+    <term name="choose-dimensions-between-1-and-32768">اختر أبعادًا بين 1 و32768 بكسل.</term>
+    <term name="choose-folder">اختيار مجلد…</term>
+    <term name="choose-free-form-selection-from-the">اختر «تحديد حر» من سهم «تحديد». ارسم حول الجسم بالكامل، ثم اختر التحديد &gt; بدء شبكة التشويه. يضع Paint شبكة خشنة من مقابض زرقاء على الحافة وفي الداخل. تقليل تباعد الشبكة يزيد عدد المقابض. اسحب مقبضًا لتمديد الجسم. التحذير الأحمر يعني أن الحركة ستطوي الشبكة، فيبقى آخر شكل آمن. اضغط Escape للإنهاء، أو تراجع لاستعادة الجسم الأصلي.
+
+قد يستغرق الإعداد الأول بضع ثوانٍ، ويمكنك تحريك المقابض أثناءه. تستخدم معاينات السحب عينات نقطية؛ وعند الإنهاء تُكامل مساحات بكسلات الوجهة. يمكن أن يحتوي المصدر على مليون بكسل كحد أقصى. حدّد جسمًا أصغر أو غيّر حجمه أولًا إذا أوضح Paint أنه كبير جدًا.</term>
+    <term name="choose-hole">اختر فتحة</term>
+    <term name="choose-lift-wheel-to-move-without">اختر «رفع العجلة» للتحريك دون رسم. يشير الإطار الكهرماني إلى أن العجلة خارج المسار. ضع العجلة على الدليل ثم اختر «تشغيل». يغيّر «المقياس» حجم الجهاز. يلغي Escape التحريك أو تغيير الحجم.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">اختر أبعاد ورق أكبر من ضعفي الهامش.</term>
+    <term name="choose-path-at-the-right-of">اختر «مسار» يمين «الرئيسية». انقر لوضع كل زاوية؛ يتبع المقطع التالي المؤشر حتى تنقر. تشير النقاط الزرقاء إلى وصلات قابلة للتحرير. اسحب نقطة بزر الفأرة الأيمن لتحريكها مع كل الفروع المشتركة في تلك الوصلة.
+
+أثناء تمديد مسار، انقر أي وصلة سابقة للاتصال بها وإنهاء الامتداد. انقر مجددًا لبدء فرع آخر منها. انقر باليمين على مساحة فارغة لإنهاء الامتداد الحالي، ثم انقر مكانًا آخر لبدء امتداد مستقل. إذا لم يوجد سوى مرساته الأولى، فالنقر باليمين يلغيها والخط المعلّق. تظل الامتدادات السابقة ظاهرة عند تداخل الجديدة معها. يحفظ التراجع والإعادة هندستها القابلة للتحرير. يُنهي Escape أو تغيير الأداة المسارات ويحرّر كل العقد مع إبقاء الرسم.
+
+يبقي «مسار متصل» كل امتداد مفتوحًا. ألغِ تحديده لإضافة حافة إغلاق. يُغلق المضلع العادي عند نقر زاويته الأولى.
+
+يقدّم مسار &gt; استبدال مقطع خياري بيزيه وقوس. اختر أحدهما، وانقر مقطعًا نشطًا بين وصلات زرقاء، واسحب عناصر تحكمه. انقر باليمين للعودة إلى تحرير المسار العادي.
+
+يتيح مسار &gt; شكل مرسوم يدويًا رسم حدود متصلة مع ضغط زر الفأرة. أفلت لإغلاقها ورسمها بالخامات الحالية للحافة والتعبئة وأساسي وAlt.</term>
+    <term name="choose-path-then-enable-edit-nodes">اختر المسار، ثم فعّل «تحرير العقد» لسحب نقاط الوصل بزر الفأرة الأساسي. انقر مقطعًا منحنيًا موجودًا لإظهار مقابضه المربعة. يشير التمييز الذهبي الفاتح إلى ما يمكنك سحبه. النقر في مساحة فارغة لا يضيف شيئًا. كل سحب يمثل خطوة تراجع واحدة. أوقف «تحرير العقد» أو اختر «متابعة المسار» لإضافة مقاطع من جديد.</term>
+    <term name="choose-replacements-individually">اختيار الاستبدالات بشكل فردي</term>
+    <term name="choose-settings-canvas-controls-to-draw">اختر الإعدادات &gt; عناصر تحكم لوحة الرسم للرسم دون الاستمرار في ضغط زر المؤشر. أدخل X لوحة الرسم وY لوحة الرسم بوحدات بكسل الصورة الأصلية، ثم اختر الانتقال إلى الموضع. تنفّذ نقرة أساسية ونقرة Alt نقرة واحدة. ترسم بدء ضربة وأزرار التحريك وإنهاء ضربة أثرًا متصلًا؛ وتضبط الخطوة (بكسل) كل حركة. يحل تقييد الشكل والرسم من المركز محل إبقاء مفاتيح التعديل مضغوطة. عند تركيز لوحة الرسم، تحرّك مفاتيح الأسهم موضع الرسم وينفّذ Space نقرة. يزيل التراجع آخر أثر مكتمل.
+
+فعّل حجم دبوس بلوحة المفاتيح أو بإجراء من إجراءات إمكانية الوصول لوضع دبوس في الفتحة المحددة أو أول فتحة فارغة. تعبئ تعبئة الدبابيس الحبر. على لوحة النمط تختار الأسهم بكسلًا، ويرسم Space بالأسود وEnter بالأبيض.
+
+اختر اللغة في الإعدادات وأعد تشغيل Plan Paint لتطبيقها. يتبع استخدام لغة النظام قائمة تفضيلات نظام التشغيل. الإنجليزية مدمجة في التطبيق وتظل متاحة عند غياب ملف الترجمة. توجد ملفات الترجمة في مجلد languages.</term>
+    <term name="choose-stamp-at-the-right-of">اختر «ختم» يمين «الرئيسية». افتح أدوات الختم واختر أحد الأقنعة الـ39، ومنها النجوم والأسهم والقلوب وفقاعات الشرح والمنحنيات والدائرة والكبسولة والمربع والمستطيل الأصلية. اختر عرضه وارتفاعه. توضح الحدود تحت المؤشر ما ستلتقطه. انقر مرة على جزء من الصورة لتحميل الختم. يبقى الأصل على الصفحة.
+
+انقر الآن في أماكن أخرى لطباعة نسخ متكررة، أو اضغط واسحب للرسم بالعينة. يدير R الختم 15 درجة مع عقارب الساعة؛ وShift+R يديره بالعكس. يكبّره + ويصغّره -. تغيّر هذه المفاتيح الختم لا لوحة الرسم.
+
+يحفظ «ختم شفاف» البكسلات الشفافة ويتجاوز البكسلات المطابقة لـAlt. عطّله لتضمين لون الخلفية ذاك. المساحة خارج القناع المختار شفافة دائمًا. انقر باليمين أو اضغط Escape لمسح العينة القديمة وإعادة ضبط تدويرها ومقياسها، حتى أثناء إعدادها. تلتقط النقرة التالية عينة أخرى. يؤدي ختم &gt; التقاط ختم جديد الوظيفة نفسها؛ ويحوي شريط الختم عناصر حجمِه وزاويته. تحافظ الصلابة 1 على القناع الدقيق؛ وتنعّم القيم الأقل حافته. يُبقي ختم &gt; إضافة خامة الختم القديم بنصف العتامة أثناء التقاط محتوى جديد، ثم يدمج تلك التفاصيل فيه بالترميم. يمكن للخامة الجديدة ملء مساحات كانت شفافة وتوسيع شكل الختم ضمن حدود الالتقاط. النقر على ختم مجددًا يغلق قائمته المفتوحة.</term>
+    <term name="circle">دائرة</term>
+    <term name="circuits">دوائر إلكترونية</term>
+    <term name="circular">دائري</term>
+    <term name="clear-captured-stamp">مسح الختم الملتقط</term>
+    <term name="clear-guide">مسح الدليل</term>
+    <term name="clear-stamp">مسح الختم</term>
+    <term name="click-hold-release">انقر، اضغط، أفلت</term>
+    <term name="click-move-click">انقر، حرّك، انقر</term>
+    <term name="click-pencil-in-home-then-hold">انقر قلم الرصاص في الرئيسية، ثم اضغط زر الفأرة وحرّكها على الورق الأبيض. أفلت للتوقف. جرّب الفُرش لآثار أعرض. اختر مربعًا ملونًا صغيرًا لتغيير اللون.
+
+أخطأت؟ انقر سهم التراجع المنحني في الأعلى. يمكنك أيضًا ضغط Ctrl مع Z. يعمل Command+Z على Mac أيضًا. تعيد الإعادة التغيير.
+
+انقر علامة تبويب الشريط المحددة لطيّه؛ وانقر مجددًا أو اختر تبويبًا آخر لفتحه. يتوقف تمرير العجلة ولوحة اللمس حين يبلغ مركز العرض حافة لوحة الرسم. يحفظ ملف &gt; الإعدادات مضاعف مسافة تمرير بوحدات بكسل الشاشة، مصححًا بحسب التكبير، ويقدّم محيطًا من اللباد الأخضر الطحلبي أو البني أو الأسمر، ومن طلاء مطفأ أردوازي أو طيني أو عاجي. يبقى السطح الرمادي المزرق الأصلي افتراضيًا. يمكن عرض الشفافية برقعة شطرنج أو لون مصمت مختار دون تغيير البكسلات المصدّرة.</term>
+    <term name="click-primary-right-click-alt-drag">النقر: أساسي · النقر باليمين: Alt
+السحب: تحريك العرض</term>
+    <term name="click-the-a-tool-then-click">انقر أداة A ثم لوحة الرسم، واكتب في المربع. يتيح تبويب النص اختيار نوع الخط وحجمه والعريض والمائل والتسطير والشطب والخلفية المعتمة. اسحب «تحريك النص» لإعادة وضع المربع واسحب مقابض حافته لتغيير حجمه. ينقل التفاف الكلمات الكلمات كاملة إلى السطر التالي؛ عطّله للاكتفاء بفواصل الأسطر الصريحة. يلوّن اللون 1 الحروف؛ وAlt الخلفية المعتمة. يطبع «وضع النص» الكلمات في الصورة؛ ويتخلّص «إلغاء النص» منها. يزيل التراجع النص الموضوع إذا غيّرت رأيك. يضع Ctrl+Enter النص؛ ويلغيه Escape.
+
+DynaPuff وBubble Sans وAnton وTitan One خطوط ملصقات مرفقة. يرسم «حدود الحروف» أساسي حول المحيط وحواف الفراغات الداخلية، ويملأ Alt جسم الحرف. اضبط عرض الحدود. يقدّم WordArt البثق والبروز وتدرجًا من أساسي إلى Alt. تحوّل الإمالة والمنظور والثني معاينة النص القابلة للتحرير؛ وتعيد إعادة الضبط الهندسة والمعالجة العاديتين.</term>
+    <term name="click-to-add-a-stop-drag">انقر لإضافة نقطة تدرج؛ اسحب مقبضها لتحريكها</term>
+    <term name="clipboard">الحافظة</term>
+    <term name="clone-exactly">نسخ مطابق</term>
+    <term name="close">إغلاق</term>
+    <term name="close-paint-help">إغلاق مساعدة Paint</term>
+    <term name="cloud-callout">فقاعة شرح سحابية</term>
+    <term name="cobblestones">حجارة رصف</term>
+    <term name="color">اللون</term>
+    <term name="color-alpha">اللون وألفا</term>
+    <term name="color-depth">عمق اللون</term>
+    <term name="color-ellipsis">اللون…</term>
+    <term name="color-fragment"> لون </term>
+    <term name="color-gradient">تدرج لوني</term>
+    <term name="color-match">مطابقة اللون</term>
+    <term name="color-picker">منتقي الألوان</term>
+    <term name="color-stops">نقاط اللون</term>
+    <term name="colors">الألوان</term>
+    <term name="colors-preview-is-the-prepared-result"> ألوان — المعاينة هي النتيجة المُعدّة</term>
+    <term name="columns">الأعمدة</term>
+    <term name="compare">مقارنة…</term>
+    <term name="compare-contact-sheet">مقارنة / ورقة صور</term>
+    <term name="compatibility-notes">ملاحظات التوافق</term>
+    <term name="completed">مكتمل</term>
+    <term name="constrain-shape">تقييد الشكل</term>
+    <term name="contact-sheet-preview">معاينة ورقة الصور</term>
+    <term name="continue-path">متابعة المسار</term>
+    <term name="continuous-path">مسار متصل</term>
+    <term name="contour">المحيط</term>
+    <term name="contour-relief">نقش بارز للحواف</term>
+    <term name="contrast">التباين %</term>
+    <term name="conv-area">CONV* مساحة</term>
+    <term name="conv-minification">CONV* تصغير</term>
+    <term name="conv-point">CONV* نقطة</term>
+    <term name="convert-to-black-and-white">تحويل إلى أبيض وأسود</term>
+    <term name="convert-to-ico">تحويل إلى ICO</term>
+    <term name="copies">النسخ</term>
+    <term name="copper">نحاسي</term>
+    <term name="copy">نسخ</term>
+    <term name="copy-alpha">نسخ ألفا</term>
+    <term name="copy-paper">ورق النسخ</term>
+    <term name="copy-path">نسخ المسار</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+مرخّص بموجب ترخيص PolyForm Noncommercial License 1.0.0.
+مجاني للاستخدام غير التجاري؛ راجع ملف LICENSE للاطلاع على الشروط.</term>
+    <term name="corner-radius-px">نصف قطر الزوايا (بكسل)</term>
+    <term name="cotton-rag">ورق قطني</term>
+    <term name="could-not-copy-the-asset-path">تعذر نسخ مسار المورد.</term>
+    <term name="could-not-copy-the-image-to">تعذّر نسخ الصورة إلى الحافظة</term>
+    <term name="could-not-load-the-selected-folder">تعذر تحميل المجلد أو المورد المحدد.</term>
+    <term name="could-not-read-files-from-the">تعذّرت قراءة الملفات من الحافظة</term>
+    <term name="could-not-read-the-image-clipboard">تعذّرت قراءة حافظة الصور</term>
+    <term name="could-not-reveal-the-selected-asset">تعذر إظهار العنصر المحدد.</term>
+    <term name="could-not-save-custom-pattern">تعذّر حفظ النمط المخصص</term>
+    <term name="crayon">قلم شمعي</term>
+    <term name="crescent">هلال</term>
+    <term name="crisp">حواف حادة</term>
+    <term name="crop">اقتصاص</term>
+    <term name="cross">صليب</term>
+    <term name="crosshatch">تهشير متقاطع</term>
+    <term name="crosswind">رياح جانبية</term>
+    <term name="ctrl-click-frames-to-select-a"> · انقر الإطارات مع Ctrl لتحديد تسلسل؛ استخدم السابق / التالي للتنقل فيه.</term>
+    <term name="current">، الحالي</term>
+    <term name="current-image">الصورة الحالية</term>
+    <term name="current-settings">الإعدادات الحالية</term>
+    <term name="current-tool-size-choose-custom-size">حجم الأداة الحالي؛ اختر حجمًا مخصصًا</term>
+    <term name="cursor-hotspot">نقطة المؤشر الفعالة</term>
+    <term name="cursor-sizes">أحجام المؤشر</term>
+    <term name="cursor-sizes-ellipsis">أحجام المؤشر…</term>
+    <term name="custom">مخصص</term>
+    <term name="custom-color">لون مخصص </term>
+    <term name="custom-colors">ألوان مخصصة</term>
+    <term name="custom-pattern">نمط مخصص</term>
+    <term name="custom-pattern-canvas-black-and-white">لوحة النمط المخصص — قلم رصاص أبيض وأسود</term>
+    <term name="custom-pattern-pencil-only-left-black">نمط مخصص · قلم رصاص فقط · اليسار: أسود / اليمين: أبيض · 1–128 بكسل لكل ضلع</term>
+    <term name="custom-size">حجم مخصص…</term>
+    <term name="cut">قص</term>
+    <term name="dark">داكنة</term>
+    <term name="dashed">متقطع</term>
+    <term name="default-printer">الطابعة الافتراضية</term>
+    <term name="delete">حذف</term>
+    <term name="deselect-peg">إلغاء تحديد الدبوس</term>
+    <term name="destination-folder">مجلد الوجهة</term>
+    <term name="diagnostic-overlay-on">طبقة إبراز الإبطال: مفعّلة</term>
+    <term name="diagonal">قطري</term>
+    <term name="diamond">معيّن</term>
+    <term name="direction">الاتجاه</term>
+    <term name="disabled">معطل</term>
+    <term name="discard-custom-target">حذف الهدف المخصص</term>
+    <term name="dismiss-reference">إخفاء المرجع</term>
+    <term name="display">العرض</term>
+    <term name="display-pixels-image-pixel"> بكسل شاشة / بكسل صورة</term>
+    <term name="dither-12-5">تنقيط 12.5%</term>
+    <term name="dither-25">تنقيط 25%</term>
+    <term name="dither-37-5">تنقيط 37.5%</term>
+    <term name="dither-50">تنقيط 50%</term>
+    <term name="dither-62-5">تنقيط 62.5%</term>
+    <term name="dither-75">تنقيط 75%</term>
+    <term name="dither-87-5">تنقيط 87.5%</term>
+    <term name="dither-posterize">تنقيط / تقليل درجات اللون</term>
+    <term name="dither-posterize-ellipsis">تنقيط / تقليل درجات اللون…</term>
+    <term name="dither-result-preview">معاينة نتيجة التنقيط</term>
+    <term name="dithering">تنقيط</term>
+    <term name="dithering-and-posterizing">التنقيط وتقليل درجات اللون</term>
+    <term name="dithering-brush">فرشاة التنقيط</term>
+    <term name="dithering-pattern">نمط التنقيط</term>
+    <term name="dotted">منقط</term>
+    <term name="double-arrow">سهم مزدوج</term>
+    <term name="down-arrow">سهم لأسفل</term>
+    <term name="draw-from-center">الرسم من المركز</term>
+    <term name="drift">انجراف</term>
+    <term name="duplicate-size-depth-entries">إدخالات مكررة للحجم والعمق</term>
+    <term name="dye-color-hex">لون الصبغة (ست عشري)</term>
+    <term name="dye-color-hex-rgb">لون الصبغة، RGB ست عشري</term>
+    <term name="dye-concentration">تركيز الصبغة</term>
+    <term name="edge">الحافة</term>
+    <term name="edit-colors">تحرير الألوان</term>
+    <term name="edit-colors-lines">تحرير
+الألوان</term>
+    <term name="edit-colors-title">تحرير الألوان</term>
+    <term name="edit-custom-pattern">تحرير النمط المخصص…</term>
+    <term name="edit-guide">تحرير الدليل</term>
+    <term name="edit-nodes">تحرير العقد</term>
+    <term name="edit-stops">تحرير نقاط التوقف</term>
+    <term name="editable-text-box-control-or-command">مربع نص قابل للتحرير. Control أو Command + Enter يضعه؛ Escape يلغيه.</term>
+    <term name="editing-path-nodes-and-curves">تحرير نقاط المسار والمنحنيات</term>
+    <term name="effect">التأثير</term>
+    <term name="effects">تأثيرات</term>
+    <term name="egg-288">بيضة 288</term>
+    <term name="egg-40">بيضة 40</term>
+    <term name="eight-point-star">نجمة ثمانية</term>
+    <term name="electric-blue">أزرق كهربائي</term>
+    <term name="emboss">نقش بارز</term>
+    <term name="embossed">بارز</term>
+    <term name="emerald">زمردي</term>
+    <term name="emerald-velvet">مخمل زمردي</term>
+    <term name="enable-canvas-rotation-handle">تمكين مقبض تدوير لوحة الرسم</term>
+    <term name="end-marker">علامة النهاية</term>
+    <term name="english-built-in">الإنجليزية (مدمجة)</term>
+    <term name="enhance-edges">تعزيز الحواف</term>
+    <term name="enter-a-finite-rotation-angle">أدخل زاوية تدوير محدودة.</term>
+    <term name="enter-a-hex-rgb-color-such">أدخل لون RGB ست عشري، مثل #1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">أدخل لون الخلفية بصيغة #RRGGBB.</term>
+    <term name="enter-a-six-digit-hex-color">أدخل لونًا ست عشريًا من ست خانات، مثل #4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">أدخل لون الشفافية بصيغة ست عشرية، مثل #FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">عناصر. حدد ملفًا للمعاينة؛ افتح المجلدات للتنقل.</term>
+    <term name="entries-shown-listing-limited-narrow-the">عناصر معروضة؛ القائمة محدودة. ضيّق البحث.</term>
+    <term name="eraser">ممحاة</term>
+    <term name="exact-pixel">البكسل نفسه</term>
+    <term name="exact-profile-remove-unchecked-sizes">ملف تعريف مطابق؛ إزالة الأحجام غير المحددة</term>
+    <term name="exactly-one">واحد فقط</term>
+    <term name="existing-files">الملفات الموجودة</term>
+    <term name="existing-images">الصور الموجودة</term>
+    <term name="exit">خروج</term>
+    <term name="export">تصدير…</term>
+    <term name="export-palette">تصدير لوحة ألوان…</term>
+    <term name="export-png-ellipsis-title">تصدير PNG…</term>
+    <term name="export-png-title">تصدير PNG</term>
+    <term name="export-representations">تصدير التمثيلات</term>
+    <term name="export-to-a-separate-file-the">صدّر إلى ملف منفصل؛ لا يمكن استبدال المصدر.</term>
+    <term name="exporting">جارٍ التصدير…</term>
+    <term name="eye-60">عين 60</term>
+    <term name="eyedropper-sampling">أخذ عينات القطّارة</term>
+    <term name="fabric-preset">إعداد قماش مسبق</term>
+    <term name="failed">فشل</term>
+    <term name="failed-fragment"> فشل. </term>
+    <term name="fiber-crimp">تجعد الألياف</term>
+    <term name="fiber-diameter-m">قطر الليف (μm)</term>
+    <term name="file">ملف</term>
+    <term name="file-changed-outside-plan-paint">تم تغيير الملف خارج Plan Paint.</term>
+    <term name="file-changed-while-reading-try-again">تغير الملف أثناء القراءة. حاول مجدداً.</term>
+    <term name="file-missing-from-disk">الملف مفقود من القرص.</term>
+    <term name="file-open-replaces-the-picture-with">يستبدل ملف &gt; فتح الصورة بصورة من القرص. يكتب الحفظ صورتك. ويتيح حفظ باسم اختيار اسم أو صيغة جديدة. يمكن لـPNG وTIFF وTGA حفظ الشفافية. JPEG أصغر للصور الفوتوغرافية لكنه يفقد تفاصيل عند كل إعادة ترميز. يستخدم BMP وJPEG خلفية بيضاء للمساحات الشفافة.
+
+يمكن فتح PNG وJPEG وBMP ذي اللون المباشر وTIFF غير المضغوط بصيغة RGB/RGBA وTGA وWebP وSVG وAVIF وICO وCUR، وكذلك HEIC/HEIF على macOS. WebP وAVIF وHEIC/HEIF للاستيراد فقط. استيراد GIF وBMP ذي لوحة الألوان معطّل لأن مسارات فك الترميز المتاحة غير آمنة للملفات غير الموثوقة. عناصر الصور النقطية في SVG معطّلة أيضًا. WebP المتحرك وAPNG غير مدعومين. يصدّر الحفظ رسمًا نقطيًا مسطحًا؛ ويحتفظ ICO وCUR بصورهما المتعددة.
+
+يسأل التطبيق قبل استبدال عمل غير محفوظ. يبقيك الإلغاء هنا. تستخدم الطباعة حوار النظام حيث يتوفر. احتفظ بنسخة محفوظة من الصور المهمة لك.
+
+تتذكر الصور الأخيرة آخر اثني عشر ملفًا فُتح أو حُفظ. يستخدم «من الماسح الضوئي أو الكاميرا» Windows Image Acquisition على Windows. ويفتح Image Capture على Mac؛ وDocument Scanner أو XSane على Linux. في تطبيقات الالتقاط تلك، احفظ الصورة ثم اسحبها إلى Paint أو اختر لصق من. يلزم جهاز متصل وبرنامج تشغيله.
+
+يقدّم تعيين كخلفية لسطح المكتب خيارات تعبئة (تغطية الشاشة) وتجانب (تكرار) وتوسيط (إبقاء حجم الصورة). تحتفظ هذه الأوامر بنسخها المصدّرة في مجلد تفضيلات Paint الخاص حتى يواصل التطبيق الآخر استخدامها.</term>
+    <term name="file-settings-offers-an-interface-hue">يقدّم ملف &gt; الإعدادات درجة لون للواجهة، منها الأزرق والوردي والبنفسجي والأخضر. تغيّر المعاينة عناصر التحكم دون إعادة تلوين صورتك أو الأيقونات أو الأدوات الذهبية المحددة. يعيد الإلغاء المظهر السابق.
+
+يستبدل الحفظ ملفًا مكتملًا استبدالًا ذريًا. استرداد التعطل مفعّل افتراضيًا بفاصل 60 ثانية؛ وتقبل الإعدادات 15 إلى 600 ثانية. تنتظر اللقطات انتهاء الإيماءات والتحويلات النشطة. تحفظ صورة مسطحة، لا نصًا قابلًا للتحرير ولا أدلة ولا تحديدات ولا سجل تراجع.
+
+يعرض التشغيل الفارغ الأعمال القابلة للاسترداد. يفتح ملف &gt; استرداد رسم غير مكتمل المتصفح نفسه. يفتح نعم نسخة مستردة غير محفوظة، ويحتفظ لا باللقطة لوقت لاحق، ويوقف إلغاء الاستعراض. احفظ النسخة المستردة في وجهة محددة. لا يستبدل الاسترداد الملف الأصلي أبدًا. تبقى تفضيلات Rainstar Paint وسجلات استرداده الحالية متاحة في Plan Paint.</term>
+    <term name="file-unavailable-on-disk">الملف غير متاح على القرص.</term>
+    <term name="filename-prefix">بادئة اسم الملف</term>
+    <term name="fill">تعبئة</term>
+    <term name="fill-pegs">تعبئة الدبابيس</term>
+    <term name="fill-with-color">تعبئة باللون</term>
+    <term name="find-edges">كشف الحواف</term>
+    <term name="fine-glitter">بريق ناعم</term>
+    <term name="fine-peg">دبوس رفيع</term>
+    <term name="fine-wool-felt">لباد صوف ناعم</term>
+    <term name="finish">إنهاء</term>
+    <term name="finish-stroke">إنهاء ضربة</term>
+    <term name="finish-text">إنهاء النص</term>
+    <term name="finish-the-current-stamp-transform-first">أنهِ تحويل الختم الحالي أولًا.</term>
+    <term name="fit-artwork-within-image">ملاءمة الرسم داخل الصورة</term>
+    <term name="fit-height">ملاءمة الارتفاع</term>
+    <term name="fit-image">ملاءمة الصورة</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">معاينة ملائمة؛ أقرب جار دون تكبير.</term>
+    <term name="fit-preview-use-page-setup-to">معاينة ملائمة. استخدم إعداد الصفحة لاختيار الورق والاتجاه.</term>
+    <term name="fit-sheet">ملاءمة الورقة</term>
+    <term name="fit-window">ملاءمة النافذة</term>
+    <term name="five-point-star">نجمة خماسية</term>
+    <term name="flip-horizontal">قلب أفقي</term>
+    <term name="flip-vertical">قلب عمودي</term>
+    <term name="focus-canvas">تركيز لوحة الرسم</term>
+    <term name="folder">المجلد</term>
+    <term name="font">الخط</term>
+    <term name="font-family">عائلة الخط</term>
+    <term name="font-size">حجم الخط</term>
+    <term name="for-i-know-the-plans-i-lines">لأني عرفت الأفكار التي أنا مفتكر بها عنكم، يقول الرب، أفكار سلام لا شر، لأعطيكم آخرة ورجاء.
+
+إرميا 29:11
+
+Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإصدارات السابقة تُسمّى Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">لأني عرفت الأفكار التي أنا مفتكر بها عنكم، يقول الرب، أفكار سلام لا شر، لأعطيكم آخرة ورجاء.
+إرميا 29:11</term>
+    <term name="foreground">المقدمة</term>
+    <term name="four-point-star">نجمة رباعية</term>
+    <term name="frame">إطار </term>
+    <term name="frames"> إطارات · </term>
+    <term name="free-form-selection">تحديد حر</term>
+    <term name="freehand-shape">شكل مرسوم يدويًا</term>
+    <term name="from-scanner-or-camera">من الماسح الضوئي أو الكاميرا…</term>
+    <term name="full-screen">ملء الشاشة</term>
+    <term name="full-screen-is-unavailable-from-this">ملء الشاشة غير متاح من مضيف هذه النافذة.</term>
+    <term name="gallery">المعرض…</term>
+    <term name="gamma">غاما</term>
+    <term name="gap">المسافة</term>
+    <term name="gear">ترس</term>
+    <term name="gel-pen">قلم جل</term>
+    <term name="generate">إنشاء</term>
+    <term name="generated-carpet-texture-preview">معاينة خامة السجاد المولّدة</term>
+    <term name="generation-effects-and-strip-previews-report">تعرض معاينات الإنشاء والتأثيرات والأشرطة التكبير والقص؛ ولا تحتفظ البكسلات المحفوظة بهذا السجل.</term>
+    <term name="geometry">الهندسة</term>
+    <term name="glass-tile">بلاطة زجاجية</term>
+    <term name="gold">ذهبي</term>
+    <term name="gold-edge-handles-skew-square-handles">مقابض الحواف الذهبية تميل؛ المربعة تغيّر الحجم.
+اسحب مقبض التدوير للدوران. Shift يثبّت على خطوات 15°. Escape يلغي التحديد.</term>
+    <term name="gradient-fills">تعبئات متدرجة</term>
+    <term name="gradient-stop-color">لون نقطة التدرج</term>
+    <term name="gradient-stops-click-to-add-drag">نقاط التدرج: انقر للإضافة واسحب للتحريك؛ استخدم النقطة والموضع للتحرير بلوحة المفاتيح</term>
+    <term name="gradient-tools">أدوات التدرج</term>
+    <term name="gradients">التدرجات</term>
+    <term name="grain">الحبيبات</term>
+    <term name="grain-angle">زاوية الحبيبات</term>
+    <term name="grain-scale">مقياس الحبيبات</term>
+    <term name="grayscale">تدرج رمادي</term>
+    <term name="green">أخضر</term>
+    <term name="gridlines">خطوط الشبكة</term>
+    <term name="guide">دليل</term>
+    <term name="guides">أدلة</term>
+    <term name="gunmetal">معدن داكن</term>
+    <term name="hard-eraser">ممحاة صلبة</term>
+    <term name="hardness">الصلابة</term>
+    <term name="heal-continuous-clone">ترميم / استنساخ متصل</term>
+    <term name="healing">المعالجة</term>
+    <term name="heart">قلب</term>
+    <term name="height">الارتفاع</term>
+    <term name="height-px">الارتفاع (px)</term>
+    <term name="hello-a-picture-can-begin-with">مرحبًا! قد تبدأ الصورة بعلامة صغيرة واحدة. يريك هذا الدليل أين تنقر وكيف تعيد المحاولة. أغلق هذا الكتاب بعلامة × أعلى يساره، أو انقر زر ? عند الحافة اليمنى للشريط. يخفيه F1 أو يظهره أيضًا.</term>
+    <term name="hex">ست عشري</term>
+    <term name="hexagon">سداسي</term>
+    <term name="hexagon-360">سداسي 360</term>
+    <term name="hexagon-48">سداسي 48</term>
+    <term name="hillshade-relief">تضاريس مظللة</term>
+    <term name="home">الرئيسية</term>
+    <term name="horizontal">أفقي</term>
+    <term name="horizontal-gap">الفجوة الأفقية</term>
+    <term name="horizontal-margin">هامش أفقي</term>
+    <term name="horizontal-spacing">تباعد أفقي</term>
+    <term name="hot">مميز</term>
+    <term name="hotspot">النقطة الفعالة…</term>
+    <term name="houndstooth">نقشة قدم الديك</term>
+    <term name="hue">درجة اللون</term>
+    <term name="hue-saturation">درجة اللون / التشبع</term>
+    <term name="icon">أيقونة</term>
+    <term name="icon-sizes">أحجام الأيقونات</term>
+    <term name="icon-sizes-ellipsis">أحجام الأيقونات…</term>
+    <term name="icon-state-variants">تنويعات حالة الأيقونة</term>
+    <term name="icon-tools">أدوات الأيقونات</term>
+    <term name="icon-validation">التحقق من الأيقونات</term>
+    <term name="image">الصورة</term>
+    <term name="image-changed-reopen-alpha-tools">تغيرت الصورة. أعد فتح أدوات ألفا.</term>
+    <term name="image-changed-reopen-effects">تغيرت الصورة. أعد فتح التأثيرات.</term>
+    <term name="image-changed-reopen-palette-conversion">تغيّرت الصورة. أعد فتح تحويل لوحة الألوان.</term>
+    <term name="image-order-comma-separated-numbers">ترتيب الصور (أرقام مفصولة بفواصل)</term>
+    <term name="image-properties">خصائص الصورة</term>
+    <term name="images">الصور</term>
+    <term name="import-palette">استيراد لوحة ألوان…</term>
+    <term name="index-paint">الرسم بالفهرس</term>
+    <term name="indexed-1-4-8-bpp-24">مفهرس: 1/4/8 بت؛ 2→4. ألفا &lt;128 شفاف؛ وإلا خلفية بيضاء.</term>
+    <term name="indexed-output-alpha-threshold-128-white">إخراج مفهرس: عتبة ألفا 128، خلفية بيضاء، دون تنقيط.</term>
+    <term name="indexed-preview">معاينة مفهرسة</term>
+    <term name="indexed-sources-dib">مصادر مفهرسة → DIB</term>
+    <term name="inner-void-lasso">تحديد الفراغ الداخلي الحر</term>
+    <term name="input-black">أسود الإدخال</term>
+    <term name="input-white">أبيض الإدخال</term>
+    <term name="inserts">القطع</term>
+    <term name="install-document-scanner-simple-scan-or">ثبّت Document Scanner ‏(simple-scan) أو XSane، ثم جرّب هذا الأمر مجددًا.</term>
+    <term name="interface-color">لون الواجهة</term>
+    <term name="interface-hue-0-to-359-degrees">درجة لون الواجهة، من 0 إلى 359 درجة؛ الأزرق الملكي هو 220</term>
+    <term name="interface-settings-saving-and-recovery">إعدادات الواجهة والحفظ والاسترداد</term>
+    <term name="invalid-color">لون غير صالح</term>
+    <term name="invert">عكس</term>
+    <term name="invert-selection">عكس التحديد</term>
+    <term name="italic">مائل</term>
+    <term name="ivory-felt">لباد عاجي</term>
+    <term name="jpeg-quality">جودة JPEG</term>
+    <term name="keep">احتفاظ</term>
+    <term name="keep-crash-recovery-snapshots">الاحتفاظ بلقطات الاسترداد عند التعطل</term>
+    <term name="keep-fragment-label">احتفاظ: </term>
+    <term name="kraft-paper">ورق كرافت</term>
+    <term name="labels">التسميات</term>
+    <term name="lag-px">التأخر (px)</term>
+    <term name="laid-paper">ورق مسطر الألياف</term>
+    <term name="language">اللغة</term>
+    <term name="language-and-accessible-drawing">اللغة والرسم الميسّر</term>
+    <term name="language-changes-take-effect-after-restarting">يسري تغيير اللغة بعد إعادة تشغيل Plan Paint.</term>
+    <term name="leaf">ورقة نبات</term>
+    <term name="leave-atlas">مغادرة الأطلس</term>
+    <term name="left-arrow">سهم لليسار</term>
+    <term name="legacy-xor-pixels">بكسلات XOR القديمة</term>
+    <term name="legacy-xor-stamp-unavailable">XOR قديم: الختم غير متاح.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">معالجة الحروف</term>
+    <term name="levels">المستويات</term>
+    <term name="lift-wheel">رفع العجلة</term>
+    <term name="light">فاتحة</term>
+    <term name="light-direction">اتجاه الضوء (°)</term>
+    <term name="lightning">برق</term>
+    <term name="line">خط</term>
+    <term name="line-and-shape-rendering">رسم الخطوط والأشكال</term>
+    <term name="linear">خطي</term>
+    <term name="lines-and-shapes">الخطوط والأشكال</term>
+    <term name="load-alt">حمّل اللون البديل</term>
+    <term name="load-and-operate">تعبئة وتشغيل</term>
+    <term name="load-primary">حمّل اللون الأساسي</term>
+    <term name="loading-preview">جارٍ تحميل المعاينة…</term>
+    <term name="local-8-magnifier">مكبّر موضعي 8×</term>
+    <term name="long-oval-300">بيضاوي طويل 300</term>
+    <term name="long-oval-40">بيضاوي طويل 40</term>
+    <term name="long-rack-144">مسطرة مسننة طويلة 144</term>
+    <term name="magic-wand-all-similar-colors">العصا السحرية (كل الألوان المتشابهة)</term>
+    <term name="magnification">التكبير (×)</term>
+    <term name="magnifier">مكبّر</term>
+    <term name="maintain-aspect-ratio">الحفاظ على نسبة الأبعاد</term>
+    <term name="many">متعدد</term>
+    <term name="margin">الهامش</term>
+    <term name="marker">قلم تحديد</term>
+    <term name="mask">القناع</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">الأبعاد مختلفة. فعّل تحجيم القناع للمتابعة.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">متوسط RGB للقناع؛ تُهمل ألفا القناع. يُحفظ RGB الأصلي.</term>
+    <term name="materials">الخامات</term>
+    <term name="materials-includes-a-custom-tile-alongside">تتضمن الخامات بلاطة مخصصة إلى جانب معرض الأنماط. اختر تحرير النمط المخصص لفتح لوحتها المنفصلة. يرسم الزر الأيسر بالأسود والأيمن بالأبيض. تُظهر معاينة التكرار قناع الخامة. اضبط العرض والارتفاع من 1 إلى 128 بكسل.
+
+للبلاطة تراجع وإعادة مستقلان، وتُحفظ للتشغيل التالي. تعيد العودة إلى لوحة الرسم الرئيسية الصورة والعرض والتحديد والسجل. يوفّر أساسي وAlt ألوانها عند الرسم.</term>
+    <term name="matte-rgb">خلفية RGB</term>
+    <term name="medium-peg">دبوس متوسط</term>
+    <term name="mesh">شبكة التشويه</term>
+    <term name="metallic-chrome">كروم معدني</term>
+    <term name="middle-left">وسط اليسار</term>
+    <term name="middle-right">وسط اليمين</term>
+    <term name="missing-profile-sizes">أحجام مفقودة من الملف التعريفي</term>
+    <term name="mix-effect">تأثير المزج</term>
+    <term name="mix-existing-pixels">مزج البكسلات الموجودة</term>
+    <term name="more">المزيد</term>
+    <term name="more-shapes">مزيد من الأشكال</term>
+    <term name="mosaic-96-colors-per-hue">فسيفساء (96 لونًا لكل درجة)</term>
+    <term name="moss-felt">لباد طحلبي</term>
+    <term name="move-down">تحريك لأسفل</term>
+    <term name="move-left">تحريك لليسار</term>
+    <term name="move-right">تحريك لليمين</term>
+    <term name="move-text">تحريك النص</term>
+    <term name="move-to-position">الانتقال إلى الموضع</term>
+    <term name="move-up">تحريك لأعلى</term>
+    <term name="moving-and-resizing-the-spirograph">تحريك السبيروغراف وتغيير حجمه</term>
+    <term name="moving-rooms">غرف متحركة</term>
+    <term name="nap-disorder">اضطراب الوبر</term>
+    <term name="native-host-services-are-not-attached">خدمات المضيف الأصلية غير متصلة</term>
+    <term name="natural-pencil">قلم رصاص طبيعي</term>
+    <term name="new">جديد</term>
+    <term name="new-fibers">ألياف جديدة</term>
+    <term name="new-output-folder">مجلد إخراج جديد</term>
+    <term name="new-paper">ورق جديد</term>
+    <term name="next">التالي</term>
+    <term name="night-paper">ورق ليلي</term>
+    <term name="no-color">بلا لون</term>
+    <term name="no-fill">بلا تعبئة</term>
+    <term name="no-outline">بلا حدود</term>
+    <term name="none">بلا</term>
+    <term name="normal">عادي</term>
+    <term name="normalize-sizes">توحيد الأحجام</term>
+    <term name="not-drawn-from-the-svg"> · لم يُرسم من SVG: </term>
+    <term name="ocean">محيط</term>
+    <term name="octagon">مثمن</term>
+    <term name="of"> من </term>
+    <term name="offset-x">الإزاحة X</term>
+    <term name="offset-y">الإزاحة Y</term>
+    <term name="oil">زيتي</term>
+    <term name="oil-brush">فرشاة زيتية</term>
+    <term name="ok">موافق</term>
+    <term name="one-or-more">واحد أو أكثر</term>
+    <term name="opacity">العتامة</term>
+    <term name="opacity-percent">العتامة %</term>
+    <term name="opaque">معتم</term>
+    <term name="opaque-matte-output">إخراج بخلفية معتمة</term>
+    <term name="open">فتح</term>
+    <term name="open-a-sprite-sheet-and-choose">افتح ورقة رسوم واختر الصفوف والأعمدة. تعرض أسماء الملفات التي تتضمن sprite أو sheet أو atlas أو tileset أو walk أو idle هذا الإعداد تلقائيًا؛ استخدم أطلس &gt; إعداد الشبكة لأي صورة أخرى. تتعامل الهوامش والتباعد مع الأوراق ذات الحشو.
+
+انقر رسمًا في الشريط لتحريره. ينتقل Alt+Left / Alt+Right بين الإطارات، حتى بعد العودة إلى الرئيسية للرسم. انقر عدة رسوم مع Ctrl للاحتفاظ بتسلسل. يعرض توسيع المعرض الصفوف والأعمدة الأصلية لتسهيل تحديد تسلسل عمودي. يعيد كل الإطارات التسلسل الكامل. يكتب الحفظ الورقة كاملة. كل رسم لوحة مسطحة واحدة؛ لا تُنشأ طبقات أو حاوية رسوم متحركة.
+
+يفتح ICO وCUR كل حجم مخزّن. يمكن إدخال نقاط CUR الفعالة كبكسلات X/Y أو اختيارها بالتقاط على لوحة الرسم. يحفظ الحفظ كل العناصر. يقدّم حفظ باسم من صورة إلى ICO أو CUR أحجامًا قياسية. يصدّر الحفظ إلى PNG أو صيغة صورة عادية أخرى صورة الأيقونة الحالية.
+
+يُحوّل SVG إلى بكسلات عند الاستيراد. يُستورد AVIF وHEIC/HEIF على macOS إلى اللوحة أيضًا؛ ويختار الحفظ PNG أو JPEG أو BMP أو TIFF أو TGA أو ICO أو CUR. WebP وAVIF للاستيراد فقط؛ GIF غير مدعوم. يُرفض أيضًا WebP المتحرك وAPNG.
+
+يلف التفاف الحواف ضربات الفرشاة عبر الحواف المتقابلة ويكرر النسخ المجاورة لفحص الفواصل. يحفظ الحفاظ على الشفافية كل قيمة ألفا أثناء إعادة الرسم. انقر إطارًا آخر باليمين لوضعه فوق الحالي بعتامة 50% دون تغيير الإطار الحالي أو الصورة المصدّرة؛ يزيله إخفاء المرجع.</term>
+    <term name="open-arrow">سهم مفتوح</term>
+    <term name="open-as-new-image">فتح كصورة جديدة</term>
+    <term name="open-ellipsis">فتح…</term>
+    <term name="open-image">فتح صورة</term>
+    <term name="open-image-ellipsis">فتح صورة…</term>
+    <term name="open-the-arrow-on-the-fill">افتح سهم دلو التعبئة واختر استخدام تدرج. يقدّم شريط التدرجات اثني عشر إعدادًا مسبقًا، منها طيف قوس قزح ونار الغروب والأزرق الكهربائي والكروم المعدني والمعدن الداكن والمجرة البنفسجية. يتبع الخطي الزاوية المختارة: 0 درجة من اليسار لليمين؛ و90 من الأعلى للأسفل. يشع الدائري من مركز المنطقة المتصلة.
+
+انقر شريط الألوان لإضافة نقطة ثم اسحب مقبضها. تتيح النقطة والموضع تحديدًا ووضعًا دقيقين. يفتح اللون محرر لون النقطة وألفا دون تغيير أساسي أو Alt. تعدّل إضافة وإزالة وعكس الترتيب التسلسل؛ احتفظ بعدد بين 2 و32 نقطة.
+
+انقر لوحة الرسم للتعبئة. تقيد التحديدات وثقوبها والأدلة المنطقة المتصلة. تتراجع كل تعبئة بخطوة واحدة. يؤثر تعديل النقاط في التعبئة التالية؛ تراجع واملأ مجددًا لتعديل تدرج مرسوم. تستمر الإعدادات لهذه الجلسة. تعيد تعبئة مصمتة / بخامة الدلو العادي.</term>
+    <term name="open-the-file-tab-as-a">افتح علامة تبويب الملف كقائمة</term>
+    <term name="open-the-file-tab-as-a-2">افتح علامة تبويب الملف كصفحة</term>
+    <term name="open-the-path-arrow-and-choose">افتح سهم المسار واختر سبيروغراف. يحوي شريطه دليلين منفصلين للأدلة والقطع. ابدأ بالحلقة والعجلة، ثم جرّب الأدلة المشكلة والمساطر المسننة والقطع المتوافقة الأخرى. الآلية شبه الشفافة دليل مؤقت؛ لا تصبح جزءًا من الصورة المحفوظة.
+
+اسحب دبوسًا من الشريط إلى فتحة في قطعة. استخدم تعبئة لتحميله بالحبر. انقر دبوسًا لتحديده، ثم اختر خامة فرشاته في الخامات أو قائمة خامة الدبوس. يعاين أعلاه التأثير. يعطي قلم الجل خطًا مصمتًا بتباين خفيف ولمعات صغيرة. اسحب مركز القطعة لتشغيلها؛ ترسم الدبابيس المحملة أثناء تتبعها للدليل.
+
+حرّك الحامل بسحب جسمه؛ ويزيله زر الإغلاق الأحمر. إزالة قطعة تمسح دبابيسها. الأدوات التي تزيل الدليل العادي تزيل السبيروغراف أيضًا، مع إبقاء خطوطه المرسومة.</term>
+    <term name="operate">تشغيل</term>
+    <term name="operation">العملية</term>
+    <term name="optical-roughness">الخشونة البصرية</term>
+    <term name="organic">عضوي</term>
+    <term name="original">الأصلي</term>
+    <term name="original-grey-blue">رمادي مزرق أصلي</term>
+    <term name="original-size">الحجم الأصلي</term>
+    <term name="other-painting-tools-return-this-image">أدوات الرسم الأخرى تعيد هذه الصورة إلى إخراج RGBA.</term>
+    <term name="outline-letters">حدود الحروف</term>
+    <term name="outline-px">الحدود (px)</term>
+    <term name="output">الإخراج</term>
+    <term name="output-black">أسود الإخراج</term>
+    <term name="output-format">تنسيق الإخراج</term>
+    <term name="output-manifest">قائمة المخرجات</term>
+    <term name="output-white">أبيض الإخراج</term>
+    <term name="oval">بيضاوي</term>
+    <term name="oval-240">بيضاوي 240</term>
+    <term name="oval-36">بيضاوي 36</term>
+    <term name="oval-callout">فقاعة شرح بيضاوية</term>
+    <term name="oxblood-velvet">مخمل أحمر داكن</term>
+    <term name="padding">الهامش</term>
+    <term name="page-setup">إعداد الصفحة</term>
+    <term name="page-setup-ellipsis">إعداد الصفحة…</term>
+    <term name="paint-help-f1">مساعدة Paint ‏(F1)</term>
+    <term name="paint-load">كمية الطلاء</term>
+    <term name="palette">لوحة الألوان</term>
+    <term name="palette-conversion">تحويل لوحة الألوان</term>
+    <term name="palette-ellipsis">لوحة الألوان…</term>
+    <term name="palette-entries">عناصر اللوحة</term>
+    <term name="paper-color">لون الورق</term>
+    <term name="paper-size-and-margins-in-millimetres">حجم الورق والهوامش بالمليمتر. تُوسّط الصورة وتُلائم الصفحة.</term>
+    <term name="paper-texture">ملمس الورق</term>
+    <term name="paper-tooth">خشونة الورق</term>
+    <term name="parallelogram">متوازي الأضلاع</term>
+    <term name="parchment">رق</term>
+    <term name="partial-alpha-and-legacy-xor-depend">يعتمد ألفا الجزئي وXOR القديم على التطبيق المستهدف.</term>
+    <term name="partial-alpha-converted">ألفا الجزئي المحوّل</term>
+    <term name="paste">لصق</term>
+    <term name="paste-alpha">لصق ألفا</term>
+    <term name="pastel">باستيل</term>
+    <term name="path">مسار</term>
+    <term name="pattern">نمط</term>
+    <term name="pattern-height-in-pixels">ارتفاع النمط بالبكسل</term>
+    <term name="pattern-width-in-pixels">عرض النمط بالبكسل</term>
+    <term name="patterns">أنماط</term>
+    <term name="peg">دبوس </term>
+    <term name="peg-medium">خامة الدبوس</term>
+    <term name="pegs-drag-into-a-hole">دبابيس · اسحب إلى فتحة</term>
+    <term name="pencil">قلم رصاص</term>
+    <term name="pentagon">خماسي</term>
+    <term name="pentagon-300">خماسي 300</term>
+    <term name="pentagon-48">خماسي 48</term>
+    <term name="percentage">النسبة المئوية</term>
+    <term name="perspective">منظور</term>
+    <term name="phase">الطور</term>
+    <term name="pick-on-canvas">التقاط على لوحة الرسم</term>
+    <term name="pile-sheet-depth-mm">عمق الوبر / الطبقة (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">الإطار الوردي: حدود الصورة. تُقتطع البكسلات خارجها.</term>
+    <term name="pixels">بكسل</term>
+    <term name="pixels-fragment"> بكسل</term>
+    <term name="pixels-unused-right-bottom"> بكسل · غير مستخدم يمينًا/أسفل: </term>
+    <term name="place">وضع</term>
+    <term name="place-fine-peg">ضع قلمًا رفيعًا</term>
+    <term name="place-text">وضع النص</term>
+    <term name="plain">عادي</term>
+    <term name="plan-paint-help">مساعدة Plan Paint</term>
+    <term name="plan-paint-picture">صورة Plan Paint</term>
+    <term name="plan-paint-uses-native-gui-forms">يستخدم Plan Paint عناصر GUI.Forms الأصلية والتصيير على CPU. الواجهة الأقدم SDL/ImGui مهجورة وغير مضمنة في الإصدارات. التطبيق مكتوب بـC++، بأنواع صريحة وعمليات واستدعاءات راجعة مسماة وملكية واضحة وحلقات عددية قابلة للفحص. اخترت شريط Paint في Windows 7/10 مرجعًا بصريًا وسلوكيًا.
+
+أحتفظ بالمستند كصورة RGBA متجاورة. تُنشئ إيماءات التحرير نقاط تراجع، ويمتلك التحديد العائم بكسلاته حتى يُوضع. تجد التعبئة المنطقة قبل رسمها، لتعيد التعبئات المنمطة استخدام الألوان الأصلية بأمان.
+
+للتحجيم، نقلت عرض CONV* التجريبي من الموقع إلى C++ أصلي بدقة مزدوجة وخطط أخذ عينات محسوبة مسبقًا ومساحة عمل قابلة لإعادة الاستخدام. تُكامل الأبعاد المتغيرة إعادة البناء على أحواض بكسلات الوجهة كاملة. تحتفظ الأبعاد غير المتغيرة بعيناتها الدقيقة. تُضرب ألفا مسبقًا أثناء إعادة أخذ العينات لتجنب الهوامش الملونة. تستخدم الخطوط الأقصر من خمسة بكسلات قاعدة استيفاء صريحة للخطوط القصيرة لأن قالب النقاط الخمس لا يتوفر هناك.
+
+للتشويه الحر، حوّلت حقل CONV المشترك في الورقة إلى أطلس تحكم مشترك من الدرجة الخامسة، ثم بنيت شبكة مثلثات خشنة للهندسة. يوفّر متغير بيتا-نجمة المدمج الخامة. يُقيد اللون بالعتامة المتاحة قبل المتوسط. تقطع التحويلات التآلفية والشبكية النهائية مساحات بكسلات الهدف عند خلايا المصدر وتُكامل كل جزء. يجري الإعداد في عامل خلفي ويعيد السحب استخدام الخامة المجمّعة.
+
+أستخدم stb وlibtiff لترميز الملفات وفكها، وlibwebp لفك الترميز. تحتفظ GUI.Forms ومكتبات الصور بإشعارات تراخيصها المتساهلة. هذا تنفيذ مستقل؛ لا يحتوي شفرة Paint من Microsoft أو أعمالها الرسومية.</term>
+    <term name="plum-velvet">مخمل برقوقي</term>
+    <term name="png-entries-require-png-aware-icon">تتطلب إدخالات PNG تطبيقات أيقونات تدعم PNG.</term>
+    <term name="png-exported">تم تصدير PNG.</term>
+    <term name="polka-dots">نقاط منقطة</term>
+    <term name="polygon">مضلع</term>
+    <term name="position">الموضع (%)</term>
+    <term name="position-preview-apply-to-paint-escape">ضع المعاينة؛ طبّق للرسم. Escape للإلغاء.</term>
+    <term name="posterize-no-dither">تقليل درجات اللون (بلا تنقيط)</term>
+    <term name="preparing-palette-and-preview">جارٍ إعداد اللوحة والمعاينة…</term>
+    <term name="preparing-preview">جارٍ إعداد المعاينة…</term>
+    <term name="preserve-transparency">الحفاظ على الشفافية</term>
+    <term name="preset">إعداد مسبق</term>
+    <term name="presets">إعدادات مسبقة</term>
+    <term name="press-search-refresh-to-apply-the">اضغط بحث / تحديث لتطبيق المجلد والبحث.</term>
+    <term name="preview">معاينة</term>
+    <term name="preview-only-open-loads-the-file">معاينة فقط. فتح يحمّل الملف؛ الختم يغيّر البكسلات عند تطبيقه فقط.</term>
+    <term name="preview-scale">مقياس المعاينة</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">معاينة لقطة ثابتة؛ لا تتغير الصور المصدر.</term>
+    <term name="previous">السابق</term>
+    <term name="primary">أساسي</term>
+    <term name="primary-and-alt-each-hold-one">يحمل كل من أساسي وAlt خامة واحدة: مصمت أو بلا لون أو فرشاة أو نمط. اختر خانة ثم خامة؛ اختيار فرشاة يمسح نمطها، واختيار نمط يمسح فرشاتها. انقر لونًا أو خامة باليمين لإسنادها إلى Alt. يحتفظ تغيير اللون بالخامة المختارة. تعاين مربعات اللون ما أُسند إليها.
+
+تبقى الخانتان متاحتين. يملأ Alt المناطق غير المغطاة في أنماط أساسي وفُرشه؛ ويتركها Alt بلا لون شفافة. فعّل Alt يلوّن الداخل بجانب خطوط ناعمة لاستخدام أساسي لحافة الشكل أو المسار وAlt لداخله. عند تعطيله يستخدم الجزآن الخامة المدمجة نفسها. يضبط مفتاحا الحافة والتعبئة الأجزاء المرسومة. يستخدم الرسم بزر الفأرة الأيمن Alt، حتى إذا كان أساسي مصمتًا.
+
+تبدّل خطوط ناعمة بين حواف مضادة للتعرج وحواف بكسلية حادة. يضبط الحجم عرض الضربة. يستخدم قلم الرصاص الصغير في الرئيسية رأسًا مصمتًا بعرض بكسل واحد دائمًا، مستقلًا عن خامة الفرشاة.
+
+تشمل الخامات رؤوس الخطاطة والبخاخ والزيت والشمع والتحديد والرصاص الطبيعي والألوان المائية والشعيرات والباستيل والفحم، إضافة إلى الخطوط والمربعات والأنسجة وكثافات التنقيط. للشمع قلب شمعي كثيف وحافة متقطعة؛ وللفحم قلب متماسك وحافة مسحوقية حبيبية أعرض. تضبط الحبيبات وخشونة الورق وكمية الطلاء السطح.
+
+يختار سهم الفُرش فرشاة إضافية أو مزج أو ترميم أو سجاد أو تنقيط. يرسم المزج تشوهات موضعية على البكسلات الموجودة؛ ويقدّم تبويب أداته التأثيرات والقوة والمقياس والطور. يلتقط الترميم مصدرًا أولًا ثم يرسم منه بإزاحة محاذاة. تتحكم الصلابة في الحافة فقط. تطابق الألوان المحيط خارج الضربة؛ النسخ المطابق يعطل التصحيح. يمكن تعطيل محاذاة المصدر لإعادة استخدام الأصل. الحفاظ على الشفافية يبقي ألفا الوجهة. يختار تعيين المصدر أصلًا آخر. يقدّم الرش الإضافي بريقًا ناعمًا. يولّد السجاد خامة ألياف من اثني عشر إعدادًا مسبقًا. تتحكم منزلقاته العشرة في بنية المخمل إلى اللباد وقطر الألياف والعمق والاضطراب والتجعد والخشونة والصبغة والضوء والميل والتكبير. تضيف تضاريس مظللة تظليلًا للسطح؛ وتغيّر ألياف جديدة البذرة. اقبل المعاينة ثم ارسم. تعيد إعدادات السجاد فتح المولّد. تحدد الصبغة والإضاءة لون الخامة. يقدّم ملف &gt; الإعدادات إعدادات القماش نفسها حول اللوحة. للقلم والفُرش مثبّت قابل للضبط لتنعيم الضربة.
+
+يدوّر زر اللوحة بين أساسي ومخصص وألوان النسق. للمخصص 29 لونًا محفوظًا وعينة شفافية بخط أحمر مائل. تحوي أعمدة النسق أساسي وAlt ولون إبراز. يقدّم تحرير الألوان اختيار RGB أو OKHSL وقيم RGB رقمية وست عشرية وOKLab. تقدّم الفسيفساء 96 خلية لونية محددة لكل درجة، بخلايا أصغر باتجاه التشبع. تتذكر لوحتها المخصصة 29 لونًا محفوظًا بين التشغيلات. اختر خانة واضبط لونها وانقر إضافة إلى الألوان المخصصة. يطبّق موافق الاختيار؛ ويحفظ إلغاء الأصل.</term>
+    <term name="primary-click">نقرة أساسية</term>
+    <term name="primary-color">اللون الأساسي</term>
+    <term name="prime-31">أولي 31</term>
+    <term name="prime-37">أولي 37</term>
+    <term name="print">طباعة</term>
+    <term name="print-ellipsis">طباعة…</term>
+    <term name="print-preview">معاينة الطباعة</term>
+    <term name="print-preview-ellipsis">معاينة الطباعة…</term>
+    <term name="printer">الطابعة</term>
+    <term name="production">الإنتاج</term>
+    <term name="properties">الخصائص…</term>
+    <term name="protect-body">حماية الداخل</term>
+    <term name="purple-galaxy">مجرة بنفسجية</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px محددة</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">مسطرة مسننة 150</term>
+    <term name="rack-96">مسطرة مسننة 96</term>
+    <term name="radius-px">نصف القطر (بكسل)</term>
+    <term name="rainbow-spectrum">طيف قوس قزح</term>
+    <term name="reading-folder">جارٍ قراءة المجلد…</term>
+    <term name="ready">جاهز</term>
+    <term name="recent-pictures">الصور الأخيرة</term>
+    <term name="recover">استرداد </term>
+    <term name="recover-unfinished-artwork">استرداد رسم غير مكتمل</term>
+    <term name="recover-unfinished-artwork-ellipsis">استرداد رسم غير مكتمل…</term>
+    <term name="recovery">الاسترداد</term>
+    <term name="rectangle">مستطيل</term>
+    <term name="rectangular-selection">تحديد مستطيل</term>
+    <term name="recycled-paper">ورق معاد تدويره</term>
+    <term name="red">أحمر</term>
+    <term name="redo">إعادة</term>
+    <term name="redo-ctrl-command-y">إعادة (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">إعادة التحميل وتجاهل التعديلات المحلية؟ احفظ نسخة أولاً للاحتفاظ بها.</term>
+    <term name="reload-from-disk">إعادة التحميل من القرص…</term>
+    <term name="remove">إزالة</term>
+    <term name="remove-bookmark">إزالة الإشارة</term>
+    <term name="remove-fragment-label"> · إزالة: </term>
+    <term name="remove-insert">إزالة القطعة</term>
+    <term name="rename-outputs">إعادة تسمية المخرجات</term>
+    <term name="rendering"> · جارٍ التصيير…</term>
+    <term name="rendering-fibers">جارٍ تصيير الألياف…</term>
+    <term name="repeat-effect">تكرار التأثير…</term>
+    <term name="repeating-preview">معاينة التكرار</term>
+    <term name="replace">استبدال</term>
+    <term name="replace-chosen-sizes-keep-other-images">استبدال الأحجام المختارة؛ الاحتفاظ بالصور الأخرى</term>
+    <term name="replace-existing">استبدال الموجود</term>
+    <term name="replace-fragment-label"> · استبدال: </term>
+    <term name="replace-this-image">استبدال هذه الصورة</term>
+    <term name="representative-reject-flecks">عينة ممثلة (تجاهل البقع)</term>
+    <term name="requested-containing-folder-file-selection-is">تم طلب فتح المجلد الحاوي؛ تحديد الملف غير متاح.</term>
+    <term name="requested-file-selection-in-the-file">تم طلب تحديد الملف في مدير الملفات.</term>
+    <term name="required-sizes">الأحجام المطلوبة</term>
+    <term name="reset">إعادة ضبط</term>
+    <term name="reset-view-upright">إعادة العرض للوضع المستقيم</term>
+    <term name="resize">تغيير الحجم</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">يقبل تغيير الحجم نسبًا مئوية أو أبعاد بكسل. أبقِ الحفاظ على نسبة الأبعاد محددًا لتجنب التمدد. يستخدم تحجيم الرسم CONV* لإعادة بناء الصورة؛ عطّله لتغيير حدود اللوحة فقط. الحدود الأصغر تقتصّ، والأكبر تضيف Alt حول الصورة الحالية.
+
+يدير المقبض الدائري خارج الزاوية العليا اليمنى للتحديد الجسم بحرية. اسحبه حول الجسم؛ واضغط Shift لخطوات 15 درجة. أفلت لإنهاء التدوير ثم اضغط Escape لوضع التحديد. يتيح شريط التحديد أيضًا إدخال أي زاوية؛ وتدير الأرقام الموجبة مع عقارب الساعة. يُعدّ CONV الخامة الأصلية مرة واحدة ويعيد استخدامها أثناء السحب. قد يستغرق إعداد التحديدات الكبيرة لحظة.
+
+تحتفظ القائمة نفسها بربع دورة دقيق ونصف دورة والقلب الأفقي أو العمودي. مع وجود تحديد يتغير محتواه فقط. دونه تدور الصورة كاملة في لوحة موسعة. تميل المقابض الذهبية الأربعة الصغيرة خارج منتصفات الحواف التحديد. ينزلق العلوي والسفلي يمينًا/يسارًا؛ والأيسر والأيمن صعودًا/هبوطًا. تبقى الحافة المقابلة ثابتة. تتحول البكسلات وقناع التحديد معًا. يتضمن تغيير الحجم أيضًا زاويتي إمالة أفقية وعمودية. اسحب المقابض المربعة حول التحديد لتغيير حجم بكسلاته، أو المقابض الثلاثة على حافة اللوحة لتغيير حدود الورق. تعرض الخصائص الأبعاد وتتيح تغيير حجم اللوحة وجودة JPEG.
+
+يفعّل ملف &gt; الإعدادات &gt; تمكين مقبض تدوير لوحة الرسم مقبضًا في الخلفية خارج زاوية مرئية للوحة. اسحبه لتدوير عرض العمل بحرية. انقره باليمين للعودة للوضع المستقيم ورؤية البكسلات الأصلية. التدوير معطّل افتراضيًا. لا يغيّر البكسلات المخزنة أو يضيف خطوة تراجع؛ وتظل الأدوات والنص والمحتوى الملصق تستخدم إحداثيات اللوحة الأصلية. يضع بدء سحب العرض المحتوى العائم ويمسح التحديد؛ وتُبقي إعادة ضبط العرض المحتوى النشط سليمًا. صغّر إذا لم تظهر خلفية للمقبض.
+
+يستخدم العرض المدوّر التوليف النقطي لـCONV بعد الإعداد. أثناء الإعداد، أو فوق حد الحقل الحالي البالغ مليون بكسل، يعرض عينات بكسل مباشرة. تستخدم تحويلات الأجسام معاينات نقطية وتكامل مساحة البكسل عند اعتمادها.</term>
+    <term name="resize-mask-to-image">تحجيم القناع إلى الصورة</term>
+    <term name="resize-selected-content">تغيير حجم المحتوى المحدد</term>
+    <term name="resize-the-picture">تغيير حجم الصورة</term>
+    <term name="resize-tile">تغيير حجم البلاطة</term>
+    <term name="return-to-main-canvas">العودة إلى لوحة الرسم الرئيسية</term>
+    <term name="reveal-in-file-manager">إظهار في مدير الملفات</term>
+    <term name="revealing-in-file-manager">جارٍ الإظهار في مدير الملفات…</term>
+    <term name="reverse">عكس الترتيب</term>
+    <term name="review-outputs">مراجعة المخرجات</term>
+    <term name="rgba-image">صورة RGBA · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">PNG RGBA بالأبعاد الأصلية. لا تُضمّن نقاط المؤشر النشطة.</term>
+    <term name="right-arrow">سهم لليمين</term>
+    <term name="right-triangle">مثلث قائم</term>
+    <term name="ring-120">حلقة 120</term>
+    <term name="ring-144">حلقة 144</term>
+    <term name="ring-144-96">حلقة 144/96</term>
+    <term name="ring-150-105">حلقة 150/105</term>
+    <term name="ring-180">حلقة 180</term>
+    <term name="ring-210">حلقة 210</term>
+    <term name="ring-240">حلقة 240</term>
+    <term name="ripples">تموجات</term>
+    <term name="roll-outside">تدحرج خارجي</term>
+    <term name="rose-quartz">كوارتز وردي</term>
+    <term name="rotate">تدوير</term>
+    <term name="rotate-180">تدوير 180°</term>
+    <term name="rotate-left-90">تدوير يسارًا 90°</term>
+    <term name="rotate-right-90">تدوير يمينًا 90°</term>
+    <term name="rotation">التدوير</term>
+    <term name="rounded-callout">فقاعة شرح مستديرة</term>
+    <term name="rounded-rectangle">مستطيل مستدير الزوايا</term>
+    <term name="rows">الصفوف</term>
+    <term name="royal-velvet">مخمل ملكي</term>
+    <term name="rulers">المساطر</term>
+    <term name="run">تشغيل</term>
+    <term name="running">جارٍ التنفيذ</term>
+    <term name="sampling">أخذ العينات</term>
+    <term name="saturation">التشبع %</term>
+    <term name="saturation-and-value">التشبع والقيمة</term>
+    <term name="save">حفظ</term>
+    <term name="save-a-snapshot-every-seconds">حفظ لقطة كل (ثوانٍ)</term>
+    <term name="save-as">حفظ باسم…</term>
+    <term name="save-changes">حفظ التغييرات؟</term>
+    <term name="save-changes-to">حفظ التغييرات في </term>
+    <term name="save-fragment-label">الحفظ: </term>
+    <term name="save-image">حفظ صورة</term>
+    <term name="save-report">حفظ التقرير…</term>
+    <term name="scale">المقياس</term>
+    <term name="scale-artwork-conv">تحجيم الرسم (CONV*)</term>
+    <term name="scale-px">المقياس (px)</term>
+    <term name="scale-x">مقياس X %</term>
+    <term name="scale-y">مقياس Y %</term>
+    <term name="scrambled">مبعثر</term>
+    <term name="scroll-distance">مسافة التمرير</term>
+    <term name="search">بحث</term>
+    <term name="search-refresh">بحث / تحديث</term>
+    <term name="select">تحديد</term>
+    <term name="select-a-peg-choose-medium">حدّد دبوسًا · اختر خامة</term>
+    <term name="select-all">تحديد الكل</term>
+    <term name="select-an-area-open-the-selection">حدّد مساحة، وافتح سهم التحديد، واختر تنقيط / تقليل درجات اللون. اختر 2-32 لونًا ورياحًا جانبية أو نسيجًا أو مبعثرًا أو انجرافًا أو تقليل درجات اللون. تُعدّ المعاينة النتيجة الدقيقة. يطبّقها موافق بخطوة تراجع واحدة؛ ويحتفظ إلغاء بالأصل. دون تحديد على اللوحة تُعالج اللوحة كلها. تُحفظ ألفا وثقوب التحديد.
+
+للتغييرات الموضعية افتح سهم الفُرش واختر فرشاة التنقيط. رذاذها أكثف قرب المركز. عادة تتحرك البكسلات المأخوذة عيناتها إلى منتصف المسافة نحو متوسط جوارها. فعّل ضوضاء السطوع / التشبع في شريط الأداة لتغييرات لونية صغيرة بدلًا من ذلك. يستخدم الوضعان الرسم الموجود ويحفظان ألفا ويحترمان التحديد النشط.</term>
+    <term name="select-an-object-and-finish-the">حدّد جسمًا وأنهِ التحويل الحالي قبل التدوير.</term>
+    <term name="select-draws-a-rectangle-around-part">يرسم تحديد مستطيلًا حول جزء من الصورة. يقدّم السهم الصغير تحته أيضًا تحديدًا حرًا: ارسم حلقة حول الجسم. يبقى تحديد اللوحة نشطًا عند تغيير الأدوات: لا يؤثر الرسم والفُرش والتعبئة والأختام والمحو والمسارات والنص إلا في بكسلاته المحددة. تبقى الثقوب محمية. يلغي Escape التحديد ويعيد الرسم غير المقيّد. تبقى الصور الملصقة عائمة فوق اللوحة ولا تقيد الرسم تحتها. عُد إلى تحديد أو التحديد الحر لتحريك تحديد اللوحة أو تحويله. اسحب داخل المساحة المحددة لتحريكها. تحرّك مفاتيح الأسهم العرض. يزيح Alt مع سهم التحديد بكسلًا واحدًا؛ وAlt+Shift عشرة بكسلات. يضعه Escape.
+
+يحفظ النسخ الأصل، ويزيله القص. ينشئ اللصق تحديدًا جديدًا قابلًا للتحريك. يفتح لصق من ملف صورة كتحديد. اسحب ملف صورة من Finder أو مدير الملفات إلى هذه النافذة للصقه فورًا. توسع الصورة الملصقة الأكبر اللوحة.
+
+يتجاوز التحديد الشفاف البكسلات المطابقة تمامًا لـAlt. يبقي الاقتصاص المستطيل المحدد فقط. دون تحديد ينتقل الاقتصاص أولًا إلى تحديد لتعيين المساحة. يزيل Delete المحتوى المحدد. يمسح Ctrl+A ثم Delete الصورة كلها دون سحب. دون تحديد يمسح Delete اللوحة إلى Alt.
+
+يتبع التحديد الحر المحكم أقرب جسم متصل حول مركز الحلقة وفق فروق اللون الإدراكية، بحواف ناعمة وتسامح لاختلافات JPEG الصغيرة. تحدد العصا السحرية الألوان المتشابهة في كل اللوحة بنقرة، بما فيها الجزر المنفصلة. يستخدم تسامحها عائلة الألوان الإدراكية نفسها. يحدد تحديد الفراغ الداخلي الحر منطقة خلفية متصلة داخل شكل، متجاوزًا الحلقة المرسومة. يضيف Ctrl منطقة تحديد حر؛ ويطرح Alt منطقة، بصرف النظر عن الوضع. تُظهر الحدود المتحركة كل جزيرة وثقب.
+
+الدليل، مثلث الرسم بجانب المسار، يحمي الرسم دون دخوله في الصورة. انقر زواياه؛ وانقر زاوية سابقة للاتصال بها، أو الأولى لإغلاقه. تُعاين الحافة التالية تحت المؤشر. يلغي النقر باليمين الحافة المعلّقة ويزيل مرساة أولى منفردة؛ ويغلق تثبيت الدليل الحدود المحتفظ بها. اسحب عقده أو جسمه لتحريكه. تحجب حماية الداخل، التي يتحكم بها أيضًا المربع الممتلئ، الداخل. وإلا تحجب خطوطه فقط قلم الرصاص والفرشاة والتعبئة والختم. اختر دليلًا مع تحديد لحماية شكله مباشرة. انقر الدليل مجددًا أو اختر إلغاء الدليل من قائمة سهمه لإزالته. وتقدّم القائمة تحرير الدليل واستبدال مقطع: اختر بيزيه أو قوسًا وانقر مقطعًا ثم اسحب مقابضه. يعيد النقر باليمين التحرير العادي. القص مع دليل ودون تحديد بكسلات يلغي الدليل فقط؛ وتبقى الصورة سليمة. يزيل التحديد والمسار والأشكال والنص والقص واللصق والاقتصاص وتغيير الحجم وإعادة التشكيل وتغيير إطارات الأطلس الدليل.</term>
+    <term name="select-or-lasso-an-object-before">حدّد جسمًا أو أحِطه بالتحديد الحر قبل إعادة تشكيله.</term>
+    <term name="select-peg">اختر قلمًا</term>
+    <term name="selected">، محدد</term>
+    <term name="selected-gradient-stop">نقطة التدرج المحددة</term>
+    <term name="selected-sequence">التسلسل المحدد</term>
+    <term name="selection">التحديد</term>
+    <term name="separate-copies-your-original-file-stays">نسخ مستقلة؛ يبقى ملفك الأصلي دون تغيير.</term>
+    <term name="set-as-desktop-background">تعيين كخلفية لسطح المكتب</term>
+    <term name="set-guide">تثبيت الدليل</term>
+    <term name="set-source">تعيين المصدر</term>
+    <term name="settings">الإعدادات</term>
+    <term name="settings-ellipsis">الإعدادات…</term>
+    <term name="shadow">ظل</term>
+    <term name="shape">شكل</term>
+    <term name="shapes">أشكال</term>
+    <term name="shared-palette">لوحة ألوان مشتركة</term>
+    <term name="sharpen">زيادة الحدة</term>
+    <term name="shield-300">درع 300</term>
+    <term name="shield-42">درع 42</term>
+    <term name="show-or-hide">إظهار أو إخفاء</term>
+    <term name="six-point-star">نجمة سداسية</term>
+    <term name="size">الحجم</term>
+    <term name="size-3-px">الحجم: 3 px</term>
+    <term name="size-fragment-label">الحجم: </term>
+    <term name="size-in-pixels">الحجم بالبكسل</term>
+    <term name="size-px">الحجم (px)</term>
+    <term name="skew">إمالة</term>
+    <term name="skew-angles-must-be-between-80">يجب أن تكون زوايا الإمالة بين -80 و80 درجة.</term>
+    <term name="skew-degrees">إمالة (درجات)</term>
+    <term name="skip-existing">تخطي الموجود</term>
+    <term name="skipped">تم تخطيه</term>
+    <term name="slate-felt">لباد أردوازي</term>
+    <term name="small-average-5-5">متوسط صغير (5 × 5)</term>
+    <term name="smooth">ناعم</term>
+    <term name="smooth-lines">خطوط ناعمة</term>
+    <term name="smudge">تلطيخ</term>
+    <term name="snapshot">؟
+لقطة: </term>
+    <term name="soft-eraser">ممحاة ناعمة</term>
+    <term name="soft-pastel">باستيل ناعم</term>
+    <term name="solid">مصمت</term>
+    <term name="solid-color">لون مصمت</term>
+    <term name="solid-color-hex">لون مصمت (ست عشري)</term>
+    <term name="solid-material-fill">تعبئة مصمتة / بخامة</term>
+    <term name="source">المصدر: </term>
+    <term name="source-current-image">المصدر: الصورة الحالية</term>
+    <term name="source-files">ملفات المصدر</term>
+    <term name="source-image">الصورة المصدر</term>
+    <term name="spacing-px">التباعد (px)</term>
+    <term name="spirograph">سبيروغراف</term>
+    <term name="spirograph-guides-inserts-and-pegs">أدلة السبيروغراف وقطعه ودبابيسه</term>
+    <term name="spirograph-tools">أدوات السبيروغراف</term>
+    <term name="split-a-sprite-sheet-or-create">قسّم ورقة رسوم أو أنشئ مجموعة أحجام لأيقونات أو مؤشرات.</term>
+    <term name="split-the-whole-image-into-equal">قسّم الصورة كلها إلى إطارات متساوية الحجم.</term>
+    <term name="spray-can">بخاخ طلاء</term>
+    <term name="sprite-grid">شبكة الرسوم…</term>
+    <term name="sprite-sheet-grid">شبكة ورقة الرسوم</term>
+    <term name="square-288">مربع 288</term>
+    <term name="square-48">مربع 48</term>
+    <term name="stabilizer">مثبّت</term>
+    <term name="stamp">ختم</term>
+    <term name="stamp-image">صورة الختم…</term>
+    <term name="stamp-shape">شكل الختم</term>
+    <term name="stamp-size">حجم الختم</term>
+    <term name="start-marker">علامة البداية</term>
+    <term name="start-mesh">بدء شبكة التشويه</term>
+    <term name="start-stroke">بدء ضربة</term>
+    <term name="states">الحالات…</term>
+    <term name="status-bar">شريط الحالة</term>
+    <term name="step-pixels">الخطوة (بكسل)</term>
+    <term name="sticky-note">ملاحظة لاصقة</term>
+    <term name="stop">نقطة توقف</term>
+    <term name="stop-color">لون النقطة</term>
+    <term name="stop-fragment">نقطة </term>
+    <term name="straw-mat">حصيرة قش</term>
+    <term name="strength">القوة</term>
+    <term name="strength-percent">القوة %</term>
+    <term name="strikeout">يتوسطه خط</term>
+    <term name="stroke-style">نمط الخط</term>
+    <term name="sunset-fire">نار الغروب</term>
+    <term name="superimpose">تراكب</term>
+    <term name="support-braid">ضفيرة الدعم</term>
+    <term name="support-lens">عدسة الدعم</term>
+    <term name="swap-orientation">تبديل الاتجاه</term>
+    <term name="swap-segment">تبديل المقطع</term>
+    <term name="target-images">الصور الهدف</term>
+    <term name="teardrop">قطرة</term>
+    <term name="terracotta-felt">لباد طيني</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">اختبر الأبعاد المخصصة ونقاط المؤشر الفعالة في التطبيق المستهدف.</term>
+    <term name="text">نص</term>
+    <term name="text-size">حجم النص</term>
+    <term name="text-tools">أدوات النص</term>
+    <term name="the-bucket-fills-the-connected-patch">يملأ الدلو المنطقة المتصلة التي تنقرها. تبقي الحدود المغلقة اللون داخلها؛ وحتى فجوة صغيرة تسمح له بالخروج. تراجع إذا وصل أبعد مما أردت. تستخدم الأنماط المنطقة نفسها ويصنع أساسي وAlt تصميمها.
+
+انقر رمز الممحاة لاختيار صلبة أو ناعمة من قائمة سهمها، أو اختر تمويهًا أو زيادة الحدة أو تلطيخًا. يحوي تبويب الممحاة عناصر التأثير. استخدم الحجم لضبط القطر. يأتي الحجم المخصص بعد 64 px؛ ويقبل زر الحجم السفلي أيضًا 1–1024 px. تُظهر معاينتها الوردية الدائرية المنطقة التي ستلمسها. تجعل الصلبة كل بكسل تلمسه شفافًا. تمحو الناعمة بأقوى تأثير تحت المركز ويخف نحو الحافة. يعمل التمويه وزيادة الحدة والتلطيخ على البكسلات الموجودة بدلًا من مسحها. يعيد التراجع التغييرات. تضبط القطّارة اليدوية أساسي بالنقر الأيسر وAlt بالأيمن. اضغط واسحبها لتحريك العرض. تستخدم القطّارة البكسل نفسه افتراضيًا؛ ويأخذ المتوسط الصغير والعينة الممثلة عينة من منطقة 5×5. ترفض العينة الممثلة البقع الفاتحة والداكنة المعزولة. تعاين عدستها الاختيارية العينة.
+
+تعرض العدسة المكبرة معاينة بكسلية دائرية 8× تتمركز عند المؤشر. انقر للتكبير حول تلك النقطة؛ وانقر باليمين للتصغير. يصل المنزلق السفلي إلى 1600%. يعاين القلم البكسل الدقيق تحت رأسه قبل النقر. لا تغيّر معاينات التحويم والتكبير صورتك المحفوظة.</term>
+    <term name="the-clipboard-has-no-image">لا توجد صورة في الحافظة.</term>
+    <term name="the-clipboard-image-has-invalid-or">أبعاد بكسلات صورة الحافظة غير صالحة أو غير آمنة.</term>
+    <term name="the-desktop-display-size-is-unavailable">حجم شاشة سطح المكتب غير متاح.</term>
+    <term name="the-file-changed-or-became-unavailable">تغير الملف أو أصبح غير متاح على القرص. هل تريد استبداله بالرسم المحلي؟</term>
+    <term name="the-generated-texture-follows-your-brush">الخامة المولّدة تتبع فرشاتك.
+الإضاءة والصبغة جزء من الخامة.</term>
+    <term name="the-hotspot-is-the-pixel-used">النقطة الفعالة هي البكسل المستخدم كنقطة نقر للمؤشر.</term>
+    <term name="the-image-exceeds-the-window-s">تتجاوز الصورة ميزانية موارد العرض للنافذة</term>
+    <term name="the-margins-must-leave-room-for">يجب أن تترك الهوامش مساحة للصورة.</term>
+    <term name="the-name-plan-paint">اسم Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">تعذّر على خدمة الحوارات الأصلية إكمال الطلب</term>
+    <term name="the-stamp-is-still-preparing-try">لا يزال الختم قيد الإعداد. جرّب إعادة التشكيل بعد انتهائه.</term>
+    <term name="the-stamp-preview-exceeds-the-display">تتجاوز معاينة الختم ميزانية موارد العرض.</term>
+    <term name="the-transform-preview-exceeds-the-display">تتجاوز معاينة التحويل ميزانية موارد العرض.</term>
+    <term name="themed">ألوان النسق</term>
+    <term name="this-skew-collapses-the-picture-choose">تؤدي هذه الإمالة إلى انهيار الصورة. اختر زوايا أصغر.</term>
+    <term name="tightening-lasso">تحديد حر محكم</term>
+    <term name="tile">تجانب</term>
+    <term name="to-the-holy-one-blessed-be-lines">إلى القدوس، تبارك اسمه، الذي تأتي منه كل الخيرات.
+هذا العمل إهداء امتنان للغذاء الذي يحفظ حياة الإنسان، والطاقة التي تشغّل أدواتنا، والفرصة لنسج المعلومات في أعمال نافعة وجميلة.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">إلى القدوس، تبارك اسمه، الذي تأتي منه كل الخيرات. هذا العمل إهداء امتنان للغذاء الذي يحفظ حياة الإنسان، والطاقة التي تشغّل أدواتنا، والفرصة لنسج المعلومات في أعمال نافعة وجميلة.
+
+المؤلف: Astra
+الراعي: Rainstar
+حقوق النشر (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint مرخّص بموجب ترخيص PolyForm Noncommercial License 1.0.0: يجوز استخدامه ودراسته وتعديله ومشاركته مجانًا للأغراض غير التجارية. راجع ملف LICENSE للاطلاع على الشروط. لا يقدّم الترخيص ضمانًا.
+
+صورك ملك لك. لا يوجد حساب أو اشتراك أو إعلانات أو خدمة رفع في سير عمل الرسم. تُرفق الشفرة المصدرية الكاملة وإشعارات التبعيات مع المشروع.</term>
+    <term name="tool">الأداة</term>
+    <term name="tool-settings">إعدادات الأداة</term>
+    <term name="tool-size">حجم الأداة</term>
+    <term name="toolbar-strip">شريط أدوات</term>
+    <term name="tools">أدوات</term>
+    <term name="top-center">أعلى الوسط</term>
+    <term name="top-left">أعلى اليسار</term>
+    <term name="top-right">أعلى اليمين</term>
+    <term name="transform">تحويل</term>
+    <term name="transparency">الشفافية</term>
+    <term name="transparency-background-color-hex-rgb">لون خلفية الشفافية، RGB ست عشري</term>
+    <term name="transparency-display">عرض الشفافية</term>
+    <term name="transparent">شفافة</term>
+    <term name="transparent-pixels">بكسلات شفافة</term>
+    <term name="transparent-second-color">لون ثانٍ شفاف</term>
+    <term name="transparent-selection">تحديد شفاف</term>
+    <term name="transparent-stamp">ختم شفاف</term>
+    <term name="trapezoid">شبه منحرف</term>
+    <term name="triangle">مثلث</term>
+    <term name="triangle-288">مثلث 288</term>
+    <term name="triangle-42">مثلث 42</term>
+    <term name="triangle-54">مثلث 54</term>
+    <term name="turn-scaling-off-to-change-the">عطّل التحجيم لتغيير حدود لوحة الرسم.</term>
+    <term name="unable-to-allocate-the-rotated-view">تعذّر تخصيص الذاكرة للعرض المدوّر.</term>
+    <term name="underline">تحته خط</term>
+    <term name="undo">تراجع</term>
+    <term name="undo-ctrl-command-z">تراجع (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">يمكن استرداد رسم غير مكتمل: ملف &gt; استرداد رسم غير مكتمل…</term>
+    <term name="unset-guide">إلغاء الدليل</term>
+    <term name="untitled">بلا عنوان</term>
+    <term name="up">أعلى</term>
+    <term name="up-arrow">سهم لأعلى</term>
+    <term name="upscaling">تكبير</term>
+    <term name="use-alt-color">استخدام لون Alt</term>
+    <term name="use-as-stamp">استخدام كختم</term>
+    <term name="use-canvas-controls-to-position-the">استخدم عناصر تحكم لوحة الرسم لوضع مؤشر الرسم والرسم دون سحب.</term>
+    <term name="use-gradient">استخدام تدرج</term>
+    <term name="use-system-language">استخدام لغة النظام</term>
+    <term name="validate">تحقق</term>
+    <term name="variant-exported">تم تصدير التنويعة.</term>
+    <term name="vary">تنويع</term>
+    <term name="velvet-felt">مخمل → لباد</term>
+    <term name="vertical">عمودي</term>
+    <term name="vertical-gap">الفجوة الرأسية</term>
+    <term name="vertical-margin">هامش عمودي</term>
+    <term name="vertical-spacing">تباعد عمودي</term>
+    <term name="view">عرض</term>
+    <term name="view-has-zoom-in-zoom-out">يضم العرض التكبير والتصغير و100% والمساطر وخطوط الشبكة وشريط الحالة وملء الشاشة وملاءمة النافذة. تظهر شبكة البكسلات عند تكبير 400% فأعلى. يغيّر Ctrl أو Command مع عجلة الفأرة التكبير. تحرّك الأسهم العرض؛ وShift يحركه أبعد. تزيح Alt+الأسهم التحديدات أو تتنقل بين إطارات الأطلس. يبدّل F11 ملء الشاشة.
+
+اختصارات Ctrl / Command:
+N: جديد    O: فتح    S: حفظ
+Shift+S أو F12: حفظ باسم
+Z: تراجع    Y أو Shift+Z: إعادة
+X: قص    C: نسخ    V: لصق
+A: تحديد الكل    P: طباعة
+E: الخصائص    W: تغيير الحجم    I: عكس الألوان
+G: خطوط الشبكة
+
+يضع Escape تحديدًا أو يحرّر مسارًا أو يمسح ختمًا محملًا أو يلغي نصًا. يفتح F1 هذا الدليل. يغيّر R و+/- الختم المحمل.</term>
+    <term name="view-tilt">ميل العرض (°)</term>
+    <term name="wallpaper">خلفية سطح المكتب</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">يدعم تكامل الخلفية GNOME وCinnamon وBudgie وKDE. استخدم إعدادات خلفية سطح المكتب هذا مع صورة محفوظة.</term>
+    <term name="warp-edges">التفاف الحواف</term>
+    <term name="watercolor">ألوان مائية</term>
+    <term name="watercolor-brush">فرشاة ألوان مائية</term>
+    <term name="waves">أمواج</term>
+    <term name="weave">نسيج</term>
+    <term name="wheel">العجلة</term>
+    <term name="wheel-12">عجلة 12</term>
+    <term name="wheel-18">عجلة 18</term>
+    <term name="wheel-24">عجلة 24</term>
+    <term name="wheel-30">عجلة 30</term>
+    <term name="wheel-32">عجلة 32</term>
+    <term name="wheel-36">عجلة 36</term>
+    <term name="wheel-40">عجلة 40</term>
+    <term name="wheel-42">عجلة 42</term>
+    <term name="wheel-45">عجلة 45</term>
+    <term name="wheel-48">عجلة 48</term>
+    <term name="wheel-52">عجلة 52</term>
+    <term name="wheel-56">عجلة 56</term>
+    <term name="wheel-60">عجلة 60</term>
+    <term name="wheel-63">عجلة 63</term>
+    <term name="wheel-64">عجلة 64</term>
+    <term name="wheel-72">عجلة 72</term>
+    <term name="wheel-75">عجلة 75</term>
+    <term name="wheel-80">عجلة 80</term>
+    <term name="wheel-84">عجلة 84</term>
+    <term name="whole-sheet">الورقة كاملة</term>
+    <term name="width">العرض</term>
+    <term name="width-px">العرض (px)</term>
+    <term name="wigner-counterflow">تدفق فيغنر المعاكس</term>
+    <term name="wordart-style">نمط WordArt</term>
+    <term name="wove-paper">ورق منسوج</term>
+    <term name="woven-cloth">قماش منسوج</term>
+    <term name="wrap">التفاف</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+يفتح «نعم» نسخة مستردة. يحتفظ «لا» بهذه اللقطة لوقت لاحق. يوقف «إلغاء» الاستعراض.
+لن يُستبدل الملف الأصلي.</term>
+    <term name="your-own-pattern-canvas">لوحة نمطك الخاص</term>
+    <term name="zero-or-more">صفر أو أكثر</term>
+    <term name="zero-or-one">صفر أو واحد</term>
+    <term name="zoom">التكبير</term>
+    <term name="zoom-in">تكبير</term>
+    <term name="zoom-out">تصغير</term>
+    <term name="zoom-percentage">نسبة التكبير</term>
+    <term name="zoom-percentage-reset-to-100">نسبة التكبير؛ إعادة الضبط إلى 100%</term>
+  </terms>
+</locale>

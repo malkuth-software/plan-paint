@@ -1,3 +1,4 @@
 #!/bin/sh
 set -eu
-exec sh scripts/native-build.sh all windows-x64
+# The target CI names (HARNESS_WINDOWS_ARCH: x64 or arm64), x64 when unset.
+exec sh scripts/native-build.sh all "windows-${HARNESS_WINDOWS_ARCH:-x64}"

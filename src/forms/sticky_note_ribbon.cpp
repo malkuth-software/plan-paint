@@ -9,25 +9,25 @@ void Ribbon::sticky_groups(gf::RibbonTabSpec& tab) {
     paired.rows = 2;
     gf::RibbonGroupSpec paper;
     paper.stable_id = "sticky-paper-group";
-    paper.caption = tr("Paper texture");
+    paper.caption = tr("paper-texture", "Paper texture");
     paper.layouts = {paired};
-    gf::RibbonCommandSpec papers = hosted("sticky-paper", tr("Paper texture"), gf::RibbonCommandKind::combo_box, 180);
-    papers.choices = {tr("Book paper"), tr("Copy paper"), tr("Recycled paper"), tr("Wove paper"),
-                      tr("Laid paper"), tr("Bible paper"), tr("Parchment"),     tr("Cotton rag"),
-                      tr("Kraft paper"), tr("Night paper")};
+    gf::RibbonCommandSpec papers = hosted("sticky-paper", tr("paper-texture", "Paper texture"), gf::RibbonCommandKind::combo_box, 180);
+    papers.choices = {tr("book-paper", "Book paper"), tr("copy-paper", "Copy paper"), tr("recycled-paper", "Recycled paper"), tr("wove-paper", "Wove paper"),
+                      tr("laid-paper", "Laid paper"), tr("bible-paper", "Bible paper"), tr("parchment", "Parchment"),     tr("cotton-rag", "Cotton rag"),
+                      tr("kraft-paper", "Kraft paper"), tr("night-paper", "Night paper")};
     paper.commands.push_back(std::move(papers));
-    number(paper, "sticky-padding", tr("Padding"));
-    paper.commands.push_back(button("sticky-color-label", tr("Paper color"), -1, gf::RibbonCommandSize::compact));
-    paper.commands.push_back(hosted("sticky-color", tr("Paper color"), gf::RibbonCommandKind::text_box, 96));
+    number(paper, "sticky-padding", tr("padding", "Padding"));
+    paper.commands.push_back(button("sticky-color-label", tr("paper-color", "Paper color"), -1, gf::RibbonCommandSize::compact));
+    paper.commands.push_back(hosted("sticky-color", tr("paper-color", "Paper color"), gf::RibbonCommandKind::text_box, 96));
     paper.commands.back().show_label = false;
     tab.groups.push_back(std::move(paper));
     gf::RibbonGroupSpec size;
     size.stable_id = "sticky-size";
-    size.caption = tr("Size");
+    size.caption = tr("size", "Size");
     size.layouts = {paired};
-    number(size, "sticky-width", tr("Width (px)"));
-    number(size, "sticky-height", tr("Height (px)"));
-    size.commands.push_back(button("sticky-new-paper", tr("New paper"), -1, gf::RibbonCommandSize::compact));
+    number(size, "sticky-width", tr("width-px", "Width (px)"));
+    number(size, "sticky-height", tr("height-px", "Height (px)"));
+    size.commands.push_back(button("sticky-new-paper", tr("new-paper", "New paper"), -1, gf::RibbonCommandSize::compact));
     tab.groups.push_back(std::move(size));
 }
 void Ribbon::synchronize_sticky_ribbon() {

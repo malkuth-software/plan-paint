@@ -63,7 +63,7 @@ void EditorDialog::start_asset_reveal(const std::string& path) {
     (*asset_reveal_job_).handler = (*editor).reveal_asset;
     (*asset_reveal_job_).generation = asset_generation_;
     (*asset_reveal_).enabled = false;
-    (*asset_status_).text = tr("Revealing in file manager…");
+    (*asset_status_).text = tr("revealing-in-file-manager", "Revealing in file manager…");
     try {
         asset_reveal_thread_ = std::thread(
             RevealWork{this, std::static_pointer_cast<EditorDialog>(shared_from_this()), asset_reveal_job_});
@@ -89,12 +89,12 @@ void EditorDialog::deliver_asset_reveal(std::shared_ptr<AssetRevealJob> job) {
     }
     if (!(*job).error.empty()) {
         (*error_).text = (*job).error;
-        (*asset_status_).text = tr("Could not reveal the selected asset.");
+        (*asset_status_).text = tr("could-not-reveal-the-selected-asset", "Could not reveal the selected asset.");
     } else if ((*job).result != RevealOutcome::Cancelled) {
         (*asset_status_)
             .text = (*job).result == RevealOutcome::FolderRequested
-                          ? tr("Requested containing folder; file selection is unavailable.")
-                          : tr("Requested file selection in the file manager.");
+                          ? tr("requested-containing-folder-file-selection-is", "Requested containing folder; file selection is unavailable.")
+                          : tr("requested-file-selection-in-the-file", "Requested file selection in the file manager.");
     }
 }
 } // namespace paint::forms

@@ -31,6 +31,21 @@ class HelpHeader final : public gf::Button {
   private:
     bool expanded_;
 };
+// The book's fixed head behind the close box and the title: sticky-note paper
+// down to the rule under the title. It lies above the scrolled topics, so
+// they pass under the rule instead of over the close box and the title.
+class HelpHeaderBar final : public gf::Control {
+  public:
+    explicit HelpHeaderBar(gf::StableId id) : Control(std::move(id)) {}
+    void on_paint(gf::Painter& painter, gf::Rect) override {
+        const gf::Rect bounds = client_rectangle();
+        // Inside the book's one-point border, which stays visible.
+        painter.fill_rect({1, 1, std::max(0.0, bounds.width - 1), rule_y - 1}, gf::Color::rgba(255, 255, 211));
+        painter.draw_line({12, rule_y}, {std::max(12.0, bounds.width - 13), rule_y},
+                          gf::Color::rgba(190, 185, 146), 1);
+    }
+    static constexpr double rule_y = 44;
+};
 } // namespace
 HelpBook::HelpBook(gf::StableId id) : ScrollableControl(std::move(id)) {
     auto_scroll = true;
@@ -40,28 +55,27 @@ HelpBook::HelpBook(gf::StableId id) : ScrollableControl(std::move(id)) {
 void HelpBook::initialize_control_tree() {
     close_ = gf::make_control<gf::Button>(gf::StableId("help-close"), "×");
     (*close_).font = gf::FontSpec{gf::FontRole::control, 24, 400, false};
-    (*close_).accessible_name = tr("Close Paint Help");
-    add_child(close_);
-    title_ = gf::make_control<gf::Label>(gf::StableId("help-title"), tr("Plan Paint Help"));
-    introduction_ = gf::make_control<gf::Label>(gf::StableId("help-welcome"), tr(help_welcome));
+    (*close_).accessible_name = tr("close-paint-help", "Close Paint Help");
+    title_ = gf::make_control<gf::Label>(gf::StableId("help-title"), tr("plan-paint-help", "Plan Paint Help"));
+    introduction_ = gf::make_control<gf::Label>(gf::StableId("help-welcome"), tr_value(help_welcome));
     for (const std::shared_ptr<gf::Label>& label : {title_, introduction_}) {
         (*label).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 18, 400, false});
         (*label).text_wrapping = gf::TextWrapping::word;
         if (current_language().right_to_left) { (*label).alignment = gf::HorizontalAlignment::end; }
-        add_child(label);
     }
+    add_child(introduction_);
     for (std::size_t i = 0; i < std::size(help_topics); ++i) {
         const HelpTopic& topic = help_topics[i];
         std::shared_ptr<gf::Button> header = gf::make_control<HelpHeader>(
-            gf::StableId("help-topic-" + std::to_string(i)), tr(topic.title), topic.open);
+            gf::StableId("help-topic-" + std::to_string(i)), tr_value(topic.title), topic.open);
         (*header).font = gf::FontSpec{gf::FontRole::control, 18, 400, false};
         (*header).text_alignment = gf::ContentAlignment::middle_left;
         (*header).content_padding = {4, 1, 4, 1};
-        (*header).accessible_name = tr(topic.title);
+        (*header).accessible_name = tr_value(topic.title);
         subscriptions_.push_back((*header).clicked().subscribe(
             *this, gf::Delegate<gf::ButtonBase&>::bind<HelpBook, &HelpBook::toggle>(*this)));
         std::shared_ptr<gf::Label> body = gf::make_control<gf::Label>(
-            gf::StableId("help-body-" + std::to_string(i)), tr(topic.body));
+            gf::StableId("help-body-" + std::to_string(i)), tr_value(topic.body));
         (*body).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 18, 400, false});
         (*body).text_wrapping = gf::TextWrapping::word;
         if (current_language().right_to_left) { (*body).alignment = gf::HorizontalAlignment::end; }
@@ -73,6 +87,12 @@ void HelpBook::initialize_control_tree() {
     }
     card_ = gf::make_control<gf::BusinessCard>(gf::StableId("business-card"), gf::BusinessCardPresentation::page);
     add_child(card_);
+    // The fixed head comes after the scrolled content, so it paints over it
+    // and takes the pointer there; the close box and the title lie above it.
+    header_ = gf::make_control<HelpHeaderBar>(gf::StableId("help-header"));
+    add_child(header_);
+    add_child(close_);
+    add_child(title_);
     card_open_ = (*card_).open_requested().subscribe(
         *this, gf::Delegate<gf::BusinessCardRequest&>::bind<HelpBook, &HelpBook::card_open_requested>(*this));
 }
@@ -140,6 +160,8 @@ void HelpBook::arrange(gf::Rect bounds) {
     rectangles.push_back({12 + (width - card_size.width) * 0.5, y + 12, card_size.width, card_size.height});
     y += 12 + card_size.height + 12;
     arrange_scroll_viewport({bounds.width, bounds.height}, {width + 24, y + 5});
+    // The head spans the viewport, not the scroll bar beside it.
+    set_child_layout(header_, {0, 0, std::max(1.0, viewport_rectangle().width), HelpHeaderBar::rule_y + 1});
     gf::Point offset = scroll_position();
     for (std::size_t i = 0; i < controls.size(); ++i) {
         gf::Rect rectangle = rectangles[i];
@@ -151,7 +173,5 @@ void HelpBook::on_paint(gf::Painter& painter, gf::Rect) {
     gf::Rect bounds = client_rectangle();
     painter.fill_rect(bounds, gf::Color::rgba(255, 255, 211));
     painter.stroke_rect(bounds, gf::Color::rgba(160, 157, 125), 1);
-    painter.draw_line({12, 44}, {bounds.width - 25, 44},
-                      gf::Color::rgba(190, 185, 146), 1);
 }
 } // namespace paint::forms

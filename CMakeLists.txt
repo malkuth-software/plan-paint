@@ -62,7 +62,7 @@ endif()
 # not shippable, and scripts/check_system_libraries.py refuses its package.
 option(RAINSTAR_SYSTEM_CODECS "Link installed libtiff, libwebp and dav1d (development only; not shippable)" OFF)
 include(cmake/ImportFormats.cmake)
-add_library(paint_core src/sticky_note.cpp vendor/playsuite-paper/paper.cpp src/localization.cpp src/localization_platform.cpp src/gradient.cpp src/recovery.cpp src/dither.cpp src/spirograph.cpp src/carpet.cpp src/canvas_backing.cpp src/desktop.cpp src/safe_file.cpp src/warp_session.cpp src/text.cpp src/embedded_font.cpp src/text_session.cpp src/font_inventory.cpp src/image.cpp src/color_palette.cpp src/color_tools.cpp src/paint_tools.cpp src/guide.cpp src/conv.cpp src/raster.cpp src/material.cpp src/atlas.cpp src/icon_validation.cpp src/icon_sheet.cpp src/toolbar_strip.cpp src/icon_export.cpp src/asset_browser.cpp src/file_change.cpp src/file_reveal.cpp src/alpha_tools.cpp src/icon_effects.cpp src/numeric_transform.cpp src/icon_palette.cpp src/icon_palette_file.cpp src/icon_generation.cpp src/icon_states.cpp src/icon_batch.cpp src/icon_stamp.cpp src/document.cpp src/document_atlas.cpp src/curve.cpp src/document_curve.cpp src/document_path.cpp src/superimpose.cpp src/file_type.cpp src/command_line.cpp src/codecs.cpp src/icon_codec.cpp src/import_codecs.cpp src/warp.cpp src/canvas_surface.cpp)
+add_library(paint_core src/sticky_note.cpp vendor/playsuite-paper/paper.cpp src/localization.cpp src/localization_platform.cpp src/gradient.cpp src/recovery.cpp src/dither.cpp src/spirograph.cpp src/carpet.cpp src/canvas_backing.cpp src/desktop.cpp src/safe_file.cpp src/warp_session.cpp src/text.cpp src/text_session.cpp src/font_inventory.cpp src/image.cpp src/color_palette.cpp src/color_tools.cpp src/paint_tools.cpp src/guide.cpp src/conv.cpp src/raster.cpp src/material.cpp src/atlas.cpp src/icon_validation.cpp src/icon_sheet.cpp src/toolbar_strip.cpp src/icon_export.cpp src/asset_browser.cpp src/file_change.cpp src/file_reveal.cpp src/alpha_tools.cpp src/icon_effects.cpp src/numeric_transform.cpp src/icon_palette.cpp src/icon_palette_file.cpp src/icon_generation.cpp src/icon_states.cpp src/icon_batch.cpp src/icon_stamp.cpp src/document.cpp src/document_atlas.cpp src/curve.cpp src/document_curve.cpp src/document_path.cpp src/superimpose.cpp src/file_type.cpp src/command_line.cpp src/codecs.cpp src/icon_codec.cpp src/import_codecs.cpp src/warp.cpp src/canvas_surface.cpp)
 target_sources(paint_core PRIVATE src/geometry_style.cpp src/geometry_organic.cpp src/geometry_markers.cpp)
 target_include_directories(paint_core PUBLIC src PRIVATE vendor/playsuite-paper vendor/stb ${WEBP_INCLUDE_DIR})
 if(MSVC)
@@ -70,9 +70,11 @@ if(MSVC)
 else()
   set_source_files_properties(vendor/playsuite-paper/paper.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off;-fno-fast-math")
 endif()
-target_link_libraries(paint_core PUBLIC ${RAINSTAR_TIFF_TARGET} ${RAINSTAR_WEBP_TARGET} avif lunasvg::lunasvg)
+target_link_libraries(paint_core PUBLIC ${RAINSTAR_TIFF_TARGET} ${RAINSTAR_WEBP_TARGET} avif)
 # SVG import (src/import_codecs.cpp) reads, inspects and rewrites the source
-# with stxlib::xml (stxlib::algorithms, linked below), in place of TinyXML-2.
+# with stxlib::xml (stxlib::algorithms, linked below), in place of TinyXML-2,
+# and draws it with GUI.Forms' VectorDrawing (stx_svg), in place of LunaSVG;
+# the frontend-free build has no SVG import.
 # CONV resampling, the transform tools and the rotated canvas view
 # (src/conv.cpp, src/warp.cpp, src/canvas_surface.cpp) use stxlib::conv (in
 # stxlib::algorithms). stx_conv, the CONV library these replaced, is retired
@@ -80,6 +82,14 @@ target_link_libraries(paint_core PUBLIC ${RAINSTAR_TIFF_TARGET} ${RAINSTAR_WEBP_
 # Both ship beside GUI.Forms:
 # cmake/GUIFormsFrontend.cmake links them once the toolkit or SDK has found
 # them. Without the GUI.Forms frontend they must be found on CMAKE_PREFIX_PATH.
+# The canvas text tool draws with Portsmouth, which GUI.Forms ships in its
+# font pack: the GUI.Forms frontend takes the faces from it
+# (gui_forms::bundled_face_bytes, src/text.cpp), so the program carries no
+# second copy. Only a build without the frontend, or the retired SDL one,
+# whose ImGui reads the regular face, embeds its own (scripts/embed-fonts.py).
+if(NOT RAINSTAR_GUI_FORMS OR RAINSTAR_LEGACY_UI)
+  target_sources(paint_core PRIVATE src/embedded_font.cpp)
+endif()
 if(NOT RAINSTAR_GUI_FORMS)
   find_package(stxlib CONFIG REQUIRED)
   target_link_libraries(paint_core PUBLIC stxlib::algorithms)
@@ -129,12 +139,28 @@ enable_testing()
 add_executable(paint-icon-batch-tests tests/icon_batch_tests.cpp)
 target_link_libraries(paint-icon-batch-tests PRIVATE paint_core)
 add_test(NAME paint-icon-batch COMMAND paint-icon-batch-tests)
-add_executable(paint-localization-tests tests/localization_tests.cpp)
-target_link_libraries(paint-localization-tests PRIVATE paint_core)
-add_test(NAME paint-localization COMMAND paint-localization-tests "${CMAKE_CURRENT_SOURCE_DIR}/languages")
+# Languages come from GUI.Forms' locale system (src/localization.cpp); a build
+# without the frontend shows English only, so the packs are tested with it.
+if(RAINSTAR_GUI_FORMS)
+  add_executable(paint-localization-tests tests/localization_tests.cpp)
+  target_link_libraries(paint-localization-tests PRIVATE paint_core)
+  add_test(NAME paint-localization COMMAND paint-localization-tests "${CMAKE_CURRENT_SOURCE_DIR}/languages")
+endif()
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
-  add_test(NAME paint-language-catalogs COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check-languages.py")
+  # Every message the source declares (tr("name", "English"), and the values
+  # in src/declared_messages.inc) is in the source pack with its English, and
+  # every pack's terms name declared messages with the same placeholders, and
+  # every value declaration's English still appears in the source or a form:
+  # GUI.Forms' tools/message_packs.py, from the pinned GUI.Forms source.
+  if(RAINSTAR_TOOLKIT_SOURCE_DIR)
+    add_test(NAME paint-language-catalogs COMMAND "${Python3_EXECUTABLE}" -B
+      "${RAINSTAR_TOOLKIT_SOURCE_DIR}/tools/message_packs.py" check
+      --source "${CMAKE_CURRENT_SOURCE_DIR}/src" --declarations "${CMAKE_CURRENT_SOURCE_DIR}/src/declared_messages.inc"
+      --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/about.form" --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/english_help.form"
+      --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/tool_size.form"
+      --packs "${CMAKE_CURRENT_SOURCE_DIR}/languages" --built-in en-us --base "${CMAKE_CURRENT_SOURCE_DIR}")
+  endif()
   add_test(NAME paint-toolkit-cache COMMAND "${Python3_EXECUTABLE}" -m unittest discover
     -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_toolkit_cache.py)
   add_test(NAME paint-publication COMMAND "${Python3_EXECUTABLE}" -m unittest discover
@@ -165,6 +191,10 @@ add_test(NAME paint-sticky-note COMMAND paint-sticky-note-tests)
 add_executable(paint-spirograph-tests tests/spirograph_tests.cpp)
 target_link_libraries(paint-spirograph-tests PRIVATE paint_core)
 add_test(NAME paint-spirograph COMMAND paint-spirograph-tests)
+# The pixel scratch against the hash-map strokes it replaced, pixel for pixel.
+add_executable(paint-pixel-scratch-tests tests/pixel_scratch_tests.cpp)
+target_link_libraries(paint-pixel-scratch-tests PRIVATE paint_core)
+add_test(NAME paint-pixel-scratch COMMAND paint-pixel-scratch-tests)
 if(RAINSTAR_LEGACY_UI)
     install(TARGETS plan-paint-legacy BUNDLE DESTINATION . RUNTIME DESTINATION .)
 endif()
@@ -219,6 +249,10 @@ if(RAINSTAR_BENCHMARKS)
   target_link_libraries(paint-benchmark PRIVATE paint_core)
   add_executable(paint-carpet-benchmark benchmarks/carpet_benchmark.cpp)
   target_link_libraries(paint-carpet-benchmark PRIVATE paint_core)
+  # ns per pointer move before and after the pixel scratch (run by hand).
+  add_executable(paint-pixel-scratch-benchmark benchmarks/pixel_scratch_benchmark.cpp)
+  target_include_directories(paint-pixel-scratch-benchmark PRIVATE tests)
+  target_link_libraries(paint-pixel-scratch-benchmark PRIVATE paint_core)
 endif()
 
 option(RAINSTAR_COMPILER_REPORTS "Save CONV assembly and vectorization diagnostics" OFF)

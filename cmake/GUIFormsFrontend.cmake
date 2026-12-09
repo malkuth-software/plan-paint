@@ -3,6 +3,12 @@ if(RAINSTAR_TOOLKIT_SOURCE_DIR)
   set(GUI_FORMS_BUILD_GALLERY OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_ENABLE_HARFBUZZ_TEXT ON CACHE BOOL "" FORCE)
+  # The browser copy fetches GUI.Forms' fallback faces when text first
+  # needs them instead of carrying them in the module (owner ruling
+  # 2026-12-06); the site carries them (paint-web-site, below).
+  if(EMSCRIPTEN)
+    set(GUI_FORMS_WEB_FALLBACK_FONTS_ON_DEMAND ON CACHE BOOL "" FORCE)
+  endif()
   # The Win32 host renders through the private CPU Skia adapter since cp22.
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(GUI_FORMS_ENABLE_LINUX_HOST ON CACHE BOOL "" FORCE)
@@ -61,8 +67,50 @@ target_link_libraries(paint_core PUBLIC stxlib::algorithms)
 # its own flattening.
 target_link_libraries(paint_core PRIVATE GUIForms::Application)
 target_compile_definitions(paint_core PRIVATE RAINSTAR_GUI_DRAWING=1)
-add_library(paint_forms STATIC src/forms/canvas_controls.cpp src/forms/gradient_controls.cpp src/forms/recovery.cpp src/forms/file_change.cpp src/forms/interface_theme.cpp src/cursors/tool_cursors.cpp src/forms/editor.cpp src/forms/pattern_canvas.cpp src/forms/display.cpp src/forms/ribbon.cpp src/forms/ribbon_tabs.cpp src/forms/identity.cpp src/forms/open_link.cpp src/forms/ribbon_galleries.cpp src/forms/ribbon_popups.cpp src/forms/dialog.cpp src/forms/carpet_dialog.cpp src/forms/dither_dialog.cpp src/forms/icon_validation_dialog.cpp src/forms/icon_sheet_dialog.cpp src/forms/toolbar_strip_dialog.cpp src/forms/icon_export_dialog.cpp src/forms/asset_browser_dialog.cpp src/forms/asset_reveal.cpp src/forms/alpha_dialog.cpp src/forms/icon_effects_dialog.cpp src/forms/sticky_note_ribbon.cpp src/forms/numeric_transform_dialog.cpp src/forms/icon_palette_dialog.cpp src/forms/icon_states_dialog.cpp src/forms/icon_variant_export.cpp src/forms/icon_ribbon.cpp src/forms/icon_index_paint.cpp src/forms/icon_generation_dialog.cpp src/forms/icon_batch_dialog.cpp src/forms/icon_batch_stamp.cpp src/forms/icon_batch_palette.cpp src/forms/text.cpp src/forms/content_layout.cpp src/forms/warp.cpp src/forms/atlas.cpp src/forms/selection.cpp src/forms/help.cpp src/forms/surface.cpp src/forms/guide.cpp src/forms/spirograph.cpp src/forms/model_tools.cpp)
+add_library(paint_forms STATIC src/forms/canvas_controls.cpp src/forms/gradient_controls.cpp src/forms/recovery.cpp src/forms/file_change.cpp src/forms/interface_theme.cpp src/cursors/tool_cursors.cpp src/forms/editor.cpp src/forms/pattern_canvas.cpp src/forms/display.cpp src/forms/ribbon.cpp src/forms/ribbon_tabs.cpp src/forms/ribbon_icon_pack.cpp src/forms/identity.cpp src/forms/open_link.cpp src/forms/ribbon_galleries.cpp src/forms/ribbon_popups.cpp src/forms/dialog.cpp src/forms/carpet_dialog.cpp src/forms/dither_dialog.cpp src/forms/icon_validation_dialog.cpp src/forms/icon_sheet_dialog.cpp src/forms/toolbar_strip_dialog.cpp src/forms/icon_export_dialog.cpp src/forms/asset_browser_dialog.cpp src/forms/asset_reveal.cpp src/forms/alpha_dialog.cpp src/forms/icon_effects_dialog.cpp src/forms/sticky_note_ribbon.cpp src/forms/numeric_transform_dialog.cpp src/forms/icon_palette_dialog.cpp src/forms/icon_states_dialog.cpp src/forms/icon_variant_export.cpp src/forms/icon_ribbon.cpp src/forms/icon_index_paint.cpp src/forms/icon_generation_dialog.cpp src/forms/icon_batch_dialog.cpp src/forms/icon_batch_stamp.cpp src/forms/icon_batch_palette.cpp src/forms/text.cpp src/forms/content_layout.cpp src/forms/warp.cpp src/forms/atlas.cpp src/forms/selection.cpp src/forms/help.cpp src/forms/surface.cpp src/forms/guide.cpp src/forms/spirograph.cpp src/forms/model_tools.cpp)
+
+# The ribbon icon pack (src/forms/ribbon_icon_pack.hpp, DESIGN_OUTPUT_FIRST.md
+# Q7): stx_svg's pack tool reads assets/ribbon/<size>/<icon>.svg once into one
+# pack, written as C++ source in the build tree and regenerated when an SVG
+# changes; the program opens it with no SVG parse and bakes each icon at the
+# window's scale. The tool is stx_svg's (stx_svg::pack_tool, beside
+# GUI.Forms), or stx_svg_pack from the stx prefix.
+if(TARGET stx_svg::pack_tool AND COMMAND gui_forms_add_host_tool AND CMAKE_CROSSCOMPILING)
+  # A cross build (the browser) cannot run the pack tool it compiles: the one
+  # of a native build, from GUI_FORMS_HOST_TOOLS_DIR (GUI.Forms'
+  # cmake/HostTools.cmake), as GUI.Forms' own generators are.
+  gui_forms_add_host_tool(stx_svg_pack stx_svg::pack_tool)
+  gui_forms_host_tool_for(paint_svg_pack stx_svg::pack_tool)
+  set(paint_svg_pack_depends ${paint_svg_pack})
+elseif(TARGET stx_svg::pack_tool)
+  set(paint_svg_pack stx_svg::pack_tool)
+  set(paint_svg_pack_depends stx_svg::pack_tool)
+else()
+  find_program(PAINT_STX_SVG_PACK stx_svg_pack HINTS "${paint_stx_prefix}/bin" REQUIRED)
+  set(paint_svg_pack "${PAINT_STX_SVG_PACK}")
+  set(paint_svg_pack_depends "")
+endif()
+file(GLOB paint_ribbon_svgs CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/ribbon/*/*.svg")
+set(paint_ribbon_pack "${CMAKE_BINARY_DIR}/generated/ribbon/ribbon_icon_pack.inc")
+add_custom_command(
+  OUTPUT "${paint_ribbon_pack}"
+  COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_BINARY_DIR}/generated/ribbon"
+  COMMAND ${paint_svg_pack} --icon-limits --symbol ribbon_icon_pack "${paint_ribbon_pack}"
+          "${PROJECT_SOURCE_DIR}/assets/ribbon"
+  DEPENDS ${paint_ribbon_svgs} ${paint_svg_pack_depends}
+  COMMENT "Packing the ribbon icons"
+  VERBATIM)
+target_sources(paint_forms PRIVATE "${paint_ribbon_pack}")
+target_include_directories(paint_forms PRIVATE "${CMAKE_BINARY_DIR}/generated/ribbon")
 target_link_libraries(paint_forms PUBLIC paint_core GUIForms::Application)
+# The model tools read their arguments with stxlib::JsonDocument
+# (src/forms/model_tools.cpp, <stxlib/json.hpp>), which lives in
+# stxlib::mcp. GUI.Forms links that library only while its MCP capability
+# is built, and the browser build has it off, so Plan Paint names the
+# library it uses itself; only the JSON reader's members are linked.
+if(TARGET stxlib::mcp)
+  target_link_libraries(paint_forms PRIVATE stxlib::mcp)
+endif()
 target_include_directories(paint_forms PUBLIC src)
 target_compile_definitions(paint_forms PUBLIC RAINSTAR_VERSION="${PAINT_RELEASE_VERSION}")
 # The static dialogs' content as form documents (forms/), generated at build
@@ -78,6 +126,19 @@ gui_forms_use_library_allocator(plan-paint)
 # Plan Paint's theme package (colours, fonts and the bubble ribbon buttons),
 # embedded and compiled once by Application::create.
 gui_forms_add_theme(plan-paint themes/plan-paint FUNCTION plan_paint_theme NAMESPACE paint)
+# Plan Paint's windows are fixed at build time (no form document becomes a
+# window at run time) and compile on GUI.Forms' gui-forms base under its own
+# package, so it carries only the theme bakes those reach (none today):
+# GUI.Forms' cmake/GUIFormsThemeBakes.cmake reads the package and Plan
+# Paint's sources and refuses the build if they reach anything undeclared.
+if(COMMAND gui_forms_theme_bakes)
+  gui_forms_theme_bakes(plan-paint THEMES gui-forms)
+endif()
+# A built Plan Paint.app runs on a Mac without the toolchain: while the
+# harness links the shared C++ runtime, each link copies it into
+# Contents/Frameworks and signs the bundle ad hoc (cmake/BundleMacRuntime.cmake).
+include("${PROJECT_SOURCE_DIR}/cmake/BundleMacRuntime.cmake")
+paint_bundle_macos_runtime(plan-paint)
 set_target_properties(plan-paint PROPERTIES
   MACOSX_BUNDLE_BUNDLE_NAME "Plan Paint"
   MACOSX_BUNDLE_GUI_IDENTIFIER "com.malkuthsoft.planpaint"
@@ -92,6 +153,113 @@ file(GLOB toolkit_font_notices CONFIGURE_DEPENDS "${GUIForms_FONT_DIR}/OFL-*.txt
 file(GLOB cairo_files CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/fonts/cairo-unicode/*")
 file(GLOB poster_files CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/assets/fonts/poster/*")
 set(canvas_fonts ${cairo_files} ${poster_files})
+if(EMSCRIPTEN)
+  # The browser copy (GUI.Forms src/host/web/README.md): GUI.Forms' page
+  # shell (web/paint) loads plan_paint.js, its .wasm beside it, after the
+  # asset pack. GUIForms::Application carries the host's link options
+  # (PROXY_TO_PTHREAD, the page half, the exports the page calls); these
+  # are the program's own memory settings, as the README gives them.
+  set_target_properties(plan-paint PROPERTIES OUTPUT_NAME plan_paint SUFFIX ".js")
+  # The editor's "show in folder" (asset browser) has no file manager here.
+  target_sources(paint_forms PRIVATE src/file_reveal_web.cpp)
+  target_link_options(plan-paint PRIVATE
+    -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=512MB -sMAXIMUM_MEMORY=4GB
+    -sSTACK_SIZE=8MB -sDEFAULT_PTHREAD_STACK_SIZE=4MB)
+  # The site: the shell, a page.json naming this program and its pack, and
+  # the pack itself (file_packager --js-output), which places the canvas
+  # faces and the translations' index where src/font_inventory.cpp and
+  # src/localization.cpp read them in the browser (/paint/fonts,
+  # /paint/languages). The interface faces are compiled into GUI.Forms, so
+  # the page loads no font group; the translations and the fallback faces are
+  # fetched when needed.
+  find_package(Python3 COMPONENTS Interpreter REQUIRED)
+  set(paint_site "${CMAKE_BINARY_DIR}/site")
+  set(paint_web_shell "${RAINSTAR_TOOLKIT_SOURCE_DIR}/web/paint")
+  set(paint_web_stage "${CMAKE_BINARY_DIR}/web-assets")
+  # .htaccess: the isolation headers and MIME types on an Apache host that
+  # applies it; coi-serviceworker.js isolates the page where it does not.
+  set(paint_shell_files index.html shell.css shell.js coi-serviceworker.js .htaccess)
+  set(paint_shell_sources)
+  set(paint_shell_outputs)
+  set(paint_shell_commands)
+  foreach(file IN LISTS paint_shell_files)
+    list(APPEND paint_shell_sources "${paint_web_shell}/${file}")
+    list(APPEND paint_shell_outputs "${paint_site}/${file}")
+    list(APPEND paint_shell_commands COMMAND ${CMAKE_COMMAND} -E copy_if_different "${paint_web_shell}/${file}" "${paint_site}/${file}")
+  endforeach()
+  # The translations (the locale XML, languages/locales-<tag>.xml) are not
+  # packed (owner ruling 2026-12-06): the pack carries their index, and the
+  # program fetches the one the user chose from the site's languages/ folder
+  # (src/localization_platform.cpp, fetch_language_file). English is the
+  # program's own text; its source pack, locales-en-us.xml, stays out.
+  file(GLOB paint_web_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/locales-*.xml")
+  list(REMOVE_ITEM paint_web_languages "${PROJECT_SOURCE_DIR}/languages/locales-en-us.xml")
+  set(paint_language_index "${paint_web_stage}/languages/languages.index")
+  string(REPLACE ";" "|" paint_language_list "${paint_web_languages}")
+  add_custom_command(
+    OUTPUT "${paint_site}/assets.js" "${paint_site}/assets.data"
+    COMMAND ${CMAKE_COMMAND} -E rm -rf "${paint_web_stage}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_web_stage}/fonts" "${paint_web_stage}/languages" "${paint_site}"
+    COMMAND ${CMAKE_COMMAND} -E copy ${canvas_fonts} "${paint_web_stage}/fonts"
+    COMMAND ${CMAKE_COMMAND} "-DOUTPUT=${paint_language_index}" "-DFILES=${paint_language_list}"
+            -P "${PROJECT_SOURCE_DIR}/packaging/web/write_language_index.cmake"
+    COMMAND "${Python3_EXECUTABLE}" "${EMSCRIPTEN_ROOT_PATH}/tools/file_packager.py" "${paint_site}/assets.data"
+            --preload "${paint_web_stage}@/paint" --js-output=${paint_site}/assets.js --no-node
+    DEPENDS ${canvas_fonts} ${paint_web_languages} "${PROJECT_SOURCE_DIR}/packaging/web/write_language_index.cmake"
+    COMMENT "Packing Plan Paint's web assets"
+    VERBATIM)
+  # What the program fetches when it needs it: the translations, and
+  # GUI.Forms' fallback faces (GUI_FORMS_ON_DEMAND_FONT_FILES), each with a
+  # gzip copy.
+  get_property(paint_on_demand_fonts GLOBAL PROPERTY GUI_FORMS_ON_DEMAND_FONT_FILES)
+  set(paint_fetched_outputs)
+  set(paint_fetched_names)
+  foreach(file IN LISTS paint_web_languages)
+    get_filename_component(name "${file}" NAME)
+    list(APPEND paint_fetched_outputs "${paint_site}/languages/${name}")
+    list(APPEND paint_fetched_names "languages/${name}")
+  endforeach()
+  foreach(file IN LISTS paint_on_demand_fonts)
+    get_filename_component(name "${file}" NAME)
+    list(APPEND paint_fetched_outputs "${paint_site}/gui_forms/fonts/${name}")
+    list(APPEND paint_fetched_names "gui_forms/fonts/${name}")
+  endforeach()
+  string(REPLACE ";" "|" paint_fetched_list "${paint_fetched_names}")
+  add_custom_command(
+    OUTPUT ${paint_fetched_outputs}
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_site}/languages" "${paint_site}/gui_forms/fonts"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_web_languages} "${paint_site}/languages"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_on_demand_fonts} "${paint_site}/gui_forms/fonts"
+    COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=${paint_fetched_list}"
+            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
+    DEPENDS ${paint_web_languages} ${paint_on_demand_fonts}
+    COMMENT "Copying the files Plan Paint fetches on demand"
+    VERBATIM)
+  add_custom_command(
+    OUTPUT ${paint_shell_outputs}
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${paint_site}"
+    ${paint_shell_commands}
+    DEPENDS ${paint_shell_sources}
+    COMMENT "Copying GUI.Forms' page shell"
+    VERBATIM)
+  # The program and its .wasm (and nothing else of the build directory),
+  # then page.json, whose version names this module
+  # (packaging/web/write_page_json.cmake), then the gzip copies. Every path in the site is
+  # relative, so it works from any folder of any host.
+  add_custom_target(paint-web-site ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:plan-paint>"
+            "$<TARGET_FILE_DIR:plan-paint>/plan_paint.wasm" "${paint_site}"
+    COMMAND ${CMAKE_COMMAND} "-DTEMPLATE=${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "-DSITE=${paint_site}"
+            "-DRELEASE=${PAINT_RELEASE_VERSION}" -P "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
+    # gzip copies of what the page downloads, which the shell's .htaccess
+    # sends to a client that accepts gzip (GUI.Forms cmake/web_precompress.cmake).
+    COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=plan_paint.wasm|plan_paint.js|assets.data|assets.js|shell.js"
+            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
+    DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs} ${paint_fetched_outputs}
+            "${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
+    COMMENT "Assembling the Plan Paint site in ${paint_site}"
+    VERBATIM)
+endif()
 if(APPLE)
   enable_language(OBJCXX)
   target_sources(paint_forms PRIVATE src/platform_mac.mm src/file_reveal_mac.mm)
@@ -101,6 +269,9 @@ if(APPLE)
   set_source_files_properties(${toolkit_font_notices} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/licenses/fonts")
   target_sources(plan-paint PRIVATE ${canvas_fonts} ${toolkit_font_notices} assets/app-icon.icns)
   set_source_files_properties(assets/app-icon.icns PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  # The licence and notices travel inside the bundle, as in the package.
+  target_sources(plan-paint PRIVATE LICENSE THIRD_PARTY_NOTICES.md)
+  set_source_files_properties(LICENSE THIRD_PARTY_NOTICES.md PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
   set_target_properties(plan-paint PROPERTIES MACOSX_BUNDLE_ICON_FILE app-icon.icns)
 endif()
 if(WIN32)
@@ -247,8 +418,10 @@ if(EXISTS "${PROJECT_SOURCE_DIR}/astra/ribbon-export.cpp")
   target_link_libraries(paint-export-ribbon-icons PRIVATE paint_core)
 endif()
 
-# External translations are optional at runtime. English lives in the binary.
-file(GLOB paint_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/*.json")
+# External translations are optional at runtime. English lives in the binary;
+# locales-en-us.xml beside the translations is its source pack, the template a
+# translator starts from.
+file(GLOB paint_languages CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/languages/locales-*.xml")
 if(APPLE)
   set_source_files_properties(${paint_languages} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/languages")
   target_sources(plan-paint PRIVATE ${paint_languages})
@@ -258,7 +431,7 @@ else()
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${PROJECT_SOURCE_DIR}/languages" "$<TARGET_FILE_DIR:plan-paint>/languages"
     VERBATIM)
   add_dependencies(plan-paint paint-language-packs)
-  install(DIRECTORY "${PROJECT_SOURCE_DIR}/languages/" DESTINATION languages FILES_MATCHING PATTERN "*.json")
+  install(DIRECTORY "${PROJECT_SOURCE_DIR}/languages/" DESTINATION languages FILES_MATCHING PATTERN "locales-*.xml")
 endif()
 
 if(Python3_Interpreter_FOUND)

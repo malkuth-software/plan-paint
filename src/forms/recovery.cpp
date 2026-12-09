@@ -32,7 +32,7 @@ void Editor::reset_recovery(bool discard, const std::string& opened_path) {
 void Editor::start_recovery(const std::string& initial_path) {
     try {
         if (recovery_root.empty()) {
-            recovery_root = path_from_utf8(preference_directory()) / tr("Recovery");
+            recovery_root = path_from_utf8(preference_directory()) / tr("recovery", "Recovery");
         }
         reset_recovery(false, initial_path);
         // Plan Paint starts with a new picture and asks nothing at launch
@@ -50,7 +50,7 @@ void Editor::start_recovery(const std::string& initial_path) {
         // Said in the status bar: nothing modal at launch.
         recovery_notice = exception.what();
         if (status_) {
-            (*status_).text = tr("Automatic recovery is unavailable: ") + recovery_notice;
+            (*status_).text = tr("automatic-recovery-is-unavailable", "Automatic recovery is unavailable: ") + recovery_notice;
         }
     }
 }
@@ -62,7 +62,7 @@ void Editor::recovery_tick() {
         try {
             if (startup_open_error.empty() && !recovery_root.empty() &&
                 !RecoverySession::candidates(recovery_root).empty() && status_) {
-                (*status_).text = tr("Unfinished artwork can be recovered: File > Recover unfinished artwork…");
+                (*status_).text = tr("unfinished-artwork-can-be-recovered-file", "Unfinished artwork can be recovered: File > Recover unfinished artwork…");
             }
         } catch (const std::exception& exception) {
             recovery_notice = exception.what();
@@ -82,7 +82,7 @@ void Editor::recovery_tick() {
             recovery_capture_revision = 0;
             if (!recovery_failed) {
                 recovery_failed = true;
-                error(tr("Automatic recovery could not save: ") + recovery_notice);
+                error(tr("automatic-recovery-could-not-save", "Automatic recovery could not save: ") + recovery_notice);
             }
         }
     }
@@ -138,7 +138,7 @@ void Editor::recovery_tick() {
         recovery_notice = exception.what();
         if (!recovery_failed) {
             recovery_failed = true;
-            error(tr("Automatic recovery could not save: ") + recovery_notice);
+            error(tr("automatic-recovery-could-not-save", "Automatic recovery could not save: ") + recovery_notice);
         }
     }
     recovery_deadline = now + std::chrono::seconds(settings.recovery_seconds);
@@ -165,11 +165,11 @@ void Editor::recover_document() {
             timestamp << std::put_time(local, "%Y-%m-%d %H:%M:%S");
         }
         gf::HostMessageDialogRequest request;
-        request.title = tr("Recover unfinished artwork");
-        request.message = tr("Recover ") +
-                          (record.source_path.empty() ? std::string(tr("Untitled")) : record.source_path) +
-                          tr("?\nSnapshot: ") + timestamp.str() +
-                          tr("\nYes opens a recovered copy. No keeps this snapshot for later. Cancel stops "
+        request.title = tr("recover-unfinished-artwork", "Recover unfinished artwork");
+        request.message = tr("recover", "Recover ") +
+                          (record.source_path.empty() ? std::string(tr("untitled", "Untitled")) : record.source_path) +
+                          tr("snapshot", "?\nSnapshot: ") + timestamp.str() +
+                          tr("yes-opens-a-recovered-copy-no", "\nYes opens a recovered copy. No keeps this snapshot for later. Cancel stops "
                           "browsing.\nThe original file will not be overwritten.");
         request.buttons = gf::HostMessageButtons::yes_no_cancel;
         request.default_choice = gf::HostDialogChoice::yes;

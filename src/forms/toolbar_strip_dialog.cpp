@@ -80,20 +80,20 @@ void EditorDialog::initialize_toolbar_strip() {
         width = std::max(width, (*strip_source_).frames[index].image.width);
         height = std::max(height, (*strip_source_).frames[index].image.height);
     }
-    label("strip-order-label", tr("Image order (comma-separated numbers)"), {20, 46, 740, 24});
+    label("strip-order-label", tr("image-order-comma-separated-numbers", "Image order (comma-separated numbers)"), {20, 46, 740, 24});
     strip_order_ = gf::make_control<gf::TextBox>(gf::StableId("strip-order"));
-    (*strip_order_).accessible_name = tr("Image order (comma-separated numbers)");
+    (*strip_order_).accessible_name = tr("image-order-comma-separated-numbers", "Image order (comma-separated numbers)");
     (*strip_order_).text = ordinals;
     put(strip_order_, {20, 73, 740, 28});
     const char* labels[] = {"Cell width", "Cell height", "Columns", "Horizontal gap", "Vertical gap"};
     const double maximum[] = {4096, 4096, 256, 256, 256};
     const double values[] = {double(width), double(height), double(order.size()), 0, 0};
     for (int index = 0; index < 5; ++index) {
-        label("strip-label-" + std::to_string(index), tr(labels[index]), {20 + index * 148.0, 109, 140, 24});
+        label("strip-label-" + std::to_string(index), tr_value(labels[index]), {20 + index * 148.0, 109, 140, 24});
         const std::shared_ptr<gf::NumericUpDown> value =
             number("strip-value-" + std::to_string(index), {20 + index * 148.0, 136, 140, 28},
                    index < 3 ? 1 : 0, maximum[index], values[index]);
-        (*value).accessible_name = tr(labels[index]);
+        (*value).accessible_name = tr_value(labels[index]);
         strip_values_.push_back(value);
         subscriptions_.push_back((*value).value_changed().subscribe(
             *this, gf::Delegate<double>::bind<EditorDialog, &EditorDialog::strip_number>(*this)));
@@ -101,36 +101,36 @@ void EditorDialog::initialize_toolbar_strip() {
     strip_format_ = gf::make_control<gf::ComboBox>(gf::StableId("strip-format"));
     (*strip_format_).items = {"PNG", "BMP"};
     (*strip_format_).selected_index = stxlib::Optional<std::size_t>::of(0);
-    (*strip_format_).accessible_name = tr("Output format");
+    (*strip_format_).accessible_name = tr("output-format", "Output format");
     put(strip_format_, {20, 184, 140, 28});
     strip_background_ = gf::make_control<gf::ComboBox>(gf::StableId("strip-background"));
-    (*strip_background_).items = {tr("Transparent"), tr("Matte RGB")};
+    (*strip_background_).items = {tr("transparent", "Transparent"), tr("matte-rgb", "Matte RGB")};
     (*strip_background_).selected_index = stxlib::Optional<std::size_t>::of(0);
-    (*strip_background_).accessible_name = tr("Background");
+    (*strip_background_).accessible_name = tr("background", "Background");
     put(strip_background_, {176, 184, 200, 28});
     strip_matte_ = gf::make_control<gf::TextBox>(gf::StableId("strip-matte"));
     (*strip_matte_).text = to_hex(document.ink.secondary);
-    (*strip_matte_).accessible_name = tr("Matte RGB");
+    (*strip_matte_).accessible_name = tr("matte-rgb", "Matte RGB");
     put(strip_matte_, {392, 184, 148, 28});
-    strip_fit_ = gf::make_control<gf::CheckBox>(gf::StableId("strip-fit"), tr("Fit image"));
+    strip_fit_ = gf::make_control<gf::CheckBox>(gf::StableId("strip-fit"), tr("fit-image", "Fit image"));
     put(strip_fit_, {556, 184, 204, 28});
     strip_canvas_ = gf::make_control<gf::RasterCanvas>(gf::StableId("strip-canvas"));
-    (*strip_canvas_).accessible_name = tr("Preview");
+    (*strip_canvas_).accessible_name = tr("preview", "Preview");
     put(strip_canvas_, {20, 228, 740, 120});
     strip_report_ = gf::make_control<gf::TextBox>(gf::StableId("strip-report"));
     (*strip_report_).font = gf::FontSpec{gf::FontRole::control, 11, 400, false};
     (*strip_report_).read_only = true;
     (*strip_report_).multiline = true;
     (*strip_report_).word_wrap = true;
-    (*strip_report_).accessible_name = tr("Output manifest");
+    (*strip_report_).accessible_name = tr("output-manifest", "Output manifest");
     put(strip_report_, {20, 358, 740, 80});
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     (*error_).text_wrapping = gf::TextWrapping::word;
     put(error_, {20, 441, 740, 28});
-    strip_preview_ = button("strip-preview", tr("Preview"), {20, 474, 150, 28});
-    strip_export_ = button("strip-export", tr("Export…"), {550, 474, 100, 28});
+    strip_preview_ = button("strip-preview", tr("preview", "Preview"), {20, 474, 150, 28});
+    strip_export_ = button("strip-export", tr("export", "Export…"), {550, 474, 100, 28});
     (*strip_export_).enabled = false;
-    button("dialog-cancel", tr("Close"), {660, 474, 100, 28});
+    button("dialog-cancel", tr("close", "Close"), {660, 474, 100, 28});
     for (const std::shared_ptr<gf::ButtonBase>& control :
          {std::static_pointer_cast<gf::ButtonBase>(strip_preview_),
           std::static_pointer_cast<gf::ButtonBase>(strip_export_),
@@ -197,10 +197,10 @@ void EditorDialog::start_toolbar_strip() {
         job.bmp = (*strip_format_).selected_index.read().value_or(0) == 1;
         job.options.opaque = job.bmp || (*strip_background_).selected_index.read().value_or(0) == 1;
         if (job.options.opaque && !from_hex(std::string((*strip_matte_).text.read()), job.options.matte)) {
-            throw std::runtime_error(tr("Invalid color"));
+            throw std::runtime_error(tr("invalid-color", "Invalid color"));
         }
         (*strip_preview_).enabled = false;
-        (*strip_report_).text = tr("Preparing preview…");
+        (*strip_report_).text = tr("preparing-preview", "Preparing preview…");
         strip_worker_ = std::thread(
             StripWork{this, std::static_pointer_cast<EditorDialog>(shared_from_this()), strip_job_});
     } catch (const std::exception& error) {
@@ -224,10 +224,10 @@ void EditorDialog::deliver_toolbar_strip(const std::shared_ptr<ToolbarStripJob>&
     publish_image((*job).proof, *strip_canvas_);
     std::ostringstream report;
     report << (*job).image.width << " × " << (*job).image.height << " · " << ((*job).bmp ? "BMP" : "PNG")
-           << " · " << tr((*job).options.opaque ? "Opaque matte output" : "Transparent") << '\n';
+           << " · " << tr_value((*job).options.opaque ? "Opaque matte output" : "Transparent") << '\n';
     for (const ToolbarStripCell& cell : (*job).plan.cells) {
         report << '#' << cell.index + 1 << " → (" << cell.image.x << ", " << cell.image.y << ") "
-               << cell.image.w << " × " << cell.image.h << (cell.upscaled ? " · " + tr("Upscaling") : "")
+               << cell.image.w << " × " << cell.image.h << (cell.upscaled ? " · " + tr("upscaling", "Upscaling") : "")
                << '\n';
     }
     (*strip_report_).text = report.str();
@@ -250,7 +250,7 @@ void EditorDialog::strip_clicked(gf::ButtonBase& control) {
     }
     try {
         if ((*editor).export_toolbar_strip((*strip_job_).image, (*strip_job_).bmp, strip_source_path_)) {
-            (*error_).text = tr("Completed");
+            (*error_).text = tr("completed", "Completed");
         }
     } catch (const std::exception& error) {
         (*error_).text = error.what();

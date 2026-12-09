@@ -21,6 +21,9 @@ class HelpBook final : public gui_forms::ScrollableControl {
   private:
     std::shared_ptr<gui_forms::Label> title_, introduction_;
     std::shared_ptr<gui_forms::Button> close_;
+    // The fixed head (help.cpp HelpHeaderBar): paper and rule over the
+    // scrolled topics, under the close box and the title.
+    std::shared_ptr<gui_forms::Control> header_;
     std::shared_ptr<gui_forms::BusinessCard> card_;
     // The card in the hand whose website request is subscribed (the window's
     // own card, kept while put away; observed, never owned).
