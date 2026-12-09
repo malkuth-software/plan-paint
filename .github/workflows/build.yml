@@ -2,7 +2,7 @@ name: Native builds
 # Plan Paint's CI through template_harness (projects/plan-paint.toml, pinned
 # by harness.lock). Plan Paint is its harness workspace's root, so the
 # harness is checked out at template_harness/ inside the checkout. Each host
-# restores its LLVM 22.1.8 toolchain with the harness's tools, builds the
+# restores its LLVM 23.1.7 toolchain with the harness's tools, builds the
 # pinned GUI.Forms source (third_party/gui-forms.lock.json) and Plan Paint
 # and packages; tests are not run (compile-only release CI, 2026-11-17).
 # "Plan Paint CI summary" always reports and is the check branch protection
@@ -138,19 +138,41 @@ jobs:
       - name: Restore the pinned Windows codec build tools
         if: runner.os == 'Windows'
         run: python scripts/windows_build_tools.py restore
+      # Our own LLVM package (harness/pinned_toolchain.py: llvm-23.1.7-gf1-macos-arm64 from
+      # malkuth-software/toolchain-cache, pinned by SHA-256 in harness/toolchain.lock),
+      # from actions/cache keyed on its SHA-256: fetched only on a miss.
+      - name: Key the pinned toolchain cache
+        id: pinned-toolchain-key
+        if: runner.os == 'macOS'
+        run: python3 "template_harness/harness/pinned_toolchain.py" cache-key --host macos-arm64 --cache "$RUNNER_TEMP/pinned-toolchain" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: pinned-toolchain
+        if: steps.pinned-toolchain-key.outputs.key != ''
+        with:
+          path: ${{ steps.pinned-toolchain-key.outputs.path }}
+          key: ${{ steps.pinned-toolchain-key.outputs.key }}
       - name: Install macOS compiler and codecs
         if: runner.os == 'macOS'
         env:
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
-          brew install cmake ninja llvm@22 lld@22 ccache pkgconf meson
-          echo "$(brew --prefix llvm@22)/bin" >> "$GITHUB_PATH"
+          brew install cmake ninja ccache pkgconf meson zstd
+          prefix=$(python3 "template_harness/harness/pinned_toolchain.py" path --host macos-arm64 --cache "$RUNNER_TEMP/pinned-toolchain")
+          echo "$prefix/bin" >> "$GITHUB_PATH"
+          # Upstream clang finds no SDK by itself (Homebrew's had a config file for it);
+          # CMake builds that name one (llvm.cmake: the newest 15.x) override this.
+          echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
           # GUI.Forms and the packager read GUI_FORMS_LLVM_RUNTIME; the
           # harness toolchain file reads HARNESS_LLVM_RUNTIME.
-          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-22.1.8-macos14" >> "$GITHUB_ENV"
-          echo "HARNESS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-22.1.8-macos14" >> "$GITHUB_ENV"
-      # The project file's [linux_packages.paint] and apt.llvm.org's clang-22;
+          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
+          echo "HARNESS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
+      - uses: actions/cache/save@v4
+        if: steps.pinned-toolchain-key.outputs.key != '' && steps.pinned-toolchain.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        with:
+          path: ${{ steps.pinned-toolchain-key.outputs.path }}
+          key: ${{ steps.pinned-toolchain-key.outputs.key }}
+      # The project file's [linux_packages.paint] and the pinned LLVM release archive;
       # the downloaded packages are kept per runner image.
       - name: Name the Linux package cache
         id: linux-image
@@ -163,18 +185,39 @@ jobs:
           path: ${{ runner.temp }}/apt-archives
           key: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'template_harness/projects/plan-paint.toml') }}-${{ steps.linux-image.outputs.image }}
           restore-keys: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'template_harness/projects/plan-paint.toml') }}-
+      # The pinned LLVM (harness/linux_llvm.py), trimmed to what builds read, from
+      # actions/cache keyed on the archive's sha256 and the trim recipe: a job
+      # downloads the 1.2 GB archive only on a miss, and install reuses a hit
+      # only when its tree digest checks.
+      - name: Key the pinned LLVM cache
+        id: linux-llvm-key
+        if: runner.os == 'Linux'
+        run: |
+          echo "HARNESS_TOOLCHAIN_CACHE=$RUNNER_TEMP/linux-llvm" >> "$GITHUB_ENV"
+          python3 template_harness/harness/linux_llvm.py cache-key --cache "$RUNNER_TEMP/linux-llvm" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: linux-llvm
+        if: runner.os == 'Linux'
+        with:
+          path: ${{ steps.linux-llvm-key.outputs.path }}
+          key: ${{ steps.linux-llvm-key.outputs.key }}
       - name: Install Linux compiler and desktop libraries
         if: runner.os == 'Linux'
         run: sh template_harness/harness/install_linux_ci_packages.sh paint "$RUNNER_TEMP/apt-archives"
+      - uses: actions/cache/save@v4
+        if: (runner.os == 'Linux') && steps.linux-llvm-key.outputs.key != '' && steps.linux-llvm.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        with:
+          path: ${{ steps.linux-llvm-key.outputs.path }}
+          key: ${{ steps.linux-llvm-key.outputs.key }}
       # dav1d (libavif's AV1 decoder, built from pinned source) builds with meson,
       # and its x86-64 assembly with nasm.
       - name: Install meson and nasm
         if: runner.os == 'Linux'
         run: sudo apt-get install -y --no-install-recommends meson nasm
-      # GUI.Forms links the harness's static LLVM 22.1.8 runtime on Linux (one
-      # module, GUI.Forms 2026-11-15; gui_forms/cmake/llvm22.cmake refuses a
+      # GUI.Forms links the harness's static LLVM 23.1.7 runtime on Linux (one
+      # module, GUI.Forms 2026-11-15; gui_forms/cmake/llvm.cmake refuses a
       # build without GUI_FORMS_LLVM_RUNTIME): restore it, or build it with the
-      # packages' clang 22 as GUI.Forms' own CI does.
+      # packages' clang 23 as GUI.Forms' own CI does.
       - name: Select the Linux LLVM runtime
         id: linux-runtime
         if: runner.os == 'Linux'
@@ -207,7 +250,7 @@ jobs:
       # Windows builds x86_64-pc-windows-msvc on STXlib's own runtime, as
       # GUI.Forms 1.0 does (no MinGW runtime, Visual C++ tools or Windows
       # SDK): the pinned LLVM archive gives only the compiler (clang, lld), and
-      # GUI.Forms' tools/own_runtime.py builds static libc++ 22.1.8 and
+      # GUI.Forms' tools/own_runtime.py builds static libc++ 23.1.7 and
       # STXlib's C and Windows runtime from the STXlib commit its stx pin
       # names, and sets the toolchain's three locations in the environment.
       # Cached per pin and recipe, with the key GUI.Forms' CI uses.
@@ -216,7 +259,7 @@ jobs:
         if: runner.os == 'Windows'
         with:
           path: .ci/own-runtime
-          key: gui-own-runtime-v1-${{ steps.compiler.outputs.identity }}-${{ hashFiles('gui_forms/stx.lock', 'gui_forms/tools/own_runtime.py', 'gui_forms/cmake/llvm22-windows-msvc.cmake', 'gui_forms/cmake/llvm22-windows-msvc-own.cmake') }}
+          key: gui-own-runtime-v1-${{ steps.compiler.outputs.identity }}-${{ hashFiles('gui_forms/stx.lock', 'gui_forms/tools/own_runtime.py', 'gui_forms/cmake/llvm-windows-msvc.cmake', 'gui_forms/cmake/llvm-windows-msvc-own.cmake') }}
       - name: Build STXlib's own runtime and libc++ for the Windows target
         id: own-runtime-build
         if: runner.os == 'Windows'

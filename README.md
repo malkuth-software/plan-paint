@@ -194,7 +194,7 @@ Reshape uses a triangle mesh and rejects folds. Final antialiasing uses bounded 
 
 ## Build
 
-Development builds use **C++20**, **LLVM 22.1.8**, **CMake 3.25+**, Ninja and
+Development builds use **C++20**, **LLVM 23.1.7**, **CMake 3.25+**, Ninja and
 Python 3.11+. The standalone GUI.Forms source and its published compiler caches
 are pinned in `third_party/gui-forms.lock.json`. Paint consumes the standard
 `GUIForms::Application` and shared `Threading` targets. The image codecs

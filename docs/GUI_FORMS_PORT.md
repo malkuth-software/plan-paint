@@ -9,7 +9,7 @@ Drawing into the native application.
 
 ## Toolchain and source
 
-Use CMake 3.25+, Ninja, Meson, Python 3.11+ and LLVM **22.1.8** (and NASM
+Use CMake 3.25+, Ninja, Meson, Python 3.11+ and LLVM **23.1.7** (and NASM
 on x86-64 hosts, for dav1d's assembly). A shipped program is one module that
 imports only system libraries, so every codec is a static archive built from
 pinned source by the product's own CMake (`cmake/ImportFormats.cmake`): the
@@ -31,9 +31,9 @@ and Windows do.
 
 | Platform | Compiler distribution | Build/runtime contract |
 | --- | --- | --- |
-| Windows x64 | LLVM 22.1.8's own windows-msvc archive (template_harness `windows_toolchain.json`) | Windows 10, x86_64-pc-windows-msvc on STXlib's own runtime with static libc++ |
-| macOS arm64 | Homebrew llvm@22 | macOS 14 target with GUI.Forms' matched LLVM runtime |
-| Linux x64 / arm64 | apt.llvm.org LLVM 22 on Ubuntu 24.04 | Ubuntu 24.04 system ABI, X11/XWayland |
+| Windows x64 | LLVM 23.1.7's own windows-msvc archive (template_harness `windows_toolchain.json`) | Windows 10, x86_64-pc-windows-msvc on STXlib's own runtime with static libc++ |
+| macOS arm64 | Homebrew llvm@23 | macOS 14 target with GUI.Forms' matched LLVM runtime |
+| Linux x64 / arm64 | LLVM's own 23.1.7 release archive (template_harness `harness/linux_llvm.py`) on Ubuntu 24.04 | Ubuntu 24.04 system ABI, X11/XWayland |
 
 Put the selected compiler first in PATH and use `clang`/`clang++` for C,
 C++ and Objective-C++. A new compiler requires a fresh build directory.
@@ -48,7 +48,7 @@ files pinned by size and sha256 in `scripts/windows_build_tools.json`
 (`scripts/windows_build_tools.py restore`).
 
 The build tools shared with the other Malkuth products (the Windows toolchain
-extraction, the macOS runtime builder and validators, and the LLVM 22 CMake
+extraction, the macOS runtime builder and validators, and the LLVM 23 CMake
 toolchain file) come from `template_harness` at the commit `harness.lock`
 pins, checked out at `template_harness/` inside the checkout:
 
@@ -90,7 +90,7 @@ The [workflow](../.github/workflows/build.yml) contains the complete commands.
 Linux tests and the packaged startup check run under Xvfb.
 
 On macOS set `GUI_FORMS_LLVM_RUNTIME` to
-`$PWD/.build/toolchain/llvm-22.1.8-macos14` before importing the cache.
+`$PWD/.build/toolchain/llvm-23.1.7-macos14` before importing the cache.
 The importer uses the harness's runtime validator and rebuilds from its
 pinned LLVM source when necessary. Homebrew's prebuilt libc++ is not the
 application runtime. Packaging follows the dependency closure, copies the
