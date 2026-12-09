@@ -13,7 +13,10 @@
 #include "platform.hpp"
 #include "text.hpp"
 #include <algorithm>
+#include <charconv>
 #include <cmath>
+#include <cstdint>
+#include <system_error>
 #include <filesystem>
 #include <gui_forms/delegate.hpp>
 namespace paint::forms {
@@ -391,8 +394,16 @@ void Ribbon::rebake_icons() {
             ++each;
             continue;
         }
-        const int size = std::stoi(key.substr(0, slash));
-        if (key.substr(at + 1) == std::to_string(icon_side(size))) {
+        // The key is "<size>/<name>@<side>", made here: its size reads with
+        // from_chars (no locale, no throw); a key that does not read is kept.
+        int size = 0;
+        const char* const digits_end = key.data() + slash;
+        const std::from_chars_result read = std::from_chars(key.data(), digits_end, size);
+        if (read.ec != std::errc{} || read.ptr != digits_end) {
+            ++each;
+            continue;
+        }
+        if (key.substr(at + 1) == std::to_string(static_cast<std::uint32_t>(icon_side(size)))) {
             ++each;
             continue;
         }

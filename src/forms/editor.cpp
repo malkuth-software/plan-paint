@@ -1,5 +1,6 @@
 #include "forms/model_tools.hpp"
 #include "forms/editor.hpp"
+#include "forms/stored_settings.hpp"
 #include "alpha_tools.hpp"
 #include "codecs.hpp"
 #include "cursors/tool_cursors.hpp"
@@ -679,6 +680,9 @@ void Editor::ready(gf::Window&, gf::ApplicationWindowHandle handle, const std::s
 void Editor::closing(gf::HostCloseRequest& request) {
     request.cancel = !can_replace();
     if (!request.cancel) { reset_recovery(true); }
+    // The run's last save: a change another Plan Paint made first is kept
+    // in a conflict copy rather than lost.
+    if (!request.cancel && stored.valid()) { static_cast<void>(stored.finish()); }
     if (request.cancel && !pending_save_path.empty()) {
         deferred_command = "quit";
     }
@@ -1928,11 +1932,16 @@ gf::HostDialogResult Editor::dialog(gf::HostDialogRequestPayload payload) {
     return result;
 }
 void Editor::persist_settings() {
+    // The settings store first (forms/stored_settings.hpp), then the older
+    // file an older Plan Paint reads; each failure is reported.
+    const bool stored_saved = store_editor_settings(stored, settings);
     try {
         settings.save();
     } catch (const std::exception& failure) {
         error(failure.what());
+        return;
     }
+    if (!stored_saved) { error(tr("settings-store-could-not-save", "The settings could not be saved to the settings store.")); }
 }
 void Editor::error(const std::string& message) {
     if (status_) {
@@ -1998,6 +2007,7 @@ void Editor::open_container(ImageContainer image, const std::string& path) {
     }
     reset_recovery(true, path);
     recent.remember(path);
+    store_recent_files(stored, recent);
     rebuild_file_menu();
     (*canvas_).set_view(1, {-16, -16});
     refresh();
@@ -2184,6 +2194,7 @@ bool Editor::save_path(const std::string& path) {
     recovery_metadata.source_path = path;
     recovery_capture_revision = 0;
     recent.remember(path);
+    store_recent_files(stored, recent);
     rebuild_file_menu();
     refresh();
     return true;

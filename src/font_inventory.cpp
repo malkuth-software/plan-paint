@@ -29,6 +29,7 @@ std::vector<std::string> installed_fonts() {
 #elif defined(__EMSCRIPTEN__)
         // The browser has no executable file: the page's asset pack places the
         // faces here (cmake/GUIFormsFrontend.cmake, the web site).
+        // std-rules: allow(filesystem) a constant path value, built as the other hosts' branches build theirs
         bundled = std::filesystem::path("/paint/fonts");
 #else
         std::error_code error;
