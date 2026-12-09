@@ -115,7 +115,7 @@ jobs:
         with:
           python-version: '3.12'
       # The Windows tools the harness pins (harness/windows_toolchain.json: LLVM
-      # 22.1.8's, CMake's, Ninja's and ccache's own release archives), checked by
+      # 23.1.7's, CMake's, Ninja's and ccache's own release archives), checked by
       # sha256 and put on PATH; the steps run on the runner's Git Bash.
       - name: Restore the pinned Windows tools
         if: runner.os == 'Windows'
