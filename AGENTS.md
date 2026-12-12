@@ -12,3 +12,43 @@ and the same public Application/Threading targets as PlaySuite. Use the
 `check` target for CTest plus style and `paint-package` for packaging. Cache
 imports never replace consumer tests. Keep toolkit checkouts and build outputs
 in ignored `gui_forms/`, `.build/` and `.ccache/`; do not modify the shared toolkit.
+
+For a disposable macOS rectangle trace on the M4, use the configured SDK
+and Release build directory. Until the SDK includes FramePublication, sync
+the GUI.Forms checkout with m4build and stage its public header under
+.build/profile/overlay/gui_forms/animation/frame_update on the M4.
+From this checkout run
+`~/.local/bin/m4build -- bash -c 'export PATH=/opt/homebrew/opt/llvm@22/bin:/opt/homebrew/bin:$PATH; b=.build/profile; export CPLUS_INCLUDE_PATH=$PWD/$b/overlay; cmake -S . -B "$b" -DPLAN_PAINT_DRAG_TRACE=ON && cmake --build "$b" --target plan-paint -j7 && python3 -B benchmarks/rectangle_trace.py "$b/plan-paint.app/Contents/MacOS/plan-paint" "$b/trace-$(date +%s)" 360 --held'`.
+Omit `--held` for click-to-place or append `--sample` for a second native
+profile. Add `--fast` to request 480 Hz and `--immediate` for the
+synchronous baseline. Build `paint-forms-tests` with the same overlay and run `ctest --test-dir .build/profile -R paint-frame-update`
+to check release, cancellation and burst behavior. The tool dispatches in window coordinates at a requested 120 Hz,
+stops before placement, and records the still-pending view. The harness
+discards only its fresh test session. The CSV contains nested UI scopes,
+cpu.folded gives exclusive thread nanoseconds, and the JSON pairs give
+host and window counters. Presentation and physical pointer input are
+outside the measured dispatch.
+
+For a live phase comparison use 480 moves with `--held` and one of
+`--realtime`, `--aligned`, `--one-flex`, `--two-flex`, `--stagger`.
+Each trial needs a fresh output directory. The source advances with
+elapsed time at 120 Hz. Late input turns skip elapsed points. The last
+four modes run three display clients with 27 ms total synthetic CPU
+demand per three ticks. Flexible clients may shift extra work to either
+of the next two ticks. Add `--latch` to sample the deterministic trajectory
+again immediately before preview rasterization. The CSV records the
+routed step, sampled step, predicted target and refresh period. A zero
+target on a preview means there was no paced timing report. For normal tests reconfigure with
+`-DPLAN_PAINT_DRAG_TRACE=OFF`, build all and run `ctest --test-dir .build/profile --output-on-failure`.
+
+For the Windows rectangle comparison build with
+`-DPLAN_PAINT_PREVIEW_LAB=ON` and use the same executable in all three runs.
+The SDK must include gui_forms/animation/frame_update/frame_publication.hpp
+or use the header overlay above. Place benchmarks/rectangle_cpu.py beside
+an app/ directory containing the packaged plan-paint.exe and its data.
+Run `python -I -B -u rectangle_cpu.py retained`, then repeat with canvas and
+popup. Results are local to that directory. Keep the sheet opaque, the
+window stationary, and the view unrotated. A ticket is released on
+canvas read or successful layered window submission, never a claim of
+physical scanout. The synthetic M4 rectangle test includes a blocked
+publication and a last move delivered without further pointer input.

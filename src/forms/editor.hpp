@@ -7,6 +7,7 @@
 #include <span>
 #include <thread>
 #include <gui_forms/timer.hpp>
+#include <gui_forms/animation/frame_update/frame_publication.hpp>
 #include "forms/interface_theme.hpp"
 #include "forms/pattern_canvas.hpp"
 #include "color_tools.hpp"
@@ -719,6 +720,23 @@ class Editor final : public gui_forms::Control {
     static gui_forms::MenuItemSpec menu_separator(const std::string& id);
     void begin(Point point, bool secondary);
     void move(Point point);
+    void render_move(Point point, bool shift, bool control);
+    void pointer_move(Point point);
+    friend class PaintCanvas;
+    struct Endpoint final {
+        Point position;
+        bool shift, control;
+    };
+    using Publication = gui_forms::FramePublication<Editor, Endpoint>;
+    void preview_endpoint(Publication::Grant grant, gui_forms::FrameTime presentation);
+    Publication endpoint_{*this, &Editor::preview_endpoint};
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    std::shared_ptr<class RectanglePlane> plane_;
+    bool draw_game_canvas(gui_forms::Painter& painter);
+    void drop_plane();
+    bool offer_plane_{};
+    bool fallback_{};
+#endif
     void end(Point point);
     void release_gesture();
     // Says, in a model act's reply, that a floating shape was dropped.
