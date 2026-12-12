@@ -33,7 +33,7 @@ class DynamicBrushStroke {
         Color original;
         double coverage = 0;
     };
-    std::unordered_map<int, DryDeposit> dry_pixels_;
+    PixelScratch<DryDeposit> dry_pixels_;
     double pending_ = 0;
     std::uint32_t dab_ = 0;
     bool started_ = false;
@@ -48,7 +48,7 @@ class CarpetStroke {
         Color original;
         double coverage = 0;
     };
-    std::unordered_map<int, Deposit> deposits_;
+    PixelScratch<Deposit> deposits_;
 
   public:
     void clear();

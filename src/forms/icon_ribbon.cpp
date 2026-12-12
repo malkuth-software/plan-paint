@@ -14,9 +14,9 @@ IconPanel::IconPanel(gf::StableId id, std::weak_ptr<Editor> editor)
 void IconPanel::initialize_control_tree() {
     const char* ids[] = {"sizes",   "gallery", "hotspot",  "palette", "alpha-tools", "states",
                          "compare", "export",  "previous", "next",    "batch",       "index-paint", "effects", "transform", "validate"};
-    const std::string labels[] = {tr("Icon sizes…"),  tr("Gallery…"), tr("Hotspot…"), tr("Palette…"),
-                                  tr("Alpha tools…"), tr("States…"),  tr("Compare…"), tr("Export…"),
-                                  tr("Previous"),     tr("Next"),     tr("Batch…"),   tr("Index paint"), tr("Effects"), tr("Transform"), tr("Validate")};
+    const std::string labels[] = {tr("icon-sizes-ellipsis", "Icon sizes…"),  tr("gallery", "Gallery…"), tr("hotspot", "Hotspot…"), tr("palette-ellipsis", "Palette…"),
+                                  tr("alpha-tools-ellipsis", "Alpha tools…"), tr("states", "States…"),  tr("compare", "Compare…"), tr("export", "Export…"),
+                                  tr("previous", "Previous"),     tr("next", "Next"),     tr("batch", "Batch…"),   tr("index-paint", "Index paint"), tr("effects", "Effects"), tr("transform", "Transform"), tr("validate", "Validate")};
     for (std::size_t index = 0; index < std::size(ids); ++index) {
         const std::shared_ptr<gf::Button> command =
             gf::make_control<gf::Button>(gf::StableId(std::string("icon-") + ids[index]), labels[index]);
@@ -27,7 +27,7 @@ void IconPanel::initialize_control_tree() {
         commands_.push_back(command);
         add_child(command);
     }
-    const std::string group_names[] = {tr("Images"), tr("Color & alpha"), tr("Production")};
+    const std::string group_names[] = {tr("images", "Images"), tr("color-alpha", "Color & alpha"), tr("production", "Production")};
     for (std::size_t index = 0; index < std::size(group_names); ++index) {
         const std::shared_ptr<gf::Label> group = gf::make_control<gf::Label>(
             gf::StableId("icon-group-" + std::to_string(index)), group_names[index]);
@@ -139,7 +139,7 @@ void IconPanel::synchronize() {
     for (const std::shared_ptr<gf::Button>& command : commands_) {
         (*command).enabled = icon && count > 0;
     }
-    const std::string sizes = cursor ? tr("Cursor sizes…") : tr("Icon sizes…");
+    const std::string sizes = cursor ? tr("cursor-sizes-ellipsis", "Cursor sizes…") : tr("icon-sizes-ellipsis", "Icon sizes…");
     (*commands_[0]).text = sizes;
     (*commands_[0]).accessible_name = sizes;
     (*commands_[2]).enabled = cursor && count > 0;
@@ -156,14 +156,14 @@ void IconPanel::synchronize() {
     if (icon && atlas.active >= 0 && atlas.active < count) {
         const IconFrame& frame = atlas.icons[atlas.active];
         const ContainerKind kind = cursor ? ContainerKind::Cursor : ContainerKind::Icon;
-        std::string status = tr("Frame ") + std::to_string(atlas.active + 1) + "/" + std::to_string(count) +
+        std::string status = tr("frame", "Frame ") + std::to_string(atlas.active + 1) + "/" + std::to_string(count) +
                              " · " + std::to_string(frame.image.width) + " × " +
-                             std::to_string(frame.image.height) + " · " + tr("Source: ") +
+                             std::to_string(frame.image.height) + " · " + tr("source", "Source: ") +
                              icon_format_name(frame.source ? (*frame.source).format : IconFormat{}) + " · " +
-                             tr("Save: ") + icon_format_name(icon_output_format(frame, kind));
+                             tr("save-fragment-label", "Save: ") + icon_format_name(icon_output_format(frame, kind));
         if ((*editor).icon_index_paint) {
-            status = tr("Index paint") + " · " + tr("Primary") + " #" +
-                     std::to_string((*editor).icon_primary_index) + " · " + tr("Alt") + " #" +
+            status = tr("index-paint", "Index paint") + " · " + tr("primary", "Primary") + " #" +
+                     std::to_string((*editor).icon_primary_index) + " · " + tr("alt", "Alt") + " #" +
                      std::to_string((*editor).icon_alt_index) + " · " + status;
         }
         (*status_).text = status;

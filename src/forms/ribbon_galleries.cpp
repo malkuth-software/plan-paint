@@ -109,35 +109,35 @@ Ribbon::GalleryEntry Ribbon::make_gallery(const std::string& id, const std::stri
 void Ribbon::make_galleries() {
     const gf::RibbonGalleryForm in_ribbon = gf::RibbonGalleryForm::in_ribbon;
     const gf::RibbonGalleryForm drop_down = gf::RibbonGalleryForm::drop_down;
-    shapes_ = make_gallery("shapes-gallery", tr("Shapes"), in_ribbon);
+    shapes_ = make_gallery("shapes-gallery", tr("shapes", "Shapes"), in_ribbon);
     (*shapes_.gallery).item_size = gf::Size{28, 28};
     (*shapes_.gallery).set_column_range(3, 7);
     (*shapes_.gallery).set_drop_down_size(7, 6);
-    palette_ = make_gallery("palette-gallery", tr("Palette"), in_ribbon);
+    palette_ = make_gallery("palette-gallery", tr("palette", "Palette"), in_ribbon);
     (*palette_.gallery).item_size = gf::Size{22, 22};
     (*palette_.gallery).set_column_range(4, 10);
     (*palette_.gallery).set_drop_down_size(10, 9);
-    patterns_ = make_gallery("patterns-gallery", tr("Patterns"), in_ribbon);
+    patterns_ = make_gallery("patterns-gallery", tr("patterns", "Patterns"), in_ribbon);
     (*patterns_.gallery).item_size = gf::Size{31, 26};
     (*patterns_.gallery).set_column_range(4, 9);
     (*patterns_.gallery).set_drop_down_size(9, 3);
-    brushes_ = make_gallery("brushes-gallery", tr("Brushes"), in_ribbon);
+    brushes_ = make_gallery("brushes-gallery", tr("brushes", "Brushes"), in_ribbon);
     (*brushes_.gallery).item_size = gf::Size{64, 46};
     (*brushes_.gallery).show_labels = true;
     (*brushes_.gallery).visible_rows = std::size_t{2};
     (*brushes_.gallery).set_column_range(2, 4);
     (*brushes_.gallery).set_drop_down_size(4, 3);
-    gradient_presets_ = make_gallery("gradient-presets-gallery", tr("Presets"), in_ribbon);
+    gradient_presets_ = make_gallery("gradient-presets-gallery", tr("presets", "Presets"), in_ribbon);
     (*gradient_presets_.gallery).item_size = gf::Size{124, 46};
     (*gradient_presets_.gallery).show_labels = true;
     (*gradient_presets_.gallery).visible_rows = std::size_t{2};
     (*gradient_presets_.gallery).set_column_range(2, 3);
     (*gradient_presets_.gallery).set_drop_down_size(3, 5);
-    sizes_ = make_gallery("size-gallery", tr("Brush size"), drop_down);
+    sizes_ = make_gallery("size-gallery", tr("brush-size", "Brush size"), drop_down);
     (*sizes_.gallery).item_size = gf::Size{150, 26};
     (*sizes_.gallery).show_labels = true;
     (*sizes_.gallery).set_drop_down_size(1, std::size(weight_values) + 1);
-    stamp_shapes_ = make_gallery("stamp-shape-gallery", tr("Stamp shape"), drop_down);
+    stamp_shapes_ = make_gallery("stamp-shape-gallery", tr("stamp-shape", "Stamp shape"), drop_down);
     (*stamp_shapes_.gallery).item_size = gf::Size{34, 33};
     (*stamp_shapes_.gallery).set_drop_down_size(7, (stamp_shape_count + 6) / 7);
 }
@@ -146,7 +146,7 @@ void Ribbon::fill_shapes() {
     std::vector<gf::RibbonGalleryItem> items;
     items.reserve(shape_count);
     for (int index = 0; index < shape_count; ++index) {
-        items.push_back({"shape-" + std::to_string(index), tr(shape_names[index]), icon(100 + index, 24), "", true});
+        items.push_back({"shape-" + std::to_string(index), tr_value(shape_names[index]), icon(100 + index, 24), "", true});
     }
     (*shapes_.gallery).set_items({}, std::move(items));
 }
@@ -170,14 +170,14 @@ std::string swatch_hex(Color color) {
 
 void Ribbon::fill_palette() {
     std::vector<gf::RibbonGalleryCategory> categories = {
-        {"basic", tr("Basic")}, {"custom", tr("Custom")}, {"themed", tr("Themed")}};
+        {"basic", tr("basic", "Basic")}, {"custom", tr("custom", "Custom")}, {"themed", tr("themed", "Themed")}};
     std::vector<gf::RibbonGalleryItem> items;
     items.reserve(90);
     custom_shown_.clear();
     for (int index = 0; index < 30; ++index) {
         const std::string id = "swatch-" + std::to_string(index);
         const Color color = palette_color(id);
-        items.push_back({id, tr("Basic") + tr(" color ") + std::to_string(index + 1) + swatch_hex(color),
+        items.push_back({id, tr("basic", "Basic") + tr("color-fragment", " color ") + std::to_string(index + 1) + swatch_hex(color),
                          artwork(id, swatch_image(color)), "basic", true});
     }
     for (int index = 0; index < 30; ++index) {
@@ -185,7 +185,7 @@ void Ribbon::fill_palette() {
         const Color color = palette_color(id);
         custom_shown_.push_back(color);
         items.push_back({id,
-                         (index == 29 ? tr("Transparency") : tr("Custom") + tr(" color ") + std::to_string(index + 1)) +
+                         (index == 29 ? tr("transparency", "Transparency") : tr("custom", "Custom") + tr("color-fragment", " color ") + std::to_string(index + 1)) +
                              swatch_hex(color),
                          artwork(id, swatch_image(color)), "custom", true});
     }
@@ -193,7 +193,7 @@ void Ribbon::fill_palette() {
         const std::string id = "themed-" + std::to_string(index);
         const Color color = palette_color(id);
         items.push_back({id,
-                         std::string(theme_name(index % 10)) + tr(" color ") + std::to_string(index / 10 + 1) +
+                         std::string(theme_name(index % 10)) + tr("color-fragment", " color ") + std::to_string(index / 10 + 1) +
                              swatch_hex(color),
                          artwork(id, swatch_image(color)), "themed", true});
     }
@@ -207,9 +207,9 @@ void Ribbon::fill_patterns() {
     items.reserve(pattern_count);
     for (int index = 0; index < pattern_count; ++index) {
         const std::string id = "r-pattern-" + std::to_string(index);
-        const std::string label = index == 0                                  ? tr("Solid")
-                                  : index == static_cast<int>(Pattern::None) ? tr("No color")
-                                                                              : tr(pattern_names[index]);
+        const std::string label = index == 0                                  ? tr("solid", "Solid")
+                                  : index == static_cast<int>(Pattern::None) ? tr("no-color", "No color")
+                                                                              : tr_value(pattern_names[index]);
         items.push_back({id, label, artwork(id, pattern_image(index, custom)), "", true});
     }
     (*patterns_.gallery).set_items({}, std::move(items));
@@ -223,9 +223,9 @@ void Ribbon::fill_brushes() {
                             : editor && (*editor).document.tool == Tool::Brush ? "dynamic"
                                                                                : "edge";
     const int kind = set == "fill" ? 1 : set == "dynamic" ? 2 : 0;
-    const std::string names[] = {tr("Brush"),  tr("Calligraphy 1"), tr("Calligraphy 2"), tr("Spray can"),  tr("Oil"),
-                                 tr("Crayon"), tr("Marker"),        tr("Pencil"),        tr("Watercolor"), tr("Bristle"),
-                                 tr("Pastel"), tr("Charcoal"),      tr("Gel pen")};
+    const std::string names[] = {tr("brush", "Brush"),  tr("calligraphy-1", "Calligraphy 1"), tr("calligraphy-2", "Calligraphy 2"), tr("spray-can", "Spray can"),  tr("oil", "Oil"),
+                                 tr("crayon", "Crayon"), tr("marker", "Marker"),        tr("pencil", "Pencil"),        tr("watercolor", "Watercolor"), tr("bristle", "Bristle"),
+                                 tr("pastel", "Pastel"), tr("charcoal", "Charcoal"),      tr("gel-pen", "Gel pen")};
     static_assert(std::size(names) == brush_count);
     std::vector<gf::RibbonGalleryItem> items;
     items.reserve(brush_count);
@@ -244,9 +244,9 @@ void Ribbon::fill_sizes() {
     items.reserve(std::size(weight_values) + 1);
     for (int weight : weight_values) {
         const std::string id = "size-" + std::to_string(weight);
-        items.push_back({id, std::to_string(weight) + tr(" px"), artwork(id, weight_image(weight)), "", true});
+        items.push_back({id, std::to_string(weight) + tr("px", " px"), artwork(id, weight_image(weight)), "", true});
     }
-    items.push_back({"custom-size", tr("Custom size…"), {}, "", true});
+    items.push_back({"custom-size", tr("custom-size", "Custom size…"), {}, "", true});
     (*sizes_.gallery).set_items({}, std::move(items));
 }
 

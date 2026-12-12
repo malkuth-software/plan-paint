@@ -93,35 +93,35 @@ void EditorDialog::initialize_asset_browser() {
                 : path_to_utf8(
                       std::filesystem::absolute(path_from_utf8((*editor).document.filename)).parent_path());
     }
-    label("asset-folder-label", tr("Folder"), {20, 48, 65, 28});
+    label("asset-folder-label", tr("folder", "Folder"), {20, 48, 65, 28});
     asset_location_ = gf::make_control<gf::TextBox>(gf::StableId("asset-location"));
     (*asset_location_).text = directory;
     put(asset_location_, {90, 48, 440, 28});
-    label("asset-search-label", tr("Search"), {20, 88, 65, 28});
+    label("asset-search-label", tr("search", "Search"), {20, 88, 65, 28});
     asset_search_ = gf::make_control<gf::TextBox>(gf::StableId("asset-search"));
     put(asset_search_, {90, 88, 270, 28});
     asset_filter_ = gf::make_control<gf::ComboBox>(gf::StableId("asset-filter"));
-    (*asset_filter_).accessible_name = tr("Asset type");
-    (*asset_filter_).items = {tr("All images"), "ICO", "CUR", tr("Bitmap images"), "SVG"};
+    (*asset_filter_).accessible_name = tr("asset-type", "Asset type");
+    (*asset_filter_).items = {tr("all-images", "All images"), "ICO", "CUR", tr("bitmap-images", "Bitmap images"), "SVG"};
     (*asset_filter_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(asset_filter_, {380, 88, 160, 28});
-    label("asset-bookmark-label", tr("Bookmarks"), {20, 128, 85, 28});
+    label("asset-bookmark-label", tr("bookmarks", "Bookmarks"), {20, 128, 85, 28});
     asset_bookmark_ = gf::make_control<gf::ComboBox>(gf::StableId("asset-bookmark"));
     put(asset_bookmark_, {110, 128, 350, 28});
     asset_list_ = gf::make_control<gf::ListBox>(gf::StableId("asset-list"));
-    (*asset_list_).accessible_name = tr("Assets in folder");
+    (*asset_list_).accessible_name = tr("assets-in-folder", "Assets in folder");
     (*asset_list_).item_height = 30;
     put(asset_list_, {20, 170, 360, 220});
     asset_canvas_ = gf::make_control<gf::RasterCanvas>(gf::StableId("asset-preview"));
-    (*asset_canvas_).accessible_name = tr("Asset preview");
+    (*asset_canvas_).accessible_name = tr("asset-preview", "Asset preview");
     (*asset_canvas_).zoom = 1;
     (*asset_canvas_).view_origin = {0, 0};
     put(asset_canvas_, {400, 170, 360, 150});
     asset_representations_ = gf::make_control<gf::ComboBox>(gf::StableId("asset-representations"));
-    (*asset_representations_).accessible_name = tr("Images");
+    (*asset_representations_).accessible_name = tr("images", "Images");
     put(asset_representations_, {400, 326, 360, 28});
     asset_details_ = gf::make_control<gf::TextBox>(gf::StableId("asset-details"));
-    (*asset_details_).accessible_name = tr("Image properties");
+    (*asset_details_).accessible_name = tr("image-properties", "Image properties");
     (*asset_details_).read_only = true;
     (*asset_details_).multiline = true;
     (*asset_details_).auto_scroll = true;
@@ -131,20 +131,20 @@ void EditorDialog::initialize_asset_browser() {
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     put(error_, {20, 426, 740, 22});
     std::vector<std::shared_ptr<gf::Button>> buttons;
-    buttons.push_back(button("asset-folder", tr("Choose folder…"), {545, 48, 145, 28}));
-    buttons.push_back(button("asset-up", tr("Up"), {700, 48, 60, 28}));
-    buttons.push_back(button("asset-refresh", tr("Search / refresh"), {550, 88, 210, 28}));
-    buttons.push_back(button("asset-bookmark-add", tr("Bookmark folder"), {475, 128, 150, 28}));
-    buttons.push_back(button("asset-bookmark-remove", tr("Remove bookmark"), {635, 128, 125, 28}));
-    asset_open_ = button("asset-open", tr("Open"), {20, 460, 80, 28});
-    asset_stamp_ = button("asset-stamp", tr("Use as stamp"), {108, 460, 135, 28});
-    asset_copy_ = button("asset-copy", tr("Copy path"), {251, 460, 100, 28});
+    buttons.push_back(button("asset-folder", tr("choose-folder", "Choose folder…"), {545, 48, 145, 28}));
+    buttons.push_back(button("asset-up", tr("up", "Up"), {700, 48, 60, 28}));
+    buttons.push_back(button("asset-refresh", tr("search-refresh", "Search / refresh"), {550, 88, 210, 28}));
+    buttons.push_back(button("asset-bookmark-add", tr("bookmark-folder", "Bookmark folder"), {475, 128, 150, 28}));
+    buttons.push_back(button("asset-bookmark-remove", tr("remove-bookmark", "Remove bookmark"), {635, 128, 125, 28}));
+    asset_open_ = button("asset-open", tr("open", "Open"), {20, 460, 80, 28});
+    asset_stamp_ = button("asset-stamp", tr("use-as-stamp", "Use as stamp"), {108, 460, 135, 28});
+    asset_copy_ = button("asset-copy", tr("copy-path", "Copy path"), {251, 460, 100, 28});
     buttons.insert(buttons.end(), {asset_open_, asset_stamp_, asset_copy_});
-    asset_batch_ = button("asset-batch", tr("Add to batch"), {359, 460, 120, 28});
+    asset_batch_ = button("asset-batch", tr("add-to-batch", "Add to batch"), {359, 460, 120, 28});
     buttons.push_back(asset_batch_);
-    asset_reveal_ = button("asset-reveal", tr("Reveal in file manager"), {487, 460, 175, 28});
+    asset_reveal_ = button("asset-reveal", tr("reveal-in-file-manager", "Reveal in file manager"), {487, 460, 175, 28});
     buttons.push_back(asset_reveal_);
-    button("dialog-cancel", tr("Close"), {670, 460, 90, 28});
+    button("dialog-cancel", tr("close", "Close"), {670, 460, 90, 28});
     for (const std::shared_ptr<gf::Button>& control : buttons) {
         subscriptions_.push_back((*control).clicked().subscribe(
             *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::asset_clicked>(*this)));
@@ -250,7 +250,7 @@ void EditorDialog::request_assets(bool scan) {
     }
     clear_asset_preview();
     (*error_).text = "";
-    (*asset_status_).text = scan ? tr("Reading folder…") : tr("Loading preview…");
+    (*asset_status_).text = scan ? tr("reading-folder", "Reading folder…") : tr("loading-preview", "Loading preview…");
     if (!asset_worker_) {
         asset_worker_ = std::make_shared<AssetBrowserWorker>();
         (*asset_worker_).thread = std::thread(AssetBrowserWork{
@@ -272,7 +272,7 @@ void EditorDialog::deliver_asset_browser(std::shared_ptr<const AssetBrowserResul
     try {
         if (!(*result).error.empty()) {
             (*error_).text = (*result).error;
-            (*asset_status_).text = tr("Could not load the selected folder or asset.");
+            (*asset_status_).text = tr("could-not-load-the-selected-folder", "Could not load the selected folder or asset.");
             return;
         }
         if ((*result).scan) {
@@ -295,8 +295,8 @@ void EditorDialog::deliver_asset_browser(std::shared_ptr<const AssetBrowserResul
             (*asset_status_)
                 .text = std::to_string(asset_listing_.entries.size()) + " " +
                           (asset_listing_.truncated
-                               ? tr("entries shown; listing limited. Narrow the search.")
-                               : tr("entries. Select a file to preview; open folders to navigate."));
+                               ? tr("entries-shown-listing-limited-narrow-the", "entries shown; listing limited. Narrow the search.")
+                               : tr("entries-select-a-file-to-preview", "entries. Select a file to preview; open folders to navigate."));
         } else {
             asset_preview_ = (*result).preview;
             std::vector<std::string> labels;
@@ -320,7 +320,7 @@ void EditorDialog::deliver_asset_browser(std::shared_ptr<const AssetBrowserResul
             (*asset_copy_).enabled = true;
             (*asset_status_)
                 .text = tr(
-                    "Preview only. Open loads the file; stamp placement changes pixels only when applied.");
+                    "preview-only-open-loads-the-file", "Preview only. Open loads the file; stamp placement changes pixels only when applied.");
             if (asset_open_after_preview_) {
                 asset_open_after_preview_ = false;
                 asset_clicked(*asset_open_);
@@ -344,14 +344,14 @@ void EditorDialog::show_asset_representation() {
         xor_pixels = xor_pixels || legacy_xor_pixel(frame, pixel);
     }
     (*asset_stamp_).enabled = !xor_pixels;
-    std::string text = tr("Fit preview; nearest sampling, no enlargement.") + "\n" +
+    std::string text = tr("fit-preview-nearest-sampling-no-enlargement", "Fit preview; nearest sampling, no enlargement.") + "\n" +
                        std::to_string((*asset_preview_).fingerprint.bytes) + " bytes";
     if ((*asset_preview_).images.kind == ContainerKind::Cursor) {
-        text += " · " + tr("Cursor hotspot") + " " + std::to_string(frame.hotspot_x) + ", " +
+        text += " · " + tr("cursor-hotspot", "Cursor hotspot") + " " + std::to_string(frame.hotspot_x) + ", " +
                 std::to_string(frame.hotspot_y);
     }
     if (xor_pixels) {
-        text += " · " + tr("Legacy XOR: stamp unavailable.");
+        text += " · " + tr("legacy-xor-stamp-unavailable", "Legacy XOR: stamp unavailable.");
     }
     (*asset_details_).text = text;
 }
@@ -370,7 +370,7 @@ void EditorDialog::asset_input_changed(const std::string&) {
         ++asset_generation_;
         clear_asset_preview();
         (*asset_list_).enabled = false;
-        (*asset_status_).text = tr("Press Search / refresh to apply the folder and search.");
+        (*asset_status_).text = tr("press-search-refresh-to-apply-the", "Press Search / refresh to apply the folder and search.");
     }
 }
 void EditorDialog::asset_selected(const gf::ListSelectionChange& selection) {
@@ -442,7 +442,7 @@ void EditorDialog::asset_clicked(gf::ButtonBase& control) {
             }
         } else if (id == "asset-bookmark-add" || id == "asset-bookmark-remove") {
             if (!asset_bookmarks_valid_ || (*editor).asset_bookmark_path.empty()) {
-                throw std::runtime_error(tr("Asset bookmark storage is unavailable."));
+                throw std::runtime_error(tr("asset-bookmark-storage-is-unavailable", "Asset bookmark storage is unavailable."));
             }
             std::vector<std::string> updated = asset_bookmarks_;
             if (id == "asset-bookmark-add") {
@@ -480,7 +480,7 @@ void EditorDialog::asset_clicked(gf::ButtonBase& control) {
                 }
                 (*editor).batch_sources.push_back(entry.path);
                 (*asset_status_)
-                    .text = tr("Batch production") + ": " + std::to_string((*editor).batch_sources.size());
+                    .text = tr("batch-production", "Batch production") + ": " + std::to_string((*editor).batch_sources.size());
             } else if (id == "asset-open" && entry.kind == AssetKind::Folder) {
                 synchronizing_ = true;
                 (*asset_location_).text = entry.path;
@@ -499,7 +499,7 @@ void EditorDialog::asset_clicked(gf::ButtonBase& control) {
                 }
             } else if (asset_preview_) {
                 clear_asset_preview();
-                throw std::runtime_error(tr("Asset changed while loading. Refresh its preview."));
+                throw std::runtime_error(tr("asset-changed-while-loading-refresh-its", "Asset changed while loading. Refresh its preview."));
             }
         }
     } catch (const std::exception& exception) {

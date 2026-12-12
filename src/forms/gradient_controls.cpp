@@ -13,7 +13,7 @@ class GradientStrip final : public gf::Control {
   public:
     GradientStrip(gf::StableId id, std::weak_ptr<Editor> editor) : Control(std::move(id)), editor_(editor) {
         accessible_name = 
-            tr("Gradient stops: click to add, drag to move; use Stop and Position for keyboard editing");
+            tr("gradient-stops-click-to-add-drag", "Gradient stops: click to add, drag to move; use Stop and Position for keyboard editing");
     }
     void on_paint(gf::Painter& painter, gf::Rect) override {
         const std::shared_ptr<Editor> editor = editor_.lock();
@@ -48,7 +48,7 @@ class GradientStrip final : public gf::Control {
                                 selected ? 2 : 1);
             painter.fill_rect({x - 3, 49, 6, 8}, gf::Color::rgba(stop.color.r, stop.color.g, stop.color.b));
         }
-        painter.draw_text_utf8({8, 76}, tr("Click to add a stop; drag its handle to move"),
+        painter.draw_text_utf8({8, 76}, tr("click-to-add-a-stop-drag", "Click to add a stop; drag its handle to move"),
                                {gf::FontRole::control, 11, 400, false}, gf::Color::rgba(55, 68, 85));
     }
 

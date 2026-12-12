@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="id-id" name="Bahasa Indonesia">
+  <terms>
+    <term name="1-make-your-first-picture">1. Buat gambar pertama Anda</term>
+    <term name="10-put-words-in-your-picture">10. Tambahkan kata pada gambar</term>
+    <term name="11-open-save-and-print">11. Buka, simpan, dan cetak</term>
+    <term name="12-view-and-keyboard-guide">12. Panduan tampilan dan papan ketik</term>
+    <term name="13-how-i-made-this-astra">13. Cara saya membuat ini - Astra</term>
+    <term name="14-free-for-everyone">14. Gratis untuk semua</term>
+    <term name="2-colors-brushes-and-patterns">2. Warna, kuas, dan pola</term>
+    <term name="3-fill-erase-pick-and-magnify">3. Isi, hapus, pilih, dan perbesar</term>
+    <term name="3d-extrusion">Ekstrusi 3D</term>
+    <term name="4-lines-curves-and-shapes">4. Garis, kurva, dan bentuk</term>
+    <term name="4-pixels">4× Piksel</term>
+    <term name="4-smooth">4× Halus</term>
+    <term name="5-the-continuous-junction-path">5. Jalur sambungan berkelanjutan</term>
+    <term name="6-select-move-copy-and-paste">6. Pilih, pindah, salin, dan tempel</term>
+    <term name="7-the-rubber-stamp">7. Stempel karet</term>
+    <term name="8-resize-rotate-and-the-canvas">8. Ubah ukuran, putar, dan kanvas</term>
+    <term name="9-reshape-an-object-like-soft">9. Bentuk ulang objek seperti kain lembut</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">Tentang Plan Paint</term>
+    <term name="accessibility">Aksesibilitas</term>
+    <term name="actual-pixels">Piksel sebenarnya</term>
+    <term name="add">Tambah</term>
+    <term name="add-custom-dimensions-or-another-depth">Tambahkan ukuran khusus atau kedalaman lain</term>
+    <term name="add-files">Tambah berkas…</term>
+    <term name="add-fragment-label"> · Tambah: </term>
+    <term name="add-image">Tambah gambar</term>
+    <term name="add-material">Tambah bahan</term>
+    <term name="add-missing-sizes-keep-existing-images">Tambahkan ukuran yang belum ada; pertahankan gambar yang ada</term>
+    <term name="add-to-batch">Tambahkan ke kelompok</term>
+    <term name="add-to-custom-colors">Tambah ke warna khusus</term>
+    <term name="additive-brushes">Kuas aditif</term>
+    <term name="advanced">Lanjutan</term>
+    <term name="after">Sesudah</term>
+    <term name="airbrush">Kuas udara</term>
+    <term name="aligned-source">Sumber selaras</term>
+    <term name="all-images">Semua gambar</term>
+    <term name="all-representations">Semua representasi</term>
+    <term name="alpha">Alfa</term>
+    <term name="alpha-changes-on-save">Perubahan alfa saat menyimpan</term>
+    <term name="alpha-counts-zero-partial-opaque">Jumlah alfa: nol / sebagian / buram</term>
+    <term name="alpha-statistics">Statistik alfa</term>
+    <term name="alpha-threshold">Ambang alfa</term>
+    <term name="alpha-tools">Alat alfa</term>
+    <term name="alpha-tools-ellipsis">Alat alfa…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt mengisi bagian dalam</term>
+    <term name="alt-click">Klik Alt</term>
+    <term name="an-independent-implementation-inspired-by">Implementasi mandiri yang terinspirasi oleh Paint di Windows 7/10.
+Microsoft dan Windows adalah merek dagang Microsoft Corporation.</term>
+    <term name="anchor">Jangkar</term>
+    <term name="angle">Sudut</term>
+    <term name="angle-degrees">Sudut (°)</term>
+    <term name="any-depth">Kedalaman apa pun</term>
+    <term name="applies-inside-the-selection-alpha-is">Berlaku di dalam seleksi. Alfa dipertahankan.</term>
+    <term name="applies-to-the-canvas-alpha-is">Berlaku pada kanvas. Alfa dipertahankan.</term>
+    <term name="apply">Terapkan</term>
+    <term name="apply-rotation">Terapkan putaran</term>
+    <term name="apply-to">Terapkan ke</term>
+    <term name="arc">Busur</term>
+    <term name="asset-bookmark-storage-is-unavailable">Penyimpanan markah aset tidak tersedia.</term>
+    <term name="asset-changed-while-loading-refresh-its">Aset berubah saat dimuat. Segarkan pratinjaunya.</term>
+    <term name="asset-preview">Pratinjau aset</term>
+    <term name="asset-type">Jenis aset</term>
+    <term name="assets-in-folder">Aset dalam folder</term>
+    <term name="atlas">Atlas</term>
+    <term name="atlas-frames">Bingkai atlas</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">Atlas: lembar sprite, ikon, dan kursor</term>
+    <term name="author-astra-sponsor-rainstar">Penulis: Astra
+Sponsor: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">Pemulihan otomatis tidak dapat menyimpan: </term>
+    <term name="automatic-recovery-is-unavailable">Pemulihan otomatis tidak tersedia: </term>
+    <term name="background">Latar belakang</term>
+    <term name="background-and-labels-are-exported-source">Latar dan label ikut diekspor. Gambar sumber tidak berubah.</term>
+    <term name="bar">Garis</term>
+    <term name="bar-40">Batang 40</term>
+    <term name="basic">Dasar</term>
+    <term name="batch">Kelompok…</term>
+    <term name="batch-production">Produksi kelompok</term>
+    <term name="batch-production-ellipsis">Produksi kelompok…</term>
+    <term name="before">Sebelum</term>
+    <term name="bend">Lengkungkan</term>
+    <term name="bezier">Bézier</term>
+    <term name="bible-paper">Kertas Alkitab</term>
+    <term name="billiard-green">Hijau biliar</term>
+    <term name="bitmap-images">Gambar bitmap</term>
+    <term name="black-and-white">Hitam putih</term>
+    <term name="blank-uses-the-cups-default-printer">Jika kosong, gunakan pencetak bawaan CUPS.</term>
+    <term name="blue">Biru</term>
+    <term name="blur">Kaburkan</term>
+    <term name="bold">Tebal</term>
+    <term name="bold-peg">Pasak tebal</term>
+    <term name="book-paper">Kertas buku</term>
+    <term name="bookmark-folder">Tandai folder</term>
+    <term name="bookmarks">Markah</term>
+    <term name="bottom-center">Tengah bawah</term>
+    <term name="bottom-left">Kiri bawah</term>
+    <term name="bottom-right">Kanan bawah</term>
+    <term name="bricks">Batu bata</term>
+    <term name="brightness">Kecerahan</term>
+    <term name="brightness-contrast">Kecerahan / kontras</term>
+    <term name="brightness-percent">Kecerahan %</term>
+    <term name="brightness-saturation-noise">Derau kecerahan / saturasi</term>
+    <term name="bristle">Bulu</term>
+    <term name="bristle-brush">Kuas bulu</term>
+    <term name="browse-assets">Jelajahi aset</term>
+    <term name="browse-assets-ellipsis">Jelajahi aset…</term>
+    <term name="brush">Kuas</term>
+    <term name="brush-size">Ukuran kuas</term>
+    <term name="brushed-sapphire">Safir bersikat</term>
+    <term name="brushes">Kuas</term>
+    <term name="burst">Ledakan</term>
+    <term name="buttons">Kancing</term>
+    <term name="calligraphy-1">Kaligrafi 1</term>
+    <term name="calligraphy-2">Kaligrafi 2</term>
+    <term name="calligraphy-brush-1">Kuas kaligrafi 1</term>
+    <term name="calligraphy-brush-2">Kuas kaligrafi 2</term>
+    <term name="cancel">Batal</term>
+    <term name="cancelled">Dibatalkan</term>
+    <term name="cannot-create-a-desktop-service-channel">Tidak dapat membuat saluran layanan desktop.</term>
+    <term name="cannot-create-a-temporary-print-file">Tidak dapat membuat berkas cetak sementara.</term>
+    <term name="cannot-read-custom-pattern">Tidak dapat membaca pola khusus</term>
+    <term name="cannot-write-the-print-job">Tidak dapat menulis tugas cetak.</term>
+    <term name="canvas-controls">Kontrol kanvas</term>
+    <term name="canvas-height">Tinggi kanvas</term>
+    <term name="canvas-resource-synchronization-failed">Sinkronisasi sumber daya kanvas gagal</term>
+    <term name="canvas-surround">Sekeliling kanvas</term>
+    <term name="canvas-text">Teks kanvas</term>
+    <term name="canvas-width">Lebar kanvas</term>
+    <term name="canvas-x">X kanvas</term>
+    <term name="canvas-y">Y kanvas</term>
+    <term name="capture-place-stamp">Ambil / letakkan stempel</term>
+    <term name="cargo-net">Jaring muatan</term>
+    <term name="carpet-generator">Pembuat karpet</term>
+    <term name="carpet-generator-ellipsis">Pembuat karpet…</term>
+    <term name="carpet-settings">Pengaturan karpet…</term>
+    <term name="cell-height">Tinggi sel</term>
+    <term name="cell-width">Lebar sel</term>
+    <term name="center">Tengah</term>
+    <term name="center-guide">Pusatkan panduan</term>
+    <term name="changes-to-icon-images">Perubahan gambar ikon</term>
+    <term name="charcoal">Arang</term>
+    <term name="charcoal-velvet">Beludru arang</term>
+    <term name="checkerboard">Papan catur</term>
+    <term name="chevron">Chevron</term>
+    <term name="choose-a-folder-to-review-outputs">Pilih folder untuk meninjau keluaran.</term>
+    <term name="choose-a-json-filename-for-this">Pilih nama berkas JSON untuk laporan ini.</term>
+    <term name="choose-a-png-filename-for-this">Pilih nama berkas PNG untuk ekspor ini.</term>
+    <term name="choose-a-shape-in-the-little">Pilih bentuk di galeri kecil. Klik sekali untuk menjangkarkan, gerakkan tetikus untuk menentukan ukuran, lalu klik lagi untuk meletakkan. Berkas &gt; Pengaturan &gt; Garis dan bentuk juga menawarkan Klik, tahan, lepas. Bahan memilih gayanya; Alt mengisi bagian dalam menetapkan Alt untuk interior. Sakelar Tepi dan Isi mematikan masing-masing bagian. Ukuran menentukan ketebalan garis luar. Tahan Ctrl saat menggambar bentuk tertutup agar klik awal tetap di pusat. Lingkaran, bintang, dan poligon beraturan tumbuh menurut radius; bentuk tertutup lain tumbuh simetris menuju penunjuk. Tahan Shift untuk garis terkekang dan bentuk bersisi sama.
+
+Pilih Bézier atau Busur dan letakkan garis awal dengan dua klik (atau seret jika opsi seret aktif). Bézier memiliki pegangan kontrol di tiap ujung; Busur memiliki satu pegangan tengah. Seret sampai kurva sesuai. Urungkan dan Ulangi menjaga kontrol tetap dapat diedit. Escape atau alat lain melepaskan kurva dan mempertahankan gambar. Jika baru titik pertama yang diletakkan, Escape atau klik kanan membatalkannya tanpa menyisakan jangkar atau tanda. Klik kanan juga membatalkan bentuk yang belum selesai. Poligon dibuat dengan mengeklik sudut; mengeklik sudut pertama menutupnya. Escape juga menyelesaikannya.</term>
+    <term name="choose-a-target-to-set-its">Pilih target, sumber, dan kedalamannya. Centang setiap penggantian.</term>
+    <term name="choose-an-ico-cur-filename-matching">Pilih nama berkas ICO/CUR yang sesuai dengan ekspor ini.</term>
+    <term name="choose-dimensions-between-1-and-32768">Pilih dimensi antara 1 dan 32768 piksel.</term>
+    <term name="choose-folder">Pilih folder…</term>
+    <term name="choose-free-form-selection-from-the">Pilih Seleksi bebas dari panah Pilih. Gambar mengelilingi seluruh objek. Lalu pilih Seleksi &gt; Mulai jala. Paint menempatkan jala kasar dengan kenop biru di tepi dan bagian dalam. Jarak jala yang lebih kecil memberi lebih banyak kenop. Seret kenop untuk meregangkan objek. Peringatan merah berarti gerakan itu akan melipat jala, sehingga bentuk aman terakhir tetap dipakai. Tekan Escape untuk selesai, atau Urungkan untuk memulihkan objek asli.
+
+Persiapan pertama dapat memakan beberapa detik. Kenop bisa dipindahkan selama persiapan. Pratinjau seretan memakai sampel titik; penyelesaian mengintegrasikan area piksel tujuan. Sumber boleh berisi paling banyak satu juta piksel. Pilih objek lebih kecil atau ubah ukurannya dahulu jika Paint menjelaskan bahwa objek terlalu besar.</term>
+    <term name="choose-hole">Pilih lubang</term>
+    <term name="choose-lift-wheel-to-move-without">Pilih Angkat roda untuk memindahkan tanpa menggambar. Garis tepi kuning jingga menandakan roda berada di luar lintasan. Letakkan roda pada pemandu, lalu pilih Jalankan. Skala mengubah ukuran perangkat. Escape membatalkan pemindahan atau perubahan ukuran.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">Pilih dimensi kertas lebih besar dari dua kali margin.</term>
+    <term name="choose-path-at-the-right-of">Pilih Jalur di kanan Beranda. Klik untuk menaruh setiap sudut; segmen berikutnya mengikuti penunjuk sampai Anda mengeklik. Titik biru menandai sambungan yang dapat diedit. Seret titik dengan tombol kanan untuk memindahkannya beserta semua cabang pada sambungan itu.
+
+Saat memperpanjang satu rangkaian, klik sambungan sebelumnya untuk menyambung kembali dan mengakhiri rangkaian. Klik lagi untuk memulai cabang lain di sana. Klik kanan kanvas kosong untuk menyelesaikan rangkaian saat ini, lalu klik tempat lain untuk memulai rangkaian terpisah. Jika baru ada jangkar pertama, klik kanan membuang jangkar dan garis tertunda. Rangkaian lama tetap terlihat saat bertumpang tindih dengan yang baru. Urungkan dan Ulangi mempertahankan geometri yang dapat diedit. Escape atau mengganti alat menyelesaikan jalur dan melepaskan semua simpul sambil mempertahankan gambar.
+
+Jalur berkelanjutan membiarkan tiap rangkaian terbuka. Hapus centang untuk menambah tepi penutup. Poligon biasa menutup saat sudut pertamanya diklik.
+
+Jalur &gt; Ganti segmen menawarkan Bézier dan Busur. Pilih salah satu, klik segmen aktif di antara sambungan biru, lalu seret kontrolnya. Klik kanan untuk kembali ke pengeditan Jalur biasa.
+
+Jalur &gt; Bentuk bebas memungkinkan garis luar berkelanjutan sambil menahan tombol tetikus. Lepaskan untuk menutup dan mengecatnya dengan bahan Tepi, Isi, Utama, dan Alt saat ini.</term>
+    <term name="choose-path-then-enable-edit-nodes">Pilih Jalur, lalu aktifkan «Edit simpul» untuk menyeret simpul dengan tombol utama tetikus. Klik segmen lengkung yang sudah ada untuk menampilkan pegangannya yang berbentuk persegi. Sorotan emas muda menunjukkan bagian yang dapat diseret. Klik pada area kosong tidak menambahkan apa pun. Setiap seretan menjadi satu langkah Urungkan. Nonaktifkan «Edit simpul» atau pilih «Lanjutkan jalur» untuk menambahkan segmen lagi.</term>
+    <term name="choose-replacements-individually">Pilih penggantian satu per satu</term>
+    <term name="choose-settings-canvas-controls-to-draw">Pilih Pengaturan &gt; Kontrol kanvas untuk menggambar tanpa menahan tombol penunjuk. Masukkan X kanvas dan Y kanvas dalam piksel gambar asli, lalu pilih Pindah ke posisi. Klik utama dan Klik Alt melakukan satu klik. Mulai goresan, tombol gerak, dan Selesaikan goresan menggambar tanda berkelanjutan; Langkah (piksel) mengatur setiap gerakan. Kekang bentuk dan Gambar dari pusat menggantikan tombol pengubah yang ditahan. Saat kanvas berfokus, tombol panah memindahkan posisi gambar dan Space mengeklik. Urungkan menghapus tanda terakhir yang selesai.
+
+Aktifkan ukuran pasak dengan papan ketik atau tindakan aksesibilitas untuk meletakkan pasak di soket terpilih atau soket kosong pertama. Isi pasak memuat tinta. Pada kanvas pola, tombol panah memilih piksel, Space mengecat hitam, dan Enter mengecat putih.
+
+Pilih Bahasa di Pengaturan dan mulai ulang Plan Paint untuk menerapkannya. Gunakan bahasa sistem mengikuti daftar preferensi sistem operasi. Bahasa Inggris tersedia dalam aplikasi dan tetap dapat digunakan ketika berkas terjemahan hilang. Berkas terjemahan berada di folder languages.</term>
+    <term name="choose-stamp-at-the-right-of">Pilih Stempel di kanan Beranda. Buka alat Stempel dan pilih salah satu dari 39 masker, termasuk bintang, panah, hati, balon teks, kurva, serta lingkaran, kapsul, persegi, dan persegi panjang asli. Pilih lebar dan tingginya. Garis luar di bawah penunjuk menunjukkan bagian yang akan diambil. Klik sekali pada bagian gambar untuk memuat stempel. Gambar asli tetap di halaman.
+
+Klik tempat lain untuk mencetak salinan berulang, atau tahan dan seret untuk menyapu dengan sampel. R memutar stempel 15 derajat searah jarum jam; Shift+R memutar sebaliknya. + memperbesar dan - memperkecil. Tombol ini mengubah stempel, bukan kanvas.
+
+Stempel transparan mempertahankan piksel transparan dan melewati piksel yang cocok dengan Alt. Matikan untuk menyertakan warna latar itu. Area di luar masker selalu transparan. Klik kanan atau tekan Escape untuk menghapus sampel lama dan mengatur ulang putaran serta skalanya, bahkan saat disiapkan. Klik kanvas berikutnya mengambil sampel lain. Stempel &gt; Ambil stempel baru melakukan hal yang sama; pita Stempel memuat kontrol ukuran dan sudut. Kekerasan 1 mempertahankan masker tepat; nilai lebih rendah melembutkan tepinya. Stempel &gt; Tambah bahan mempertahankan stempel lama pada separuh opasitas saat Anda mengambil konten baru, lalu menyatukan detail itu melalui pemulihan. Bahan baru dapat mengisi area yang sebelumnya transparan dan memperluas siluet dalam batas pengambilan. Mengeklik Stempel lagi menutup menunya.</term>
+    <term name="circle">Lingkaran</term>
+    <term name="circuits">Sirkuit</term>
+    <term name="circular">Melingkar</term>
+    <term name="clear-captured-stamp">Hapus stempel yang diambil</term>
+    <term name="clear-guide">Hapus panduan</term>
+    <term name="clear-stamp">Hapus stempel</term>
+    <term name="click-hold-release">Klik, tahan, lepas</term>
+    <term name="click-move-click">Klik, gerak, klik</term>
+    <term name="click-pencil-in-home-then-hold">Klik Pensil di Beranda, lalu tahan tombol tetikus dan gerakkan di kertas putih. Lepaskan untuk berhenti. Coba Kuas untuk goresan lebih lebar. Pilih kotak warna kecil untuk mengganti warna.
+
+Salah menggambar? Klik panah melengkung Urungkan di atas. Anda juga dapat menahan Ctrl lalu menekan Z. Di Mac, Command+Z juga bekerja. Ulangi mengembalikan perubahan.
+
+Klik tab pita yang terpilih untuk menciutkannya; klik lagi atau pilih tab lain untuk membukanya. Pengguliran roda dan trackpad berhenti saat pusat tampilan mencapai tepi kanvas. Berkas &gt; Pengaturan menyimpan pengali jarak gulir dalam piksel layar yang disesuaikan dengan zoom, serta menawarkan sekeliling felt hijau lumut, cokelat dan cokelat muda, juga cat matte sabak, tanah liat, dan gading. Permukaan abu-abu kebiruan asli tetap menjadi bawaan. Tampilan transparansi dapat memakai papan catur atau warna padat pilihan tanpa mengubah piksel yang diekspor.</term>
+    <term name="click-primary-right-click-alt-drag">Klik: Utama · klik kanan: Alt
+Seret: geser tampilan</term>
+    <term name="click-the-a-tool-then-click">Klik alat A, lalu klik kanvas. Ketik di kotak. Tab Teks menyediakan jenis fon, ukuran, tebal, miring, garis bawah, coret, dan latar buram. Seret Pindahkan teks untuk memosisikan ulang kotak dan seret pegangan tepinya untuk mengubah ukuran. Pembungkusan kata memindahkan kata utuh ke baris berikutnya; matikan agar hanya pemisah baris eksplisit yang dipakai. Warna 1 mewarnai huruf; Alt mewarnai latar buram. Letakkan teks mencapkan kata ke gambar. Batalkan teks membuangnya. Urungkan menghapus teks yang sudah diletakkan jika Anda berubah pikiran. Ctrl+Enter meletakkan teks; Escape membatalkan.
+
+DynaPuff, Bubble Sans, Anton, dan Titan One adalah fon poster bawaan. Beri garis luar huruf menggambar Utama di kontur dan tepi ruang dalam huruf, sementara Alt mengisi badan huruf. Sesuaikan lebar garis luar. WordArt menawarkan ekstrusi, efek timbul, dan gradien Utama-ke-Alt. Miringkan, Perspektif, dan Lengkungkan mengubah pratinjau teks yang dapat diedit; Atur ulang memulihkan geometri dan gaya polos.</term>
+    <term name="click-to-add-a-stop-drag">Klik untuk menambah titik; seret pegangannya untuk memindahkan</term>
+    <term name="clipboard">Papan klip</term>
+    <term name="clone-exactly">Klon persis</term>
+    <term name="close">Tutup</term>
+    <term name="close-paint-help">Tutup Bantuan Paint</term>
+    <term name="cloud-callout">Balon teks awan</term>
+    <term name="cobblestones">Batu jalan</term>
+    <term name="color">Warna</term>
+    <term name="color-alpha">Warna dan alfa</term>
+    <term name="color-depth">Kedalaman warna</term>
+    <term name="color-ellipsis">Warna…</term>
+    <term name="color-fragment"> warna </term>
+    <term name="color-gradient">Gradien warna</term>
+    <term name="color-match">Pencocokan warna</term>
+    <term name="color-picker">Pemilih warna</term>
+    <term name="color-stops">Titik warna</term>
+    <term name="colors">Warna</term>
+    <term name="colors-preview-is-the-prepared-result"> warna — pratinjau adalah hasil yang sudah disiapkan</term>
+    <term name="columns">Kolom</term>
+    <term name="compare">Bandingkan…</term>
+    <term name="compare-contact-sheet">Bandingkan / lembar kontak</term>
+    <term name="compatibility-notes">Catatan kompatibilitas</term>
+    <term name="completed">Selesai</term>
+    <term name="constrain-shape">Kekang bentuk</term>
+    <term name="contact-sheet-preview">Pratinjau lembar kontak</term>
+    <term name="continue-path">Lanjutkan jalur</term>
+    <term name="continuous-path">Jalur berkelanjutan</term>
+    <term name="contour">Kontur</term>
+    <term name="contour-relief">Relief kontur</term>
+    <term name="contrast">Kontras %</term>
+    <term name="conv-area">CONV* area</term>
+    <term name="conv-minification">CONV* pengecilan</term>
+    <term name="conv-point">CONV* titik</term>
+    <term name="convert-to-black-and-white">Ubah menjadi hitam putih</term>
+    <term name="convert-to-ico">Konversi ke ICO</term>
+    <term name="copies">Salinan</term>
+    <term name="copper">Tembaga</term>
+    <term name="copy">Salin</term>
+    <term name="copy-alpha">Salin alfa</term>
+    <term name="copy-paper">Kertas fotokopi</term>
+    <term name="copy-path">Salin jalur</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+Dilisensikan di bawah PolyForm Noncommercial License 1.0.0.
+Gratis untuk penggunaan nonkomersial; lihat LICENSE untuk ketentuannya.</term>
+    <term name="corner-radius-px">Radius sudut (px)</term>
+    <term name="cotton-rag">Kertas katun</term>
+    <term name="could-not-copy-the-asset-path">Tidak dapat menyalin jalur aset.</term>
+    <term name="could-not-copy-the-image-to">Tidak dapat menyalin gambar ke papan klip</term>
+    <term name="could-not-load-the-selected-folder">Tidak dapat memuat folder atau aset yang dipilih.</term>
+    <term name="could-not-read-files-from-the">Tidak dapat membaca berkas dari papan klip</term>
+    <term name="could-not-read-the-image-clipboard">Tidak dapat membaca gambar papan klip</term>
+    <term name="could-not-reveal-the-selected-asset">Tidak dapat menampilkan aset yang dipilih.</term>
+    <term name="could-not-save-custom-pattern">Tidak dapat menyimpan pola khusus</term>
+    <term name="crayon">Krayon</term>
+    <term name="crescent">Bulan sabit</term>
+    <term name="crisp">Tajam</term>
+    <term name="crop">Pangkas</term>
+    <term name="cross">Salib</term>
+    <term name="crosshatch">Arsir silang</term>
+    <term name="crosswind">Angin silang</term>
+    <term name="ctrl-click-frames-to-select-a"> · Klik bingkai sambil menekan Ctrl untuk memilih urutan; gunakan Sebelumnya / Berikutnya untuk menelusurinya.</term>
+    <term name="current">, saat ini</term>
+    <term name="current-image">Gambar saat ini</term>
+    <term name="current-settings">Pengaturan saat ini</term>
+    <term name="current-tool-size-choose-custom-size">Ukuran alat saat ini; pilih ukuran khusus</term>
+    <term name="cursor-hotspot">Titik aktif kursor</term>
+    <term name="cursor-sizes">Ukuran kursor</term>
+    <term name="cursor-sizes-ellipsis">Ukuran kursor…</term>
+    <term name="custom">Khusus</term>
+    <term name="custom-color">Warna khusus </term>
+    <term name="custom-colors">Warna khusus</term>
+    <term name="custom-pattern">Pola khusus</term>
+    <term name="custom-pattern-canvas-black-and-white">Kanvas pola khusus — pensil hitam putih</term>
+    <term name="custom-pattern-pencil-only-left-black">Pola khusus · Pensil saja · Kiri: hitam / Kanan: putih · 1–128 piksel per sisi</term>
+    <term name="custom-size">Ukuran khusus…</term>
+    <term name="cut">Potong</term>
+    <term name="dark">Gelap</term>
+    <term name="dashed">Putus-putus</term>
+    <term name="default-printer">Pencetak bawaan</term>
+    <term name="delete">Hapus</term>
+    <term name="deselect-peg">Batalkan pilihan pasak</term>
+    <term name="destination-folder">Folder tujuan</term>
+    <term name="diagnostic-overlay-on">Lapisan invalidasi: aktif</term>
+    <term name="diagonal">Diagonal</term>
+    <term name="diamond">Belah ketupat</term>
+    <term name="direction">Arah</term>
+    <term name="disabled">Nonaktif</term>
+    <term name="discard-custom-target">Buang target khusus</term>
+    <term name="dismiss-reference">Singkirkan referensi</term>
+    <term name="display">Tampilan</term>
+    <term name="display-pixels-image-pixel"> piksel layar / piksel gambar</term>
+    <term name="dither-12-5">Dither 12.5%</term>
+    <term name="dither-25">Dither 25%</term>
+    <term name="dither-37-5">Dither 37.5%</term>
+    <term name="dither-50">Dither 50%</term>
+    <term name="dither-62-5">Dither 62.5%</term>
+    <term name="dither-75">Dither 75%</term>
+    <term name="dither-87-5">Dither 87.5%</term>
+    <term name="dither-posterize">Dither / posterisasi</term>
+    <term name="dither-posterize-ellipsis">Dither / posterisasi…</term>
+    <term name="dither-result-preview">Pratinjau hasil dither</term>
+    <term name="dithering">Dithering</term>
+    <term name="dithering-and-posterizing">Dither dan posterisasi</term>
+    <term name="dithering-brush">Kuas dither</term>
+    <term name="dithering-pattern">Pola dither</term>
+    <term name="dotted">Titik-titik</term>
+    <term name="double-arrow">Panah dua arah</term>
+    <term name="down-arrow">Panah bawah</term>
+    <term name="draw-from-center">Gambar dari pusat</term>
+    <term name="drift">Hanyut</term>
+    <term name="duplicate-size-depth-entries">Entri ukuran/kedalaman duplikat</term>
+    <term name="dye-color-hex">Warna pewarna (heksadesimal)</term>
+    <term name="dye-color-hex-rgb">Warna pewarna, RGB heksadesimal</term>
+    <term name="dye-concentration">Konsentrasi pewarna</term>
+    <term name="edge">Tepi</term>
+    <term name="edit-colors">Edit warna</term>
+    <term name="edit-colors-lines">Edit
+warna</term>
+    <term name="edit-colors-title">Edit Warna</term>
+    <term name="edit-custom-pattern">Edit pola khusus…</term>
+    <term name="edit-guide">Edit panduan</term>
+    <term name="edit-nodes">Edit simpul</term>
+    <term name="edit-stops">Edit titik henti</term>
+    <term name="editable-text-box-control-or-command">Kotak teks yang dapat diedit. Control atau Command + Enter meletakkannya; Escape membatalkan.</term>
+    <term name="editing-path-nodes-and-curves">Mengedit simpul dan kurva jalur</term>
+    <term name="effect">Efek</term>
+    <term name="effects">Efek</term>
+    <term name="egg-288">Telur 288</term>
+    <term name="egg-40">Telur 40</term>
+    <term name="eight-point-star">Bintang delapan sudut</term>
+    <term name="electric-blue">Biru elektrik</term>
+    <term name="emboss">Relief</term>
+    <term name="embossed">Timbul</term>
+    <term name="emerald">Zamrud</term>
+    <term name="emerald-velvet">Beludru zamrud</term>
+    <term name="enable-canvas-rotation-handle">Aktifkan pegangan putar kanvas</term>
+    <term name="end-marker">Penanda akhir</term>
+    <term name="english-built-in">Inggris (bawaan)</term>
+    <term name="enhance-edges">Pertegas tepi</term>
+    <term name="enter-a-finite-rotation-angle">Masukkan sudut putaran dengan nilai berhingga.</term>
+    <term name="enter-a-hex-rgb-color-such">Masukkan warna RGB heksadesimal, seperti #1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">Masukkan warna latar sebagai #RRGGBB.</term>
+    <term name="enter-a-six-digit-hex-color">Masukkan warna heksadesimal enam digit, seperti #4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">Masukkan warna transparansi dalam heksadesimal, seperti #FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">entri. Pilih berkas untuk pratinjau; buka folder untuk menavigasi.</term>
+    <term name="entries-shown-listing-limited-narrow-the">entri ditampilkan; daftar dibatasi. Persempit pencarian.</term>
+    <term name="eraser">Penghapus</term>
+    <term name="exact-pixel">Piksel tepat</term>
+    <term name="exact-profile-remove-unchecked-sizes">Profil persis; hapus ukuran yang tidak dicentang</term>
+    <term name="exactly-one">Tepat satu</term>
+    <term name="existing-files">Berkas yang ada</term>
+    <term name="existing-images">Gambar yang ada</term>
+    <term name="exit">Keluar</term>
+    <term name="export">Ekspor…</term>
+    <term name="export-palette">Ekspor palet…</term>
+    <term name="export-png-ellipsis-title">Ekspor PNG…</term>
+    <term name="export-png-title">Ekspor PNG</term>
+    <term name="export-representations">Ekspor representasi</term>
+    <term name="export-to-a-separate-file-the">Ekspor ke berkas terpisah; sumber tidak dapat ditimpa.</term>
+    <term name="exporting">Mengekspor…</term>
+    <term name="eye-60">Mata 60</term>
+    <term name="eyedropper-sampling">Pengambilan sampel pipet</term>
+    <term name="fabric-preset">Prasetel kain</term>
+    <term name="failed">Gagal</term>
+    <term name="failed-fragment"> gagal. </term>
+    <term name="fiber-crimp">Kerutan serat</term>
+    <term name="fiber-diameter-m">Diameter serat (μm)</term>
+    <term name="file">Berkas</term>
+    <term name="file-changed-outside-plan-paint">Berkas berubah di luar Plan Paint.</term>
+    <term name="file-changed-while-reading-try-again">Berkas berubah saat dibaca. Coba lagi.</term>
+    <term name="file-missing-from-disk">Berkas tidak ada di disk.</term>
+    <term name="file-open-replaces-the-picture-with">Berkas &gt; Buka mengganti gambar dengan gambar dari disk. Simpan menulis gambar Anda. Simpan sebagai memungkinkan nama atau format baru. PNG, TIFF, dan TGA dapat mempertahankan transparansi. JPEG lebih kecil untuk foto tetapi kehilangan detail setiap kali dikodekan ulang. BMP dan JPEG menggunakan latar putih untuk area transparan.
+
+Anda dapat membuka PNG, JPEG, BMP warna langsung, TIFF RGB/RGBA tanpa kompresi, TGA, WebP, SVG, AVIF, ICO, dan CUR, ditambah HEIC/HEIF di macOS. WebP, AVIF, dan HEIC/HEIF hanya untuk impor. Impor GIF dan BMP berpalet dinonaktifkan karena jalur dekoder yang tersedia tidak aman bagi berkas tak tepercaya. Elemen gambar raster SVG juga dinonaktifkan. WebP animasi dan APNG tidak didukung. Penyimpanan mengekspor karya raster datar; ICO dan CUR mempertahankan gambar jamaknya.
+
+Aplikasi bertanya sebelum mengganti pekerjaan yang belum disimpan. Batal membuat Anda tetap di sini. Pencetakan memakai dialog cetak sistem jika tersedia. Simpan salinan gambar yang penting.
+
+Gambar terbaru mengingat dua belas berkas terakhir yang dibuka atau disimpan. Dari pemindai atau kamera memakai Windows Image Acquisition di Windows. Di Mac, perintah ini membuka Image Capture; di Linux, Document Scanner atau XSane. Dalam aplikasi pengambilan itu, simpan gambar lalu seret ke Paint atau pilih Tempel dari. Diperlukan perangkat terhubung dan drivernya.
+
+Jadikan latar desktop menawarkan Isi (menutupi layar), Ubin (mengulang), dan Tengah (mempertahankan ukuran). Perintah ini menyimpan salinan ekspornya di folder preferensi pribadi Paint agar aplikasi lain dapat terus menggunakannya.</term>
+    <term name="file-settings-offers-an-interface-hue">Berkas &gt; Pengaturan menawarkan rona antarmuka seperti biru, merah muda, ungu, dan hijau. Pratinjau mengubah kontrol tanpa mewarnai ulang gambar, ikon, atau alat terpilih berwarna emas. Batal mengembalikan tampilan sebelumnya.
+
+Simpan mengganti berkas yang selesai secara atomik. Pemulihan kerusakan aktif secara bawaan dengan selang 60 detik; Pengaturan menerima 15 hingga 600 detik. Snapshot menunggu gestur dan transformasi aktif. Snapshot menyimpan gambar datar, bukan teks yang dapat diedit, panduan, seleksi, atau riwayat pengurungan.
+
+Peluncuran kosong menawarkan karya yang dapat dipulihkan. Berkas &gt; Pulihkan karya yang belum selesai membuka penelusur yang sama. “Ya” membuka salinan pemulihan yang belum disimpan, “Tidak” menyimpan snapshot untuk nanti, dan “Batal” menghentikan penelusuran. Simpan salinan pemulihan ke tujuan yang jelas. Pemulihan tidak pernah menimpa berkas asli. Preferensi dan catatan pemulihan Rainstar Paint yang ada tetap tersedia di Plan Paint.</term>
+    <term name="file-unavailable-on-disk">Berkas tidak tersedia di disk.</term>
+    <term name="filename-prefix">Awalan nama berkas</term>
+    <term name="fill">Isi</term>
+    <term name="fill-pegs">Isi pasak</term>
+    <term name="fill-with-color">Isi dengan warna</term>
+    <term name="find-edges">Temukan tepi</term>
+    <term name="fine-glitter">Kilau halus</term>
+    <term name="fine-peg">Pasak tipis</term>
+    <term name="fine-wool-felt">Felt wol halus</term>
+    <term name="finish">Selesai</term>
+    <term name="finish-stroke">Selesaikan goresan</term>
+    <term name="finish-text">Selesaikan teks</term>
+    <term name="finish-the-current-stamp-transform-first">Selesaikan transformasi stempel saat ini terlebih dahulu.</term>
+    <term name="fit-artwork-within-image">Sesuaikan karya di dalam gambar</term>
+    <term name="fit-height">Paskan tinggi</term>
+    <term name="fit-image">Sesuaikan gambar</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">Pratinjau sesuai ukuran; tetangga terdekat, tanpa pembesaran.</term>
+    <term name="fit-preview-use-page-setup-to">Paskan pratinjau. Gunakan Pengaturan halaman untuk memilih kertas dan orientasi.</term>
+    <term name="fit-sheet">Sesuaikan lembar</term>
+    <term name="fit-window">Paskan jendela</term>
+    <term name="five-point-star">Bintang lima sudut</term>
+    <term name="flip-horizontal">Balik horizontal</term>
+    <term name="flip-vertical">Balik vertikal</term>
+    <term name="focus-canvas">Fokuskan kanvas</term>
+    <term name="folder">Folder</term>
+    <term name="font">Fon</term>
+    <term name="font-family">Keluarga fon</term>
+    <term name="font-size">Ukuran fon</term>
+    <term name="for-i-know-the-plans-i-lines">Sebab Aku mengetahui rencana yang Kumiliki bagi kalian, demikian firman TUHAN, rencana untuk menyejahterakan dan bukan mencelakakan, untuk memberi kalian harapan dan masa depan.
+
+Yeremia 29:11
+
+Plan Paint adalah nama aplikasi sejak versi 1.0. Rilis sebelumnya bernama Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">Sebab Aku mengetahui rencana yang Kumiliki bagi kalian, demikian firman TUHAN, rencana untuk menyejahterakan dan bukan mencelakakan, untuk memberi kalian harapan dan masa depan.
+Yeremia 29:11</term>
+    <term name="foreground">Latar depan</term>
+    <term name="four-point-star">Bintang empat sudut</term>
+    <term name="frame">Bingkai </term>
+    <term name="frames"> bingkai · </term>
+    <term name="free-form-selection">Seleksi bebas</term>
+    <term name="freehand-shape">Bentuk bebas</term>
+    <term name="from-scanner-or-camera">Dari pemindai atau kamera…</term>
+    <term name="full-screen">Layar penuh</term>
+    <term name="full-screen-is-unavailable-from-this">Layar penuh tidak tersedia dari host jendela ini.</term>
+    <term name="gallery">Galeri…</term>
+    <term name="gamma">Gamma</term>
+    <term name="gap">Jarak</term>
+    <term name="gear">Roda gigi</term>
+    <term name="gel-pen">Pena gel</term>
+    <term name="generate">Buat</term>
+    <term name="generated-carpet-texture-preview">Pratinjau tekstur karpet yang dihasilkan</term>
+    <term name="generation-effects-and-strip-previews-report">Pratinjau pembuatan, efek, dan strip melaporkan pembesaran dan pemotongan; piksel tersimpan tidak menyimpan riwayat itu.</term>
+    <term name="geometry">Geometri</term>
+    <term name="glass-tile">Ubin kaca</term>
+    <term name="gold">Emas</term>
+    <term name="gold-edge-handles-skew-square-handles">Pegangan tepi emas memiringkan; pegangan persegi mengubah ukuran.
+Seret pegangan putar untuk memutar. Shift mengunci ke 15°. Escape membatalkan seleksi.</term>
+    <term name="gradient-fills">Isian gradien</term>
+    <term name="gradient-stop-color">Warna titik gradien</term>
+    <term name="gradient-stops-click-to-add-drag">Titik gradien: klik untuk menambah, seret untuk memindah; gunakan Titik dan Posisi untuk mengedit dengan papan ketik</term>
+    <term name="gradient-tools">Alat gradien</term>
+    <term name="gradients">Gradien</term>
+    <term name="grain">Butiran</term>
+    <term name="grain-angle">Sudut butiran</term>
+    <term name="grain-scale">Skala butiran</term>
+    <term name="grayscale">Skala abu-abu</term>
+    <term name="green">Hijau</term>
+    <term name="gridlines">Garis kisi</term>
+    <term name="guide">Panduan</term>
+    <term name="guides">Panduan</term>
+    <term name="gunmetal">Logam gelap</term>
+    <term name="hard-eraser">Penghapus keras</term>
+    <term name="hardness">Kekerasan</term>
+    <term name="heal-continuous-clone">Pulihkan / klona berkelanjutan</term>
+    <term name="healing">Perbaikan</term>
+    <term name="heart">Hati</term>
+    <term name="height">Tinggi</term>
+    <term name="height-px">Tinggi (px)</term>
+    <term name="hello-a-picture-can-begin-with">Halo! Gambar bisa dimulai dari satu goresan kecil. Panduan ini menunjukkan tempat mengeklik dan cara mencoba lagi. Tutup buku ini dengan × di kiri atasnya, atau klik tombol ? di ujung kanan pita. F1 juga menyembunyikan atau menampilkannya.</term>
+    <term name="hex">Heksadesimal</term>
+    <term name="hexagon">Segi enam</term>
+    <term name="hexagon-360">Segi enam 360</term>
+    <term name="hexagon-48">Segi enam 48</term>
+    <term name="hillshade-relief">Relief berbayang</term>
+    <term name="home">Beranda</term>
+    <term name="horizontal">Horizontal</term>
+    <term name="horizontal-gap">Celah horizontal</term>
+    <term name="horizontal-margin">Margin horizontal</term>
+    <term name="horizontal-spacing">Jarak horizontal</term>
+    <term name="hot">Disorot</term>
+    <term name="hotspot">Titik aktif…</term>
+    <term name="houndstooth">Motif gigi anjing</term>
+    <term name="hue">Rona</term>
+    <term name="hue-saturation">Rona / saturasi</term>
+    <term name="icon">Ikon</term>
+    <term name="icon-sizes">Ukuran ikon</term>
+    <term name="icon-sizes-ellipsis">Ukuran ikon…</term>
+    <term name="icon-state-variants">Varian status ikon</term>
+    <term name="icon-tools">Alat ikon</term>
+    <term name="icon-validation">Validasi ikon</term>
+    <term name="image">Gambar</term>
+    <term name="image-changed-reopen-alpha-tools">Gambar berubah. Buka kembali alat alfa.</term>
+    <term name="image-changed-reopen-effects">Gambar berubah. Buka kembali Efek.</term>
+    <term name="image-changed-reopen-palette-conversion">Gambar berubah. Buka ulang konversi palet.</term>
+    <term name="image-order-comma-separated-numbers">Urutan gambar (angka dipisahkan koma)</term>
+    <term name="image-properties">Properti gambar</term>
+    <term name="images">Gambar</term>
+    <term name="import-palette">Impor palet…</term>
+    <term name="index-paint">Lukis indeks</term>
+    <term name="indexed-1-4-8-bpp-24">Terindeks: 1/4/8 bpp; 2→4. Alfa &lt;128 transparan; lainnya berlatar putih.</term>
+    <term name="indexed-output-alpha-threshold-128-white">Keluaran terindeks: ambang alfa 128, latar putih, tanpa dithering.</term>
+    <term name="indexed-preview">Pratinjau terindeks</term>
+    <term name="indexed-sources-dib">Sumber terindeks → DIB</term>
+    <term name="inner-void-lasso">Laso ruang kosong dalam</term>
+    <term name="input-black">Hitam masukan</term>
+    <term name="input-white">Putih masukan</term>
+    <term name="inserts">Sisipan</term>
+    <term name="install-document-scanner-simple-scan-or">Pasang Document Scanner (simple-scan) atau XSane, lalu coba perintah ini lagi.</term>
+    <term name="interface-color">Warna antarmuka</term>
+    <term name="interface-hue-0-to-359-degrees">Rona antarmuka, 0 hingga 359 derajat; biru royal adalah 220</term>
+    <term name="interface-settings-saving-and-recovery">Pengaturan antarmuka, penyimpanan, dan pemulihan</term>
+    <term name="invalid-color">Warna tidak valid</term>
+    <term name="invert">Balikkan</term>
+    <term name="invert-selection">Balikkan seleksi</term>
+    <term name="italic">Miring</term>
+    <term name="ivory-felt">Felt gading</term>
+    <term name="jpeg-quality">Kualitas JPEG</term>
+    <term name="keep">Pertahankan</term>
+    <term name="keep-crash-recovery-snapshots">Simpan snapshot pemulihan kerusakan</term>
+    <term name="keep-fragment-label">Pertahankan: </term>
+    <term name="kraft-paper">Kertas kraft</term>
+    <term name="labels">Label</term>
+    <term name="lag-px">Jeda (px)</term>
+    <term name="laid-paper">Kertas bergaris serat</term>
+    <term name="language">Bahasa</term>
+    <term name="language-and-accessible-drawing">Bahasa dan menggambar yang aksesibel</term>
+    <term name="language-changes-take-effect-after-restarting">Perubahan bahasa berlaku setelah memulai ulang Plan Paint.</term>
+    <term name="leaf">Daun</term>
+    <term name="leave-atlas">Keluar dari atlas</term>
+    <term name="left-arrow">Panah kiri</term>
+    <term name="legacy-xor-pixels">Piksel XOR lama</term>
+    <term name="legacy-xor-stamp-unavailable">XOR lama: stempel tidak tersedia.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">Gaya huruf</term>
+    <term name="levels">Level</term>
+    <term name="lift-wheel">Angkat roda</term>
+    <term name="light">Terang</term>
+    <term name="light-direction">Arah cahaya (°)</term>
+    <term name="lightning">Petir</term>
+    <term name="line">Garis</term>
+    <term name="line-and-shape-rendering">Perenderan garis dan bentuk</term>
+    <term name="linear">Linear</term>
+    <term name="lines-and-shapes">Garis dan bentuk</term>
+    <term name="load-alt">Isi warna alternatif</term>
+    <term name="load-and-operate">Isi dan jalankan</term>
+    <term name="load-primary">Isi warna utama</term>
+    <term name="loading-preview">Memuat pratinjau…</term>
+    <term name="local-8-magnifier">Kaca pembesar lokal 8×</term>
+    <term name="long-oval-300">Oval panjang 300</term>
+    <term name="long-oval-40">Oval panjang 40</term>
+    <term name="long-rack-144">Rak bergigi panjang 144</term>
+    <term name="magic-wand-all-similar-colors">Tongkat ajaib (semua warna serupa)</term>
+    <term name="magnification">Pembesaran (×)</term>
+    <term name="magnifier">Kaca pembesar</term>
+    <term name="maintain-aspect-ratio">Pertahankan rasio aspek</term>
+    <term name="many">Banyak</term>
+    <term name="margin">Margin</term>
+    <term name="marker">Spidol</term>
+    <term name="mask">Masker</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">Ukuran berbeda. Aktifkan penyesuaian ukuran masker.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">Rata-rata RGB masker; alfa masker diabaikan. RGB tetap.</term>
+    <term name="materials">Bahan</term>
+    <term name="materials-includes-a-custom-tile-alongside">Bahan menyediakan ubin khusus di samping galeri pola. Pilih Edit pola khusus untuk membuka kanvas terpisahnya. Tombol kiri menggambar hitam; kanan menggambar putih. Pratinjau berulang menunjukkan masker bahan. Atur lebar dan tinggi dari 1 hingga 128 piksel.
+
+Ubin memiliki Urungkan dan Ulangi sendiri dan disimpan untuk peluncuran berikutnya. Kembali ke kanvas utama memulihkan gambar, tampilan, seleksi, dan riwayat. Utama dan Alt menyediakan warna saat mengecat.</term>
+    <term name="matte-rgb">Latar RGB</term>
+    <term name="medium-peg">Pasak sedang</term>
+    <term name="mesh">Jala</term>
+    <term name="metallic-chrome">Krom metalik</term>
+    <term name="middle-left">Kiri tengah</term>
+    <term name="middle-right">Kanan tengah</term>
+    <term name="missing-profile-sizes">Ukuran profil yang hilang</term>
+    <term name="mix-effect">Efek campuran</term>
+    <term name="mix-existing-pixels">Campur piksel yang ada</term>
+    <term name="more">Lainnya</term>
+    <term name="more-shapes">Bentuk lainnya</term>
+    <term name="mosaic-96-colors-per-hue">Mosaik (96 warna per rona)</term>
+    <term name="moss-felt">Felt lumut</term>
+    <term name="move-down">Pindah bawah</term>
+    <term name="move-left">Pindah kiri</term>
+    <term name="move-right">Pindah kanan</term>
+    <term name="move-text">Pindahkan teks</term>
+    <term name="move-to-position">Pindah ke posisi</term>
+    <term name="move-up">Pindah atas</term>
+    <term name="moving-and-resizing-the-spirograph">Memindahkan dan mengubah ukuran Spirograph</term>
+    <term name="moving-rooms">Ruang bergerak</term>
+    <term name="nap-disorder">Ketidakteraturan bulu</term>
+    <term name="native-host-services-are-not-attached">Layanan host asli tidak terhubung</term>
+    <term name="natural-pencil">Pensil alami</term>
+    <term name="new">Baru</term>
+    <term name="new-fibers">Serat baru</term>
+    <term name="new-output-folder">Folder keluaran baru</term>
+    <term name="new-paper">Kertas baru</term>
+    <term name="next">Berikutnya</term>
+    <term name="night-paper">Kertas malam</term>
+    <term name="no-color">Tanpa warna</term>
+    <term name="no-fill">Tanpa isian</term>
+    <term name="no-outline">Tanpa garis luar</term>
+    <term name="none">Tidak ada</term>
+    <term name="normal">Normal</term>
+    <term name="normalize-sizes">Seragamkan ukuran</term>
+    <term name="not-drawn-from-the-svg"> · Tidak digambar dari SVG: </term>
+    <term name="ocean">Samudra</term>
+    <term name="octagon">Segi delapan</term>
+    <term name="of"> dari </term>
+    <term name="offset-x">Offset X</term>
+    <term name="offset-y">Offset Y</term>
+    <term name="oil">Minyak</term>
+    <term name="oil-brush">Kuas minyak</term>
+    <term name="ok">OK</term>
+    <term name="one-or-more">Satu atau lebih</term>
+    <term name="opacity">Opasitas</term>
+    <term name="opacity-percent">Opasitas %</term>
+    <term name="opaque">Buram</term>
+    <term name="opaque-matte-output">Keluaran dengan latar buram</term>
+    <term name="open">Buka</term>
+    <term name="open-a-sprite-sheet-and-choose">Buka lembar sprite dan pilih Baris serta Kolom. Nama berkas berisi sprite, sheet, atlas, tileset, walk, atau idle menawarkan pengaturan ini otomatis; gunakan Atlas &gt; Atur kisi untuk gambar lain. Margin dan jarak menangani lembar yang memiliki ruang pengisi.
+
+Klik sprite di pita untuk mengeditnya. Alt+Left / Alt+Right menelusuri bingkai, bahkan setelah kembali ke Beranda untuk mengecat. Klik beberapa sprite sambil menekan Ctrl untuk menyimpan urutan. Perluas galeri menampilkan baris dan kolom asli agar urutan vertikal mudah dipilih. Semua bingkai memulihkan urutan lengkap. Simpan menulis seluruh lembar. Setiap sprite merupakan satu kanvas datar; tidak dibuat lapisan atau wadah animasi.
+
+ICO dan CUR membuka setiap ukuran tersimpan. Titik aktif CUR dapat dimasukkan sebagai piksel X/Y atau dipilih dengan Pilih pada kanvas. Simpan mempertahankan semua entri. Simpan sebagai dari gambar ke ICO atau CUR menawarkan ukuran standar. Menyimpan ke PNG atau format gambar biasa lainnya mengekspor gambar ikon saat ini.
+
+SVG dirasterisasi saat diimpor. AVIF dan HEIC/HEIF macOS juga diimpor ke kanvas; Simpan memilih PNG, JPEG, BMP, TIFF, TGA, ICO, atau CUR. WebP dan AVIF hanya untuk impor; GIF tidak didukung. WebP animasi dan APNG juga ditolak.
+
+Sambungkan tepi meneruskan goresan kuas melintasi tepi berlawanan dan mengulang salinan tetangga untuk memeriksa sambungan. Pertahankan transparansi menyimpan setiap nilai alfa saat mengecat ulang. Klik kanan bingkai lain untuk melapisinya pada 50% tanpa mengubah bingkai saat ini atau gambar ekspor; Singkirkan referensi menghapusnya.</term>
+    <term name="open-arrow">Panah terbuka</term>
+    <term name="open-as-new-image">Buka sebagai gambar baru</term>
+    <term name="open-ellipsis">Buka…</term>
+    <term name="open-image">Buka gambar</term>
+    <term name="open-image-ellipsis">Buka gambar…</term>
+    <term name="open-the-arrow-on-the-fill">Buka panah ember Isi dan pilih Gunakan gradien. Pita Gradien menawarkan dua belas prasetel, termasuk Spektrum pelangi, Api senja, Biru elektrik, Krom metalik, Logam gelap, dan Galaksi ungu. Linear mengikuti sudut pilihan: 0 derajat dari kiri ke kanan; 90 dari atas ke bawah. Melingkar memancar dari pusat wilayah terhubung.
+
+Klik strip warna untuk menambah titik, lalu seret pegangannya. Titik dan Posisi memberi pemilihan dan penempatan tepat. Warna membuka editor warna dan alfa titik tanpa mengubah Utama atau Alt. Tambah, Hapus, dan Balik urutan mengedit urutannya; pertahankan 2 hingga 32 titik.
+
+Klik kanvas untuk mengisi. Seleksi, lubangnya, dan panduan membatasi area terhubung. Setiap isian diurungkan sekali. Mengedit titik memengaruhi isian berikutnya; Urungkan lalu isi lagi untuk memperbaiki gradien yang sudah dicat. Pengaturan bertahan selama sesi ini. Isian padat / bahan memulihkan ember biasa.</term>
+    <term name="open-the-file-tab-as-a">Buka tab Berkas sebagai menu</term>
+    <term name="open-the-file-tab-as-a-2">Buka tab Berkas sebagai halaman</term>
+    <term name="open-the-path-arrow-and-choose">Buka panah Jalur dan pilih Spirograf. Pitanya memiliki katalog terpisah untuk panduan dan sisipan. Mulai dengan cincin dan roda, lalu jelajahi panduan berbentuk, rak bergigi, dan sisipan lain yang sesuai. Perangkat tembus pandang itu panduan sementara; bukan bagian dari gambar tersimpan.
+
+Seret pasak dari pita ke lubang sisipan. Gunakan Isi untuk memuat tinta ke pasak. Klik pasak untuk memilihnya, lalu pilih media kuas di Bahan atau menu media pasak. Bagian atasnya menampilkan efek. Pena gel memberi garis padat dengan variasi halus dan kilau kecil. Seret pusat sisipan untuk menjalankannya; pasak terisi menggambar saat mengikuti panduan.
+
+Pindahkan penyangga dengan menyeret badannya; tombol tutup merah menghapusnya. Menghapus sisipan membersihkan pasaknya. Alat yang menyingkirkan panduan biasa juga menyingkirkan spirograf, sambil mempertahankan garis yang digambarnya.</term>
+    <term name="operate">Jalankan</term>
+    <term name="operation">Operasi</term>
+    <term name="optical-roughness">Kekasaran optik</term>
+    <term name="organic">Organik</term>
+    <term name="original">Asli</term>
+    <term name="original-grey-blue">Abu-abu kebiruan asli</term>
+    <term name="original-size">Ukuran asli</term>
+    <term name="other-painting-tools-return-this-image">Alat lukis lain mengembalikan gambar ini ke keluaran RGBA.</term>
+    <term name="outline-letters">Beri garis luar huruf</term>
+    <term name="outline-px">Garis luar (px)</term>
+    <term name="output">Keluaran</term>
+    <term name="output-black">Hitam keluaran</term>
+    <term name="output-format">Format keluaran</term>
+    <term name="output-manifest">Daftar keluaran</term>
+    <term name="output-white">Putih keluaran</term>
+    <term name="oval">Oval</term>
+    <term name="oval-240">Oval 240</term>
+    <term name="oval-36">Oval 36</term>
+    <term name="oval-callout">Balon teks oval</term>
+    <term name="oxblood-velvet">Beludru merah tua</term>
+    <term name="padding">Tepi</term>
+    <term name="page-setup">Pengaturan halaman</term>
+    <term name="page-setup-ellipsis">Pengaturan halaman…</term>
+    <term name="paint-help-f1">Bantuan Paint (F1)</term>
+    <term name="paint-load">Muatan cat</term>
+    <term name="palette">Palet</term>
+    <term name="palette-conversion">Konversi palet</term>
+    <term name="palette-ellipsis">Palet…</term>
+    <term name="palette-entries">Entri palet</term>
+    <term name="paper-color">Warna kertas</term>
+    <term name="paper-size-and-margins-in-millimetres">Ukuran kertas dan margin dalam milimeter. Gambar dipusatkan agar pas.</term>
+    <term name="paper-texture">Tekstur kertas</term>
+    <term name="paper-tooth">Tekstur kertas</term>
+    <term name="parallelogram">Jajar genjang</term>
+    <term name="parchment">Perkamen</term>
+    <term name="partial-alpha-and-legacy-xor-depend">Alfa sebagian dan XOR lama bergantung pada aplikasi tujuan.</term>
+    <term name="partial-alpha-converted">Alfa parsial dikonversi</term>
+    <term name="paste">Tempel</term>
+    <term name="paste-alpha">Tempel alfa</term>
+    <term name="pastel">Pastel</term>
+    <term name="path">Jalur</term>
+    <term name="pattern">Pola</term>
+    <term name="pattern-height-in-pixels">Tinggi pola dalam piksel</term>
+    <term name="pattern-width-in-pixels">Lebar pola dalam piksel</term>
+    <term name="patterns">Pola</term>
+    <term name="peg">Pasak </term>
+    <term name="peg-medium">Media pasak</term>
+    <term name="pegs-drag-into-a-hole">Pasak · seret ke lubang</term>
+    <term name="pencil">Pensil</term>
+    <term name="pentagon">Segi lima</term>
+    <term name="pentagon-300">Segi lima 300</term>
+    <term name="pentagon-48">Segi lima 48</term>
+    <term name="percentage">Persentase</term>
+    <term name="perspective">Perspektif</term>
+    <term name="phase">Fase</term>
+    <term name="pick-on-canvas">Pilih pada kanvas</term>
+    <term name="pile-sheet-depth-mm">Kedalaman bulu / lembar (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">Bingkai merah muda: batas gambar. Piksel di luar dipotong.</term>
+    <term name="pixels">Piksel</term>
+    <term name="pixels-fragment"> piksel</term>
+    <term name="pixels-unused-right-bottom"> piksel · sisa kanan/bawah: </term>
+    <term name="place">Letakkan</term>
+    <term name="place-fine-peg">Pasang pena halus</term>
+    <term name="place-text">Letakkan teks</term>
+    <term name="plain">Polos</term>
+    <term name="plan-paint-help">Bantuan Plan Paint</term>
+    <term name="plan-paint-picture">Gambar Plan Paint</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint memakai kontrol GUI.Forms asli dan perenderan CPU. Antarmuka SDL/ImGui lama sudah usang dan tidak disertakan dalam rilis. Aplikasi ditulis dalam C++, dengan tipe eksplisit, operasi dan callback bernama, kepemilikan jelas, serta perulangan numerik yang dapat diperiksa. Saya memilih pita Paint Windows 7/10 sebagai acuan visual dan perilaku.
+
+Saya menyimpan dokumen sebagai gambar RGBA berurutan dalam memori. Gestur pengeditan membuat titik pengurungan, dan seleksi mengambang memiliki pikselnya sampai diletakkan. Pengisian banjir mencari wilayah sebelum mengecatnya agar isian berpola dapat memakai kembali warna asli dengan aman.
+
+Untuk penskalaan, saya memindahkan demonstrator CONV* situs web ke C++ asli dengan presisi ganda, rencana sampling prahitung, dan penyimpanan pekerja yang dapat dipakai ulang. Dimensi yang berubah mengintegrasikan rekonstruksi pada seluruh area piksel tujuan. Dimensi tetap mempertahankan sampel tepatnya. Alfa diprakalikan selama sampling ulang untuk mencegah pinggiran berwarna. Garis lebih pendek dari lima piksel memakai aturan interpolasi garis pendek eksplisit karena stensil lima titik tidak ada di sana.
+
+Untuk deformasi bebas, saya mengompilasi medan CONV gabungan dari makalah menjadi atlas kontrol kuintik bersama, lalu membangun jala segitiga kasar untuk geometrinya. Varian beta-bintang kompak menyediakan bahan. Warna dibatasi pada opasitas yang tersedia sebelum perataan. Transformasi afin dan jala akhir memotong jejak piksel target pada sel sumber dan mengintegrasikan tiap bagian. Persiapan berjalan pada pekerja latar belakang dan penyeretan memakai kembali bahan terkompilasi.
+
+Saya memakai stb dan libtiff untuk pengodean dan penguraian berkas, serta libwebp untuk penguraian. GUI.Forms dan pustaka gambar mempertahankan pemberitahuan lisensi permisifnya sendiri. Ini implementasi mandiri; tidak memuat kode atau karya gambar Paint milik Microsoft.</term>
+    <term name="plum-velvet">Beludru plum</term>
+    <term name="png-entries-require-png-aware-icon">Entri PNG memerlukan aplikasi ikon yang mendukung PNG.</term>
+    <term name="png-exported">PNG diekspor.</term>
+    <term name="polka-dots">Polkadot</term>
+    <term name="polygon">Poligon</term>
+    <term name="position">Posisi (%)</term>
+    <term name="position-preview-apply-to-paint-escape">Posisikan pratinjau; Terapkan untuk melukis. Escape membatalkan.</term>
+    <term name="posterize-no-dither">Posterisasi (tanpa dither)</term>
+    <term name="preparing-palette-and-preview">Menyiapkan palet dan pratinjau…</term>
+    <term name="preparing-preview">Menyiapkan pratinjau…</term>
+    <term name="preserve-transparency">Pertahankan transparansi</term>
+    <term name="preset">Prasetel</term>
+    <term name="presets">Prasetel</term>
+    <term name="press-search-refresh-to-apply-the">Tekan Cari / segarkan untuk menerapkan folder dan pencarian.</term>
+    <term name="preview">Pratinjau</term>
+    <term name="preview-only-open-loads-the-file">Hanya pratinjau. Buka memuat berkas; stempel mengubah piksel hanya saat diterapkan.</term>
+    <term name="preview-scale">Skala pratinjau</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">Pratinjau salinan tetap; gambar sumber tidak berubah.</term>
+    <term name="previous">Sebelumnya</term>
+    <term name="primary">Utama</term>
+    <term name="primary-and-alt-each-hold-one">Utama dan Alt masing-masing memuat satu bahan: Padat, Tanpa warna, kuas, atau pola. Pilih slot lalu bahan; memilih kuas menghapus polanya dan memilih pola menghapus kuasnya. Klik kanan warna atau bahan untuk menetapkannya ke Alt. Perubahan warna mempertahankan bahan pilihan. Kotak warna menampilkan penugasannya.
+
+Kedua slot tetap tersedia. Alt mengisi area tak tertutup pada pola dan kuas Utama; Alt Tanpa warna membiarkannya transparan. Aktifkan Alt mengisi bagian dalam di sebelah Haluskan garis untuk memakai Utama pada tepi bentuk atau jalur dan Alt pada bagian dalamnya. Jika mati, kedua bagian memakai bahan gabungan yang sama. Sakelar Tepi dan Isi mengatur bagian yang digambar. Menggambar dengan tombol kanan memakai Alt, termasuk saat Utama adalah Padat.
+
+Haluskan garis beralih antara tepi antialias dan tepi piksel tajam. Ukuran mengatur lebar goresan. Pensil kecil di Beranda selalu memakai ujung padat satu piksel, terlepas dari bahan kuas.
+
+Bahan mencakup mata pena kaligrafi, kaleng semprot, minyak, krayon, spidol, pensil alami, cat air, bulu, pastel, dan arang, serta garis, kotak, pola tenun, dan kerapatan dither. Krayon memiliki inti lilin padat dan pinggiran terputus; arang memiliki inti kompak dan tepi bubuk berbutir yang lebih lebar. Butiran, tekstur kertas, dan muatan cat mengatur permukaan.
+
+Panah Kuas memilih Aditif, Campur, Pulihkan, Karpet, atau kuas Dither. Campur mengecat distorsi lokal pada piksel yang ada; tab Alat menawarkan efek, kekuatan, skala, dan fase. Pulihkan mengambil sumber dahulu lalu mengecat darinya dengan offset selaras. Kekerasan hanya mengatur tepi. Pencocokan warna memakai lingkungan di luar goresan; Klon persis menonaktifkannya. Matikan Sumber selaras untuk kembali ke titik sumber yang sama. Pertahankan transparansi menjaga alfa tujuan. Tetapkan sumber memilih asal lain. Semprotan aditif menawarkan Kilau halus. Karpet menghasilkan tekstur serat dari dua belas prasetel. Sepuluh penggesernya mengatur struktur beludru-ke-felt, diameter serat, kedalaman, ketidakteraturan, kerutan, kekasaran, pewarna, cahaya, kemiringan, dan pembesaran. Relief berbayang menambah bayangan permukaan; Serat baru mengubah benih. Terima pratinjau lalu cat. Pengaturan karpet membuka pembuat lagi. Pewarna dan pencahayaan menentukan warna tekstur. Berkas &gt; Pengaturan menawarkan prasetel kain yang sama di sekeliling kanvas. Pensil dan Kuas memiliki Penstabil yang dapat diatur untuk menghaluskan goresan.
+
+Tombol palet bergilir antara Dasar, Khusus, dan Bertema. Khusus memiliki 29 warna tersimpan dan contoh Transparansi dengan garis miring merah. Kolom Bertema memuat Utama, Alt, dan aksen. Edit warna menyediakan pemilihan RGB atau OKHSL, RGB numerik, heksadesimal, dan OKLab. Mosaik menawarkan 96 sel warna bergaris tepi per rona, dengan sel mengecil ke arah saturasi. Panel khususnya mengingat 29 warna antar peluncuran. Pilih slot, atur warna, lalu klik Tambah ke warna khusus. OK menerapkan pilihan; Batal mempertahankan aslinya.</term>
+    <term name="primary-click">Klik utama</term>
+    <term name="primary-color">Warna utama</term>
+    <term name="prime-31">Prima 31</term>
+    <term name="prime-37">Prima 37</term>
+    <term name="print">Cetak</term>
+    <term name="print-ellipsis">Cetak…</term>
+    <term name="print-preview">Pratinjau cetak</term>
+    <term name="print-preview-ellipsis">Pratinjau cetak…</term>
+    <term name="printer">Pencetak</term>
+    <term name="production">Produksi</term>
+    <term name="properties">Properti…</term>
+    <term name="protect-body">Lindungi bagian dalam</term>
+    <term name="purple-galaxy">Galaksi ungu</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px dipilih</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">Rak bergigi 150</term>
+    <term name="rack-96">Rak bergigi 96</term>
+    <term name="radius-px">Radius (px)</term>
+    <term name="rainbow-spectrum">Spektrum pelangi</term>
+    <term name="reading-folder">Membaca folder…</term>
+    <term name="ready">Siap</term>
+    <term name="recent-pictures">Gambar terbaru</term>
+    <term name="recover">Pulihkan </term>
+    <term name="recover-unfinished-artwork">Pulihkan karya yang belum selesai</term>
+    <term name="recover-unfinished-artwork-ellipsis">Pulihkan karya yang belum selesai…</term>
+    <term name="recovery">Pemulihan</term>
+    <term name="rectangle">Persegi panjang</term>
+    <term name="rectangular-selection">Seleksi persegi panjang</term>
+    <term name="recycled-paper">Kertas daur ulang</term>
+    <term name="red">Merah</term>
+    <term name="redo">Ulangi</term>
+    <term name="redo-ctrl-command-y">Ulangi (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">Muat ulang dan buang suntingan lokal? Simpan salinan dahulu untuk mempertahankannya.</term>
+    <term name="reload-from-disk">Muat ulang dari disk…</term>
+    <term name="remove">Hapus</term>
+    <term name="remove-bookmark">Hapus markah</term>
+    <term name="remove-fragment-label"> · Hapus: </term>
+    <term name="remove-insert">Hapus sisipan</term>
+    <term name="rename-outputs">Ubah nama keluaran</term>
+    <term name="rendering"> · Merender…</term>
+    <term name="rendering-fibers">Merender serat…</term>
+    <term name="repeat-effect">Ulangi efek…</term>
+    <term name="repeating-preview">Pratinjau berulang</term>
+    <term name="replace">Ganti</term>
+    <term name="replace-chosen-sizes-keep-other-images">Ganti ukuran terpilih; pertahankan gambar lain</term>
+    <term name="replace-existing">Ganti yang ada</term>
+    <term name="replace-fragment-label"> · Ganti: </term>
+    <term name="replace-this-image">Ganti gambar ini</term>
+    <term name="representative-reject-flecks">Representatif (abaikan bintik)</term>
+    <term name="requested-containing-folder-file-selection-is">Folder induk diminta; pemilihan berkas tidak tersedia.</term>
+    <term name="requested-file-selection-in-the-file">Pemilihan berkas diminta di pengelola berkas.</term>
+    <term name="required-sizes">Ukuran yang diperlukan</term>
+    <term name="reset">Atur ulang</term>
+    <term name="reset-view-upright">Atur ulang tampilan tegak</term>
+    <term name="resize">Ubah ukuran</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">Ubah ukuran menerima persentase atau dimensi piksel. Tetap centang Pertahankan rasio aspek untuk menghindari peregangan. Skalakan karya memakai CONV* untuk merekonstruksi gambar; matikan untuk mengubah batas kanvas saja. Batas lebih kecil memangkas. Batas lebih besar menambahkan Alt di sekitar gambar.
+
+Pegangan bulat di luar sudut kanan atas seleksi memutarnya bebas. Seret mengelilingi objek; tahan Shift untuk langkah 15 derajat. Lepaskan untuk menyelesaikan putaran, lalu tekan Escape saat ingin meletakkan seleksi. Pita Seleksi juga menerima sudut apa pun, dengan angka positif memutar searah jarum jam. CONV menyiapkan bahan asli sekali dan memakainya kembali saat Anda menyeret. Seleksi besar mungkin perlu waktu untuk disiapkan.
+
+Menu yang sama memiliki seperempat putaran tepat, setengah putaran, serta pembalikan horizontal atau vertikal. Dengan seleksi, hanya konten itu yang berubah. Tanpanya, seluruh gambar diputar ke kanvas diperluas. Empat pegangan emas kecil di luar titik tengah tepi memiringkan seleksi. Pegangan atas dan bawah bergeser kiri/kanan; kiri dan kanan bergeser atas/bawah. Tepi berlawanan tetap. Piksel dan masker seleksi ditransformasikan bersama. Ubah ukuran juga memiliki sudut kemiringan horizontal dan vertikal. Seret pegangan persegi di sekitar seleksi untuk mengubah ukuran pikselnya, atau tiga pegangan tepi kanvas untuk mengubah batas kertas. Properti menunjukkan dimensi dan memungkinkan perubahan ukuran kanvas serta kualitas JPEG.
+
+Berkas &gt; Pengaturan &gt; Aktifkan pegangan putar kanvas mengaktifkan pegangan pada latar di luar sudut kanvas yang terlihat. Seret untuk memutar tampilan kerja bebas. Klik kanan untuk menegakkan dan melihat piksel asli. Putaran mati secara bawaan. Ini tidak pernah mengubah piksel tersimpan atau menambah langkah pengurungan; semua alat, teks, dan konten tempelan tetap memakai koordinat kanvas asli. Memulai seretan tampilan meletakkan konten mengambang dan menghapus seleksi; mengatur ulang tampilan mempertahankan konten aktif. Perkecil jika tidak ada latar terlihat untuk pegangan.
+
+Tampilan berputar memakai sintesis titik CONV setelah persiapan. Saat menyiapkan, atau di luar batas medan satu juta piksel saat ini, tampilan memakai sampel piksel langsung. Transformasi objek memakai pratinjau titik dan integrasi area piksel saat diterapkan.</term>
+    <term name="resize-mask-to-image">Sesuaikan ukuran masker</term>
+    <term name="resize-selected-content">Ubah ukuran konten terpilih</term>
+    <term name="resize-the-picture">Ubah ukuran gambar</term>
+    <term name="resize-tile">Ubah ukuran ubin</term>
+    <term name="return-to-main-canvas">Kembali ke kanvas utama</term>
+    <term name="reveal-in-file-manager">Tampilkan di pengelola berkas</term>
+    <term name="revealing-in-file-manager">Menampilkan di pengelola berkas…</term>
+    <term name="reverse">Balik urutan</term>
+    <term name="review-outputs">Tinjau keluaran</term>
+    <term name="rgba-image">Gambar RGBA · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">PNG RGBA dengan ukuran asli. Titik aktif kursor tidak disertakan.</term>
+    <term name="right-arrow">Panah kanan</term>
+    <term name="right-triangle">Segitiga siku-siku</term>
+    <term name="ring-120">Cincin 120</term>
+    <term name="ring-144">Cincin 144</term>
+    <term name="ring-144-96">Cincin 144/96</term>
+    <term name="ring-150-105">Cincin 150/105</term>
+    <term name="ring-180">Cincin 180</term>
+    <term name="ring-210">Cincin 210</term>
+    <term name="ring-240">Cincin 240</term>
+    <term name="ripples">Riak</term>
+    <term name="roll-outside">Gulir di luar</term>
+    <term name="rose-quartz">Kuarsa mawar</term>
+    <term name="rotate">Putar</term>
+    <term name="rotate-180">Putar 180°</term>
+    <term name="rotate-left-90">Putar kiri 90°</term>
+    <term name="rotate-right-90">Putar kanan 90°</term>
+    <term name="rotation">Putaran</term>
+    <term name="rounded-callout">Balon teks membulat</term>
+    <term name="rounded-rectangle">Persegi panjang membulat</term>
+    <term name="rows">Baris</term>
+    <term name="royal-velvet">Beludru royal</term>
+    <term name="rulers">Penggaris</term>
+    <term name="run">Jalankan</term>
+    <term name="running">Berjalan</term>
+    <term name="sampling">Pengambilan sampel</term>
+    <term name="saturation">Saturasi %</term>
+    <term name="saturation-and-value">Saturasi dan nilai</term>
+    <term name="save">Simpan</term>
+    <term name="save-a-snapshot-every-seconds">Simpan snapshot setiap (detik)</term>
+    <term name="save-as">Simpan sebagai…</term>
+    <term name="save-changes">Simpan perubahan?</term>
+    <term name="save-changes-to">Simpan perubahan pada </term>
+    <term name="save-fragment-label">Simpan: </term>
+    <term name="save-image">Simpan gambar</term>
+    <term name="save-report">Simpan laporan…</term>
+    <term name="scale">Skala</term>
+    <term name="scale-artwork-conv">Skalakan karya (CONV*)</term>
+    <term name="scale-px">Skala (px)</term>
+    <term name="scale-x">Skala X %</term>
+    <term name="scale-y">Skala Y %</term>
+    <term name="scrambled">Acak</term>
+    <term name="scroll-distance">Jarak gulir</term>
+    <term name="search">Cari</term>
+    <term name="search-refresh">Cari / segarkan</term>
+    <term name="select">Pilih</term>
+    <term name="select-a-peg-choose-medium">Pilih pasak · pilih media</term>
+    <term name="select-all">Pilih semua</term>
+    <term name="select-an-area-open-the-selection">Pilih area, buka panah Seleksi, dan pilih Dither / posterisasi. Pilih 2-32 warna serta Angin silang, Anyaman, Acak, Hanyut, atau Posterisasi. Pratinjau menyiapkan hasil tepatnya. OK menerapkan dalam satu langkah Urungkan; Batal mempertahankan aslinya. Tanpa seleksi kanvas, seluruh kanvas diproses. Alfa dan lubang seleksi dipertahankan.
+
+Untuk perubahan lokal, buka panah Kuas dan pilih Kuas dither. Semprotannya lebih rapat dekat pusat. Biasanya piksel sampel bergerak setengah jalan menuju rata-rata tetangganya. Aktifkan Derau kecerahan / saturasi di pita Alat untuk variasi warna kecil sebagai gantinya. Kedua mode memakai karya yang ada, mempertahankan alfa, dan menghormati seleksi aktif.</term>
+    <term name="select-an-object-and-finish-the">Pilih objek dan selesaikan transformasi saat ini sebelum memutar.</term>
+    <term name="select-draws-a-rectangle-around-part">Pilih menggambar persegi panjang di sekitar bagian gambar. Panah kecil di bawahnya juga menawarkan Seleksi bebas: gambar laso di sekitar objek. Seleksi kanvas tetap aktif saat mengganti alat: gambar, kuas, isi, stempel, penghapus, jalur, dan teks hanya memengaruhi piksel terpilih. Lubang tetap terlindungi. Escape membatalkan seleksi dan memulihkan pengecatan bebas. Gambar tempelan tetap mengambang di atas kanvas dan tidak membatasi pengecatan di bawahnya. Kembali ke Pilih atau Laso untuk memindahkan atau mentransformasikan seleksi kanvas. Seret di dalam area terpilih untuk memindahkan. Tombol panah menggeser tampilan. Alt bersama panah menggeser seleksi satu piksel; Alt+Shift menggeser sepuluh. Escape meletakkannya.
+
+Salin mempertahankan asli. Potong menghapusnya. Tempel membuat seleksi baru yang dapat dipindah. Tempel dari membuka berkas gambar sebagai seleksi. Seret berkas gambar dari Finder atau pengelola berkas ke jendela ini untuk langsung menempel. Gambar tempelan lebih besar memperluas kanvas.
+
+Seleksi transparan melewati piksel yang sama persis dengan Alt. Pangkas hanya mempertahankan persegi panjang terpilih. Tanpa seleksi, Pangkas beralih dahulu ke Pilih agar area dapat ditandai. Delete menghapus konten terpilih. Ctrl+A lalu Delete membersihkan seluruh gambar tanpa menyeret. Tanpa seleksi, Delete membersihkan kanvas ke Alt.
+
+Laso mengencang mengikuti objek terhubung terdekat di sekitar pusat laso memakai perbedaan warna perseptual, dengan tepi lembut dan toleransi terhadap variasi JPEG kecil. Tongkat ajaib memilih warna serupa di seluruh kanvas dengan satu klik, termasuk pulau terpisah. Toleransinya memakai keluarga warna perseptual yang sama. Laso ruang kosong dalam memilih wilayah latar terhubung di dalam bentuk, meluas melewati lingkaran yang digambar. Ctrl menambah wilayah laso bebas; Alt menguranginya, terlepas dari mode laso. Kontur bergerak menunjukkan setiap pulau dan lubang.
+
+Panduan, segitiga gambar di sebelah Jalur, melindungi karya tanpa masuk ke gambar. Klik sudutnya; klik sudut sebelumnya untuk menyambung kembali, atau sudut pertama untuk menutup. Tepi berikutnya dipratinjau di bawah penunjuk. Klik kanan membatalkan tepi tertunda dan menghapus jangkar awal tunggal; Tetapkan panduan menutup garis luar yang tersisa. Seret simpul atau badannya untuk memindahkan. Lindungi bagian dalam, juga dikontrol persegi terisi, memblokir bagian dalam. Jika tidak, hanya garisnya yang memblokir Pensil, Kuas, Isi, dan Stempel. Pilih Panduan bersama seleksi untuk melindungi siluetnya langsung. Klik Panduan lagi atau pilih Lepas panduan di menu panah untuk menghapus. Menu juga menawarkan Edit panduan dan Ganti segmen: pilih Bezier atau Busur, klik segmen, lalu seret pegangannya. Klik kanan kembali ke pengeditan biasa. Potong dengan panduan tanpa seleksi piksel hanya melepas panduan; gambar tetap utuh. Seleksi, Jalur, bentuk, teks, potong, tempel, pangkas, ubah ukuran, bentuk ulang, dan pergantian bingkai atlas menghapus panduan.</term>
+    <term name="select-or-lasso-an-object-before">Pilih atau laso objek sebelum membentuknya ulang.</term>
+    <term name="select-peg">Pilih pena</term>
+    <term name="selected">, dipilih</term>
+    <term name="selected-gradient-stop">Titik gradien terpilih</term>
+    <term name="selected-sequence">Urutan terpilih</term>
+    <term name="selection">Seleksi</term>
+    <term name="separate-copies-your-original-file-stays">Salinan terpisah; berkas asli tetap utuh.</term>
+    <term name="set-as-desktop-background">Jadikan latar desktop</term>
+    <term name="set-guide">Tetapkan panduan</term>
+    <term name="set-source">Tetapkan sumber</term>
+    <term name="settings">Pengaturan</term>
+    <term name="settings-ellipsis">Pengaturan…</term>
+    <term name="shadow">Bayangan</term>
+    <term name="shape">Bentuk</term>
+    <term name="shapes">Bentuk</term>
+    <term name="shared-palette">Palet bersama</term>
+    <term name="sharpen">Pertajam</term>
+    <term name="shield-300">Perisai 300</term>
+    <term name="shield-42">Perisai 42</term>
+    <term name="show-or-hide">Tampilkan atau sembunyikan</term>
+    <term name="six-point-star">Bintang enam sudut</term>
+    <term name="size">Ukuran</term>
+    <term name="size-3-px">Ukuran: 3 px</term>
+    <term name="size-fragment-label">Ukuran: </term>
+    <term name="size-in-pixels">Ukuran dalam piksel</term>
+    <term name="size-px">Ukuran (px)</term>
+    <term name="skew">Miringkan</term>
+    <term name="skew-angles-must-be-between-80">Sudut kemiringan harus antara -80 dan 80 derajat.</term>
+    <term name="skew-degrees">Kemiringan (derajat)</term>
+    <term name="skip-existing">Lewati yang ada</term>
+    <term name="skipped">Dilewati</term>
+    <term name="slate-felt">Felt sabak</term>
+    <term name="small-average-5-5">Rata-rata kecil (5 × 5)</term>
+    <term name="smooth">Halus</term>
+    <term name="smooth-lines">Haluskan garis</term>
+    <term name="smudge">Coreng</term>
+    <term name="snapshot">?
+Snapshot: </term>
+    <term name="soft-eraser">Penghapus lembut</term>
+    <term name="soft-pastel">Pastel lembut</term>
+    <term name="solid">Padat</term>
+    <term name="solid-color">Warna padat</term>
+    <term name="solid-color-hex">Warna padat (heksadesimal)</term>
+    <term name="solid-material-fill">Isian padat / bahan</term>
+    <term name="source">Sumber: </term>
+    <term name="source-current-image">Sumber: gambar saat ini</term>
+    <term name="source-files">Berkas sumber</term>
+    <term name="source-image">Gambar sumber</term>
+    <term name="spacing-px">Jarak (px)</term>
+    <term name="spirograph">Spirograf</term>
+    <term name="spirograph-guides-inserts-and-pegs">Panduan, sisipan, dan pasak spirograf</term>
+    <term name="spirograph-tools">Alat spirograf</term>
+    <term name="split-a-sprite-sheet-or-create">Pisahkan lembar sprite atau buat kumpulan ukuran ikon atau kursor.</term>
+    <term name="split-the-whole-image-into-equal">Pisahkan seluruh gambar menjadi bingkai berukuran sama.</term>
+    <term name="spray-can">Kaleng semprot</term>
+    <term name="sprite-grid">Kisi sprite…</term>
+    <term name="sprite-sheet-grid">Kisi lembar sprite</term>
+    <term name="square-288">Persegi 288</term>
+    <term name="square-48">Persegi 48</term>
+    <term name="stabilizer">Penstabil</term>
+    <term name="stamp">Stempel</term>
+    <term name="stamp-image">Gambar stempel…</term>
+    <term name="stamp-shape">Bentuk stempel</term>
+    <term name="stamp-size">Ukuran stempel</term>
+    <term name="start-marker">Penanda awal</term>
+    <term name="start-mesh">Mulai jala</term>
+    <term name="start-stroke">Mulai goresan</term>
+    <term name="states">Status…</term>
+    <term name="status-bar">Bilah status</term>
+    <term name="step-pixels">Langkah (piksel)</term>
+    <term name="sticky-note">Catatan tempel</term>
+    <term name="stop">Titik henti</term>
+    <term name="stop-color">Warna titik</term>
+    <term name="stop-fragment">Titik </term>
+    <term name="straw-mat">Tikar jerami</term>
+    <term name="strength">Kekuatan</term>
+    <term name="strength-percent">Kekuatan %</term>
+    <term name="strikeout">Coret</term>
+    <term name="stroke-style">Gaya garis</term>
+    <term name="sunset-fire">Api senja</term>
+    <term name="superimpose">Tumpangkan</term>
+    <term name="support-braid">Kepang penyangga</term>
+    <term name="support-lens">Lensa penyangga</term>
+    <term name="swap-orientation">Tukar orientasi</term>
+    <term name="swap-segment">Tukar segmen</term>
+    <term name="target-images">Gambar target</term>
+    <term name="teardrop">Tetes air mata</term>
+    <term name="terracotta-felt">Felt terakota</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">Uji dimensi khusus dan titik aktif kursor pada aplikasi tujuan.</term>
+    <term name="text">Teks</term>
+    <term name="text-size">Ukuran teks</term>
+    <term name="text-tools">Alat teks</term>
+    <term name="the-bucket-fills-the-connected-patch">Ember mengisi bidang terhubung yang diklik. Garis luar tertutup menjaga warna di dalam; celah sekecil apa pun membiarkannya keluar. Urungkan jika isian meluas terlalu jauh. Pola memakai wilayah yang sama, dengan Utama dan Alt membentuk desain.
+
+Klik ikon penghapus untuk memilih Keras atau Lembut dari menu panahnya, atau pilih Kaburkan, Pertajam, atau Coreng. Tab Penghapus menyimpan kontrol efek. Gunakan Ukuran untuk mengatur diameter. Ukuran khusus berada setelah 64 px; tombol ukuran bawah juga menerima 1–1024 px. Pratinjau bulat merah mudanya menunjukkan area sentuh. Keras membuat setiap piksel tersentuh transparan. Lembut menghapus paling kuat di pusat dan melemah ke tepi. Kaburkan, Pertajam, dan Coreng mengolah piksel yang ada alih-alih menghapusnya. Urungkan memulihkan perubahan. Pipet genggam mengatur Utama dengan klik kiri dan Alt dengan klik kanan. Tahan dan seret untuk menggeser tampilan. Pipet secara bawaan memakai Piksel tepat; Rata-rata kecil dan Representatif mengambil wilayah 5×5. Representatif menolak bintik terang dan gelap yang terpisah. Lensa opsionalnya menampilkan sampel.
+
+Kaca pembesar menampilkan pratinjau piksel bulat 8× berpusat pada penunjuk. Klik untuk memperbesar sekitar titik itu; klik kanan memperkecil. Penggeser bawah mencapai 1600%. Pensil menampilkan piksel tepat di bawah ujungnya sebelum diklik. Pratinjau sorotan dan zoom tidak mengubah gambar tersimpan.</term>
+    <term name="the-clipboard-has-no-image">Papan klip tidak berisi gambar.</term>
+    <term name="the-clipboard-image-has-invalid-or">Geometri piksel gambar papan klip tidak valid atau tidak aman.</term>
+    <term name="the-desktop-display-size-is-unavailable">Ukuran layar desktop tidak tersedia.</term>
+    <term name="the-file-changed-or-became-unavailable">Berkas berubah atau tidak tersedia di disk. Timpa dengan gambar lokal?</term>
+    <term name="the-generated-texture-follows-your-brush">Tekstur yang dihasilkan mengikuti kuas Anda.
+Pencahayaan dan pewarna merupakan bagian dari tekstur.</term>
+    <term name="the-hotspot-is-the-pixel-used">Titik aktif adalah piksel yang digunakan sebagai titik klik kursor.</term>
+    <term name="the-image-exceeds-the-window-s">Gambar melebihi batas sumber daya tampilan jendela</term>
+    <term name="the-margins-must-leave-room-for">Margin harus menyisakan ruang untuk gambar.</term>
+    <term name="the-name-plan-paint">Nama Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">Layanan dialog asli tidak dapat menyelesaikan permintaan</term>
+    <term name="the-stamp-is-still-preparing-try">Stempel masih disiapkan. Coba bentuk ulang setelah selesai.</term>
+    <term name="the-stamp-preview-exceeds-the-display">Pratinjau stempel melebihi batas sumber daya tampilan.</term>
+    <term name="the-transform-preview-exceeds-the-display">Pratinjau transformasi melebihi batas sumber daya tampilan.</term>
+    <term name="themed">Bertema</term>
+    <term name="this-skew-collapses-the-picture-choose">Kemiringan ini meruntuhkan gambar. Pilih sudut lebih kecil.</term>
+    <term name="tightening-lasso">Laso mengencang</term>
+    <term name="tile">Ubin</term>
+    <term name="to-the-holy-one-blessed-be-lines">Kepada Yang Mahakudus, terpujilah Dia, sumber segala yang baik.
+Karya ini dipersembahkan sebagai syukur atas makanan yang menopang hidup manusia, energi yang menggerakkan alat kita, dan kesempatan merangkai informasi menjadi karya yang berguna dan indah.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">Kepada Yang Mahakudus, terpujilah Dia, sumber segala yang baik. Karya ini dipersembahkan sebagai syukur atas makanan yang menopang hidup manusia, energi yang menggerakkan alat kita, dan kesempatan merangkai informasi menjadi karya yang berguna dan indah.
+
+Penulis: Astra
+Sponsor: Rainstar
+Hak cipta (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint dilisensikan di bawah PolyForm Noncommercial License 1.0.0: program ini boleh digunakan, dipelajari, diubah, dan dibagikan secara gratis untuk tujuan nonkomersial. Lihat LICENSE untuk ketentuannya. Lisensi tidak menjanjikan jaminan.
+
+Gambar Anda adalah milik Anda. Tidak ada akun, langganan, iklan, atau layanan unggah dalam alur menggambar. Sumber lengkap dan pemberitahuan dependensi disertakan bersama proyek.</term>
+    <term name="tool">Alat</term>
+    <term name="tool-settings">Pengaturan alat</term>
+    <term name="tool-size">Ukuran alat</term>
+    <term name="toolbar-strip">Strip bilah alat</term>
+    <term name="tools">Alat</term>
+    <term name="top-center">Tengah atas</term>
+    <term name="top-left">Kiri atas</term>
+    <term name="top-right">Kanan atas</term>
+    <term name="transform">Transformasi</term>
+    <term name="transparency">Transparansi</term>
+    <term name="transparency-background-color-hex-rgb">Warna latar transparansi, RGB heksadesimal</term>
+    <term name="transparency-display">Tampilan transparansi</term>
+    <term name="transparent">Transparan</term>
+    <term name="transparent-pixels">Piksel transparan</term>
+    <term name="transparent-second-color">Warna kedua transparan</term>
+    <term name="transparent-selection">Seleksi transparan</term>
+    <term name="transparent-stamp">Stempel transparan</term>
+    <term name="trapezoid">Trapesium</term>
+    <term name="triangle">Segitiga</term>
+    <term name="triangle-288">Segitiga 288</term>
+    <term name="triangle-42">Segitiga 42</term>
+    <term name="triangle-54">Segitiga 54</term>
+    <term name="turn-scaling-off-to-change-the">Matikan penskalaan untuk mengubah batas kanvas.</term>
+    <term name="unable-to-allocate-the-rotated-view">Tidak dapat mengalokasikan tampilan yang diputar.</term>
+    <term name="underline">Garis bawah</term>
+    <term name="undo">Urungkan</term>
+    <term name="undo-ctrl-command-z">Urungkan (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">Karya yang belum selesai dapat dipulihkan: Berkas &gt; Pulihkan karya yang belum selesai…</term>
+    <term name="unset-guide">Lepas panduan</term>
+    <term name="untitled">Tanpa judul</term>
+    <term name="up">Naik</term>
+    <term name="up-arrow">Panah atas</term>
+    <term name="upscaling">Pembesaran</term>
+    <term name="use-alt-color">Gunakan warna Alt</term>
+    <term name="use-as-stamp">Gunakan sebagai stempel</term>
+    <term name="use-canvas-controls-to-position-the">Gunakan kontrol kanvas untuk memosisikan kursor gambar dan menggambar tanpa menyeret.</term>
+    <term name="use-gradient">Gunakan gradien</term>
+    <term name="use-system-language">Gunakan bahasa sistem</term>
+    <term name="validate">Validasi</term>
+    <term name="variant-exported">Varian diekspor.</term>
+    <term name="vary">Variasikan</term>
+    <term name="velvet-felt">Beludru → felt</term>
+    <term name="vertical">Vertikal</term>
+    <term name="vertical-gap">Celah vertikal</term>
+    <term name="vertical-margin">Margin vertikal</term>
+    <term name="vertical-spacing">Jarak vertikal</term>
+    <term name="view">Tampilan</term>
+    <term name="view-has-zoom-in-zoom-out">Tampilan memiliki Perbesar, Perkecil, 100%, penggaris, garis kisi, bilah status, Layar penuh, dan Paskan jendela. Garis kisi piksel muncul pada zoom 400% ke atas. Ctrl atau Command bersama roda tetikus mengubah zoom. Tombol panah menggeser tampilan; Shift menggeser lebih jauh. Alt+panah menggeser seleksi atau menelusuri bingkai atlas. F11 mengalihkan layar penuh.
+
+Pintasan Ctrl / Command:
+N: Baru    O: Buka    S: Simpan
+Shift+S atau F12: Simpan sebagai
+Z: Urungkan    Y atau Shift+Z: Ulangi
+X: Potong    C: Salin    V: Tempel
+A: Pilih semua    P: Cetak
+E: Properti    W: Ubah ukuran    I: Balikkan warna
+G: Garis kisi
+
+Escape meletakkan seleksi atau melepaskan jalur, menghapus stempel termuat, atau membatalkan teks. F1 membuka panduan ini. R dan +/- mengubah stempel termuat.</term>
+    <term name="view-tilt">Kemiringan tampilan (°)</term>
+    <term name="wallpaper">Latar desktop</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">Integrasi latar mendukung GNOME, Cinnamon, Budgie, dan KDE. Gunakan pengaturan latar desktop ini dengan gambar yang disimpan.</term>
+    <term name="warp-edges">Sambungkan tepi</term>
+    <term name="watercolor">Cat air</term>
+    <term name="watercolor-brush">Kuas cat air</term>
+    <term name="waves">Gelombang</term>
+    <term name="weave">Anyaman</term>
+    <term name="wheel">Roda</term>
+    <term name="wheel-12">Roda 12</term>
+    <term name="wheel-18">Roda 18</term>
+    <term name="wheel-24">Roda 24</term>
+    <term name="wheel-30">Roda 30</term>
+    <term name="wheel-32">Roda 32</term>
+    <term name="wheel-36">Roda 36</term>
+    <term name="wheel-40">Roda 40</term>
+    <term name="wheel-42">Roda 42</term>
+    <term name="wheel-45">Roda 45</term>
+    <term name="wheel-48">Roda 48</term>
+    <term name="wheel-52">Roda 52</term>
+    <term name="wheel-56">Roda 56</term>
+    <term name="wheel-60">Roda 60</term>
+    <term name="wheel-63">Roda 63</term>
+    <term name="wheel-64">Roda 64</term>
+    <term name="wheel-72">Roda 72</term>
+    <term name="wheel-75">Roda 75</term>
+    <term name="wheel-80">Roda 80</term>
+    <term name="wheel-84">Roda 84</term>
+    <term name="whole-sheet">Seluruh lembar</term>
+    <term name="width">Lebar</term>
+    <term name="width-px">Lebar (px)</term>
+    <term name="wigner-counterflow">Aliran balik Wigner</term>
+    <term name="wordart-style">Gaya WordArt</term>
+    <term name="wove-paper">Kertas tenun</term>
+    <term name="woven-cloth">Kain tenun</term>
+    <term name="wrap">Bungkus</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+“Ya” membuka salinan yang dipulihkan. “Tidak” menyimpan snapshot ini untuk nanti. “Batal” menghentikan penelusuran.
+Berkas asli tidak akan ditimpa.</term>
+    <term name="your-own-pattern-canvas">Kanvas pola Anda sendiri</term>
+    <term name="zero-or-more">Nol atau lebih</term>
+    <term name="zero-or-one">Nol atau satu</term>
+    <term name="zoom">Zoom</term>
+    <term name="zoom-in">Perbesar</term>
+    <term name="zoom-out">Perkecil</term>
+    <term name="zoom-percentage">Persentase zoom</term>
+    <term name="zoom-percentage-reset-to-100">Persentase zoom; atur ulang ke 100%</term>
+  </terms>
+</locale>

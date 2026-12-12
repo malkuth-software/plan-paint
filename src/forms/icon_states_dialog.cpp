@@ -62,62 +62,62 @@ void EditorDialog::initialize_icon_states() {
     state_source_path_ = document.filename;
     state_current_ = document.atlas.active;
     state_selected_ = document.atlas.sequence;
-    label("state-scope-label", tr("Images"), {20, 48, 105, 28});
+    label("state-scope-label", tr("images", "Images"), {20, 48, 105, 28});
     state_scope_ = gf::make_control<gf::ComboBox>(gf::StableId("state-scope"));
-    (*state_scope_).accessible_name = tr("Images");
-    (*state_scope_).items = {tr("All representations"), tr("Current image"), tr("Selected sequence")};
+    (*state_scope_).accessible_name = tr("images", "Images");
+    (*state_scope_).items = {tr("all-representations", "All representations"), tr("current-image", "Current image"), tr("selected-sequence", "Selected sequence")};
     (*state_scope_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(state_scope_, {135, 48, 240, 28});
-    label("state-preset-label", tr("Preset"), {405, 48, 105, 28});
+    label("state-preset-label", tr("preset", "Preset"), {405, 48, 105, 28});
     state_preset_ = gf::make_control<gf::ComboBox>(gf::StableId("state-preset"));
-    (*state_preset_).accessible_name = tr("Preset");
-    (*state_preset_).items = {tr("Normal"), tr("Hot"), tr("Disabled")};
+    (*state_preset_).accessible_name = tr("preset", "Preset");
+    (*state_preset_).items = {tr("normal", "Normal"), tr("hot", "Hot"), tr("disabled", "Disabled")};
     (*state_preset_).selected_index = stxlib::Optional<std::size_t>::of(2);
     put(state_preset_, {520, 48, 240, 28});
-    label("state-saturation-label", tr("Saturation %"), {20, 88, 145, 28});
+    label("state-saturation-label", tr("saturation", "Saturation %"), {20, 88, 145, 28});
     state_saturation_ = number("state-saturation", {165, 88, 80, 28}, 0, 200, 0);
-    label("state-brightness-label", tr("Brightness %"), {275, 88, 145, 28});
+    label("state-brightness-label", tr("brightness-percent", "Brightness %"), {275, 88, 145, 28});
     state_brightness_ = number("state-brightness", {420, 88, 80, 28}, -100, 100, 0);
-    label("state-opacity-label", tr("Opacity %"), {530, 88, 150, 28});
+    label("state-opacity-label", tr("opacity-percent", "Opacity %"), {530, 88, 150, 28});
     state_opacity_ = number("state-opacity", {680, 88, 80, 28}, 0, 100, 55);
-    label("state-policy-label", tr("Output"), {20, 128, 105, 28});
+    label("state-policy-label", tr("output", "Output"), {20, 128, 105, 28});
     state_policy_ = gf::make_control<gf::ComboBox>(gf::StableId("state-policy"));
-    (*state_policy_).accessible_name = tr("Output");
-    (*state_policy_).items = {"RGBA", tr("Indexed sources → DIB")};
+    (*state_policy_).accessible_name = tr("output", "Output");
+    (*state_policy_).items = {"RGBA", tr("indexed-sources-dib", "Indexed sources → DIB")};
     (*state_policy_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(state_policy_, {135, 128, 240, 28});
-    label("state-image-label", tr("Preview"), {405, 128, 105, 28});
+    label("state-image-label", tr("preview", "Preview"), {405, 128, 105, 28});
     state_image_ = gf::make_control<gf::ComboBox>(gf::StableId("state-image"));
-    (*state_image_).accessible_name = tr("Preview");
+    (*state_image_).accessible_name = tr("preview", "Preview");
     put(state_image_, {520, 128, 240, 28});
-    label("state-policy-note", tr("Indexed: 1/4/8 bpp; 2→4. Alpha <128 transparent; otherwise white matte."),
+    label("state-policy-note", tr("indexed-1-4-8-bpp-24", "Indexed: 1/4/8 bpp; 2→4. Alpha <128 transparent; otherwise white matte."),
           {20, 162, 740, 26});
     const std::shared_ptr<gf::Label> policy_note = std::static_pointer_cast<gf::Label>(controls_.back());
     (*policy_note).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 11, 400, false, 0.05});
     (*policy_note).text_wrapping = gf::TextWrapping::word;
-    label("state-before-label", tr("Original"), {20, 190, 355, 22});
-    label("state-after-label", tr("Preview"), {405, 190, 355, 22});
+    label("state-before-label", tr("original", "Original"), {20, 190, 355, 22});
+    label("state-after-label", tr("preview", "Preview"), {405, 190, 355, 22});
     state_before_ = gf::make_control<gf::RasterCanvas>(gf::StableId("state-before"));
     state_after_ = gf::make_control<gf::RasterCanvas>(gf::StableId("state-after"));
-    (*state_before_).accessible_name = tr("Original");
-    (*state_after_).accessible_name = tr("Preview");
+    (*state_before_).accessible_name = tr("original", "Original");
+    (*state_after_).accessible_name = tr("preview", "Preview");
     put(state_before_, {20, 215, 355, 135});
     put(state_after_, {405, 215, 355, 135});
     state_report_ = gf::make_control<gf::TextBox>(gf::StableId("state-report"));
     (*state_report_).read_only = true;
     (*state_report_).multiline = true;
     (*state_report_).auto_scroll = true;
-    (*state_report_).accessible_name = tr("Output manifest");
+    (*state_report_).accessible_name = tr("output-manifest", "Output manifest");
     put(state_report_, {20, 359, 740, 65});
-    label("state-contract", tr("Preview snapshot; source images stay unchanged."), {20, 428, 740, 20});
+    label("state-contract", tr("preview-snapshot-source-images-stay-unchanged", "Preview snapshot; source images stay unchanged."), {20, 428, 740, 20});
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     put(error_, {20, 450, 740, 20});
-    const std::shared_ptr<gf::Button> reset = button("state-reset", tr("Reset"), {20, 474, 140, 28});
-    state_save_report_ = button("state-save-report", tr("Save report…"), {370, 474, 140, 28});
-    state_export_ = button("state-export", tr("Export…"), {520, 474, 130, 28});
+    const std::shared_ptr<gf::Button> reset = button("state-reset", tr("reset", "Reset"), {20, 474, 140, 28});
+    state_save_report_ = button("state-save-report", tr("save-report", "Save report…"), {370, 474, 140, 28});
+    state_export_ = button("state-export", tr("export", "Export…"), {520, 474, 130, 28});
     (*state_save_report_).enabled = false;
     (*state_export_).enabled = false;
-    button("dialog-cancel", tr("Close"), {660, 474, 100, 28});
+    button("dialog-cancel", tr("close", "Close"), {660, 474, 100, 28});
     for (const std::shared_ptr<gf::Button>& control : {reset, state_save_report_, state_export_}) {
         subscriptions_.push_back((*control).clicked().subscribe(
             *this, gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::state_clicked>(*this)));
@@ -181,7 +181,7 @@ void EditorDialog::render_icon_states() {
     (*state_before_).clear_bitmap();
     (*state_after_).clear_bitmap();
     (*state_image_).items.clear();
-    (*state_report_).text = tr("Preparing preview…");
+    (*state_report_).text = tr("preparing-preview", "Preparing preview…");
     (*error_).text = "";
     state_job_ = std::make_shared<IconStateJob>();
     IconStateJob& job = *state_job_;
@@ -226,10 +226,10 @@ void EditorDialog::deliver_icon_states(const std::shared_ptr<IconStateJob>& comp
         const std::string identity = "#" + std::to_string(entry.source_index + 1) + " · " +
                                      std::to_string(image.width) + " × " + std::to_string(image.height);
         images.push_back(identity);
-        report << identity << " · " << tr("Source: ") << icon_format_name(entry.source_format);
+        report << identity << " · " << tr("source", "Source: ") << icon_format_name(entry.source_format);
         if (entry.status == IconStateStatus::Ready) {
-            report << " · " << tr("Save: ") << icon_format_name(entry.output_format) << " · "
-                   << tr("Partial alpha converted") << ": " << entry.partial_alpha_converted;
+            report << " · " << tr("save-fragment-label", "Save: ") << icon_format_name(entry.output_format) << " · "
+                   << tr("partial-alpha-converted", "Partial alpha converted") << ": " << entry.partial_alpha_converted;
         } else {
             report << " · " << entry.diagnostic;
         }
@@ -282,7 +282,7 @@ void EditorDialog::state_clicked(gf::ButtonBase& control) {
             const std::string name =
                 stem + "-" + icon_state_name((*job).recipe.preset) + (cursor ? ".cur" : ".ico");
             if ((*editor).export_icon_variant((*job).bytes, cursor, name, state_source_path_)) {
-                (*error_).text = tr("Variant exported.");
+                (*error_).text = tr("variant-exported", "Variant exported.");
             }
         }
     } catch (const std::exception& error) {

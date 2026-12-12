@@ -81,7 +81,7 @@ void Ribbon::open_popup(const std::string& id) {
             const bool selected = guides ? spiro.guide == index : spiro.insert == index;
             const std::shared_ptr<gf::Button> part = add_popup_button(
                 *panel, std::string(guides ? "spiro-guide-" : "spiro-insert-") + std::to_string(index),
-                guides ? tr(spiro_guides()[index].name) : tr(spiro_inserts()[index].name),
+                guides ? tr_value(spiro_guides()[index].name) : tr_value(spiro_inserts()[index].name),
                 {4.0 + (index % 5) * 112, 4.0 + (index / 5) * 76, 110, 74}, selected);
             (*part).enabled = guides ? spiro.compatible(index, spiro.insert) : spiro.compatible(spiro.guide, index);
         }
@@ -92,7 +92,7 @@ void Ribbon::open_popup(const std::string& id) {
         height = 8 + 30 * rows;
         for (int index = 0; index < spiro.hole_count(); ++index) {
             const std::string label =
-                std::to_string(index + 1) + " · " + (spiro.pegs[index].seated ? tr("Select peg") : tr("Place fine peg"));
+                std::to_string(index + 1) + " · " + (spiro.pegs[index].seated ? tr("select-peg", "Select peg") : tr("place-fine-peg", "Place fine peg"));
             add_popup_button(*panel, "spiro-hole-" + std::to_string(index), label,
                              {4.0 + 280 * (index / rows), 4.0 + 30 * (index % rows), 278, 29},
                              spiro.selected_peg == index);
@@ -120,7 +120,7 @@ void Ribbon::open_popup(const std::string& id) {
             const bool selected =
                 spiro.selected_peg >= 0 && static_cast<int>(spiro.pegs[spiro.selected_peg].effect.brush) == index;
             const std::shared_ptr<gf::Button> part =
-                add_popup_button(*panel, "peg-brush-" + std::to_string(index), tr(brush_names[index]),
+                add_popup_button(*panel, "peg-brush-" + std::to_string(index), tr_value(brush_names[index]),
                                  {4.0 + (index % 2) * 214, 4.0 + (index / 2) * 32, 212, 31}, selected);
             (*part).set_image_list(popup_images_);
             (*part).set_image_key(std::to_string(index));

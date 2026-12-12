@@ -94,10 +94,10 @@ void AtlasThumbnail::synchronize() {
     bool selected = atlas.active == index_ ||
                     std::find(atlas.sequence.begin(), atlas.sequence.end(), index_) != atlas.sequence.end();
     selected = selected;
-    accessible_name = tr("Frame ") + std::to_string(index_ + 1) +
-                        (atlas.active == index_ ? tr(", current") : "") + (selected ? tr(", selected") : "") +
+    accessible_name = tr("frame", "Frame ") + std::to_string(index_ + 1) +
+                        (atlas.active == index_ ? tr("current", ", current") : "") + (selected ? tr("selected", ", selected") : "") +
                         (icon && index_ < atlas.count()
-                             ? "; " + tr("Source: ") + icon_source_name(atlas.icons[index_])
+                             ? "; " + tr("source", "Source: ") + icon_source_name(atlas.icons[index_])
                              : "");
     update_image();
     invalidate(gf::Dirty::paint);
@@ -217,9 +217,9 @@ void AtlasPanel::initialize_control_tree() {
                          "atlas-gallery", "atlas-compare",  "atlas-export",  "atlas-alpha-tools",
                          "atlas-palette", "atlas-states"};
     const std::string labels[] = {
-        tr("Sprite grid…"), tr("Icon sizes…"),  tr("Cursor sizes…"), tr("Whole sheet"), tr("Leave atlas"),
-        tr("Previous"),     tr("Next"),         tr("Hotspot…"),      tr("Gallery…"),    tr("Compare…"),
-        tr("Export…"),      tr("Alpha tools…"), tr("Palette…"),      tr("States…")};
+        tr("sprite-grid", "Sprite grid…"), tr("icon-sizes-ellipsis", "Icon sizes…"),  tr("cursor-sizes-ellipsis", "Cursor sizes…"), tr("whole-sheet", "Whole sheet"), tr("leave-atlas", "Leave atlas"),
+        tr("previous", "Previous"),     tr("next", "Next"),         tr("hotspot", "Hotspot…"),      tr("gallery", "Gallery…"),    tr("compare", "Compare…"),
+        tr("export", "Export…"),      tr("alpha-tools-ellipsis", "Alpha tools…"), tr("palette-ellipsis", "Palette…"),      tr("states", "States…")};
     for (int i = 0; i < 14; ++i) {
         std::shared_ptr<gf::Button> control = gf::make_control<gf::Button>(
             gf::StableId(std::string(gallery_ ? "gallery-" : "") + ids[i]), labels[i]);
@@ -241,14 +241,21 @@ void AtlasPanel::initialize_control_tree() {
     add_child(strip_);
     status_ = gf::make_control<gf::Label>(gf::StableId(std::string_view(gallery_ ? "gallery-status" : "atlas-status")));
     (*status_).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 11, 400, false});
+    // The status shares its row with the bottom buttons: it wraps at the room
+    // the row leaves it, so its text never runs under a button. The ribbon's
+    // panel has room for one line, the gallery's for status_lines; the lines
+    // stand on the row's baseline. Semantics keep the whole text.
+    (*status_).text_wrapping = gf::TextWrapping::word;
+    (*status_).maximum_lines = static_cast<std::uint32_t>(status_lines());
+    (*status_).vertical_alignment = gf::VerticalAlignment::end;
     add_child(status_);
     wrap_ = gf::make_control<gf::CheckBox>(gf::StableId(std::string_view(gallery_ ? "gallery-atlas-wrap" : "atlas-wrap")),
-                                           tr("Warp edges"));
+                                           tr("warp-edges", "Warp edges"));
     alpha_ = gf::make_control<gf::CheckBox>(gf::StableId(std::string_view(gallery_ ? "gallery-atlas-alpha" : "atlas-alpha")),
-                                            tr("Preserve transparency"));
+                                            tr("preserve-transparency", "Preserve transparency"));
     clear_reference_ = gf::make_control<gf::Button>(
         gf::StableId(std::string_view(gallery_ ? "gallery-atlas-reference-clear" : "atlas-reference-clear")),
-        tr("Dismiss reference"));
+        tr("dismiss-reference", "Dismiss reference"));
     for (const std::shared_ptr<gf::CheckBox>& check : {wrap_, alpha_}) {
         (*check).font = gf::FontSpec{gf::FontRole::control, 11, 400, false};
         subscriptions_.push_back((*check).clicked().subscribe(
@@ -270,18 +277,30 @@ void AtlasPanel::arrange(gf::Rect bounds) {
     // Three columns: the command grid, the frames (the strip above, the
     // status and Gallery, Compare and Export along the bottom) and the
     // options. The bottom row's buttons end where the options column begins,
-    // so none lies under an option; the status takes what is left of the row.
+    // so none lies under an option. They stand right to left, Gallery only
+    // outside the gallery itself; the status takes what is left of the row,
+    // up to the first button, so the two never overlap.
     const double controls = std::min(324.0, bounds.width * 0.42);
     const double options = std::min(190.0, bounds.width * 0.22);
     const double middle_left = controls + 6, middle_right = bounds.width - options - 12;
     const double middle = std::max(1.0, middle_right - middle_left);
     const double button = middle >= 3 * 88 + 8 + 60 ? 88 : 80;
     const double row = bounds.height - 22;
-    set_child_layout(buttons_[8], {middle_right - button, row, button, 20});
-    set_child_layout(buttons_[9], {middle_right - 2 * button - 4, row, button, 20});
-    set_child_layout(buttons_[10], {middle_right - 3 * button - 8, row, button, 20});
-    set_child_layout(strip_, {middle_left, 4, middle, bounds.height - 26});
-    set_child_layout(status_, {middle_left, row, std::max(1.0, middle_right - 3 * button - 14 - middle_left), 20});
+    // The status's extra lines rise above the row; the frames end above them.
+    const double status_rise = (static_cast<double>(status_lines()) - 1) * status_line_height;
+    double row_left = middle_right + 4;
+    for (std::size_t i = 8; i <= 10; ++i) {
+        // The gallery's own copy has no Gallery button (synchronize hides it).
+        if (i == 8 && gallery_) {
+            set_child_layout(buttons_[i], {middle_right, row, 0, 20});
+            continue;
+        }
+        row_left -= button + 4;
+        set_child_layout(buttons_[i], {row_left, row, button, 20});
+    }
+    set_child_layout(strip_, {middle_left, 4, middle, std::max(1.0, bounds.height - 26 - status_rise)});
+    set_child_layout(status_, {middle_left, row - status_rise, std::max(1.0, row_left - 6 - middle_left),
+                               20 + status_rise});
     set_child_layout(wrap_, {bounds.width - options - 6, 3, options, 25});
     set_child_layout(alpha_, {bounds.width - options - 6, 31, options, 25});
     set_child_layout(clear_reference_, {bounds.width - options - 6, 59, options, 25});
@@ -294,6 +313,9 @@ void AtlasPanel::arrange(gf::Rect bounds) {
         rectangle.width *= controls / 324;
         set_child_layout(buttons_[i], rectangle);
     }
+}
+std::size_t AtlasPanel::status_lines() const noexcept {
+    return gallery_ ? 3U : 1U;
 }
 void AtlasPanel::clicked(gf::ButtonBase& control) {
     std::shared_ptr<Editor> editor = editor_.lock();
@@ -341,7 +363,7 @@ void AtlasPanel::synchronize() {
     (*buttons_[8]).visible = !gallery_;
     (*buttons_[9]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
     (*buttons_[10]).enabled = count_ > 0;
-    (*buttons_[10]).text = atlas.kind == AtlasKind::Sheet ? tr("Toolbar strip") : tr("Export…");
+    (*buttons_[10]).text = atlas.kind == AtlasKind::Sheet ? tr("toolbar-strip", "Toolbar strip") : tr("export", "Export…");
     (*buttons_[11]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
     (*buttons_[12]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
     (*buttons_[13]).enabled = atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor;
@@ -352,19 +374,19 @@ void AtlasPanel::synchronize() {
     (*buttons_[7]).enabled = atlas.kind == AtlasKind::Cursor;
     (*status_).text = 
         count_ == 0
-            ? tr("Split a sprite sheet or create a set of icon or cursor sizes.")
+            ? tr("split-a-sprite-sheet-or-create", "Split a sprite sheet or create a set of icon or cursor sizes.")
             : (atlas.active < 0
-                   ? tr("Whole sheet")
-                   : tr("Frame ") + std::to_string(atlas.active + 1) + tr(" of ") + std::to_string(count_)) +
-                  tr(" · Ctrl-click frames to select a sequence; use Previous / Next to step through it.");
+                   ? tr("whole-sheet", "Whole sheet")
+                   : tr("frame", "Frame ") + std::to_string(atlas.active + 1) + tr("of", " of ") + std::to_string(count_)) +
+                  tr("ctrl-click-frames-to-select-a", " · Ctrl-click frames to select a sequence; use Previous / Next to step through it.");
     if ((atlas.kind == AtlasKind::Icon || atlas.kind == AtlasKind::Cursor) && atlas.active >= 0 &&
         atlas.active < count_) {
         const IconFrame& frame = atlas.icons[atlas.active];
         const ContainerKind kind =
             atlas.kind == AtlasKind::Icon ? ContainerKind::Icon : ContainerKind::Cursor;
-        (*status_).text = tr("Frame ") + std::to_string(atlas.active + 1) + tr(" of ") +
-                            std::to_string(count_) + " · " + tr("Source: ") + icon_source_name(frame) +
-                            " · " + tr("Save: ") + icon_format_name(icon_output_format(frame, kind));
+        (*status_).text = tr("frame", "Frame ") + std::to_string(atlas.active + 1) + tr("of", " of ") +
+                            std::to_string(count_) + " · " + tr("source", "Source: ") + icon_source_name(frame) +
+                            " · " + tr("save-fragment-label", "Save: ") + icon_format_name(icon_output_format(frame, kind));
     }
 }
 void AtlasPanel::reveal_current() {

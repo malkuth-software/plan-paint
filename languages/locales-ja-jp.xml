@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="ja-jp" name="日本語">
+  <terms>
+    <term name="1-make-your-first-picture">1. はじめての絵を描く</term>
+    <term name="10-put-words-in-your-picture">10. 絵に文字を入れる</term>
+    <term name="11-open-save-and-print">11. 開く・保存する・印刷する</term>
+    <term name="12-view-and-keyboard-guide">12. 表示とキーボード操作</term>
+    <term name="13-how-i-made-this-astra">13. 制作について - Astra</term>
+    <term name="14-free-for-everyone">14. どなたでも無料で</term>
+    <term name="2-colors-brushes-and-patterns">2. 色・ブラシ・パターン</term>
+    <term name="3-fill-erase-pick-and-magnify">3. 塗りつぶし・消去・色の取得・拡大</term>
+    <term name="3d-extrusion">3D 押し出し</term>
+    <term name="4-lines-curves-and-shapes">4. 直線・曲線・図形</term>
+    <term name="4-pixels">4× ピクセル</term>
+    <term name="4-smooth">4× 滑らか</term>
+    <term name="5-the-continuous-junction-path">5. 接点でつながる連続パス</term>
+    <term name="6-select-move-copy-and-paste">6. 選択・移動・コピー・貼り付け</term>
+    <term name="7-the-rubber-stamp">7. スタンプ</term>
+    <term name="8-resize-rotate-and-the-canvas">8. サイズ変更・回転・キャンバス</term>
+    <term name="9-reshape-an-object-like-soft">9. 柔らかい布のように変形する</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">Plan Paint について</term>
+    <term name="accessibility">アクセシビリティ</term>
+    <term name="actual-pixels">実際のピクセル</term>
+    <term name="add">追加</term>
+    <term name="add-custom-dimensions-or-another-depth">カスタム寸法または別の色深度を追加</term>
+    <term name="add-files">ファイルを追加…</term>
+    <term name="add-fragment-label"> · 追加: </term>
+    <term name="add-image">画像を追加</term>
+    <term name="add-material">素材を追加</term>
+    <term name="add-missing-sizes-keep-existing-images">不足するサイズを追加し、既存の画像を保持</term>
+    <term name="add-to-batch">一括処理に追加</term>
+    <term name="add-to-custom-colors">カスタム色に追加</term>
+    <term name="additive-brushes">加算ブラシ</term>
+    <term name="advanced">詳細</term>
+    <term name="after">変更後</term>
+    <term name="airbrush">エアブラシ</term>
+    <term name="aligned-source">位置関係を保持</term>
+    <term name="all-images">すべての画像</term>
+    <term name="all-representations">すべての画像形式</term>
+    <term name="alpha">アルファ</term>
+    <term name="alpha-changes-on-save">保存時のアルファ変更</term>
+    <term name="alpha-counts-zero-partial-opaque">アルファ別の数：ゼロ / 半透明 / 不透明</term>
+    <term name="alpha-statistics">アルファ統計</term>
+    <term name="alpha-threshold">アルファしきい値</term>
+    <term name="alpha-tools">アルファツール</term>
+    <term name="alpha-tools-ellipsis">アルファツール…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">内部に Alt を使用</term>
+    <term name="alt-click">Alt でクリック</term>
+    <term name="an-independent-implementation-inspired-by">Windows 7/10 のペイントを参考にした独自の実装です。
+Microsoft および Windows は Microsoft Corporation の商標です。</term>
+    <term name="anchor">基準位置</term>
+    <term name="angle">角度</term>
+    <term name="angle-degrees">角度 (°)</term>
+    <term name="any-depth">任意の色深度</term>
+    <term name="applies-inside-the-selection-alpha-is">選択範囲内に適用します。アルファは保持されます。</term>
+    <term name="applies-to-the-canvas-alpha-is">キャンバスに適用します。アルファは保持されます。</term>
+    <term name="apply">適用</term>
+    <term name="apply-rotation">回転を適用</term>
+    <term name="apply-to">適用先</term>
+    <term name="arc">円弧</term>
+    <term name="asset-bookmark-storage-is-unavailable">素材ブックマークの保存先を利用できません。</term>
+    <term name="asset-changed-while-loading-refresh-its">読み込み中に素材が変更されました。プレビューを更新してください。</term>
+    <term name="asset-preview">素材のプレビュー</term>
+    <term name="asset-type">素材の種類</term>
+    <term name="assets-in-folder">フォルダー内の素材</term>
+    <term name="atlas">アトラス</term>
+    <term name="atlas-frames">アトラスのフレーム</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">アトラス: スプライトシート・アイコン・カーソル</term>
+    <term name="author-astra-sponsor-rainstar">作者: Astra
+スポンサー: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">自動復元用の保存ができませんでした: </term>
+    <term name="automatic-recovery-is-unavailable">自動復元を利用できません: </term>
+    <term name="background">背景</term>
+    <term name="background-and-labels-are-exported-source">背景とラベルも出力されます。元の画像は変更されません。</term>
+    <term name="bar">棒</term>
+    <term name="bar-40">バー 40</term>
+    <term name="basic">基本</term>
+    <term name="batch">一括処理…</term>
+    <term name="batch-production">一括処理</term>
+    <term name="batch-production-ellipsis">一括処理…</term>
+    <term name="before">変更前</term>
+    <term name="bend">湾曲</term>
+    <term name="bezier">ベジェ曲線</term>
+    <term name="bible-paper">薄葉紙</term>
+    <term name="billiard-green">ビリヤードグリーン</term>
+    <term name="bitmap-images">ビットマップ画像</term>
+    <term name="black-and-white">白黒</term>
+    <term name="blank-uses-the-cups-default-printer">空欄の場合は CUPS の既定プリンターを使用します。</term>
+    <term name="blue">青</term>
+    <term name="blur">ぼかし</term>
+    <term name="bold">太字</term>
+    <term name="bold-peg">太いペンピン</term>
+    <term name="book-paper">書籍用紙</term>
+    <term name="bookmark-folder">フォルダーを登録</term>
+    <term name="bookmarks">ブックマーク</term>
+    <term name="bottom-center">下中央</term>
+    <term name="bottom-left">左下</term>
+    <term name="bottom-right">右下</term>
+    <term name="bricks">レンガ</term>
+    <term name="brightness">明るさ</term>
+    <term name="brightness-contrast">明るさ / コントラスト</term>
+    <term name="brightness-percent">明るさ %</term>
+    <term name="brightness-saturation-noise">明度 / 彩度ノイズ</term>
+    <term name="bristle">剛毛ブラシ</term>
+    <term name="bristle-brush">剛毛ブラシ</term>
+    <term name="browse-assets">素材を参照</term>
+    <term name="browse-assets-ellipsis">素材を参照…</term>
+    <term name="brush">ブラシ</term>
+    <term name="brush-size">ブラシサイズ</term>
+    <term name="brushed-sapphire">起毛サファイア</term>
+    <term name="brushes">ブラシ</term>
+    <term name="burst">爆発</term>
+    <term name="buttons">ボタン</term>
+    <term name="calligraphy-1">カリグラフィー 1</term>
+    <term name="calligraphy-2">カリグラフィー 2</term>
+    <term name="calligraphy-brush-1">カリグラフィーブラシ 1</term>
+    <term name="calligraphy-brush-2">カリグラフィーブラシ 2</term>
+    <term name="cancel">キャンセル</term>
+    <term name="cancelled">キャンセル済み</term>
+    <term name="cannot-create-a-desktop-service-channel">デスクトップサービスの通信経路を作成できません。</term>
+    <term name="cannot-create-a-temporary-print-file">印刷用の一時ファイルを作成できません。</term>
+    <term name="cannot-read-custom-pattern">カスタムパターンを読み込めません</term>
+    <term name="cannot-write-the-print-job">印刷ジョブを書き込めません。</term>
+    <term name="canvas-controls">キャンバス操作</term>
+    <term name="canvas-height">キャンバスの高さ</term>
+    <term name="canvas-resource-synchronization-failed">キャンバスのリソース同期に失敗しました</term>
+    <term name="canvas-surround">キャンバス周囲</term>
+    <term name="canvas-text">キャンバスの文字</term>
+    <term name="canvas-width">キャンバスの幅</term>
+    <term name="canvas-x">キャンバス X</term>
+    <term name="canvas-y">キャンバス Y</term>
+    <term name="capture-place-stamp">スタンプの採取 / 配置</term>
+    <term name="cargo-net">荷物用ネット</term>
+    <term name="carpet-generator">カーペット生成</term>
+    <term name="carpet-generator-ellipsis">カーペット生成…</term>
+    <term name="carpet-settings">カーペット設定…</term>
+    <term name="cell-height">セル高さ</term>
+    <term name="cell-width">セル幅</term>
+    <term name="center">中央</term>
+    <term name="center-guide">ガイドを中央に配置</term>
+    <term name="changes-to-icon-images">アイコン画像の変更</term>
+    <term name="charcoal">木炭</term>
+    <term name="charcoal-velvet">チャコールベルベット</term>
+    <term name="checkerboard">市松模様</term>
+    <term name="chevron">山形</term>
+    <term name="choose-a-folder-to-review-outputs">フォルダーを選択して出力内容を確認してください。</term>
+    <term name="choose-a-json-filename-for-this">このレポートの JSON ファイル名を選んでください。</term>
+    <term name="choose-a-png-filename-for-this">出力するPNGファイル名を選んでください。</term>
+    <term name="choose-a-shape-in-the-little">小さなギャラリーから図形を選びます。一度クリックして基点を置き、マウスを動かしてサイズを決め、もう一度クリックして配置します。「ファイル &gt; 設定 &gt; 線と図形」では「クリック・長押し・離す」も選べます。「画材」で表現を選び、「内部に Alt を使用」で内部に Alt を割り当てます。「輪郭」と「塗りつぶし」のスイッチでそれぞれをオフにできます。「サイズ」は輪郭の太さです。閉じた図形を描くときに Ctrl を押すと、最初のクリック位置が中心になります。円、星、正多角形は半径で広がり、それ以外の閉じた図形はポインターに向かって対称に広がります。Shift を押すと線の方向や図形の縦横比を制限できます。
+
+「ベジェ曲線」または「円弧」を選び、2 回のクリックで最初の線を置きます。ドラッグ操作を有効にしている場合はドラッグでも置けます。ベジェ曲線には両端から伸びるハンドル、円弧には中央のハンドルがあります。思いどおりの曲線になるまでドラッグしてください。「元に戻す」と「やり直し」後もハンドルを編集できます。Escape または他のツールを選ぶと曲線の編集を終え、描いた内容を残します。最初の点だけを置いた状態では、Escape または右クリックで取り消し、アンカーや跡は残りません。右クリックでは未完成の図形も取り消せます。多角形は角を順にクリックして描き、最初の角をクリックすると閉じます。Escape でも確定できます。</term>
+    <term name="choose-a-target-to-set-its">対象を選び、元画像と色深度を設定します。置換は個別に選択してください。</term>
+    <term name="choose-an-ico-cur-filename-matching">この書き出しに合う ICO/CUR ファイル名を選んでください。</term>
+    <term name="choose-dimensions-between-1-and-32768">サイズは 1 ～ 32768 ピクセルにしてください。</term>
+    <term name="choose-folder">フォルダーを選択…</term>
+    <term name="choose-free-form-selection-from-the">「選択」の矢印から「自由選択」を選び、対象をぐるりと囲みます。次に「選択範囲 &gt; メッシュ変形を開始」を選びます。輪郭と内部に青い点の付いた粗いメッシュが配置されます。「メッシュ間隔」を小さくすると点が増えます。点をドラッグすると対象を引き伸ばせます。赤い警告は、その移動でメッシュが折り重なることを示します。その場合、直前の安全な形状が維持されます。Escape で完了し、「元に戻す」で元の形に戻せます。
+
+初回の準備には数秒かかる場合があります。準備中でも点を動かせます。ドラッグ中は点サンプリングでプレビューし、確定時は出力先ピクセルの面積で積分します。元の対象は最大 100 万ピクセルです。大きすぎると表示されたら、より小さな対象を選ぶか、先にサイズを縮小してください。</term>
+    <term name="choose-hole">穴を選択</term>
+    <term name="choose-lift-wheel-to-move-without">「持ち上げ」を選ぶと、描画せずに歯車を移動できます。琥珀色の輪郭はガイドから外れていることを示します。歯車をガイドに戻してから「操作」を選びます。「倍率」で装置のサイズを変更します。Escape で移動やサイズ変更を取り消します。</term>
+    <term name="choose-paper-dimensions-larger-than-twice">用紙サイズは余白の 2 倍より大きくしてください。</term>
+    <term name="choose-path-at-the-right-of">「ホーム」の右側で「パス」を選びます。クリックするたびに角を配置でき、次の区間はクリックするまでポインターに追従します。青い点は編集可能な接点です。点を右ドラッグすると、その接点を共有するすべての枝も一緒に移動します。
+
+パスを延ばしている途中で以前の接点をクリックすると、そこにつないで現在のひと続きのパスを終了します。もう一度クリックすると、その場所から別の枝を始められます。キャンバスの空白部分を右クリックすると現在のパスが終了し、別の場所をクリックして独立したパスを始められます。最初のアンカーだけがある状態では、右クリックでアンカーと未確定の線を破棄します。新しいパスが重なっても以前のパスは表示されたままです。「元に戻す」と「やり直し」でも形状の編集を続けられます。Escape またはツールの変更でパスを確定してすべてのノードを解除し、描いた内容を残します。
+
+「連続パス」では各パスを開いたままにします。チェックを外すと閉じる辺が追加されます。通常の多角形は最初の角をクリックすると閉じます。
+
+「パス &gt; 区間を変更」には「ベジェ曲線」と「円弧」があります。どちらかを選び、青い接点の間の編集中の区間をクリックして、ハンドルをドラッグします。右クリックで通常のパス編集に戻ります。
+
+「パス &gt; フリーハンド図形」では、マウスボタンを押したまま連続した輪郭を描けます。離すと輪郭が閉じ、現在の「輪郭」「塗りつぶし」「主色」と Alt の画材で描画されます。</term>
+    <term name="choose-path-then-enable-edit-nodes">パスを選び、「ノードを編集」を有効にすると、マウスの主ボタンで接続点をドラッグできます。既存の曲線部分をクリックすると、四角いハンドルが表示されます。薄い金色の強調表示はドラッグできる箇所を示します。何もない場所をクリックしても追加されません。1回のドラッグは1回の取り消し操作で戻せます。線分の追加に戻るには、「ノードを編集」を無効にするか「パスを続ける」を選びます。</term>
+    <term name="choose-replacements-individually">置換を個別に選択</term>
+    <term name="choose-settings-canvas-controls-to-draw">「設定 &gt; キャンバス操作」を選ぶと、ポインターのボタンを押し続けずに描けます。元の画像のピクセル座標で「キャンバス X」と「キャンバス Y」を入力し、「指定位置に移動」を選びます。「主色でクリック」と「Alt でクリック」はそれぞれ 1 回のクリックを行います。「ストロークを開始」、移動ボタン、「ストロークを終了」で連続した線を描き、「移動幅（ピクセル）」で各移動の距離を指定します。「図形の比率を固定」と「中心から描く」は修飾キーを押し続ける操作の代わりになります。キャンバスにフォーカスがあるときは、矢印キーで描画位置を移動し、Space でクリックします。「元に戻す」は直前に完成した線を削除します。
+
+キーボードやアクセシビリティ操作でペンピンのサイズを実行すると、選択中の穴、または最初の空いている穴にピンを置けます。「ペンピンにインクを補充」でインクを入れます。パターンのキャンバスでは、矢印キーでピクセルを選び、Space で黒、Enter で白を描きます。
+
+設定の「言語」を選び、Plan Paint を再起動すると反映されます。「システムの言語を使用」は OS の優先言語リストに従います。英語はアプリに内蔵されているため、翻訳ファイルがなくても使えます。翻訳ファイルは languages フォルダーにあります。</term>
+    <term name="choose-stamp-at-the-right-of">「ホーム」の右側で「スタンプ」を選びます。スタンプツールを開き、星、矢印、ハート、吹き出し、曲線、初期の円、カプセル、正方形、長方形など、39 種類のマスクから選びます。幅と高さを指定してください。ポインターの下の輪郭が採取範囲です。画像の一部を一度クリックするとスタンプに取り込まれ、元の画像はそのまま残ります。
+
+別の場所をクリックすると繰り返し複製できます。押したままドラッグするとサンプルで塗り続けられます。R で時計回りに 15 度、Shift+R で反対方向に回転します。+ で大きく、- で小さくなります。これらのキーで変わるのはスタンプです。キャンバスの大きさは変わりません。
+
+「透明スタンプ」は透明ピクセルを保持し、Alt と同じ色のピクセルを除きます。オフにするとその背景色も含めます。選んだマスクの外側は常に透明です。右クリックまたは Escape で古いサンプルを消し、回転と倍率をリセットできます。準備中でも操作できます。次にキャンバスをクリックすると新しいサンプルを採取します。「スタンプ &gt; 新しいスタンプを採取」も同じ操作です。スタンプのリボンにはサイズと角度の設定があります。硬さ 1 ではマスクを正確に保ち、低くすると縁をぼかします。「スタンプ &gt; 素材を追加」では新しい内容を採取する間、古いスタンプを半透明で残し、新しい細部を修復処理でなじませます。新しい素材は透明だった部分を埋め、採取範囲内で輪郭を広げることができます。「スタンプ」をもう一度クリックするとメニューが閉じます。</term>
+    <term name="circle">円</term>
+    <term name="circuits">回路</term>
+    <term name="circular">放射状</term>
+    <term name="clear-captured-stamp">採取したスタンプを消去</term>
+    <term name="clear-guide">ガイドを消去</term>
+    <term name="clear-stamp">スタンプを消去</term>
+    <term name="click-hold-release">クリック・長押し・離す</term>
+    <term name="click-move-click">クリック・移動・クリック</term>
+    <term name="click-pencil-in-home-then-hold">「ホーム」の「鉛筆」をクリックし、マウスボタンを押したまま白い紙の上を動かしてみましょう。離すと線が止まります。太い線には「ブラシ」を試してください。小さな色の四角を選ぶと色を変えられます。
+
+間違えたら、上部の曲がった「元に戻す」矢印をクリックしましょう。Ctrl を押しながら Z でも戻せます。Mac では Command+Z も使えます。「やり直し」で取り消した変更を戻せます。
+
+選択中のリボンタブをクリックすると折りたたみ、もう一度クリックするか別のタブを選ぶと開きます。表示領域の中心がキャンバスの端に達すると、ホイールやトラックパッドのスクロールは止まります。「ファイル &gt; 設定」では、ズームに合わせて調整する画面ピクセル単位のスクロール距離の倍率を保存できます。また、キャンバス周囲に苔色・茶色・黄褐色のフェルトや、スレート・粘土・アイボリーのつや消し塗装を選べます。既定は従来の灰青色です。透明部分は市松模様や指定した単色で表示でき、書き出されるピクセルには影響しません。</term>
+    <term name="click-primary-right-click-alt-drag">クリック: 主色 · 右クリック: Alt
+ドラッグ: 表示を移動</term>
+    <term name="click-the-a-tool-then-click">A ツールをクリックしてからキャンバスをクリックし、ボックスに文字を入力します。「テキスト」タブで書体、サイズ、太字、斜体、下線、取り消し線、不透明な背景を選べます。「テキストを移動」をドラッグして位置を変え、端のハンドルでサイズを変えます。「折り返し」は単語単位で次の行に送ります。オフにすると手動の改行だけを使います。色 1 が文字の色、Alt が不透明な背景の色です。「テキストを配置」で画像に文字を描き込み、「テキストをキャンセル」で破棄します。配置後も「元に戻す」で消せます。Ctrl+Enter で配置、Escape でキャンセルします。
+
+DynaPuff、Bubble Sans、Anton、Titan One は付属のポスター用フォントです。「文字の縁取り」は主色で外周と文字の内側の穴の縁を描き、Alt で文字本体を塗ります。縁取りの幅は調整できます。ワードアートには押し出し、エンボス、主色から Alt へのグラデーションがあります。「傾斜」「遠近」「湾曲」は編集中のテキストプレビューを変形し、「リセット」は通常の形状と表現に戻します。</term>
+    <term name="click-to-add-a-stop-drag">クリックで色の分岐点を追加、ハンドルをドラッグして移動</term>
+    <term name="clipboard">クリップボード</term>
+    <term name="clone-exactly">そのまま複製</term>
+    <term name="close">閉じる</term>
+    <term name="close-paint-help">ペイントのヘルプを閉じる</term>
+    <term name="cloud-callout">雲形の吹き出し</term>
+    <term name="cobblestones">石畳</term>
+    <term name="color">色</term>
+    <term name="color-alpha">色とアルファ</term>
+    <term name="color-depth">色深度</term>
+    <term name="color-ellipsis">色…</term>
+    <term name="color-fragment"> 色 </term>
+    <term name="color-gradient">色のグラデーション</term>
+    <term name="color-match">色を合わせる</term>
+    <term name="color-picker">スポイト</term>
+    <term name="color-stops">色の分岐点</term>
+    <term name="colors">色</term>
+    <term name="colors-preview-is-the-prepared-result"> 色 — プレビューは処理済みの結果です</term>
+    <term name="columns">列数</term>
+    <term name="compare">比較…</term>
+    <term name="compare-contact-sheet">比較 / コンタクトシート</term>
+    <term name="compatibility-notes">互換性の注意事項</term>
+    <term name="completed">完了</term>
+    <term name="constrain-shape">図形の比率を固定</term>
+    <term name="contact-sheet-preview">コンタクトシートのプレビュー</term>
+    <term name="continue-path">パスを続ける</term>
+    <term name="continuous-path">連続パス</term>
+    <term name="contour">輪郭</term>
+    <term name="contour-relief">輪郭レリーフ</term>
+    <term name="contrast">コントラスト %</term>
+    <term name="conv-area">CONV* 面積</term>
+    <term name="conv-minification">CONV* 縮小</term>
+    <term name="conv-point">CONV* 点</term>
+    <term name="convert-to-black-and-white">白黒に変換</term>
+    <term name="convert-to-ico">ICO に変換</term>
+    <term name="copies">部数</term>
+    <term name="copper">銅</term>
+    <term name="copy">コピー</term>
+    <term name="copy-alpha">アルファをコピー</term>
+    <term name="copy-paper">コピー用紙</term>
+    <term name="copy-path">パスをコピー</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+PolyForm Noncommercial License 1.0.0 の下でライセンスされています。
+非営利目的であれば無料で使用できます。条件は LICENSE をご覧ください。</term>
+    <term name="corner-radius-px">角の半径 (px)</term>
+    <term name="cotton-rag">コットン紙</term>
+    <term name="could-not-copy-the-asset-path">素材のパスをコピーできませんでした。</term>
+    <term name="could-not-copy-the-image-to">画像をクリップボードにコピーできませんでした</term>
+    <term name="could-not-load-the-selected-folder">選択したフォルダーまたは素材を読み込めませんでした。</term>
+    <term name="could-not-read-files-from-the">クリップボードからファイルを読み込めませんでした</term>
+    <term name="could-not-read-the-image-clipboard">クリップボードの画像を読み込めませんでした</term>
+    <term name="could-not-reveal-the-selected-asset">選択した素材を表示できませんでした。</term>
+    <term name="could-not-save-custom-pattern">カスタムパターンを保存できませんでした</term>
+    <term name="crayon">クレヨン</term>
+    <term name="crescent">三日月</term>
+    <term name="crisp">くっきり</term>
+    <term name="crop">トリミング</term>
+    <term name="cross">十字</term>
+    <term name="crosshatch">クロスハッチ</term>
+    <term name="crosswind">横風</term>
+    <term name="ctrl-click-frames-to-select-a"> · Ctrl を押しながらフレームをクリックして連続再生するフレームを選択し、「前へ / 次へ」で順に移動します。</term>
+    <term name="current">、現在</term>
+    <term name="current-image">現在の画像</term>
+    <term name="current-settings">現在の設定</term>
+    <term name="current-tool-size-choose-custom-size">現在のツールサイズ。カスタムサイズを選択</term>
+    <term name="cursor-hotspot">カーソルのホットスポット</term>
+    <term name="cursor-sizes">カーソルのサイズ</term>
+    <term name="cursor-sizes-ellipsis">カーソルのサイズ…</term>
+    <term name="custom">カスタム</term>
+    <term name="custom-color">カスタム色 </term>
+    <term name="custom-colors">カスタム色</term>
+    <term name="custom-pattern">カスタムパターン</term>
+    <term name="custom-pattern-canvas-black-and-white">カスタムパターンのキャンバス — 白黒の鉛筆</term>
+    <term name="custom-pattern-pencil-only-left-black">カスタムパターン · 鉛筆のみ · 左: 黒 / 右: 白 · 各辺 1–128 ピクセル</term>
+    <term name="custom-size">カスタムサイズ…</term>
+    <term name="cut">切り取り</term>
+    <term name="dark">暗い</term>
+    <term name="dashed">破線</term>
+    <term name="default-printer">既定のプリンター</term>
+    <term name="delete">削除</term>
+    <term name="deselect-peg">ペンピンの選択を解除</term>
+    <term name="destination-folder">出力先フォルダー</term>
+    <term name="diagnostic-overlay-on">無効化オーバーレイ: オン</term>
+    <term name="diagonal">斜線</term>
+    <term name="diamond">ひし形</term>
+    <term name="direction">方向</term>
+    <term name="disabled">無効</term>
+    <term name="discard-custom-target">カスタム対象を削除</term>
+    <term name="dismiss-reference">参照画像を閉じる</term>
+    <term name="display">表示</term>
+    <term name="display-pixels-image-pixel"> 画面ピクセル / 画像ピクセル</term>
+    <term name="dither-12-5">ディザ 12.5%</term>
+    <term name="dither-25">ディザ 25%</term>
+    <term name="dither-37-5">ディザ 37.5%</term>
+    <term name="dither-50">ディザ 50%</term>
+    <term name="dither-62-5">ディザ 62.5%</term>
+    <term name="dither-75">ディザ 75%</term>
+    <term name="dither-87-5">ディザ 87.5%</term>
+    <term name="dither-posterize">ディザ / ポスタリゼーション</term>
+    <term name="dither-posterize-ellipsis">ディザ / ポスタリゼーション…</term>
+    <term name="dither-result-preview">ディザの結果プレビュー</term>
+    <term name="dithering">ディザリング</term>
+    <term name="dithering-and-posterizing">ディザとポスタリゼーション</term>
+    <term name="dithering-brush">ディザブラシ</term>
+    <term name="dithering-pattern">ディザパターン</term>
+    <term name="dotted">点線</term>
+    <term name="double-arrow">両矢印</term>
+    <term name="down-arrow">下矢印</term>
+    <term name="draw-from-center">中心から描く</term>
+    <term name="drift">ドリフト</term>
+    <term name="duplicate-size-depth-entries">サイズと色深度の重複</term>
+    <term name="dye-color-hex">染料の色（16 進数）</term>
+    <term name="dye-color-hex-rgb">染料の色、16 進 RGB</term>
+    <term name="dye-concentration">染料濃度</term>
+    <term name="edge">輪郭</term>
+    <term name="edit-colors">色の編集</term>
+    <term name="edit-colors-lines">色の
+編集</term>
+    <term name="edit-colors-title">色の編集</term>
+    <term name="edit-custom-pattern">カスタムパターンを編集…</term>
+    <term name="edit-guide">ガイドを編集</term>
+    <term name="edit-nodes">ノードを編集</term>
+    <term name="edit-stops">分岐点の編集</term>
+    <term name="editable-text-box-control-or-command">編集可能なテキストボックス。Control または Command + Enter で配置、Escape でキャンセル。</term>
+    <term name="editing-path-nodes-and-curves">パスのノードと曲線を編集する</term>
+    <term name="effect">効果</term>
+    <term name="effects">効果</term>
+    <term name="egg-288">卵形 288</term>
+    <term name="egg-40">卵形 40</term>
+    <term name="eight-point-star">八芒星</term>
+    <term name="electric-blue">エレクトリックブルー</term>
+    <term name="emboss">エンボス</term>
+    <term name="embossed">エンボス</term>
+    <term name="emerald">エメラルド</term>
+    <term name="emerald-velvet">エメラルドベルベット</term>
+    <term name="enable-canvas-rotation-handle">キャンバスの回転ハンドルを有効にする</term>
+    <term name="end-marker">終点マーカー</term>
+    <term name="english-built-in">英語（内蔵）</term>
+    <term name="enhance-edges">エッジ強調</term>
+    <term name="enter-a-finite-rotation-angle">有限値の回転角度を入力してください。</term>
+    <term name="enter-a-hex-rgb-color-such">#1645C5 のような 16 進 RGB の色を入力してください。</term>
+    <term name="enter-a-matte-color-as-rrggbb">マット色を #RRGGBB で入力してください。</term>
+    <term name="enter-a-six-digit-hex-color">#4F81BD のような 6 桁の 16 進数の色を入力してください。</term>
+    <term name="enter-the-transparency-color-as-hex">透明部分の色を #FF80C0 のような 16 進数で入力してください。</term>
+    <term name="entries-select-a-file-to-preview">件。ファイルを選択するとプレビュー、フォルダーを開くと移動します。</term>
+    <term name="entries-shown-listing-limited-narrow-the">件を表示。件数制限のため検索を絞り込んでください。</term>
+    <term name="eraser">消しゴム</term>
+    <term name="exact-pixel">正確なピクセル</term>
+    <term name="exact-profile-remove-unchecked-sizes">プロファイルに一致：未選択のサイズを削除</term>
+    <term name="exactly-one">必ず1つ</term>
+    <term name="existing-files">既存のファイル</term>
+    <term name="existing-images">既存の画像</term>
+    <term name="exit">終了</term>
+    <term name="export">書き出し…</term>
+    <term name="export-palette">パレットを書き出す…</term>
+    <term name="export-png-ellipsis-title">PNGを書き出す…</term>
+    <term name="export-png-title">PNGを書き出す</term>
+    <term name="export-representations">画像を個別に書き出す</term>
+    <term name="export-to-a-separate-file-the">別ファイルに書き出してください。元ファイルは置き換えられません。</term>
+    <term name="exporting">書き出し中…</term>
+    <term name="eye-60">アイ 60</term>
+    <term name="eyedropper-sampling">スポイトのサンプリング</term>
+    <term name="fabric-preset">布地プリセット</term>
+    <term name="failed">失敗</term>
+    <term name="failed-fragment"> に失敗しました。 </term>
+    <term name="fiber-crimp">繊維の縮れ</term>
+    <term name="fiber-diameter-m">繊維径 (μm)</term>
+    <term name="file">ファイル</term>
+    <term name="file-changed-outside-plan-paint">Plan Paint の外部でファイルが変更されました。</term>
+    <term name="file-changed-while-reading-try-again">読み込み中にファイルが変更されました。再試行してください。</term>
+    <term name="file-missing-from-disk">ディスクにファイルがありません。</term>
+    <term name="file-open-replaces-the-picture-with">「ファイル &gt; 開く」はディスク上の画像で現在の画像を置き換えます。「保存」は画像を書き込み、「名前を付けて保存」では別の名前や形式を選べます。PNG、TIFF、TGA は透明度を保持できます。JPEG は写真のファイルを小さくできますが、再エンコードのたびに細部が失われます。BMP と JPEG では透明部分が白い背景になります。
+
+PNG、JPEG、直接色 BMP、非圧縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF、ICO、CUR を開けます。macOS では HEIC/HEIF も開けます。WebP、AVIF、HEIC/HEIF は読み込み専用です。GIF とパレット形式の BMP は、利用可能なデコーダーで信頼できないファイルを安全に処理できないため、読み込みを無効にしています。SVG のラスター画像要素も無効です。アニメーション WebP と APNG には対応していません。保存時は統合したラスター画像を書き出しますが、ICO と CUR は複数の画像を保持します。
+
+未保存の作品を置き換える前に確認します。「キャンセル」で現在の状態を保てます。印刷には、利用可能ならシステムの印刷ダイアログを使います。大切な絵は保存したコピーを残してください。
+
+「最近使った画像」は直近に開いた、または保存した 12 個のファイルを記憶します。「スキャナーまたはカメラから」は Windows では Windows Image Acquisition を使い、Mac ではイメージキャプチャ、Linux では Document Scanner または XSane を開きます。それらのアプリで画像を保存してからペイントにドラッグするか、「ファイルから貼り付け」を選びます。接続した機器とドライバーが必要です。
+
+「デスクトップの背景に設定」には「塗りつぶし」（画面を覆う）、「並べて表示」（繰り返す）、「中央」（元のサイズを保つ）があります。書き出したコピーはペイント専用の設定フォルダーに保持されるため、他のアプリが引き続き利用できます。</term>
+    <term name="file-settings-offers-an-interface-hue">「ファイル &gt; 設定」で青、ピンク、紫、緑などのインターフェースの色相を選べます。プレビューはコントロールの外観だけを変え、画像、アイコン、金色の選択中ツールの色は変えません。「キャンセル」で以前の外観に戻ります。
+
+「保存」は完成したファイルをアトミックに置き換えます。クラッシュ復元は既定で有効で、間隔は 60 秒です。設定では 15 ～ 600 秒を指定できます。スナップショットは操作中のジェスチャーや変形が終わるまで待ちます。統合した画像を保存し、編集可能なテキスト、ガイド、選択範囲、取り消し履歴は保存しません。
+
+画像を指定せず起動すると、復元可能な作品を案内します。「ファイル &gt; 未完成の作品を復元」でも同じ画面を開けます。「はい」で未保存の復元コピーを開き、「いいえ」でスナップショットを後のために残し、「キャンセル」で閲覧を終了します。復元したコピーは保存先を指定して保存してください。復元で元のファイルを上書きすることはありません。Rainstar Paint の既存の設定と復元記録は Plan Paint でも利用できます。</term>
+    <term name="file-unavailable-on-disk">ディスク上のファイルを利用できません。</term>
+    <term name="filename-prefix">ファイル名の接頭辞</term>
+    <term name="fill">塗りつぶし</term>
+    <term name="fill-pegs">ペンピンにインクを補充</term>
+    <term name="fill-with-color">色で塗りつぶす</term>
+    <term name="find-edges">エッジ検出</term>
+    <term name="fine-glitter">細かなラメ</term>
+    <term name="fine-peg">細いペンピン</term>
+    <term name="fine-wool-felt">細かなウールフェルト</term>
+    <term name="finish">完了</term>
+    <term name="finish-stroke">ストロークを終了</term>
+    <term name="finish-text">テキストを確定</term>
+    <term name="finish-the-current-stamp-transform-first">先に現在のスタンプの変形を完了してください。</term>
+    <term name="fit-artwork-within-image">画像内に絵を収める</term>
+    <term name="fit-height">高さに合わせる</term>
+    <term name="fit-image">画像に合わせる</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">サイズに合わせたプレビュー。最近傍補間、拡大なし。</term>
+    <term name="fit-preview-use-page-setup-to">全体をプレビューに表示します。「ページ設定」で用紙と向きを選択してください。</term>
+    <term name="fit-sheet">シート全体を表示</term>
+    <term name="fit-window">ウィンドウに合わせる</term>
+    <term name="five-point-star">五芒星</term>
+    <term name="flip-horizontal">左右反転</term>
+    <term name="flip-vertical">上下反転</term>
+    <term name="focus-canvas">キャンバスにフォーカス</term>
+    <term name="folder">フォルダー</term>
+    <term name="font">フォント</term>
+    <term name="font-family">フォントファミリー</term>
+    <term name="font-size">フォントサイズ</term>
+    <term name="for-i-know-the-plans-i-lines">主は告げられる。わたしはあなたがたのために立てた計画を知っている。それはあなたがたを栄えさせ、害を与えず、希望と未来を与える計画である。
+
+エレミヤ書 29:11
+
+バージョン 1.0 からアプリの名前は Plan Paint です。それ以前は Rainstar Paint という名前でした。</term>
+    <term name="for-i-know-the-plans-i-lines-2">主は告げられる。わたしはあなたがたのために立てた計画を知っている。それはあなたがたを栄えさせ、害を与えず、希望と未来を与える計画である。
+エレミヤ書 29:11</term>
+    <term name="foreground">前景</term>
+    <term name="four-point-star">四芒星</term>
+    <term name="frame">フレーム </term>
+    <term name="frames"> フレーム · </term>
+    <term name="free-form-selection">自由選択</term>
+    <term name="freehand-shape">フリーハンド図形</term>
+    <term name="from-scanner-or-camera">スキャナーまたはカメラから…</term>
+    <term name="full-screen">全画面表示</term>
+    <term name="full-screen-is-unavailable-from-this">このウィンドウホストでは全画面表示を利用できません。</term>
+    <term name="gallery">ギャラリー…</term>
+    <term name="gamma">ガンマ</term>
+    <term name="gap">間隔</term>
+    <term name="gear">歯車</term>
+    <term name="gel-pen">ゲルインクペン</term>
+    <term name="generate">生成</term>
+    <term name="generated-carpet-texture-preview">生成したカーペットのテクスチャプレビュー</term>
+    <term name="generation-effects-and-strip-previews-report">生成・効果・画像帯のプレビューは拡大と切り抜きを報告します。保存されたピクセルにその履歴は残りません。</term>
+    <term name="geometry">形状</term>
+    <term name="glass-tile">ガラスタイル</term>
+    <term name="gold">ゴールド</term>
+    <term name="gold-edge-handles-skew-square-handles">金色の辺ハンドルで傾斜、四角いハンドルでサイズを変更します。
+回転ハンドルをドラッグして回転します。Shift で 15° 刻み、Escape で選択解除。</term>
+    <term name="gradient-fills">グラデーション塗りつぶし</term>
+    <term name="gradient-stop-color">グラデーション分岐点の色</term>
+    <term name="gradient-stops-click-to-add-drag">グラデーション分岐点: クリックで追加、ドラッグで移動。「分岐点」と「位置」でキーボード編集</term>
+    <term name="gradient-tools">グラデーション ツール</term>
+    <term name="gradients">グラデーション</term>
+    <term name="grain">粒子</term>
+    <term name="grain-angle">粒子の角度</term>
+    <term name="grain-scale">粒子の大きさ</term>
+    <term name="grayscale">グレースケール</term>
+    <term name="green">緑</term>
+    <term name="gridlines">グリッド線</term>
+    <term name="guide">ガイド</term>
+    <term name="guides">ガイド</term>
+    <term name="gunmetal">ガンメタル</term>
+    <term name="hard-eraser">硬い消しゴム</term>
+    <term name="hardness">硬さ</term>
+    <term name="heal-continuous-clone">修復 / 連続クローン</term>
+    <term name="healing">修復</term>
+    <term name="heart">ハート</term>
+    <term name="height">高さ</term>
+    <term name="height-px">高さ (px)</term>
+    <term name="hello-a-picture-can-begin-with">こんにちは！ 絵は小さなひと筆から始まります。このガイドではクリックする場所や、やり直す方法を紹介します。左上の × またはリボン右端の ? ボタンでこの本を閉じられます。F1 でも表示と非表示を切り替えられます。</term>
+    <term name="hex">16 進数</term>
+    <term name="hexagon">六角形</term>
+    <term name="hexagon-360">六角形 360</term>
+    <term name="hexagon-48">六角形 48</term>
+    <term name="hillshade-relief">陰影による起伏</term>
+    <term name="home">ホーム</term>
+    <term name="horizontal">水平</term>
+    <term name="horizontal-gap">横の間隔</term>
+    <term name="horizontal-margin">左右の余白</term>
+    <term name="horizontal-spacing">横方向の間隔</term>
+    <term name="hot">強調</term>
+    <term name="hotspot">ホットスポット…</term>
+    <term name="houndstooth">千鳥格子</term>
+    <term name="hue">色相</term>
+    <term name="hue-saturation">色相 / 彩度</term>
+    <term name="icon">アイコン</term>
+    <term name="icon-sizes">アイコンのサイズ</term>
+    <term name="icon-sizes-ellipsis">アイコンのサイズ…</term>
+    <term name="icon-state-variants">アイコンの状態バリエーション</term>
+    <term name="icon-tools">アイコン ツール</term>
+    <term name="icon-validation">アイコン検証</term>
+    <term name="image">イメージ</term>
+    <term name="image-changed-reopen-alpha-tools">画像が変更されました。アルファツールを開き直してください。</term>
+    <term name="image-changed-reopen-effects">画像が変更されました。効果を開き直してください。</term>
+    <term name="image-changed-reopen-palette-conversion">画像が変わりました。パレット変換を開き直してください。</term>
+    <term name="image-order-comma-separated-numbers">画像の順序（カンマ区切りの番号）</term>
+    <term name="image-properties">画像のプロパティ</term>
+    <term name="images">画像</term>
+    <term name="import-palette">パレットを読み込む…</term>
+    <term name="index-paint">インデックス描画</term>
+    <term name="indexed-1-4-8-bpp-24">インデックス：1/4/8 bpp、2→4。アルファ &lt;128 は透明、それ以外は白背景と合成。</term>
+    <term name="indexed-output-alpha-threshold-128-white">インデックス出力：アルファしきい値128、白背景、ディザなし。</term>
+    <term name="indexed-preview">インデックス色プレビュー</term>
+    <term name="indexed-sources-dib">インデックス形式 → DIB</term>
+    <term name="inner-void-lasso">内側の空白を選択する投げ縄</term>
+    <term name="input-black">入力黒点</term>
+    <term name="input-white">入力白点</term>
+    <term name="inserts">インサート</term>
+    <term name="install-document-scanner-simple-scan-or">Document Scanner (simple-scan) または XSane をインストールしてから、もう一度実行してください。</term>
+    <term name="interface-color">インターフェースの色</term>
+    <term name="interface-hue-0-to-359-degrees">インターフェースの色相、0 ～ 359 度。ロイヤルブルーは 220</term>
+    <term name="interface-settings-saving-and-recovery">インターフェース設定・保存・復元</term>
+    <term name="invalid-color">無効な色</term>
+    <term name="invert">色の反転</term>
+    <term name="invert-selection">選択範囲を反転</term>
+    <term name="italic">斜体</term>
+    <term name="ivory-felt">アイボリーフェルト</term>
+    <term name="jpeg-quality">JPEG 品質</term>
+    <term name="keep">保持</term>
+    <term name="keep-crash-recovery-snapshots">クラッシュ復元用スナップショットを保存</term>
+    <term name="keep-fragment-label">保持: </term>
+    <term name="kraft-paper">クラフト紙</term>
+    <term name="labels">ラベル</term>
+    <term name="lag-px">遅延 (px)</term>
+    <term name="laid-paper">簀目紙</term>
+    <term name="language">言語</term>
+    <term name="language-and-accessible-drawing">言語とアクセシブルな描画</term>
+    <term name="language-changes-take-effect-after-restarting">言語の変更は Plan Paint の再起動後に反映されます。</term>
+    <term name="leaf">葉</term>
+    <term name="leave-atlas">アトラスを終了</term>
+    <term name="left-arrow">左矢印</term>
+    <term name="legacy-xor-pixels">従来の XOR ピクセル</term>
+    <term name="legacy-xor-stamp-unavailable">旧式XOR：スタンプは使用できません。</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">文字の表現</term>
+    <term name="levels">レベル</term>
+    <term name="lift-wheel">持ち上げ</term>
+    <term name="light">明るい</term>
+    <term name="light-direction">光の方向 (°)</term>
+    <term name="lightning">稲妻</term>
+    <term name="line">直線</term>
+    <term name="line-and-shape-rendering">線と図形の描画品質</term>
+    <term name="linear">線形</term>
+    <term name="lines-and-shapes">線と図形</term>
+    <term name="load-alt">副色を補充</term>
+    <term name="load-and-operate">インク補充と操作</term>
+    <term name="load-primary">主色を補充</term>
+    <term name="loading-preview">プレビューを読み込み中…</term>
+    <term name="local-8-magnifier">局所 8× ルーペ</term>
+    <term name="long-oval-300">長楕円 300</term>
+    <term name="long-oval-40">長楕円 40</term>
+    <term name="long-rack-144">長いラック 144</term>
+    <term name="magic-wand-all-similar-colors">自動選択（すべての類似色）</term>
+    <term name="magnification">倍率 (×)</term>
+    <term name="magnifier">拡大鏡</term>
+    <term name="maintain-aspect-ratio">縦横比を維持</term>
+    <term name="many">複数</term>
+    <term name="margin">余白</term>
+    <term name="marker">マーカー</term>
+    <term name="mask">マスク</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">寸法が異なります。マスクのサイズ変更を有効にしてください。</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">マスクのRGB平均を使用。マスクのアルファは無視し、元のRGBを保持。</term>
+    <term name="materials">画材</term>
+    <term name="materials-includes-a-custom-tile-alongside">「画材」にはパターンギャラリーとともにカスタムタイルがあります。「カスタムパターンを編集」で専用のキャンバスを開きます。左ボタンは黒、右ボタンは白で描きます。繰り返しプレビューで画材のマスクを確認できます。幅と高さは 1 ～ 128 ピクセルです。
+
+タイルには独立した「元に戻す」と「やり直し」があり、次回の起動用に保存されます。「メインキャンバスに戻る」で画像、表示、選択範囲、履歴を復帰します。描画時の色は主色と Alt から供給されます。</term>
+    <term name="matte-rgb">マット RGB</term>
+    <term name="medium-peg">中太のペンピン</term>
+    <term name="mesh">メッシュ</term>
+    <term name="metallic-chrome">金属クロム</term>
+    <term name="middle-left">左中央</term>
+    <term name="middle-right">右中央</term>
+    <term name="missing-profile-sizes">プロファイルに不足するサイズ</term>
+    <term name="mix-effect">混合の効果</term>
+    <term name="mix-existing-pixels">既存のピクセルを混合</term>
+    <term name="more">その他</term>
+    <term name="more-shapes">その他の図形</term>
+    <term name="mosaic-96-colors-per-hue">モザイク（色相ごとに 96 色）</term>
+    <term name="moss-felt">モスフェルト</term>
+    <term name="move-down">下に移動</term>
+    <term name="move-left">左に移動</term>
+    <term name="move-right">右に移動</term>
+    <term name="move-text">テキストを移動</term>
+    <term name="move-to-position">指定位置に移動</term>
+    <term name="move-up">上に移動</term>
+    <term name="moving-and-resizing-the-spirograph">スピログラフの移動とサイズ変更</term>
+    <term name="moving-rooms">動く部屋</term>
+    <term name="nap-disorder">毛並みの乱れ</term>
+    <term name="native-host-services-are-not-attached">ネイティブホストサービスが接続されていません</term>
+    <term name="natural-pencil">自然な鉛筆</term>
+    <term name="new">新規</term>
+    <term name="new-fibers">繊維を再生成</term>
+    <term name="new-output-folder">新しい出力フォルダー</term>
+    <term name="new-paper">新しい紙</term>
+    <term name="next">次へ</term>
+    <term name="night-paper">夜色の紙</term>
+    <term name="no-color">色なし</term>
+    <term name="no-fill">塗りつぶしなし</term>
+    <term name="no-outline">輪郭なし</term>
+    <term name="none">なし</term>
+    <term name="normal">通常</term>
+    <term name="normalize-sizes">サイズを統一</term>
+    <term name="not-drawn-from-the-svg"> · SVG から描画されなかったもの: </term>
+    <term name="ocean">海</term>
+    <term name="octagon">八角形</term>
+    <term name="of"> / </term>
+    <term name="offset-x">X オフセット</term>
+    <term name="offset-y">Y オフセット</term>
+    <term name="oil">油彩</term>
+    <term name="oil-brush">油彩ブラシ</term>
+    <term name="ok">OK</term>
+    <term name="one-or-more">1以上</term>
+    <term name="opacity">不透明度</term>
+    <term name="opacity-percent">不透明度 %</term>
+    <term name="opaque">不透明</term>
+    <term name="opaque-matte-output">不透明な背景で出力</term>
+    <term name="open">開く</term>
+    <term name="open-a-sprite-sheet-and-choose">スプライトシートを開いて「行数」と「列数」を選びます。ファイル名に sprite、sheet、atlas、tileset、walk、idle が含まれる場合は自動的に設定画面が開きます。それ以外の画像は「アトラス &gt; グリッドを設定」を使います。余白と間隔で、隙間のあるシートにも対応できます。
+
+リボンのスプライトをクリックすると編集できます。Alt+Left / Alt+Right でフレームを順に移動し、「ホーム」に戻って描画しているときも使えます。Ctrl を押しながら複数のスプライトをクリックして、ひと続きの対象として保持できます。「ギャラリーを展開」は元の行と列を表示するので、縦の並びも選びやすくなります。「すべてのフレーム」で全体に戻ります。「保存」はシート全体を書き込みます。各スプライトは単一のキャンバスで、レイヤーやアニメーションのコンテナーは作成しません。
+
+ICO と CUR は保存されているすべてのサイズを開きます。CUR のホットスポットは X/Y のピクセル座標を入力するか、「キャンバスで選択」で指定できます。「保存」は全項目を保持します。通常の画像を ICO または CUR として「名前を付けて保存」すると標準サイズを選べます。PNG など通常の画像形式で保存すると、現在のアイコン画像を書き出します。
+
+SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF もキャンバスに読み込めます。保存形式は PNG、JPEG、BMP、TIFF、TGA、ICO、CUR です。WebP と AVIF は読み込み専用で、GIF には対応していません。アニメーション WebP と APNG も受け付けません。
+
+「端を折り返す」はストロークを反対の端につなぎ、周囲に複製を並べて継ぎ目を確認できます。「透明度を保持」は塗り直しても各アルファ値を維持します。別のフレームを右クリックすると 50% で重ねて表示し、現在のフレームや書き出す画像は変わりません。「参照画像を閉じる」で解除します。</term>
+    <term name="open-arrow">開いた矢印</term>
+    <term name="open-as-new-image">新しい画像として開く</term>
+    <term name="open-ellipsis">開く…</term>
+    <term name="open-image">画像を開く</term>
+    <term name="open-image-ellipsis">画像を開く…</term>
+    <term name="open-the-arrow-on-the-fill">塗りつぶしのバケツの矢印を開き、「グラデーションを使用」を選びます。「グラデーション」リボンには、虹のスペクトル、夕焼けの炎、エレクトリックブルー、金属クロム、ガンメタル、紫の銀河など、12 種類のプリセットがあります。線形は指定した角度に沿い、0 度は左から右、90 度は上から下です。放射状はつながった領域の中心から外へ広がります。
+
+色の帯をクリックして分岐点を追加し、ハンドルをドラッグします。「分岐点」と「位置」で正確に選択・配置できます。「色」でその分岐点の色とアルファを編集し、主色や Alt は変えません。「追加」「削除」「逆順」で色の推移を編集します。分岐点は 2 ～ 32 個にしてください。
+
+キャンバスをクリックして塗りつぶします。選択範囲、その穴、ガイドが連結領域を制限します。塗りつぶし 1 回を 1 操作で元に戻せます。分岐点の変更は次の塗りつぶしに反映されます。描いたグラデーションを変えるには元に戻して塗り直してください。設定はこのセッション中保持されます。「単色 / 画材で塗りつぶし」で通常のバケツに戻ります。</term>
+    <term name="open-the-file-tab-as-a">[ファイル] タブをメニューとして開く</term>
+    <term name="open-the-file-tab-as-a-2">[ファイル] タブをページとして開く</term>
+    <term name="open-the-path-arrow-and-choose">「パス」の矢印を開き、「スピログラフ」を選びます。リボンにはガイドとインサートそれぞれの一覧があります。まずリングと円形の歯車を試し、次に形の異なるガイドやラック、対応する他のインサートを試してください。半透明の装置は一時的なガイドで、保存画像には含まれません。
+
+リボンからペンピンをインサートの穴にドラッグします。「塗りつぶし」でインクを補充します。ペンピンをクリックして選び、「画材」またはペンピンの画材メニューからブラシの画材を選びます。ピンの上部に効果がプレビューされます。ゲルインクペンは、かすかな変化と小さな光沢を伴う実線を描きます。インサートの中心をドラッグして動かすと、ガイドに沿ってインクの入ったペンピンが描きます。
+
+支えの本体をドラッグすると移動でき、赤い閉じるボタンで削除できます。インサートを削除すると、そのペンピンも消えます。通常のガイドを解除するツールはスピログラフも解除しますが、描いた線は残ります。</term>
+    <term name="operate">操作</term>
+    <term name="operation">操作</term>
+    <term name="optical-roughness">光学的な粗さ</term>
+    <term name="organic">自然な揺らぎ</term>
+    <term name="original">元の画像</term>
+    <term name="original-grey-blue">従来の灰青色</term>
+    <term name="original-size">元のサイズ</term>
+    <term name="other-painting-tools-return-this-image">他の描画ツールを使うと、この画像はRGBA出力に戻ります。</term>
+    <term name="outline-letters">文字の縁取り</term>
+    <term name="outline-px">輪郭 (px)</term>
+    <term name="output">出力</term>
+    <term name="output-black">出力黒点</term>
+    <term name="output-format">出力形式</term>
+    <term name="output-manifest">出力一覧</term>
+    <term name="output-white">出力白点</term>
+    <term name="oval">楕円</term>
+    <term name="oval-240">楕円 240</term>
+    <term name="oval-36">楕円 36</term>
+    <term name="oval-callout">楕円の吹き出し</term>
+    <term name="oxblood-velvet">オックスブラッドベルベット</term>
+    <term name="padding">余白</term>
+    <term name="page-setup">ページ設定</term>
+    <term name="page-setup-ellipsis">ページ設定…</term>
+    <term name="paint-help-f1">ペイントのヘルプ (F1)</term>
+    <term name="paint-load">絵の具の量</term>
+    <term name="palette">パレット</term>
+    <term name="palette-conversion">パレット変換</term>
+    <term name="palette-ellipsis">パレット…</term>
+    <term name="palette-entries">パレット項目</term>
+    <term name="paper-color">紙の色</term>
+    <term name="paper-size-and-margins-in-millimetres">用紙サイズと余白はミリメートル単位です。画像を中央に収まるように配置します。</term>
+    <term name="paper-texture">紙の質感</term>
+    <term name="paper-tooth">紙の目</term>
+    <term name="parallelogram">平行四辺形</term>
+    <term name="parchment">羊皮紙</term>
+    <term name="partial-alpha-and-legacy-xor-depend">半透明アルファと従来の XOR の表示は対象アプリによって異なります。</term>
+    <term name="partial-alpha-converted">変換した半透明</term>
+    <term name="paste">貼り付け</term>
+    <term name="paste-alpha">アルファを貼り付け</term>
+    <term name="pastel">パステル</term>
+    <term name="path">パス</term>
+    <term name="pattern">パターン</term>
+    <term name="pattern-height-in-pixels">パターンの高さ（ピクセル）</term>
+    <term name="pattern-width-in-pixels">パターンの幅（ピクセル）</term>
+    <term name="patterns">パターン</term>
+    <term name="peg">ペンピン </term>
+    <term name="peg-medium">ペンピンの画材</term>
+    <term name="pegs-drag-into-a-hole">ペンピン · 穴へドラッグ</term>
+    <term name="pencil">鉛筆</term>
+    <term name="pentagon">五角形</term>
+    <term name="pentagon-300">五角形 300</term>
+    <term name="pentagon-48">五角形 48</term>
+    <term name="percentage">パーセント</term>
+    <term name="perspective">遠近</term>
+    <term name="phase">位相</term>
+    <term name="pick-on-canvas">キャンバスで選択</term>
+    <term name="pile-sheet-depth-mm">毛足 / シートの厚さ (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">ピンクの枠は画像の境界です。外側のピクセルは切り取られます。</term>
+    <term name="pixels">ピクセル</term>
+    <term name="pixels-fragment"> ピクセル</term>
+    <term name="pixels-unused-right-bottom"> ピクセル · 右側/下側の余り: </term>
+    <term name="place">配置</term>
+    <term name="place-fine-peg">細いペンを配置</term>
+    <term name="place-text">テキストを配置</term>
+    <term name="plain">標準</term>
+    <term name="plan-paint-help">Plan Paint のヘルプ</term>
+    <term name="plan-paint-picture">Plan Paint の画像</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint はネイティブの GUI.Forms コントロールと CPU 描画を使います。旧 SDL/ImGui フロントエンドは廃止され、リリースには含まれません。アプリは C++ で記述し、明示的な型、名前の付いた操作とコールバック、明確な所有権、確認しやすい数値計算ループを用いています。見た目と操作の参考には Windows 7/10 のペイントのリボンを選びました。
+
+文書は連続した RGBA 画像として保持します。編集ジェスチャーで取り消し用のチェックポイントを作り、浮動選択は配置されるまで自分のピクセルを所有します。塗りつぶしは描く前に領域を求めるので、パターン塗りでも元の色を安全に再利用できます。
+
+拡大縮小では、ウェブサイトの CONV* デモをネイティブ C++ に移植し、倍精度、事前計算したサンプリング計画、再利用可能なワーカー用領域を使いました。寸法が変わる方向では、出力先ピクセルの領域全体にわたって再構成を積分します。変わらない方向では元の標本値をそのまま保ちます。再サンプリング中はアルファを事前乗算し、色のにじみを防ぎます。5 ピクセル未満の列では 5 点ステンシルが存在しないため、明示的な短い列用の補間規則を使います。
+
+自由変形では、論文の結合 CONV 場を共有の 5 次制御アトラスにコンパイルし、形状用に粗い三角形メッシュを構築しました。コンパクトな beta-star 変種が画材を供給します。平均前に色を利用可能な不透明度の範囲に制限します。最終的なアフィン変換とメッシュ変形では、出力先ピクセルの占める領域を元のセルで切り分け、各部分を積分します。準備はバックグラウンドのワーカーで行い、ドラッグ時はコンパイル済みの画材を再利用します。
+
+ファイルのエンコードとデコードには stb と libtiff、デコードには libwebp も使っています。GUI.Forms と画像ライブラリはそれぞれの寛容なライセンス表記を保持しています。独自の実装であり、Microsoft のペイントのコードや画像素材は含みません。</term>
+    <term name="plum-velvet">プラムベルベット</term>
+    <term name="png-entries-require-png-aware-icon">PNG エントリには PNG 対応のアイコン利用アプリが必要です。</term>
+    <term name="png-exported">PNGを書き出しました。</term>
+    <term name="polka-dots">水玉</term>
+    <term name="polygon">多角形</term>
+    <term name="position">位置 (%)</term>
+    <term name="position-preview-apply-to-paint-escape">プレビューを配置し、適用で描画。Escapeでキャンセル。</term>
+    <term name="posterize-no-dither">ポスタリゼーション（ディザなし）</term>
+    <term name="preparing-palette-and-preview">パレットとプレビューを準備中…</term>
+    <term name="preparing-preview">プレビューを準備中…</term>
+    <term name="preserve-transparency">透明度を保持</term>
+    <term name="preset">プリセット</term>
+    <term name="presets">プリセット</term>
+    <term name="press-search-refresh-to-apply-the">フォルダーと検索を適用するには「検索 / 更新」を押してください。</term>
+    <term name="preview">プレビュー</term>
+    <term name="preview-only-open-loads-the-file">プレビューのみ。「開く」はファイルを読み込みます。スタンプは適用時にのみ画素を変更します。</term>
+    <term name="preview-scale">表示倍率</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">固定スナップショットのプレビュー。元画像は変更されません。</term>
+    <term name="previous">前へ</term>
+    <term name="primary">主色</term>
+    <term name="primary-and-alt-each-hold-one">主色と Alt はそれぞれ、単色、色なし、ブラシ、パターンのいずれか 1 つの画材を持ちます。枠を選んでから画材を選びます。ブラシを選ぶとパターンが解除され、パターンを選ぶとブラシが解除されます。色や画材を右クリックすると Alt に割り当てられます。色を変えても画材は保たれます。色の枠には現在の割り当てが表示されます。
+
+どちらの枠も常に使えます。主色のパターンやブラシで覆われない部分には Alt が使われ、Alt が「色なし」なら透明になります。「線を滑らかに」の隣にある「内部に Alt を使用」をオンにすると、図形やパスの輪郭に主色、内部に Alt を使います。オフでは両方に同じ合成画材を使います。「輪郭」と「塗りつぶし」のスイッチで描く部分を選びます。右ボタンで描くと Alt を使い、主色が単色の場合も同様です。
+
+「線を滑らかに」でアンチエイリアスの輪郭とくっきりしたピクセルの輪郭を切り替えます。「サイズ」は線の太さです。「ホーム」の小さな鉛筆はブラシの画材に関係なく、常に単色の 1 ピクセルの先端を使います。
+
+「画材」にはカリグラフィー、スプレー、油彩、クレヨン、マーカー、自然な鉛筆、水彩、剛毛ブラシ、パステル、木炭のほか、縞、チェック、織り模様、密度別のディザがあります。クレヨンは密なろう状の中心と途切れた縁を持ち、木炭は締まった中心と、より広い粒状の粉の縁を持ちます。粒子、紙の目、絵の具の量で表面を調整できます。
+
+「ブラシ」の矢印では加算、混合、修復、カーペット、ディザブラシを選べます。混合は既存のピクセルに局所的なゆがみを描き、「ツール」タブに効果、強さ、スケール、位相があります。修復は最初に元の範囲を採取し、一定の位置関係を保って描きます。硬さは境界だけを調整します。色合わせはストローク外の周囲を使い、「そのまま複製」で補正を無効にします。位置関係の保持を解除すると毎回同じ採取点に戻ります。透明度の保持は描画先のアルファを維持します。「複製元を設定」で別の起点を選べます。加算スプレーには「細かなラメ」があります。カーペットは 12 種類のプリセットから繊維のテクスチャを生成します。10 本のスライダーでベルベットからフェルトへの構造、繊維径、厚さ、乱れ、縮れ、粗さ、染料、光、傾き、倍率を調整します。「陰影による起伏」は表面の陰影を加え、「繊維を再生成」は乱数の種を変えます。プレビューを確定してから描いてください。「カーペット設定」で生成画面を再び開けます。染料と光でテクスチャの色が決まります。「ファイル &gt; 設定」では同じ布地プリセットをキャンバス周囲にも使えます。鉛筆とブラシには、ストロークを滑らかにする調整可能な手ぶれ補正があります。
+
+パレットボタンは「基本」「カスタム」「テーマ」を順に切り替えます。カスタムには保存できる 29 色と、赤い斜線の透明スウォッチがあります。テーマの各列には主色、Alt、アクセント色があります。「色の編集」には RGB または OKHSL の色選択、数値 RGB、16 進数、OKLab があります。モザイクには色相ごとに枠付きの 96 色のセルがあり、彩度が高い側ほど小さくなります。カスタム欄の 29 色は次回の起動時にも残ります。枠を選んで色を指定し、「カスタム色に追加」をクリックしてください。「OK」で適用し、「キャンセル」で元の色を保ちます。</term>
+    <term name="primary-click">主色でクリック</term>
+    <term name="primary-color">主色</term>
+    <term name="prime-31">素数歯車 31</term>
+    <term name="prime-37">素数歯車 37</term>
+    <term name="print">印刷</term>
+    <term name="print-ellipsis">印刷…</term>
+    <term name="print-preview">印刷プレビュー</term>
+    <term name="print-preview-ellipsis">印刷プレビュー…</term>
+    <term name="printer">プリンター</term>
+    <term name="production">制作</term>
+    <term name="properties">プロパティ…</term>
+    <term name="protect-body">内部を保護</term>
+    <term name="purple-galaxy">紫の銀河</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px を選択中</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">ラック 150</term>
+    <term name="rack-96">ラック 96</term>
+    <term name="radius-px">半径 (px)</term>
+    <term name="rainbow-spectrum">虹のスペクトル</term>
+    <term name="reading-folder">フォルダーを読み込み中…</term>
+    <term name="ready">準備完了</term>
+    <term name="recent-pictures">最近使った画像</term>
+    <term name="recover">復元 </term>
+    <term name="recover-unfinished-artwork">未完成の作品を復元</term>
+    <term name="recover-unfinished-artwork-ellipsis">未完成の作品を復元…</term>
+    <term name="recovery">復元</term>
+    <term name="rectangle">長方形</term>
+    <term name="rectangular-selection">四角形選択</term>
+    <term name="recycled-paper">再生紙</term>
+    <term name="red">赤</term>
+    <term name="redo">やり直し</term>
+    <term name="redo-ctrl-command-y">やり直し (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">再読み込みしてローカルの編集を破棄しますか？残すには先にコピーを保存してください。</term>
+    <term name="reload-from-disk">ディスクから再読み込み…</term>
+    <term name="remove">削除</term>
+    <term name="remove-bookmark">登録を削除</term>
+    <term name="remove-fragment-label"> · 削除: </term>
+    <term name="remove-insert">インサートを削除</term>
+    <term name="rename-outputs">出力名を変更</term>
+    <term name="rendering"> · 描画中…</term>
+    <term name="rendering-fibers">繊維を描画中…</term>
+    <term name="repeat-effect">効果を繰り返す…</term>
+    <term name="repeating-preview">繰り返しプレビュー</term>
+    <term name="replace">置換</term>
+    <term name="replace-chosen-sizes-keep-other-images">選択したサイズを置換し、他の画像を保持</term>
+    <term name="replace-existing">既存を置換</term>
+    <term name="replace-fragment-label"> · 置換: </term>
+    <term name="replace-this-image">この画像を置換</term>
+    <term name="representative-reject-flecks">代表色（微小な斑点を除外）</term>
+    <term name="requested-containing-folder-file-selection-is">親フォルダーの表示を要求しました。ファイルの選択は利用できません。</term>
+    <term name="requested-file-selection-in-the-file">ファイル管理にファイルの選択を要求しました。</term>
+    <term name="required-sizes">必要なサイズ</term>
+    <term name="reset">リセット</term>
+    <term name="reset-view-upright">表示の回転をリセット</term>
+    <term name="resize">サイズ変更</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">「サイズ変更」では百分率かピクセル寸法を指定します。引き伸ばしを防ぐには「縦横比を維持」をオンにしてください。「画像を拡大縮小」は CONV* で画像を再構成します。オフにするとキャンバスの境界だけを変えます。小さくすると切り取り、大きくすると元の画像の周囲を Alt で埋めます。
+
+選択範囲の右上のすぐ外にある丸いハンドルで自由に回転できます。対象の周りをドラッグし、Shift を押すと 15 度刻みになります。離すと回転が完了し、選択を配置したいときに Escape を押します。選択範囲のリボンでは任意の角度も入力でき、正の値は時計回りです。CONV は元の画材を一度準備し、ドラッグ中に再利用します。大きな選択範囲では準備に少し時間がかかります。
+
+同じメニューには正確な 90 度、180 度の回転と左右・上下反転もあります。選択範囲があればその内容だけが変わり、なければキャンバスを広げて画像全体を回転します。辺の中点のすぐ外にある 4 つの小さな金色のハンドルは傾斜用です。上下のハンドルは左右へ、左右のハンドルは上下へ動き、反対側の辺は固定されます。ピクセルと選択マスクは一緒に変形します。「サイズ変更」でも水平・垂直の傾斜角を指定できます。選択範囲の四角いハンドルでピクセルのサイズを変え、キャンバス端の 3 つのハンドルで紙の境界を変えます。「プロパティ」では寸法を確認し、キャンバスサイズと JPEG 品質を変更できます。
+
+「ファイル &gt; 設定 &gt; キャンバスの回転ハンドルを有効にする」をオンにすると、表示中のキャンバスの角の外側にハンドルが現れます。ドラッグで作業用の表示を自由に回転でき、右クリックで正立に戻して元のピクセルを表示します。既定ではオフです。保存されるピクセルや取り消し履歴は変わらず、すべてのツール、テキスト、貼り付け内容は元のキャンバス座標を使います。表示のドラッグを始めると浮動内容を配置して選択を解除します。表示のリセットでは編集中の内容を保ちます。背景が見えずハンドルを置けない場合は縮小してください。
+
+回転表示は準備後に CONV の点合成を使います。準備中、または現在の場の上限である 100 万ピクセルを超える場合は、直接ピクセルをサンプリングして表示します。対象の変形は点でプレビューし、確定時にピクセル面積で積分します。</term>
+    <term name="resize-mask-to-image">マスクを画像サイズに合わせる</term>
+    <term name="resize-selected-content">選択内容のサイズを変更</term>
+    <term name="resize-the-picture">画像のサイズを変更</term>
+    <term name="resize-tile">タイルのサイズを変更</term>
+    <term name="return-to-main-canvas">メインキャンバスに戻る</term>
+    <term name="reveal-in-file-manager">ファイル管理で表示</term>
+    <term name="revealing-in-file-manager">ファイル管理で表示中…</term>
+    <term name="reverse">逆順</term>
+    <term name="review-outputs">出力内容を確認</term>
+    <term name="rgba-image">RGBA 画像 · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">元の寸法の RGBA PNG。カーソルのホットスポットは含まれません。</term>
+    <term name="right-arrow">右矢印</term>
+    <term name="right-triangle">直角三角形</term>
+    <term name="ring-120">リング 120</term>
+    <term name="ring-144">リング 144</term>
+    <term name="ring-144-96">リング 144/96</term>
+    <term name="ring-150-105">リング 150/105</term>
+    <term name="ring-180">リング 180</term>
+    <term name="ring-210">リング 210</term>
+    <term name="ring-240">リング 240</term>
+    <term name="ripples">さざ波</term>
+    <term name="roll-outside">外側を転がす</term>
+    <term name="rose-quartz">ローズクォーツ</term>
+    <term name="rotate">回転</term>
+    <term name="rotate-180">180° 回転</term>
+    <term name="rotate-left-90">左へ 90° 回転</term>
+    <term name="rotate-right-90">右へ 90° 回転</term>
+    <term name="rotation">回転</term>
+    <term name="rounded-callout">角丸の吹き出し</term>
+    <term name="rounded-rectangle">角丸長方形</term>
+    <term name="rows">行数</term>
+    <term name="royal-velvet">ロイヤルベルベット</term>
+    <term name="rulers">ルーラー</term>
+    <term name="run">実行</term>
+    <term name="running">実行中</term>
+    <term name="sampling">サンプリング</term>
+    <term name="saturation">彩度 %</term>
+    <term name="saturation-and-value">彩度と明度</term>
+    <term name="save">保存</term>
+    <term name="save-a-snapshot-every-seconds">スナップショットの保存間隔（秒）</term>
+    <term name="save-as">名前を付けて保存…</term>
+    <term name="save-changes">変更を保存しますか?</term>
+    <term name="save-changes-to">変更を保存: </term>
+    <term name="save-fragment-label">保存形式: </term>
+    <term name="save-image">画像を保存</term>
+    <term name="save-report">レポートを保存…</term>
+    <term name="scale">倍率</term>
+    <term name="scale-artwork-conv">画像を拡大縮小 (CONV*)</term>
+    <term name="scale-px">スケール (px)</term>
+    <term name="scale-x">X 拡大率 %</term>
+    <term name="scale-y">Y 拡大率 %</term>
+    <term name="scrambled">スクランブル</term>
+    <term name="scroll-distance">スクロール距離</term>
+    <term name="search">検索</term>
+    <term name="search-refresh">検索 / 更新</term>
+    <term name="select">選択</term>
+    <term name="select-a-peg-choose-medium">ペンピンを選択 · 画材を選択</term>
+    <term name="select-all">すべて選択</term>
+    <term name="select-an-area-open-the-selection">範囲を選び、「選択範囲」の矢印から「ディザ / ポスタリゼーション」を選びます。2-32 色と、横風、織り、スクランブル、ドリフト、ポスタリゼーションのいずれかを選択します。プレビューは正確な処理結果です。「OK」で適用し、1 回の操作で元に戻せます。「キャンセル」は元の画像を保ちます。キャンバスに選択範囲がなければ全体を処理します。アルファと選択範囲の穴は保持されます。
+
+局所的に変更するには「ブラシ」の矢印で「ディザブラシ」を選びます。スプレーは中心に近いほど密になります。通常はサンプリングしたピクセルを近傍の平均値へ半分だけ近づけます。ツールのリボンで「明度 / 彩度ノイズ」をオンにすると、代わりに小さな色の変化を加えます。どちらも既存の絵を使い、アルファを保ち、選択範囲内に適用します。</term>
+    <term name="select-an-object-and-finish-the">対象を選択し、現在の変形を完了してから回転してください。</term>
+    <term name="select-draws-a-rectangle-around-part">「選択」は画像の一部を四角形で囲みます。下の小さな矢印には「自由選択」もあり、対象を投げ縄で囲めます。キャンバスの選択範囲はツールを変えても有効で、描画、ブラシ、塗りつぶし、スタンプ、消去、パス、テキストは選択したピクセルだけに作用します。穴は保護されます。Escape で選択を解除すると、制限なく描けます。貼り付けた画像はキャンバスの上に浮いており、下の描画を制限しません。キャンバスの選択範囲を動かしたり変形したりするには「選択」か投げ縄に戻ります。内側をドラッグすると移動します。矢印キーは表示を移動します。Alt と矢印キーで選択範囲を 1 ピクセル、Alt+Shift で 10 ピクセル動かします。Escape で配置します。
+
+「コピー」は元を残し、「切り取り」は元を消します。「貼り付け」は移動可能な新しい選択を作ります。「ファイルから貼り付け」は画像ファイルを選択として開きます。Finder やファイルマネージャーから画像をこのウィンドウにドラッグすると、すぐに貼り付けられます。大きな画像を貼るとキャンバスが広がります。
+
+「透明選択」は Alt と完全に同じ色のピクセルを除きます。「トリミング」は選択した四角形だけを残します。選択がない場合はまず選択ツールに切り替わり、範囲を指定できます。Delete は選択内容を消します。Ctrl+A の後で Delete を押すと、ドラッグせずに画像全体を消せます。選択がなければ Delete でキャンバスを Alt に塗り替えます。
+
+「吸着投げ縄」は知覚的な色の差を使い、投げ縄の中心に近い連結した対象をたどります。縁をぼかし、JPEG の小さな変動を許容します。「自動選択」は 1 回のクリックでキャンバス全体の類似色を選び、離れた領域も含めます。許容値には同じ知覚色の体系を使います。「内側の空白を選択する投げ縄」は図形内のつながった背景を選び、描いた輪の外にも広がります。投げ縄のモードに関係なく、Ctrl で自由選択の領域を追加し、Alt で差し引きます。動く破線ですべての島と穴を表示します。
+
+パスの隣の製図用三角定規「ガイド」は、画像自体に描き込まずに作品を保護します。角を順にクリックし、以前の角でつなぎ戻し、最初の角で閉じます。次の辺はポインターに追従して表示されます。右クリックで未確定の辺を取り消し、最初のアンカーしかない場合はそれも消します。「ガイドを確定」で残った輪郭を閉じます。点や本体をドラッグして動かせます。「内部を保護」は塗りつぶされた四角でも切り替えられ、内部への描画を防ぎます。オフでは線だけが鉛筆、ブラシ、塗りつぶし、スタンプを遮ります。選択範囲があるときにガイドを選ぶと、その輪郭を直接保護できます。ガイドをもう一度クリックするか、矢印メニューの「ガイドを解除」で削除します。メニューには「ガイドを編集」と「区間を変更」もあります。ベジェ曲線か円弧を選び、区間をクリックしてハンドルをドラッグしてください。右クリックで通常の編集に戻ります。ピクセルの選択がなくガイドだけがある場合、「切り取り」はガイドだけを解除し、画像はそのままです。選択、パス、図形、テキスト、切り取り、貼り付け、トリミング、サイズ変更、自由変形、アトラスのフレーム変更でガイドは解除されます。</term>
+    <term name="select-or-lasso-an-object-before">変形する前に選択ツールか投げ縄で対象を選択してください。</term>
+    <term name="select-peg">ペンを選択</term>
+    <term name="selected">、選択中</term>
+    <term name="selected-gradient-stop">選択中のグラデーション分岐点</term>
+    <term name="selected-sequence">選択した順序</term>
+    <term name="selection">選択範囲</term>
+    <term name="separate-copies-your-original-file-stays">別々のコピーです。元のファイルは変更されません。</term>
+    <term name="set-as-desktop-background">デスクトップの背景に設定</term>
+    <term name="set-guide">ガイドを確定</term>
+    <term name="set-source">複製元を設定</term>
+    <term name="settings">設定</term>
+    <term name="settings-ellipsis">設定…</term>
+    <term name="shadow">影</term>
+    <term name="shape">図形</term>
+    <term name="shapes">図形</term>
+    <term name="shared-palette">共通パレット</term>
+    <term name="sharpen">シャープ</term>
+    <term name="shield-300">盾形 300</term>
+    <term name="shield-42">盾形 42</term>
+    <term name="show-or-hide">表示 / 非表示</term>
+    <term name="six-point-star">六芒星</term>
+    <term name="size">サイズ</term>
+    <term name="size-3-px">サイズ: 3 px</term>
+    <term name="size-fragment-label">サイズ: </term>
+    <term name="size-in-pixels">ピクセル単位のサイズ</term>
+    <term name="size-px">サイズ (px)</term>
+    <term name="skew">傾斜</term>
+    <term name="skew-angles-must-be-between-80">傾斜角度は -80 ～ 80 度にしてください。</term>
+    <term name="skew-degrees">傾斜（度）</term>
+    <term name="skip-existing">既存をスキップ</term>
+    <term name="skipped">スキップ済み</term>
+    <term name="slate-felt">スレートフェルト</term>
+    <term name="small-average-5-5">小範囲の平均 (5 × 5)</term>
+    <term name="smooth">滑らか</term>
+    <term name="smooth-lines">線を滑らかに</term>
+    <term name="smudge">指先</term>
+    <term name="snapshot">?
+スナップショット: </term>
+    <term name="soft-eraser">柔らかい消しゴム</term>
+    <term name="soft-pastel">ソフトパステル</term>
+    <term name="solid">単色</term>
+    <term name="solid-color">単色</term>
+    <term name="solid-color-hex">単色（16 進数）</term>
+    <term name="solid-material-fill">単色 / 画材で塗りつぶし</term>
+    <term name="source">元の形式: </term>
+    <term name="source-current-image">元画像：現在の画像</term>
+    <term name="source-files">元のファイル</term>
+    <term name="source-image">元画像</term>
+    <term name="spacing-px">間隔 (px)</term>
+    <term name="spirograph">スピログラフ</term>
+    <term name="spirograph-guides-inserts-and-pegs">スピログラフのガイド・インサート・ペンピン</term>
+    <term name="spirograph-tools">スピログラフツール</term>
+    <term name="split-a-sprite-sheet-or-create">スプライトシートを分割したり、複数サイズのアイコンやカーソルを作成したりできます。</term>
+    <term name="split-the-whole-image-into-equal">画像全体を同じ大きさのフレームに分割します。</term>
+    <term name="spray-can">スプレー</term>
+    <term name="sprite-grid">スプライトのグリッド…</term>
+    <term name="sprite-sheet-grid">スプライトシートのグリッド</term>
+    <term name="square-288">正方形 288</term>
+    <term name="square-48">正方形 48</term>
+    <term name="stabilizer">手ぶれ補正</term>
+    <term name="stamp">スタンプ</term>
+    <term name="stamp-image">スタンプ画像…</term>
+    <term name="stamp-shape">スタンプの形</term>
+    <term name="stamp-size">スタンプのサイズ</term>
+    <term name="start-marker">始点マーカー</term>
+    <term name="start-mesh">メッシュ変形を開始</term>
+    <term name="start-stroke">ストロークを開始</term>
+    <term name="states">状態…</term>
+    <term name="status-bar">ステータスバー</term>
+    <term name="step-pixels">移動幅（ピクセル）</term>
+    <term name="sticky-note">付箋</term>
+    <term name="stop">分岐点</term>
+    <term name="stop-color">分岐点の色</term>
+    <term name="stop-fragment">分岐点 </term>
+    <term name="straw-mat">ござ</term>
+    <term name="strength">強さ</term>
+    <term name="strength-percent">強度 %</term>
+    <term name="strikeout">取り消し線</term>
+    <term name="stroke-style">線のスタイル</term>
+    <term name="sunset-fire">夕焼けの炎</term>
+    <term name="superimpose">重ねて表示</term>
+    <term name="support-braid">支持領域の編み込み</term>
+    <term name="support-lens">支持領域のレンズ</term>
+    <term name="swap-orientation">向きを切り替え</term>
+    <term name="swap-segment">セグメントを入れ替え</term>
+    <term name="target-images">対象画像</term>
+    <term name="teardrop">しずく</term>
+    <term name="terracotta-felt">テラコッタフェルト</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">カスタムサイズとカーソルのホットスポットを対象アプリで確認してください。</term>
+    <term name="text">テキスト</term>
+    <term name="text-size">文字サイズ</term>
+    <term name="text-tools">テキスト ツール</term>
+    <term name="the-bucket-fills-the-connected-patch">バケツはクリックしたつながった領域を塗りつぶします。閉じた輪郭なら内側に色が収まりますが、小さな隙間でも外側へ広がります。広がりすぎたら元に戻してください。パターンも同じ領域を使い、主色と Alt で模様を作ります。
+
+消しゴムのアイコンをクリックし、矢印メニューから硬い・柔らかい消しゴム、または「ぼかし」「シャープ」「指先」を選びます。消しゴムのタブに効果の設定があります。「サイズ」で直径を指定します。64 px の次にカスタムサイズがあり、下部のサイズボタンでも 1–1024 px を指定できます。ピンクの円のプレビューが作用範囲です。硬い消しゴムは触れたすべてのピクセルを透明にします。柔らかい消しゴムは中心で最も強く消し、端に向かって弱まります。「ぼかし」「シャープ」「指先」はピクセルを消さず、既存の内容に作用します。「元に戻す」で変更を取り消せます。手持ちのスポイトは左クリックで主色、右クリックで Alt を設定し、押したままドラッグすると表示を移動できます。既定は「正確なピクセル」で、「小範囲の平均」と「代表色」は 5×5 の範囲を採取します。代表色は孤立した明暗の斑点を除きます。任意で使えるレンズでサンプルを確認できます。
+
+拡大鏡はポインターを中心とする丸い 8× のピクセルプレビューを表示します。クリックするとその点を中心に拡大し、右クリックで縮小します。下部のスライダーは最大 1600% です。鉛筆はクリック前に先端の正確なピクセルを示します。ホバープレビューやズームで保存画像が変わることはありません。</term>
+    <term name="the-clipboard-has-no-image">クリップボードに画像がありません。</term>
+    <term name="the-clipboard-image-has-invalid-or">クリップボード画像のピクセル寸法が無効、または安全な範囲を超えています。</term>
+    <term name="the-desktop-display-size-is-unavailable">デスクトップの表示サイズを取得できません。</term>
+    <term name="the-file-changed-or-became-unavailable">ファイルが変更されたか、利用できなくなりました。ローカルの画像で上書きしますか？</term>
+    <term name="the-generated-texture-follows-your-brush">生成したテクスチャでブラシを描きます。
+光と染料もテクスチャに含まれます。</term>
+    <term name="the-hotspot-is-the-pixel-used">ホットスポットはカーソルのクリック位置となるピクセルです。</term>
+    <term name="the-image-exceeds-the-window-s">画像がウィンドウの表示リソース上限を超えています</term>
+    <term name="the-margins-must-leave-room-for">余白を調整して画像用のスペースを確保してください。</term>
+    <term name="the-name-plan-paint">Plan Paint という名前</term>
+    <term name="the-native-dialog-service-could-not">ネイティブダイアログサービスが要求を完了できませんでした</term>
+    <term name="the-stamp-is-still-preparing-try">スタンプを準備中です。完了してから変形してください。</term>
+    <term name="the-stamp-preview-exceeds-the-display">スタンプのプレビューが表示リソース上限を超えています。</term>
+    <term name="the-transform-preview-exceeds-the-display">変形プレビューが表示リソース上限を超えています。</term>
+    <term name="themed">テーマ</term>
+    <term name="this-skew-collapses-the-picture-choose">この傾斜では画像がつぶれます。角度を小さくしてください。</term>
+    <term name="tightening-lasso">吸着投げ縄</term>
+    <term name="tile">並べて表示</term>
+    <term name="to-the-holy-one-blessed-be-lines">あらゆる善きものの源である聖なるお方に。御名がたたえられますように。
+人の命を支える糧、道具を動かすエネルギー、そして情報を役立つ美しい作品へと織り上げる機会に感謝し、この作品を捧げます。</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">あらゆる善きものの源である聖なるお方に。御名がたたえられますように。人の命を支える糧、道具を動かすエネルギー、そして情報を役立つ美しい作品へと織り上げる機会に感謝し、この作品を捧げます。
+
+作者: Astra
+スポンサー: Rainstar
+Copyright (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint は PolyForm Noncommercial License 1.0.0 の下でライセンスされています。非営利目的であれば、無料で使用、学習、変更、共有できます。条件は LICENSE をご覧ください。ライセンスは保証を約束しません。
+
+あなたの絵はあなたのものです。描画の流れにアカウント、定期契約、広告、アップロードサービスはありません。完全なソースコードと依存ライブラリの表記をプロジェクトに同梱しています。</term>
+    <term name="tool">ツール</term>
+    <term name="tool-settings">ツール設定</term>
+    <term name="tool-size">ツールサイズ</term>
+    <term name="toolbar-strip">ツールバー画像</term>
+    <term name="tools">ツール</term>
+    <term name="top-center">上中央</term>
+    <term name="top-left">左上</term>
+    <term name="top-right">右上</term>
+    <term name="transform">変形</term>
+    <term name="transparency">透明度</term>
+    <term name="transparency-background-color-hex-rgb">透明部分の背景色、16 進 RGB</term>
+    <term name="transparency-display">透明部分の表示</term>
+    <term name="transparent">透明</term>
+    <term name="transparent-pixels">透明ピクセル</term>
+    <term name="transparent-second-color">第 2 色を透明に</term>
+    <term name="transparent-selection">透明選択</term>
+    <term name="transparent-stamp">透明スタンプ</term>
+    <term name="trapezoid">台形</term>
+    <term name="triangle">三角形</term>
+    <term name="triangle-288">三角形 288</term>
+    <term name="triangle-42">三角形 42</term>
+    <term name="triangle-54">三角形 54</term>
+    <term name="turn-scaling-off-to-change-the">拡大縮小をオフにするとキャンバスの境界を変更できます。</term>
+    <term name="unable-to-allocate-the-rotated-view">回転表示に必要なメモリを確保できません。</term>
+    <term name="underline">下線</term>
+    <term name="undo">元に戻す</term>
+    <term name="undo-ctrl-command-z">元に戻す (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">未完成の作品を復元できます：ファイル &gt; 未完成の作品を復元…</term>
+    <term name="unset-guide">ガイドを解除</term>
+    <term name="untitled">無題</term>
+    <term name="up">上へ</term>
+    <term name="up-arrow">上矢印</term>
+    <term name="upscaling">拡大</term>
+    <term name="use-alt-color">Alt の色を使用</term>
+    <term name="use-as-stamp">スタンプに使用</term>
+    <term name="use-canvas-controls-to-position-the">キャンバス操作で描画カーソルを移動し、ドラッグせずに描けます。</term>
+    <term name="use-gradient">グラデーションを使用</term>
+    <term name="use-system-language">システムの言語を使用</term>
+    <term name="validate">検証</term>
+    <term name="variant-exported">バリエーションを書き出しました。</term>
+    <term name="vary">変化</term>
+    <term name="velvet-felt">ベルベット → フェルト</term>
+    <term name="vertical">垂直</term>
+    <term name="vertical-gap">縦の間隔</term>
+    <term name="vertical-margin">上下の余白</term>
+    <term name="vertical-spacing">縦方向の間隔</term>
+    <term name="view">表示</term>
+    <term name="view-has-zoom-in-zoom-out">「表示」には拡大、縮小、100%、ルーラー、グリッド線、ステータスバー、全画面表示、ウィンドウに合わせるがあります。ピクセルのグリッド線は 400% 以上で表示されます。Ctrl または Command とマウスホイールで倍率を変えます。矢印キーで表示を移動し、Shift を押すと大きく移動します。Alt+矢印キーは選択範囲の微調整やアトラスのフレーム移動です。F11 で全画面表示を切り替えます。
+
+Ctrl / Command のショートカット:
+N: 新規    O: 開く    S: 保存
+Shift+S または F12: 名前を付けて保存
+Z: 元に戻す    Y または Shift+Z: やり直し
+X: 切り取り    C: コピー    V: 貼り付け
+A: すべて選択    P: 印刷
+E: プロパティ    W: サイズ変更    I: 色の反転
+G: グリッド線
+
+Escape は選択の配置、パス編集の終了、読み込んだスタンプの消去、テキストのキャンセルに使います。F1 でこのガイドを開きます。R と +/- は読み込んだスタンプを変更します。</term>
+    <term name="view-tilt">表示の傾き (°)</term>
+    <term name="wallpaper">壁紙</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">壁紙の設定は GNOME、Cinnamon、Budgie、KDE に対応しています。このデスクトップの背景設定で保存済みの画像を指定してください。</term>
+    <term name="warp-edges">端を折り返す</term>
+    <term name="watercolor">水彩</term>
+    <term name="watercolor-brush">水彩ブラシ</term>
+    <term name="waves">波</term>
+    <term name="weave">織り</term>
+    <term name="wheel">ホイール</term>
+    <term name="wheel-12">歯車 12</term>
+    <term name="wheel-18">歯車 18</term>
+    <term name="wheel-24">歯車 24</term>
+    <term name="wheel-30">歯車 30</term>
+    <term name="wheel-32">歯車 32</term>
+    <term name="wheel-36">歯車 36</term>
+    <term name="wheel-40">歯車 40</term>
+    <term name="wheel-42">歯車 42</term>
+    <term name="wheel-45">歯車 45</term>
+    <term name="wheel-48">歯車 48</term>
+    <term name="wheel-52">歯車 52</term>
+    <term name="wheel-56">歯車 56</term>
+    <term name="wheel-60">歯車 60</term>
+    <term name="wheel-63">歯車 63</term>
+    <term name="wheel-64">歯車 64</term>
+    <term name="wheel-72">歯車 72</term>
+    <term name="wheel-75">歯車 75</term>
+    <term name="wheel-80">歯車 80</term>
+    <term name="wheel-84">歯車 84</term>
+    <term name="whole-sheet">シート全体</term>
+    <term name="width">幅</term>
+    <term name="width-px">幅 (px)</term>
+    <term name="wigner-counterflow">Wigner 逆流</term>
+    <term name="wordart-style">ワードアートのスタイル</term>
+    <term name="wove-paper">網目紙</term>
+    <term name="woven-cloth">織物</term>
+    <term name="wrap">折り返し</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+「はい」で復元したコピーを開きます。「いいえ」でスナップショットを後のために残します。「キャンセル」で閲覧を終了します。
+元のファイルは上書きされません。</term>
+    <term name="your-own-pattern-canvas">自分だけのパターンキャンバス</term>
+    <term name="zero-or-more">0以上</term>
+    <term name="zero-or-one">0または1</term>
+    <term name="zoom">ズーム</term>
+    <term name="zoom-in">拡大</term>
+    <term name="zoom-out">縮小</term>
+    <term name="zoom-percentage">ズームの倍率</term>
+    <term name="zoom-percentage-reset-to-100">ズームの倍率。100% にリセット</term>
+  </terms>
+</locale>

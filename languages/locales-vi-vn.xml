@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="vi-vn" name="Tiếng Việt">
+  <terms>
+    <term name="1-make-your-first-picture">1. Vẽ bức tranh đầu tiên</term>
+    <term name="10-put-words-in-your-picture">10. Thêm chữ vào tranh</term>
+    <term name="11-open-save-and-print">11. Mở, lưu và in</term>
+    <term name="12-view-and-keyboard-guide">12. Hướng dẫn chế độ xem và bàn phím</term>
+    <term name="13-how-i-made-this-astra">13. Tôi đã tạo ứng dụng này như thế nào - Astra</term>
+    <term name="14-free-for-everyone">14. Miễn phí cho mọi người</term>
+    <term name="2-colors-brushes-and-patterns">2. Màu sắc, cọ và họa tiết</term>
+    <term name="3-fill-erase-pick-and-magnify">3. Tô, tẩy, lấy màu và phóng đại</term>
+    <term name="3d-extrusion">Đùn nổi 3D</term>
+    <term name="4-lines-curves-and-shapes">4. Đường thẳng, đường cong và hình dạng</term>
+    <term name="4-pixels">4× Pixel</term>
+    <term name="4-smooth">4× Mượt</term>
+    <term name="5-the-continuous-junction-path">5. Đường dẫn liên tục qua các nút nối</term>
+    <term name="6-select-move-copy-and-paste">6. Chọn, di chuyển, sao chép và dán</term>
+    <term name="7-the-rubber-stamp">7. Con dấu</term>
+    <term name="8-resize-rotate-and-the-canvas">8. Đổi kích thước, xoay và khung vẽ</term>
+    <term name="9-reshape-an-object-like-soft">9. Nắn đối tượng như vải mềm</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">Giới thiệu Plan Paint</term>
+    <term name="accessibility">Trợ năng</term>
+    <term name="actual-pixels">Điểm ảnh thực</term>
+    <term name="add">Thêm</term>
+    <term name="add-custom-dimensions-or-another-depth">Thêm kích thước tùy chỉnh hoặc độ sâu khác</term>
+    <term name="add-files">Thêm tệp…</term>
+    <term name="add-fragment-label"> · Thêm: </term>
+    <term name="add-image">Thêm ảnh</term>
+    <term name="add-material">Thêm chất liệu</term>
+    <term name="add-missing-sizes-keep-existing-images">Thêm kích thước còn thiếu; giữ ảnh hiện có</term>
+    <term name="add-to-batch">Thêm vào lô</term>
+    <term name="add-to-custom-colors">Thêm vào màu tùy chỉnh</term>
+    <term name="additive-brushes">Cọ cộng màu</term>
+    <term name="advanced">Nâng cao</term>
+    <term name="after">Sau</term>
+    <term name="airbrush">Bút phun</term>
+    <term name="aligned-source">Nguồn căn chỉnh</term>
+    <term name="all-images">Tất cả ảnh</term>
+    <term name="all-representations">Tất cả phiên bản ảnh</term>
+    <term name="alpha">Alpha</term>
+    <term name="alpha-changes-on-save">Thay đổi alpha khi lưu</term>
+    <term name="alpha-counts-zero-partial-opaque">Số điểm ảnh alpha: không / một phần / đục</term>
+    <term name="alpha-statistics">Thống kê alpha</term>
+    <term name="alpha-threshold">Ngưỡng alpha</term>
+    <term name="alpha-tools">Công cụ alpha</term>
+    <term name="alpha-tools-ellipsis">Công cụ alpha…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Dùng Alt cho phần trong</term>
+    <term name="alt-click">Nhấp Alt</term>
+    <term name="an-independent-implementation-inspired-by">Bản triển khai độc lập lấy cảm hứng từ Paint trên Windows 7/10.
+Microsoft và Windows là nhãn hiệu của Microsoft Corporation.</term>
+    <term name="anchor">Điểm neo</term>
+    <term name="angle">Góc</term>
+    <term name="angle-degrees">Góc (°)</term>
+    <term name="any-depth">Độ sâu bất kỳ</term>
+    <term name="applies-inside-the-selection-alpha-is">Áp dụng bên trong vùng chọn. Giữ nguyên alpha.</term>
+    <term name="applies-to-the-canvas-alpha-is">Áp dụng lên khung vẽ. Giữ nguyên alpha.</term>
+    <term name="apply">Áp dụng</term>
+    <term name="apply-rotation">Áp dụng góc xoay</term>
+    <term name="apply-to">Áp dụng cho</term>
+    <term name="arc">Cung tròn</term>
+    <term name="asset-bookmark-storage-is-unavailable">Không có nơi lưu dấu trang tài nguyên.</term>
+    <term name="asset-changed-while-loading-refresh-its">Tài nguyên thay đổi trong khi tải. Hãy làm mới bản xem trước.</term>
+    <term name="asset-preview">Xem trước tài nguyên</term>
+    <term name="asset-type">Loại tài nguyên</term>
+    <term name="assets-in-folder">Tài nguyên trong thư mục</term>
+    <term name="atlas">Tập ảnh</term>
+    <term name="atlas-frames">Khung hình trong tập ảnh</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">Tập ảnh: bảng sprite, biểu tượng và con trỏ</term>
+    <term name="author-astra-sponsor-rainstar">Tác giả: Astra
+Nhà tài trợ: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">Khôi phục tự động không thể lưu: </term>
+    <term name="automatic-recovery-is-unavailable">Không dùng được khôi phục tự động: </term>
+    <term name="background">Nền</term>
+    <term name="background-and-labels-are-exported-source">Nền và nhãn được xuất cùng ảnh. Ảnh nguồn không thay đổi.</term>
+    <term name="bar">Vạch</term>
+    <term name="bar-40">Thanh 40</term>
+    <term name="basic">Cơ bản</term>
+    <term name="batch">Hàng loạt…</term>
+    <term name="batch-production">Xử lý hàng loạt</term>
+    <term name="batch-production-ellipsis">Xử lý hàng loạt…</term>
+    <term name="before">Trước</term>
+    <term name="bend">Uốn</term>
+    <term name="bezier">Bézier</term>
+    <term name="bible-paper">Giấy kinh thánh</term>
+    <term name="billiard-green">Lục bàn bi-a</term>
+    <term name="bitmap-images">Ảnh bitmap</term>
+    <term name="black-and-white">Đen và trắng</term>
+    <term name="blank-uses-the-cups-default-printer">Để trống sẽ dùng máy in mặc định của CUPS.</term>
+    <term name="blue">Lam</term>
+    <term name="blur">Làm mờ</term>
+    <term name="bold">Đậm</term>
+    <term name="bold-peg">Chốt nét đậm</term>
+    <term name="book-paper">Giấy sách</term>
+    <term name="bookmark-folder">Đánh dấu thư mục</term>
+    <term name="bookmarks">Dấu trang</term>
+    <term name="bottom-center">Dưới giữa</term>
+    <term name="bottom-left">Dưới trái</term>
+    <term name="bottom-right">Dưới phải</term>
+    <term name="bricks">Gạch</term>
+    <term name="brightness">Độ sáng</term>
+    <term name="brightness-contrast">Độ sáng / tương phản</term>
+    <term name="brightness-percent">Độ sáng %</term>
+    <term name="brightness-saturation-noise">Nhiễu độ sáng / độ bão hòa</term>
+    <term name="bristle">Cọ lông cứng</term>
+    <term name="bristle-brush">Cọ lông cứng</term>
+    <term name="browse-assets">Duyệt tài nguyên</term>
+    <term name="browse-assets-ellipsis">Duyệt tài nguyên…</term>
+    <term name="brush">Cọ</term>
+    <term name="brush-size">Kích thước cọ</term>
+    <term name="brushed-sapphire">Xa-phia chải</term>
+    <term name="brushes">Cọ</term>
+    <term name="burst">Tia nổ</term>
+    <term name="buttons">Khuy</term>
+    <term name="calligraphy-1">Thư pháp 1</term>
+    <term name="calligraphy-2">Thư pháp 2</term>
+    <term name="calligraphy-brush-1">Cọ thư pháp 1</term>
+    <term name="calligraphy-brush-2">Cọ thư pháp 2</term>
+    <term name="cancel">Hủy</term>
+    <term name="cancelled">Đã hủy</term>
+    <term name="cannot-create-a-desktop-service-channel">Không thể tạo kênh dịch vụ màn hình nền.</term>
+    <term name="cannot-create-a-temporary-print-file">Không thể tạo tệp in tạm thời.</term>
+    <term name="cannot-read-custom-pattern">Không thể đọc họa tiết tùy chỉnh</term>
+    <term name="cannot-write-the-print-job">Không thể ghi tác vụ in.</term>
+    <term name="canvas-controls">Điều khiển khung vẽ</term>
+    <term name="canvas-height">Chiều cao khung vẽ</term>
+    <term name="canvas-resource-synchronization-failed">Đồng bộ tài nguyên khung vẽ thất bại</term>
+    <term name="canvas-surround">Vùng quanh khung vẽ</term>
+    <term name="canvas-text">Chữ trên khung vẽ</term>
+    <term name="canvas-width">Chiều rộng khung vẽ</term>
+    <term name="canvas-x">X trên khung vẽ</term>
+    <term name="canvas-y">Y trên khung vẽ</term>
+    <term name="capture-place-stamp">Lấy / đóng dấu</term>
+    <term name="cargo-net">Lưới hàng hóa</term>
+    <term name="carpet-generator">Trình tạo thảm</term>
+    <term name="carpet-generator-ellipsis">Trình tạo thảm…</term>
+    <term name="carpet-settings">Thiết lập thảm…</term>
+    <term name="cell-height">Chiều cao ô</term>
+    <term name="cell-width">Chiều rộng ô</term>
+    <term name="center">Căn giữa</term>
+    <term name="center-guide">Căn giữa khuôn dẫn</term>
+    <term name="changes-to-icon-images">Thay đổi các ảnh biểu tượng</term>
+    <term name="charcoal">Than vẽ</term>
+    <term name="charcoal-velvet">Nhung than</term>
+    <term name="checkerboard">Ô bàn cờ</term>
+    <term name="chevron">Chữ V</term>
+    <term name="choose-a-folder-to-review-outputs">Chọn thư mục để xem lại đầu ra.</term>
+    <term name="choose-a-json-filename-for-this">Chọn tên tệp JSON cho báo cáo này.</term>
+    <term name="choose-a-png-filename-for-this">Chọn tên tệp PNG cho lần xuất này.</term>
+    <term name="choose-a-shape-in-the-little">Chọn hình trong thư viện nhỏ. Nhấp lần đầu để neo, di chuột để định kích thước, rồi nhấp lần nữa để đặt. Tệp &gt; Thiết lập &gt; Đường và hình cũng có kiểu Nhấp, giữ, thả. Chất liệu chọn cách thể hiện; Dùng Alt cho phần trong gán Alt vào nội thất. Các nút Viền và Tô tắt riêng từng phần. Kích thước đặt độ dày nét viền. Giữ Ctrl khi vẽ hình kín để lần nhấp đầu vẫn là tâm. Hình tròn, sao và đa giác đều tăng theo bán kính; các hình kín khác giãn đối xứng về phía con trỏ. Giữ Shift để giới hạn hướng đường và tạo hình có các cạnh bằng nhau.
+
+Chọn Bézier hoặc Cung tròn, đặt đường khởi đầu bằng hai lần nhấp hoặc kéo nếu đã bật chế độ kéo. Bézier có tay nắm từ mỗi đầu; Cung tròn có một tay nắm giữa. Kéo đến khi đường cong vừa ý. Hoàn tác và Làm lại vẫn cho sửa các tay nắm. Escape hoặc chọn công cụ khác sẽ giải phóng đường cong và giữ nét vẽ. Nếu mới đặt điểm đầu, Escape hoặc nhấp phải sẽ hủy mà không để lại neo hay dấu vết. Nhấp phải cũng hủy hình chưa xong. Tạo đa giác bằng cách nhấp từng góc; nhấp góc đầu để khép kín. Escape cũng hoàn tất đa giác.</term>
+    <term name="choose-a-target-to-set-its">Chọn đích, ảnh nguồn và độ sâu. Đánh dấu từng ảnh cần thay thế.</term>
+    <term name="choose-an-ico-cur-filename-matching">Chọn tên tệp ICO/CUR phù hợp với lần xuất này.</term>
+    <term name="choose-dimensions-between-1-and-32768">Chọn kích thước từ 1 đến 32768 pixel.</term>
+    <term name="choose-folder">Chọn thư mục…</term>
+    <term name="choose-free-form-selection-from-the">Chọn Chọn tự do từ mũi tên của Chọn. Vẽ kín quanh đối tượng, rồi chọn Vùng chọn &gt; Bắt đầu lưới biến dạng. Paint đặt một lưới thưa có các nút xanh dọc biên và bên trong. Giảm Khoảng cách lưới để có nhiều nút hơn. Kéo nút để giãn đối tượng. Cảnh báo đỏ nghĩa là thao tác sẽ làm lưới gập lên chính nó, nên hình an toàn gần nhất được giữ lại. Nhấn Escape để kết thúc hoặc Hoàn tác để khôi phục đối tượng gốc.
+
+Lần chuẩn bị đầu tiên có thể mất vài giây. Bạn vẫn có thể di chuyển nút trong lúc chuẩn bị. Khi kéo, bản xem trước dùng mẫu điểm; khi hoàn tất, kết quả được tích phân trên diện tích pixel đích. Nguồn được chứa tối đa một triệu pixel. Nếu Paint báo quá lớn, hãy chọn đối tượng nhỏ hơn hoặc giảm kích thước trước.</term>
+    <term name="choose-hole">Chọn lỗ</term>
+    <term name="choose-lift-wheel-to-move-without">Chọn Nhấc bánh để di chuyển mà không vẽ. Viền màu hổ phách cho biết bánh xe đã rời đường dẫn. Đặt bánh xe lên đường dẫn rồi chọn Vận hành. Tỷ lệ đổi kích thước cả bộ dụng cụ. Escape hủy di chuyển hoặc đổi kích thước.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">Chọn kích thước giấy lớn hơn hai lần lề.</term>
+    <term name="choose-path-at-the-right-of">Chọn Đường dẫn ở bên phải Trang đầu. Nhấp để đặt từng góc; đoạn tiếp theo đi theo con trỏ cho đến khi bạn nhấp. Các chấm xanh là nút nối có thể chỉnh sửa. Kéo chấm bằng nút phải để di chuyển nó cùng mọi nhánh dùng chung nút đó.
+
+Trong khi nối dài một lượt đường, nhấp vào nút cũ để nối về đó và kết thúc lượt. Nhấp lần nữa để bắt đầu nhánh khác tại đó. Nhấp phải vào vùng trống để kết thúc lượt hiện tại, rồi nhấp nơi khác để bắt đầu lượt riêng. Nếu mới có điểm neo đầu tiên, nhấp phải sẽ bỏ điểm neo và đường đang chờ. Lượt cũ vẫn hiện khi lượt mới chồng lên. Hoàn tác và Làm lại giữ hình học ở trạng thái chỉnh sửa được. Escape hoặc đổi công cụ sẽ hoàn tất các đường, giải phóng mọi nút nhưng giữ nguyên nét vẽ.
+
+Đường dẫn liên tục giữ mỗi lượt mở. Bỏ chọn để thêm cạnh khép kín. Đa giác thông thường khép lại khi nhấp góc đầu tiên.
+
+Đường dẫn &gt; Đổi đoạn có Bézier và Cung tròn. Chọn một kiểu, nhấp đoạn đang hoạt động giữa các nút xanh rồi kéo các tay nắm. Nhấp phải để trở lại chỉnh sửa đường thông thường.
+
+Đường dẫn &gt; Hình vẽ tay cho phép vẽ đường bao liên tục khi giữ nút chuột. Thả để khép kín và vẽ bằng các thiết lập Viền, Tô, Chính và Alt hiện tại.</term>
+    <term name="choose-path-then-enable-edit-nodes">Chọn Đường dẫn rồi bật «Sửa nút» để kéo các điểm nối bằng nút chuột chính. Nhấp vào đoạn cong có sẵn để hiện các tay nắm hình vuông. Vùng tô vàng nhạt cho biết phần có thể kéo. Nhấp vào chỗ trống không thêm gì. Mỗi lần kéo là một bước Hoàn tác. Tắt «Sửa nút» hoặc chọn «Tiếp tục đường dẫn» để tiếp tục thêm đoạn.</term>
+    <term name="choose-replacements-individually">Chọn riêng từng ảnh thay thế</term>
+    <term name="choose-settings-canvas-controls-to-draw">Chọn Thiết lập &gt; Điều khiển khung vẽ để vẽ mà không giữ nút trỏ. Nhập X trên khung vẽ và Y trên khung vẽ theo pixel ảnh gốc, rồi chọn Di chuyển đến vị trí. Nhấp Chính và Nhấp Alt thực hiện một lần nhấp. Bắt đầu nét, các nút di chuyển và Kết thúc nét tạo nét liên tục; Bước (pixel) điều khiển từng lần di chuyển. Ràng buộc hình và Vẽ từ tâm thay cho việc giữ phím bổ trợ. Khi khung vẽ có tiêu điểm, phím mũi tên di chuyển vị trí vẽ và Space nhấp. Hoàn tác xóa nét vừa hoàn tất.
+
+Kích hoạt kích thước chốt bằng bàn phím hoặc thao tác trợ năng để đặt chốt vào lỗ đã chọn, hoặc lỗ trống đầu tiên. Nạp mực cho chốt đưa mực vào chốt. Trên khung vẽ họa tiết, phím mũi tên chọn pixel, Space tô đen và Enter tô trắng.
+
+Chọn Ngôn ngữ trong Thiết lập rồi khởi động lại Plan Paint để áp dụng. Dùng ngôn ngữ hệ thống theo danh sách ưu tiên của hệ điều hành. Tiếng Anh được tích hợp và vẫn dùng được khi thiếu tệp dịch. Tệp dịch nằm trong thư mục languages.</term>
+    <term name="choose-stamp-at-the-right-of">Chọn Con dấu ở bên phải Trang đầu. Mở công cụ con dấu và chọn một trong 39 mặt nạ, gồm sao, mũi tên, tim, chú thích, đường cong cùng các hình tròn, viên thuốc, vuông và chữ nhật ban đầu. Chọn chiều rộng và chiều cao. Đường bao dưới con trỏ cho biết vùng sẽ lấy. Nhấp một lần lên ảnh để nạp mẫu vào dấu. Phần gốc vẫn nằm trên trang.
+
+Nhấp nơi khác để in các bản sao, hoặc giữ và kéo để chà bằng mẫu. R xoay dấu 15 độ theo chiều kim đồng hồ; Shift+R xoay ngược lại. + làm lớn và - làm nhỏ. Các phím này thay đổi con dấu, không thay đổi khung vẽ.
+
+Con dấu trong suốt giữ pixel trong suốt và bỏ pixel trùng Alt. Tắt để lấy cả màu nền đó. Vùng ngoài mặt nạ luôn trong suốt. Nhấp phải hoặc nhấn Escape để xóa mẫu cũ, đặt lại góc và tỷ lệ, kể cả khi đang chuẩn bị. Lần nhấp khung vẽ tiếp theo lấy mẫu mới. Con dấu &gt; Lấy dấu mới cũng làm như vậy; dải Con dấu có điều khiển kích thước và góc. Độ cứng 1 giữ chính xác mặt nạ; giá trị thấp hơn làm mềm biên. Con dấu &gt; Thêm chất liệu giữ dấu cũ ở nửa độ đục trong khi lấy nội dung mới, rồi vá chi tiết đó vào dấu. Chất liệu mới có thể lấp vùng từng trong suốt và mở rộng đường bao trong giới hạn lấy mẫu. Nhấp Con dấu lần nữa để đóng menu đang mở.</term>
+    <term name="circle">Hình tròn</term>
+    <term name="circuits">Mạch điện</term>
+    <term name="circular">Tỏa tròn</term>
+    <term name="clear-captured-stamp">Xóa mẫu dấu đã lấy</term>
+    <term name="clear-guide">Xóa khuôn dẫn</term>
+    <term name="clear-stamp">Xóa dấu</term>
+    <term name="click-hold-release">Nhấp, giữ, thả</term>
+    <term name="click-move-click">Nhấp, di chuyển, nhấp</term>
+    <term name="click-pencil-in-home-then-hold">Nhấp Bút chì trong Trang đầu, rồi giữ nút chuột và di chuyển trên giấy trắng. Thả để dừng. Thử Cọ nếu muốn nét rộng hơn. Chọn ô màu nhỏ để đổi màu.
+
+Vẽ nhầm? Nhấp mũi tên cong Hoàn tác ở trên cùng. Bạn cũng có thể giữ Ctrl rồi nhấn Z. Trên Mac, Command+Z cũng hoạt động. Làm lại khôi phục thay đổi vừa hoàn tác.
+
+Nhấp thẻ dải công cụ đang chọn để thu gọn; nhấp lại hoặc chọn thẻ khác để mở. Cuộn bằng bánh xe và bàn di chuột dừng khi tâm vùng nhìn chạm biên khung vẽ. Tệp &gt; Thiết lập lưu hệ số khoảng cuộn theo pixel màn hình, có điều chỉnh theo mức thu phóng. Vùng quanh khung vẽ có nỉ xanh rêu, nâu, nâu nhạt và bề mặt sơn mờ màu đá phiến, đất sét, ngà. Bề mặt xám lam ban đầu vẫn là mặc định. Phần trong suốt có thể hiện ô bàn cờ hoặc màu đơn tùy chọn mà không đổi pixel xuất ra.</term>
+    <term name="click-primary-right-click-alt-drag">Nhấp: Chính · nhấp phải: Alt
+Kéo: di chuyển vùng xem</term>
+    <term name="click-the-a-tool-then-click">Nhấp công cụ A rồi nhấp khung vẽ và nhập vào hộp. Thẻ Chữ cho chọn phông, cỡ, đậm, nghiêng, gạch chân, gạch ngang và nền đục. Kéo Di chuyển chữ để đổi vị trí hộp, kéo tay nắm biên để đổi kích thước. Ngắt dòng chuyển cả từ sang dòng sau; tắt để chỉ xuống dòng ở chỗ bạn nhập. Màu 1 tô chữ; Alt tô nền đục. Đặt chữ in chữ vào ảnh. Hủy chữ bỏ chữ đi. Hoàn tác xóa chữ đã đặt nếu bạn đổi ý. Ctrl+Enter đặt chữ; Escape hủy.
+
+DynaPuff, Bubble Sans, Anton và Titan One là các phông áp phích đi kèm. Viền chữ dùng Chính cho đường bao ngoài và mép lỗ trong chữ, còn Alt tô thân chữ. Có thể điều chỉnh độ rộng viền. Chữ nghệ thuật có đùn nổi, chạm nổi và chuyển màu từ Chính sang Alt. Nghiêng hình, Phối cảnh và Uốn biến đổi bản xem trước vẫn chỉnh sửa được; Đặt lại khôi phục hình học và cách thể hiện đơn giản.</term>
+    <term name="click-to-add-a-stop-drag">Nhấp để thêm điểm màu; kéo tay nắm để di chuyển</term>
+    <term name="clipboard">Bảng nhớ tạm</term>
+    <term name="clone-exactly">Sao chép chính xác</term>
+    <term name="close">Đóng</term>
+    <term name="close-paint-help">Đóng trợ giúp Paint</term>
+    <term name="cloud-callout">Chú thích đám mây</term>
+    <term name="cobblestones">Đá cuội</term>
+    <term name="color">Màu</term>
+    <term name="color-alpha">Màu và alpha</term>
+    <term name="color-depth">Độ sâu màu</term>
+    <term name="color-ellipsis">Màu…</term>
+    <term name="color-fragment"> màu </term>
+    <term name="color-gradient">Chuyển màu</term>
+    <term name="color-match">Khớp màu</term>
+    <term name="color-picker">Bộ chọn màu</term>
+    <term name="color-stops">Điểm màu</term>
+    <term name="colors">Màu sắc</term>
+    <term name="colors-preview-is-the-prepared-result"> màu — bản xem trước chính là kết quả đã chuẩn bị</term>
+    <term name="columns">Số cột</term>
+    <term name="compare">So sánh…</term>
+    <term name="compare-contact-sheet">So sánh / bảng ảnh</term>
+    <term name="compatibility-notes">Ghi chú tương thích</term>
+    <term name="completed">Hoàn tất</term>
+    <term name="constrain-shape">Ràng buộc hình</term>
+    <term name="contact-sheet-preview">Xem trước bảng ảnh</term>
+    <term name="continue-path">Tiếp tục đường dẫn</term>
+    <term name="continuous-path">Đường dẫn liên tục</term>
+    <term name="contour">Đường viền</term>
+    <term name="contour-relief">Phù điêu đường viền</term>
+    <term name="contrast">Tương phản %</term>
+    <term name="conv-area">CONV* diện tích</term>
+    <term name="conv-minification">CONV* thu nhỏ</term>
+    <term name="conv-point">CONV* điểm</term>
+    <term name="convert-to-black-and-white">Chuyển sang đen trắng</term>
+    <term name="convert-to-ico">Chuyển sang ICO</term>
+    <term name="copies">Số bản</term>
+    <term name="copper">Đồng</term>
+    <term name="copy">Sao chép</term>
+    <term name="copy-alpha">Sao chép alpha</term>
+    <term name="copy-paper">Giấy photocopy</term>
+    <term name="copy-path">Sao chép đường dẫn</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+Được cấp phép theo PolyForm Noncommercial License 1.0.0.
+Miễn phí cho mục đích phi thương mại; xem LICENSE để biết các điều khoản.</term>
+    <term name="corner-radius-px">Bán kính góc (px)</term>
+    <term name="cotton-rag">Giấy sợi bông</term>
+    <term name="could-not-copy-the-asset-path">Không thể sao chép đường dẫn tài nguyên.</term>
+    <term name="could-not-copy-the-image-to">Không thể sao chép ảnh vào bảng tạm</term>
+    <term name="could-not-load-the-selected-folder">Không thể tải thư mục hoặc tài nguyên đã chọn.</term>
+    <term name="could-not-read-files-from-the">Không thể đọc tệp từ bảng tạm</term>
+    <term name="could-not-read-the-image-clipboard">Không thể đọc ảnh trong bảng tạm</term>
+    <term name="could-not-reveal-the-selected-asset">Không thể hiện tài nguyên đã chọn.</term>
+    <term name="could-not-save-custom-pattern">Không thể lưu họa tiết tùy chỉnh</term>
+    <term name="crayon">Sáp màu</term>
+    <term name="crescent">Trăng lưỡi liềm</term>
+    <term name="crisp">Sắc nét</term>
+    <term name="crop">Cắt xén</term>
+    <term name="cross">Dấu cộng</term>
+    <term name="crosshatch">Gạch chéo đan</term>
+    <term name="crosswind">Gió ngang</term>
+    <term name="ctrl-click-frames-to-select-a"> · Giữ Ctrl rồi nhấp các khung hình để chọn một chuỗi; dùng Trước / Tiếp để lần lượt xem.</term>
+    <term name="current">, hiện tại</term>
+    <term name="current-image">Ảnh hiện tại</term>
+    <term name="current-settings">Thiết lập hiện tại</term>
+    <term name="current-tool-size-choose-custom-size">Kích thước công cụ hiện tại; chọn kích thước tùy chỉnh</term>
+    <term name="cursor-hotspot">Điểm tác động của con trỏ</term>
+    <term name="cursor-sizes">Kích thước con trỏ</term>
+    <term name="cursor-sizes-ellipsis">Kích thước con trỏ…</term>
+    <term name="custom">Tùy chỉnh</term>
+    <term name="custom-color">Màu tùy chỉnh </term>
+    <term name="custom-colors">Màu tùy chỉnh</term>
+    <term name="custom-pattern">Họa tiết tùy chỉnh</term>
+    <term name="custom-pattern-canvas-black-and-white">Khung vẽ họa tiết tùy chỉnh — bút chì đen và trắng</term>
+    <term name="custom-pattern-pencil-only-left-black">Họa tiết tùy chỉnh · Chỉ bút chì · Trái: đen / Phải: trắng · Mỗi cạnh 1–128 pixel</term>
+    <term name="custom-size">Kích thước tùy chỉnh…</term>
+    <term name="cut">Cắt</term>
+    <term name="dark">Tối</term>
+    <term name="dashed">Nét đứt</term>
+    <term name="default-printer">Máy in mặc định</term>
+    <term name="delete">Xóa</term>
+    <term name="deselect-peg">Bỏ chọn chốt</term>
+    <term name="destination-folder">Thư mục đích</term>
+    <term name="diagnostic-overlay-on">Lớp phủ vô hiệu hóa: bật</term>
+    <term name="diagonal">Chéo</term>
+    <term name="diamond">Hình thoi</term>
+    <term name="direction">Hướng</term>
+    <term name="disabled">Vô hiệu hóa</term>
+    <term name="discard-custom-target">Bỏ đích tùy chỉnh</term>
+    <term name="dismiss-reference">Ẩn ảnh tham chiếu</term>
+    <term name="display">Hiển thị</term>
+    <term name="display-pixels-image-pixel"> điểm ảnh màn hình / điểm ảnh nguồn</term>
+    <term name="dither-12-5">Rải màu 12.5%</term>
+    <term name="dither-25">Rải màu 25%</term>
+    <term name="dither-37-5">Rải màu 37.5%</term>
+    <term name="dither-50">Rải màu 50%</term>
+    <term name="dither-62-5">Rải màu 62.5%</term>
+    <term name="dither-75">Rải màu 75%</term>
+    <term name="dither-87-5">Rải màu 87.5%</term>
+    <term name="dither-posterize">Rải màu / giảm cấp màu</term>
+    <term name="dither-posterize-ellipsis">Rải màu / giảm cấp màu…</term>
+    <term name="dither-result-preview">Xem trước kết quả rải màu</term>
+    <term name="dithering">Dithering</term>
+    <term name="dithering-and-posterizing">Rải màu và giảm cấp màu</term>
+    <term name="dithering-brush">Cọ rải màu</term>
+    <term name="dithering-pattern">Họa tiết rải màu</term>
+    <term name="dotted">Nét chấm</term>
+    <term name="double-arrow">Mũi tên hai đầu</term>
+    <term name="down-arrow">Mũi tên xuống</term>
+    <term name="draw-from-center">Vẽ từ tâm</term>
+    <term name="drift">Trôi</term>
+    <term name="duplicate-size-depth-entries">Mục trùng kích thước/độ sâu</term>
+    <term name="dye-color-hex">Màu thuốc nhuộm (hex)</term>
+    <term name="dye-color-hex-rgb">Màu thuốc nhuộm, RGB dạng hex</term>
+    <term name="dye-concentration">Nồng độ thuốc nhuộm</term>
+    <term name="edge">Viền</term>
+    <term name="edit-colors">Sửa màu</term>
+    <term name="edit-colors-lines">Sửa
+màu</term>
+    <term name="edit-colors-title">Sửa màu</term>
+    <term name="edit-custom-pattern">Sửa họa tiết tùy chỉnh…</term>
+    <term name="edit-guide">Sửa khuôn dẫn</term>
+    <term name="edit-nodes">Sửa nút</term>
+    <term name="edit-stops">Sửa điểm dừng</term>
+    <term name="editable-text-box-control-or-command">Hộp văn bản có thể chỉnh sửa. Control hoặc Command + Enter để đặt; Escape để hủy.</term>
+    <term name="editing-path-nodes-and-curves">Sửa nút và đường cong của đường dẫn</term>
+    <term name="effect">Hiệu ứng</term>
+    <term name="effects">Hiệu ứng</term>
+    <term name="egg-288">Trứng 288</term>
+    <term name="egg-40">Trứng 40</term>
+    <term name="eight-point-star">Sao tám cánh</term>
+    <term name="electric-blue">Lam điện</term>
+    <term name="emboss">Chạm nổi</term>
+    <term name="embossed">Chạm nổi</term>
+    <term name="emerald">Ngọc lục bảo</term>
+    <term name="emerald-velvet">Nhung ngọc lục bảo</term>
+    <term name="enable-canvas-rotation-handle">Bật tay nắm xoay khung vẽ</term>
+    <term name="end-marker">Dấu cuối</term>
+    <term name="english-built-in">Tiếng Anh (tích hợp)</term>
+    <term name="enhance-edges">Tăng cường cạnh</term>
+    <term name="enter-a-finite-rotation-angle">Nhập một góc xoay hữu hạn.</term>
+    <term name="enter-a-hex-rgb-color-such">Nhập màu RGB dạng hex, chẳng hạn #1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">Nhập màu nền dạng #RRGGBB.</term>
+    <term name="enter-a-six-digit-hex-color">Nhập mã màu hex sáu chữ số, chẳng hạn #4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">Nhập màu hiển thị phần trong suốt ở dạng hex, chẳng hạn #FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">mục. Chọn tệp để xem trước; mở thư mục để điều hướng.</term>
+    <term name="entries-shown-listing-limited-narrow-the">mục được hiển thị; danh sách bị giới hạn. Hãy thu hẹp tìm kiếm.</term>
+    <term name="eraser">Tẩy</term>
+    <term name="exact-pixel">Đúng một pixel</term>
+    <term name="exact-profile-remove-unchecked-sizes">Khớp chính xác cấu hình; xóa kích thước không chọn</term>
+    <term name="exactly-one">Đúng một</term>
+    <term name="existing-files">Tệp hiện có</term>
+    <term name="existing-images">Ảnh hiện có</term>
+    <term name="exit">Thoát</term>
+    <term name="export">Xuất…</term>
+    <term name="export-palette">Xuất bảng màu…</term>
+    <term name="export-png-ellipsis-title">Xuất PNG…</term>
+    <term name="export-png-title">Xuất PNG</term>
+    <term name="export-representations">Xuất các biểu diễn</term>
+    <term name="export-to-a-separate-file-the">Xuất sang tệp riêng; không thể thay thế tệp nguồn.</term>
+    <term name="exporting">Đang xuất…</term>
+    <term name="eye-60">Mắt 60</term>
+    <term name="eyedropper-sampling">Cách lấy mẫu màu</term>
+    <term name="fabric-preset">Mẫu vải định sẵn</term>
+    <term name="failed">Thất bại</term>
+    <term name="failed-fragment"> không thành công. </term>
+    <term name="fiber-crimp">Độ uốn của sợi</term>
+    <term name="fiber-diameter-m">Đường kính sợi (μm)</term>
+    <term name="file">Tệp</term>
+    <term name="file-changed-outside-plan-paint">Tệp đã thay đổi bên ngoài Plan Paint.</term>
+    <term name="file-changed-while-reading-try-again">Tệp thay đổi trong khi đọc. Hãy thử lại.</term>
+    <term name="file-missing-from-disk">Không có tệp trên đĩa.</term>
+    <term name="file-open-replaces-the-picture-with">Tệp &gt; Mở thay ảnh hiện tại bằng ảnh trên đĩa. Lưu ghi ảnh của bạn. Lưu thành cho chọn tên hoặc định dạng mới. PNG, TIFF và TGA có thể giữ độ trong suốt. JPEG cho tệp ảnh chụp nhỏ hơn nhưng mất chi tiết mỗi lần mã hóa lại. BMP và JPEG dùng nền trắng ở vùng trong suốt.
+
+Bạn có thể mở PNG, JPEG, BMP màu trực tiếp, TIFF RGB/RGBA không nén, TGA, WebP, SVG, AVIF, ICO và CUR; thêm HEIC/HEIF trên macOS. WebP, AVIF và HEIC/HEIF chỉ được nhập. Nhập GIF và BMP dùng bảng màu bị tắt vì các đường giải mã hiện có không an toàn với tệp không đáng tin. Phần tử ảnh raster trong SVG cũng bị tắt. WebP động và APNG không được hỗ trợ. Lưu xuất tác phẩm raster phẳng; ICO và CUR giữ nhiều ảnh bên trong.
+
+Ứng dụng hỏi trước khi thay thế tác phẩm chưa lưu. Hủy giữ bạn tại đây. In dùng hộp thoại in của hệ thống khi có. Hãy giữ bản lưu của những bức tranh quan trọng.
+
+Ảnh gần đây nhớ mười hai tệp mở hoặc lưu gần nhất. Từ máy quét hoặc máy ảnh dùng Windows Image Acquisition trên Windows. Trên Mac, nó mở Image Capture; trên Linux, mở Document Scanner hoặc XSane. Lưu ảnh trong các ứng dụng đó rồi kéo vào Paint hoặc chọn Dán từ tệp. Cần thiết bị đã kết nối và trình điều khiển của nó.
+
+Đặt làm hình nền có Tô (phủ màn hình), Lát (lặp lại) và Căn giữa (giữ kích thước ảnh). Các lệnh này giữ bản xuất trong thư mục tùy chọn riêng của Paint để ứng dụng khác có thể tiếp tục sử dụng.</term>
+    <term name="file-settings-offers-an-interface-hue">Tệp &gt; Thiết lập có sắc độ giao diện, gồm lam, hồng, tím và lục. Bản xem trước thay đổi các điều khiển mà không đổi màu ảnh, biểu tượng hay công cụ được chọn màu vàng. Hủy khôi phục giao diện trước đó.
+
+Lưu thay thế tệp đã hoàn thành bằng một thao tác nguyên tử. Khôi phục sự cố mặc định bật, chu kỳ 60 giây; Thiết lập cho phép từ 15 đến 600 giây. Ảnh chụp chờ thao tác tay và phép biến đổi đang diễn ra. Chúng giữ ảnh phẳng, không giữ chữ có thể sửa, khuôn dẫn, vùng chọn hay lịch sử hoàn tác.
+
+Khởi động trống sẽ đề xuất tác phẩm có thể khôi phục. Tệp &gt; Khôi phục tác phẩm chưa hoàn tất mở cùng trình duyệt đó. Có mở bản sao khôi phục chưa lưu, Không giữ ảnh chụp để sau, Hủy dừng duyệt. Hãy lưu bản khôi phục vào vị trí cụ thể. Khôi phục không bao giờ ghi đè tệp gốc. Thiết lập và bản ghi khôi phục Rainstar Paint hiện có vẫn dùng được trong Plan Paint.</term>
+    <term name="file-unavailable-on-disk">Tệp trên đĩa không khả dụng.</term>
+    <term name="filename-prefix">Tiền tố tên tệp</term>
+    <term name="fill">Tô</term>
+    <term name="fill-pegs">Nạp mực cho chốt</term>
+    <term name="fill-with-color">Tô màu</term>
+    <term name="find-edges">Tìm cạnh</term>
+    <term name="fine-glitter">Nhũ mịn</term>
+    <term name="fine-peg">Chốt nét mảnh</term>
+    <term name="fine-wool-felt">Nỉ len mịn</term>
+    <term name="finish">Hoàn tất</term>
+    <term name="finish-stroke">Kết thúc nét</term>
+    <term name="finish-text">Hoàn tất chữ</term>
+    <term name="finish-the-current-stamp-transform-first">Hãy hoàn tất phép biến đổi con dấu hiện tại trước.</term>
+    <term name="fit-artwork-within-image">Vừa hình vẽ trong ảnh</term>
+    <term name="fit-height">Vừa chiều cao</term>
+    <term name="fit-image">Vừa ảnh</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">Xem trước vừa khung; lấy mẫu lân cận gần nhất, không phóng to.</term>
+    <term name="fit-preview-use-page-setup-to">Hiển thị vừa bản xem trước. Dùng Thiết lập trang để chọn giấy và hướng.</term>
+    <term name="fit-sheet">Vừa bảng</term>
+    <term name="fit-window">Vừa cửa sổ</term>
+    <term name="five-point-star">Sao năm cánh</term>
+    <term name="flip-horizontal">Lật ngang</term>
+    <term name="flip-vertical">Lật dọc</term>
+    <term name="focus-canvas">Đặt tiêu điểm vào khung vẽ</term>
+    <term name="folder">Thư mục</term>
+    <term name="font">Phông chữ</term>
+    <term name="font-family">Họ phông chữ</term>
+    <term name="font-size">Cỡ chữ</term>
+    <term name="for-i-know-the-plans-i-lines">CHÚA phán: Ta biết những kế hoạch Ta dành cho các con, những kế hoạch mang lại thịnh vượng chứ không phải tai họa, để ban cho các con hy vọng và tương lai.
+
+Giê-rê-mi 29:11
+
+Từ phiên bản 1.0, ứng dụng có tên Plan Paint. Các phiên bản trước mang tên Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">CHÚA phán: Ta biết những kế hoạch Ta dành cho các con, những kế hoạch mang lại thịnh vượng chứ không phải tai họa, để ban cho các con hy vọng và tương lai.
+Giê-rê-mi 29:11</term>
+    <term name="foreground">Tiền cảnh</term>
+    <term name="four-point-star">Sao bốn cánh</term>
+    <term name="frame">Khung hình </term>
+    <term name="frames"> khung hình · </term>
+    <term name="free-form-selection">Chọn tự do</term>
+    <term name="freehand-shape">Hình vẽ tay</term>
+    <term name="from-scanner-or-camera">Từ máy quét hoặc máy ảnh…</term>
+    <term name="full-screen">Toàn màn hình</term>
+    <term name="full-screen-is-unavailable-from-this">Máy chủ cửa sổ này không hỗ trợ toàn màn hình.</term>
+    <term name="gallery">Thư viện…</term>
+    <term name="gamma">Gamma</term>
+    <term name="gap">Khoảng cách</term>
+    <term name="gear">Bánh răng</term>
+    <term name="gel-pen">Bút gel</term>
+    <term name="generate">Tạo</term>
+    <term name="generated-carpet-texture-preview">Xem trước kết cấu thảm đã tạo</term>
+    <term name="generation-effects-and-strip-previews-report">Xem trước tạo ảnh, hiệu ứng và dải ảnh báo phóng lớn và cắt xén; điểm ảnh đã lưu không giữ lịch sử đó.</term>
+    <term name="geometry">Hình học</term>
+    <term name="glass-tile">Gạch kính</term>
+    <term name="gold">Vàng</term>
+    <term name="gold-edge-handles-skew-square-handles">Tay nắm viền màu vàng dùng để nghiêng; tay nắm vuông dùng để đổi kích thước.
+Kéo tay nắm xoay để xoay. Giữ Shift để xoay theo nấc 15°. Escape bỏ chọn.</term>
+    <term name="gradient-fills">Tô chuyển màu</term>
+    <term name="gradient-stop-color">Màu điểm chuyển màu</term>
+    <term name="gradient-stops-click-to-add-drag">Điểm chuyển màu: nhấp để thêm, kéo để di chuyển; dùng Điểm và Vị trí để chỉnh bằng bàn phím</term>
+    <term name="gradient-tools">Công cụ chuyển màu</term>
+    <term name="gradients">Chuyển màu</term>
+    <term name="grain">Hạt</term>
+    <term name="grain-angle">Góc hạt</term>
+    <term name="grain-scale">Tỷ lệ hạt</term>
+    <term name="grayscale">Thang xám</term>
+    <term name="green">Lục</term>
+    <term name="gridlines">Đường lưới</term>
+    <term name="guide">Khuôn dẫn</term>
+    <term name="guides">Khuôn dẫn</term>
+    <term name="gunmetal">Xám súng</term>
+    <term name="hard-eraser">Tẩy cứng</term>
+    <term name="hardness">Độ cứng</term>
+    <term name="heal-continuous-clone">Vá / sao chép liên tục</term>
+    <term name="healing">Phục hồi</term>
+    <term name="heart">Trái tim</term>
+    <term name="height">Chiều cao</term>
+    <term name="height-px">Chiều cao (px)</term>
+    <term name="hello-a-picture-can-begin-with">Xin chào! Một bức tranh có thể bắt đầu từ một nét nhỏ. Hướng dẫn này chỉ cho bạn nơi cần nhấp và cách thử lại. Đóng sách bằng dấu × ở góc trên trái hoặc nút ? bên phải dải công cụ. F1 cũng ẩn hoặc hiện sách.</term>
+    <term name="hex">Hex</term>
+    <term name="hexagon">Lục giác</term>
+    <term name="hexagon-360">Lục giác 360</term>
+    <term name="hexagon-48">Lục giác 48</term>
+    <term name="hillshade-relief">Đổ bóng địa hình</term>
+    <term name="home">Trang đầu</term>
+    <term name="horizontal">Ngang</term>
+    <term name="horizontal-gap">Khoảng ngang</term>
+    <term name="horizontal-margin">Lề ngang</term>
+    <term name="horizontal-spacing">Khoảng cách ngang</term>
+    <term name="hot">Nổi bật</term>
+    <term name="hotspot">Điểm tác động…</term>
+    <term name="houndstooth">Răng sói</term>
+    <term name="hue">Sắc độ</term>
+    <term name="hue-saturation">Sắc độ / độ bão hòa</term>
+    <term name="icon">Biểu tượng</term>
+    <term name="icon-sizes">Kích thước biểu tượng</term>
+    <term name="icon-sizes-ellipsis">Kích thước biểu tượng…</term>
+    <term name="icon-state-variants">Biến thể trạng thái biểu tượng</term>
+    <term name="icon-tools">Công cụ biểu tượng</term>
+    <term name="icon-validation">Kiểm tra biểu tượng</term>
+    <term name="image">Hình ảnh</term>
+    <term name="image-changed-reopen-alpha-tools">Ảnh đã đổi. Mở lại công cụ alpha.</term>
+    <term name="image-changed-reopen-effects">Ảnh đã thay đổi. Mở lại Hiệu ứng.</term>
+    <term name="image-changed-reopen-palette-conversion">Ảnh đã đổi. Mở lại chuyển bảng màu.</term>
+    <term name="image-order-comma-separated-numbers">Thứ tự ảnh (số phân cách bằng dấu phẩy)</term>
+    <term name="image-properties">Thuộc tính ảnh</term>
+    <term name="images">Ảnh</term>
+    <term name="import-palette">Nhập bảng màu…</term>
+    <term name="index-paint">Vẽ theo chỉ số</term>
+    <term name="indexed-1-4-8-bpp-24">Chỉ mục: 1/4/8 bpp; 2→4. Alpha &lt;128 trong suốt; còn lại ghép nền trắng.</term>
+    <term name="indexed-output-alpha-threshold-128-white">Đầu ra lập chỉ mục: ngưỡng alpha 128, nền trắng, không hòa sắc.</term>
+    <term name="indexed-preview">Xem màu chỉ mục</term>
+    <term name="indexed-sources-dib">Nguồn màu chỉ mục → DIB</term>
+    <term name="inner-void-lasso">Thòng lọng chọn khoảng trống bên trong</term>
+    <term name="input-black">Đen đầu vào</term>
+    <term name="input-white">Trắng đầu vào</term>
+    <term name="inserts">Miếng lồng</term>
+    <term name="install-document-scanner-simple-scan-or">Cài Document Scanner (simple-scan) hoặc XSane rồi thử lại lệnh này.</term>
+    <term name="interface-color">Màu giao diện</term>
+    <term name="interface-hue-0-to-359-degrees">Sắc độ giao diện, từ 0 đến 359 độ; xanh hoàng gia là 220</term>
+    <term name="interface-settings-saving-and-recovery">Thiết lập giao diện, lưu và khôi phục</term>
+    <term name="invalid-color">Màu không hợp lệ</term>
+    <term name="invert">Đảo màu</term>
+    <term name="invert-selection">Đảo vùng chọn</term>
+    <term name="italic">Nghiêng</term>
+    <term name="ivory-felt">Nỉ ngà</term>
+    <term name="jpeg-quality">Chất lượng JPEG</term>
+    <term name="keep">Giữ</term>
+    <term name="keep-crash-recovery-snapshots">Giữ ảnh chụp để khôi phục khi gặp sự cố</term>
+    <term name="keep-fragment-label">Giữ: </term>
+    <term name="kraft-paper">Giấy kraft</term>
+    <term name="labels">Nhãn</term>
+    <term name="lag-px">Độ trễ (px)</term>
+    <term name="laid-paper">Giấy vân sọc</term>
+    <term name="language">Ngôn ngữ</term>
+    <term name="language-and-accessible-drawing">Ngôn ngữ và vẽ với trợ năng</term>
+    <term name="language-changes-take-effect-after-restarting">Đổi ngôn ngữ có hiệu lực sau khi khởi động lại Plan Paint.</term>
+    <term name="leaf">Lá</term>
+    <term name="leave-atlas">Rời tập ảnh</term>
+    <term name="left-arrow">Mũi tên trái</term>
+    <term name="legacy-xor-pixels">Điểm ảnh XOR cũ</term>
+    <term name="legacy-xor-stamp-unavailable">XOR cũ: không dùng được làm con dấu.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">Hiệu ứng chữ</term>
+    <term name="levels">Mức</term>
+    <term name="lift-wheel">Nhấc bánh</term>
+    <term name="light">Sáng</term>
+    <term name="light-direction">Hướng sáng (°)</term>
+    <term name="lightning">Tia chớp</term>
+    <term name="line">Đường thẳng</term>
+    <term name="line-and-shape-rendering">Kết xuất đường và hình</term>
+    <term name="linear">Tuyến tính</term>
+    <term name="lines-and-shapes">Đường và hình</term>
+    <term name="load-alt">Nạp màu phụ</term>
+    <term name="load-and-operate">Nạp và vận hành</term>
+    <term name="load-primary">Nạp màu chính</term>
+    <term name="loading-preview">Đang tải bản xem trước…</term>
+    <term name="local-8-magnifier">Kính lúp cục bộ 8×</term>
+    <term name="long-oval-300">Bầu dục dài 300</term>
+    <term name="long-oval-40">Bầu dục dài 40</term>
+    <term name="long-rack-144">Thanh răng dài 144</term>
+    <term name="magic-wand-all-similar-colors">Đũa thần (mọi màu tương tự)</term>
+    <term name="magnification">Độ phóng đại (×)</term>
+    <term name="magnifier">Kính lúp</term>
+    <term name="maintain-aspect-ratio">Giữ tỷ lệ khung hình</term>
+    <term name="many">Nhiều</term>
+    <term name="margin">Lề</term>
+    <term name="marker">Bút dạ</term>
+    <term name="mask">Mặt nạ</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">Kích thước khác nhau. Bật đổi cỡ mặt nạ.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">Dùng trung bình RGB mặt nạ; bỏ qua alpha của nó. Giữ RGB gốc.</term>
+    <term name="materials">Chất liệu</term>
+    <term name="materials-includes-a-custom-tile-alongside">Chất liệu có ô họa tiết tùy chỉnh bên cạnh thư viện họa tiết. Chọn Sửa họa tiết tùy chỉnh để mở khung vẽ riêng. Nút trái vẽ đen, nút phải vẽ trắng. Bản xem trước lặp lại cho thấy mặt nạ chất liệu. Đặt chiều rộng và cao từ 1 đến 128 pixel.
+
+Ô này có Hoàn tác và Làm lại riêng, được lưu cho lần khởi động sau. Trở lại khung vẽ chính khôi phục ảnh, vùng nhìn, vùng chọn và lịch sử. Khi vẽ, Chính và Alt cung cấp màu cho họa tiết.</term>
+    <term name="matte-rgb">Nền RGB</term>
+    <term name="medium-peg">Chốt nét vừa</term>
+    <term name="mesh">Lưới biến dạng</term>
+    <term name="metallic-chrome">Crôm kim loại</term>
+    <term name="middle-left">Giữa trái</term>
+    <term name="middle-right">Giữa phải</term>
+    <term name="missing-profile-sizes">Kích thước còn thiếu</term>
+    <term name="mix-effect">Hiệu ứng trộn</term>
+    <term name="mix-existing-pixels">Trộn các pixel hiện có</term>
+    <term name="more">Thêm</term>
+    <term name="more-shapes">Thêm hình</term>
+    <term name="mosaic-96-colors-per-hue">Khảm màu (96 màu mỗi sắc độ)</term>
+    <term name="moss-felt">Nỉ rêu</term>
+    <term name="move-down">Xuống dưới</term>
+    <term name="move-left">Sang trái</term>
+    <term name="move-right">Sang phải</term>
+    <term name="move-text">Di chuyển chữ</term>
+    <term name="move-to-position">Di chuyển đến vị trí</term>
+    <term name="move-up">Lên trên</term>
+    <term name="moving-and-resizing-the-spirograph">Di chuyển và đổi kích thước Spirograph</term>
+    <term name="moving-rooms">Các phòng chuyển động</term>
+    <term name="nap-disorder">Độ rối của lông vải</term>
+    <term name="native-host-services-are-not-attached">Chưa kết nối dịch vụ máy chủ gốc</term>
+    <term name="natural-pencil">Bút chì tự nhiên</term>
+    <term name="new">Mới</term>
+    <term name="new-fibers">Sợi mới</term>
+    <term name="new-output-folder">Thư mục đầu ra mới</term>
+    <term name="new-paper">Giấy mới</term>
+    <term name="next">Tiếp</term>
+    <term name="night-paper">Giấy đêm</term>
+    <term name="no-color">Không màu</term>
+    <term name="no-fill">Không tô</term>
+    <term name="no-outline">Không viền</term>
+    <term name="none">Không</term>
+    <term name="normal">Bình thường</term>
+    <term name="normalize-sizes">Chuẩn hóa kích thước</term>
+    <term name="not-drawn-from-the-svg"> · Không vẽ từ SVG: </term>
+    <term name="ocean">Đại dương</term>
+    <term name="octagon">Bát giác</term>
+    <term name="of"> trên </term>
+    <term name="offset-x">Độ lệch X</term>
+    <term name="offset-y">Độ lệch Y</term>
+    <term name="oil">Sơn dầu</term>
+    <term name="oil-brush">Cọ sơn dầu</term>
+    <term name="ok">OK</term>
+    <term name="one-or-more">Một hoặc nhiều</term>
+    <term name="opacity">Độ đục</term>
+    <term name="opacity-percent">Độ đục %</term>
+    <term name="opaque">Đục</term>
+    <term name="opaque-matte-output">Đầu ra có nền đục</term>
+    <term name="open">Mở</term>
+    <term name="open-a-sprite-sheet-and-choose">Mở bảng sprite rồi chọn Số hàng và Số cột. Tên tệp chứa sprite, sheet, atlas, tileset, walk hoặc idle sẽ tự đề xuất thiết lập này; với ảnh khác, dùng Tập ảnh &gt; Thiết lập lưới. Lề và khoảng cách xử lý các bảng có khoảng đệm.
+
+Nhấp sprite trên dải công cụ để sửa. Alt+Left / Alt+Right chuyển từng khung hình, kể cả sau khi trở về Trang đầu để vẽ. Giữ Ctrl và nhấp nhiều sprite để giữ một chuỗi. Mở rộng thư viện hiển thị hàng cột gốc giúp chọn chuỗi dọc dễ hơn. Mọi khung hình khôi phục cả chuỗi. Lưu ghi toàn bảng. Mỗi sprite là một khung vẽ phẳng; không tạo lớp hay vùng chứa hoạt ảnh.
+
+ICO và CUR mở mọi kích thước đã lưu. Điểm tác động CUR có thể nhập theo pixel X/Y hoặc chọn bằng Chọn trên khung vẽ. Lưu giữ tất cả mục. Lưu thành ICO hoặc CUR từ ảnh sẽ cho chọn kích thước tiêu chuẩn. Lưu PNG hoặc định dạng ảnh thông thường xuất ảnh biểu tượng hiện tại.
+
+SVG được raster hóa khi nhập. AVIF và HEIC/HEIF trên macOS cũng nhập vào khung vẽ; Lưu chọn PNG, JPEG, BMP, TIFF, TGA, ICO hoặc CUR. WebP và AVIF chỉ nhập; GIF không được hỗ trợ. WebP động và APNG cũng bị từ chối.
+
+Nối qua biên đưa nét cọ sang cạnh đối diện và lặp các bản sao lân cận để kiểm tra đường nối. Giữ độ trong suốt giữ mọi giá trị alpha khi tô lại. Nhấp phải khung khác để phủ nó ở mức 50% mà không đổi khung hiện tại hay ảnh xuất; Ẩn ảnh tham chiếu gỡ lớp phủ đó.</term>
+    <term name="open-arrow">Mũi tên mở</term>
+    <term name="open-as-new-image">Mở dưới dạng ảnh mới</term>
+    <term name="open-ellipsis">Mở…</term>
+    <term name="open-image">Mở ảnh</term>
+    <term name="open-image-ellipsis">Mở ảnh…</term>
+    <term name="open-the-arrow-on-the-fill">Mở mũi tên thùng Tô và chọn Dùng chuyển màu. Dải Chuyển màu có mười hai mẫu, gồm Phổ cầu vồng, Lửa hoàng hôn, Lam điện, Crôm kim loại, Xám súng và Thiên hà tím. Tuyến tính đi theo góc chọn: 0 độ từ trái sang phải, 90 từ trên xuống. Tỏa tròn lan từ tâm vùng liên thông.
+
+Nhấp dải màu để thêm điểm, rồi kéo tay nắm. Điểm và Vị trí cho phép chọn và đặt chính xác. Màu mở trình sửa màu và alpha của điểm mà không thay Chính hay Alt. Thêm, Xóa và Đảo chiều sửa tiến trình màu; giữ từ 2 đến 32 điểm.
+
+Nhấp khung vẽ để tô. Vùng chọn, lỗ của nó và khuôn dẫn giới hạn vùng liên thông. Mỗi lần tô hoàn tác trong một bước. Sửa điểm tác động đến lần tô tiếp theo; muốn sửa chuyển màu đã vẽ, hãy Hoàn tác rồi tô lại. Thiết lập được giữ trong phiên này. Tô đặc / chất liệu đưa về thùng tô thông thường.</term>
+    <term name="open-the-file-tab-as-a">Mở thẻ Tệp dưới dạng menu</term>
+    <term name="open-the-file-tab-as-a-2">Mở thẻ Tệp dưới dạng trang</term>
+    <term name="open-the-path-arrow-and-choose">Mở mũi tên Đường dẫn và chọn Thước xoắn. Dải công cụ có danh mục khuôn dẫn và miếng lồng riêng. Bắt đầu với vòng và bánh xe, rồi thử khuôn có hình dạng khác, thanh răng và các miếng lồng tương thích. Bộ dụng cụ mờ là khuôn dẫn tạm; không trở thành một phần của ảnh lưu.
+
+Kéo chốt từ dải công cụ vào lỗ của miếng lồng. Dùng Tô để nạp mực cho chốt. Nhấp chọn chốt rồi chọn chất liệu cọ trong Chất liệu hoặc menu chất liệu chốt. Đầu chốt xem trước hiệu ứng. Bút gel tạo nét đặc với biến thiên nhẹ và các ánh lóe nhỏ. Kéo tâm miếng lồng để vận hành; khi nó đi theo khuôn, các chốt có mực sẽ vẽ.
+
+Kéo thân giá đỡ để di chuyển; nút đóng đỏ gỡ nó đi. Gỡ miếng lồng sẽ xóa các chốt của nó. Công cụ gỡ khuôn dẫn thông thường cũng gỡ thước xoắn nhưng giữ các nét đã vẽ.</term>
+    <term name="operate">Vận hành</term>
+    <term name="operation">Thao tác</term>
+    <term name="optical-roughness">Độ nhám quang học</term>
+    <term name="organic">Tự nhiên</term>
+    <term name="original">Gốc</term>
+    <term name="original-grey-blue">Xám lam gốc</term>
+    <term name="original-size">Kích thước gốc</term>
+    <term name="other-painting-tools-return-this-image">Các công cụ vẽ khác đưa ảnh này trở lại đầu ra RGBA.</term>
+    <term name="outline-letters">Viền chữ</term>
+    <term name="outline-px">Viền (px)</term>
+    <term name="output">Đầu ra</term>
+    <term name="output-black">Đen đầu ra</term>
+    <term name="output-format">Định dạng đầu ra</term>
+    <term name="output-manifest">Danh sách đầu ra</term>
+    <term name="output-white">Trắng đầu ra</term>
+    <term name="oval">Bầu dục</term>
+    <term name="oval-240">Bầu dục 240</term>
+    <term name="oval-36">Bầu dục 36</term>
+    <term name="oval-callout">Chú thích bầu dục</term>
+    <term name="oxblood-velvet">Nhung đỏ sẫm</term>
+    <term name="padding">Lề</term>
+    <term name="page-setup">Thiết lập trang</term>
+    <term name="page-setup-ellipsis">Thiết lập trang…</term>
+    <term name="paint-help-f1">Trợ giúp Paint (F1)</term>
+    <term name="paint-load">Lượng sơn</term>
+    <term name="palette">Bảng màu</term>
+    <term name="palette-conversion">Chuyển bảng màu</term>
+    <term name="palette-ellipsis">Bảng màu…</term>
+    <term name="palette-entries">Mục bảng màu</term>
+    <term name="paper-color">Màu giấy</term>
+    <term name="paper-size-and-margins-in-millimetres">Kích thước giấy và lề tính bằng milimét. Ảnh được căn giữa và thu phóng vừa trang.</term>
+    <term name="paper-texture">Kết cấu giấy</term>
+    <term name="paper-tooth">Độ nhám giấy</term>
+    <term name="parallelogram">Hình bình hành</term>
+    <term name="parchment">Giấy da</term>
+    <term name="partial-alpha-and-legacy-xor-depend">Alpha một phần và XOR cũ phụ thuộc vào ứng dụng đích.</term>
+    <term name="partial-alpha-converted">Alpha một phần đã đổi</term>
+    <term name="paste">Dán</term>
+    <term name="paste-alpha">Dán alpha</term>
+    <term name="pastel">Phấn màu</term>
+    <term name="path">Đường dẫn</term>
+    <term name="pattern">Họa tiết</term>
+    <term name="pattern-height-in-pixels">Chiều cao họa tiết tính bằng pixel</term>
+    <term name="pattern-width-in-pixels">Chiều rộng họa tiết tính bằng pixel</term>
+    <term name="patterns">Họa tiết</term>
+    <term name="peg">Chốt </term>
+    <term name="peg-medium">Chất liệu của chốt</term>
+    <term name="pegs-drag-into-a-hole">Chốt · kéo vào lỗ</term>
+    <term name="pencil">Bút chì</term>
+    <term name="pentagon">Ngũ giác</term>
+    <term name="pentagon-300">Ngũ giác 300</term>
+    <term name="pentagon-48">Ngũ giác 48</term>
+    <term name="percentage">Phần trăm</term>
+    <term name="perspective">Phối cảnh</term>
+    <term name="phase">Pha</term>
+    <term name="pick-on-canvas">Chọn trên khung vẽ</term>
+    <term name="pile-sheet-depth-mm">Độ dày lông / lớp (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">Viền hồng: ranh giới ảnh. Các điểm ảnh bên ngoài bị cắt.</term>
+    <term name="pixels">Pixel</term>
+    <term name="pixels-fragment"> pixel</term>
+    <term name="pixels-unused-right-bottom"> pixel · phần thừa bên phải/dưới: </term>
+    <term name="place">Đặt</term>
+    <term name="place-fine-peg">Đặt bút nét mảnh</term>
+    <term name="place-text">Đặt chữ</term>
+    <term name="plain">Đơn giản</term>
+    <term name="plan-paint-help">Trợ giúp Plan Paint</term>
+    <term name="plan-paint-picture">Ảnh Plan Paint</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint dùng điều khiển GUI.Forms gốc và kết xuất bằng CPU. Giao diện SDL/ImGui cũ đã ngừng dùng và không nằm trong bản phát hành. Ứng dụng viết bằng C++, với kiểu tường minh, thao tác và hàm gọi lại có tên, quyền sở hữu rõ ràng cùng vòng lặp tính toán có thể kiểm tra. Tôi chọn dải công cụ Paint trên Windows 7/10 làm tham chiếu về giao diện và hành vi.
+
+Tôi giữ tài liệu dưới dạng một ảnh RGBA liên tục. Thao tác chỉnh sửa tạo điểm hoàn tác; vùng chọn nổi sở hữu pixel của nó cho đến khi được đặt. Tô tràn tìm vùng trước khi vẽ nên họa tiết có thể dùng lại màu gốc an toàn.
+
+Để thu phóng, tôi chuyển bản trình diễn CONV* trên web sang C++ gốc, dùng độ chính xác kép, kế hoạch lấy mẫu tính trước và bộ nhớ tác vụ tái sử dụng. Ở chiều thay đổi kích thước, phép tái dựng được tích phân trên toàn miền pixel đích. Chiều không đổi giữ mẫu chính xác. Alpha được nhân trước khi lấy mẫu lại để tránh viền màu. Dãy ngắn hơn năm pixel dùng quy tắc nội suy riêng vì không có đủ khuôn năm điểm.
+
+Để biến dạng tự do, tôi biên dịch trường CONV kết hợp của bài báo thành tập điều khiển bậc năm dùng chung, rồi dựng lưới tam giác thưa cho hình học. Biến thể beta-star gọn cung cấp chất liệu. Màu bị giới hạn theo độ đục sẵn có trước khi lấy trung bình. Phép biến đổi affine và lưới cuối cùng cắt dấu chân pixel đích tại các ô nguồn và tích phân từng phần. Chuẩn bị chạy trong tác vụ nền; khi kéo, chất liệu đã biên dịch được dùng lại.
+
+Tôi dùng stb và libtiff để mã hóa, giải mã tệp, cùng libwebp để giải mã. GUI.Forms và các thư viện ảnh giữ thông báo giấy phép cho phép sử dụng rộng rãi của riêng mình. Đây là bản triển khai độc lập, không chứa mã hay hình ảnh của Paint do Microsoft tạo ra.</term>
+    <term name="plum-velvet">Nhung mận</term>
+    <term name="png-entries-require-png-aware-icon">Các mục PNG cần ứng dụng biểu tượng hỗ trợ PNG.</term>
+    <term name="png-exported">Đã xuất PNG.</term>
+    <term name="polka-dots">Chấm bi</term>
+    <term name="polygon">Đa giác</term>
+    <term name="position">Vị trí (%)</term>
+    <term name="position-preview-apply-to-paint-escape">Đặt bản xem trước; Áp dụng để vẽ. Escape hủy.</term>
+    <term name="posterize-no-dither">Giảm cấp màu (không rải màu)</term>
+    <term name="preparing-palette-and-preview">Đang chuẩn bị bảng màu và bản xem trước…</term>
+    <term name="preparing-preview">Đang chuẩn bị bản xem trước…</term>
+    <term name="preserve-transparency">Giữ độ trong suốt</term>
+    <term name="preset">Thiết lập sẵn</term>
+    <term name="presets">Mẫu định sẵn</term>
+    <term name="press-search-refresh-to-apply-the">Nhấn Tìm / làm mới để áp dụng thư mục và tìm kiếm.</term>
+    <term name="preview">Xem trước</term>
+    <term name="preview-only-open-loads-the-file">Chỉ xem trước. Mở sẽ tải tệp; con dấu chỉ đổi điểm ảnh khi áp dụng.</term>
+    <term name="preview-scale">Tỷ lệ xem trước</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">Xem trước bản chụp cố định; ảnh nguồn không thay đổi.</term>
+    <term name="previous">Trước</term>
+    <term name="primary">Chính</term>
+    <term name="primary-and-alt-each-hold-one">Chính và Alt mỗi ô giữ một chất liệu: Đặc, Không màu, cọ hoặc họa tiết. Chọn ô rồi chọn chất liệu; chọn cọ xóa họa tiết và chọn họa tiết xóa cọ. Nhấp phải màu hoặc chất liệu để gán cho Alt. Đổi màu vẫn giữ chất liệu đã chọn. Các ô màu hiển thị trước nội dung được gán.
+
+Cả hai ô luôn có sẵn. Alt cung cấp màu cho khoảng hở trong họa tiết và cọ của Chính; Alt Không màu để chúng trong suốt. Bật Dùng Alt cho phần trong cạnh Làm mượt đường để dùng Chính cho viền hình hoặc đường dẫn, Alt cho phần thân. Khi tắt, cả hai phần dùng cùng chất liệu kết hợp. Công tắc Viền và Tô chọn phần nào được vẽ. Vẽ bằng nút phải dùng Alt, kể cả khi Chính là Đặc.
+
+Làm mượt đường chuyển giữa biên khử răng cưa và biên pixel sắc gọn. Kích thước đặt độ rộng nét. Bút chì nhỏ ở Trang đầu luôn có đầu đặc một pixel, độc lập với chất liệu cọ.
+
+Chất liệu gồm ngòi thư pháp, bình phun, sơn dầu, sáp màu, bút dạ, bút chì tự nhiên, màu nước, lông cứng, phấn màu và than vẽ, cùng sọc, ô ca rô, mẫu dệt và các mật độ rải màu. Sáp màu có lõi sáp dày và mép đứt; than vẽ có lõi gọn và mép bột hạt rộng hơn. Hạt, độ nhám giấy và lượng sơn điều chỉnh bề mặt.
+
+Mũi tên Cọ chọn Cộng màu, Trộn, Vá, Thảm hoặc Cọ rải màu. Trộn vẽ biến dạng cục bộ lên pixel hiện có; thẻ Công cụ có hiệu ứng, cường độ, tỷ lệ và pha. Vá lấy nguồn trước rồi vẽ với độ lệch được căn chỉnh. Độ cứng chỉ điều khiển mép. Khớp màu dùng vùng xung quanh ngoài nét; Sao chép chính xác tắt hiệu chỉnh. Tắt Nguồn căn chỉnh để trở lại cùng điểm nguồn mỗi nét. Giữ độ trong suốt bảo toàn alpha đích. Đặt nguồn chọn gốc khác. Phun cộng màu có Nhũ mịn. Thảm tạo kết cấu sợi từ mười hai mẫu. Mười thanh trượt điều khiển cấu trúc nhung đến nỉ, đường kính sợi, độ dày, độ rối, độ uốn, độ nhám, thuốc nhuộm, ánh sáng, góc nghiêng và độ phóng đại. Đổ bóng địa hình thêm bóng bề mặt; Sợi mới đổi hạt giống ngẫu nhiên. Chấp nhận bản xem trước rồi vẽ. Thiết lập thảm mở lại trình tạo. Thuốc nhuộm và ánh sáng quyết định màu kết cấu. Tệp &gt; Thiết lập có cùng các mẫu vải cho vùng quanh khung vẽ. Bút chì và Cọ có Ổn định nét tùy chỉnh để làm mượt nét.
+
+Nút bảng màu luân phiên Cơ bản, Tùy chỉnh và Theo chủ đề. Tùy chỉnh có 29 màu đã lưu cùng ô Trong suốt có gạch chéo đỏ. Các cột chủ đề gồm Chính, Alt và màu nhấn. Sửa màu có chọn RGB hoặc OKHSL, giá trị RGB, hex và OKLab. Khảm màu có 96 ô có viền cho mỗi sắc độ, ô nhỏ dần về phía bão hòa. Ngăn tùy chỉnh nhớ 29 màu giữa các lần khởi động. Chọn ô, đặt màu rồi nhấp Thêm vào màu tùy chỉnh. OK áp dụng lựa chọn; Hủy giữ màu gốc.</term>
+    <term name="primary-click">Nhấp Chính</term>
+    <term name="primary-color">Màu chính</term>
+    <term name="prime-31">Số nguyên tố 31</term>
+    <term name="prime-37">Số nguyên tố 37</term>
+    <term name="print">In</term>
+    <term name="print-ellipsis">In…</term>
+    <term name="print-preview">Xem trước khi in</term>
+    <term name="print-preview-ellipsis">Xem trước khi in…</term>
+    <term name="printer">Máy in</term>
+    <term name="production">Sản xuất</term>
+    <term name="properties">Thuộc tính…</term>
+    <term name="protect-body">Bảo vệ phần trong</term>
+    <term name="purple-galaxy">Thiên hà tím</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px được chọn</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">Thanh răng 150</term>
+    <term name="rack-96">Thanh răng 96</term>
+    <term name="radius-px">Bán kính (px)</term>
+    <term name="rainbow-spectrum">Phổ cầu vồng</term>
+    <term name="reading-folder">Đang đọc thư mục…</term>
+    <term name="ready">Sẵn sàng</term>
+    <term name="recent-pictures">Ảnh gần đây</term>
+    <term name="recover">Khôi phục </term>
+    <term name="recover-unfinished-artwork">Khôi phục tác phẩm chưa hoàn tất</term>
+    <term name="recover-unfinished-artwork-ellipsis">Khôi phục tác phẩm chưa hoàn tất…</term>
+    <term name="recovery">Khôi phục</term>
+    <term name="rectangle">Chữ nhật</term>
+    <term name="rectangular-selection">Chọn hình chữ nhật</term>
+    <term name="recycled-paper">Giấy tái chế</term>
+    <term name="red">Đỏ</term>
+    <term name="redo">Làm lại</term>
+    <term name="redo-ctrl-command-y">Làm lại (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">Tải lại và bỏ các chỉnh sửa cục bộ? Lưu một bản sao trước để giữ lại.</term>
+    <term name="reload-from-disk">Tải lại từ đĩa…</term>
+    <term name="remove">Xóa</term>
+    <term name="remove-bookmark">Xóa dấu trang</term>
+    <term name="remove-fragment-label"> · Xóa: </term>
+    <term name="remove-insert">Gỡ miếng lồng</term>
+    <term name="rename-outputs">Đổi tên đầu ra</term>
+    <term name="rendering"> · Đang kết xuất…</term>
+    <term name="rendering-fibers">Đang kết xuất sợi…</term>
+    <term name="repeat-effect">Lặp lại hiệu ứng…</term>
+    <term name="repeating-preview">Xem trước lặp lại</term>
+    <term name="replace">Thay thế</term>
+    <term name="replace-chosen-sizes-keep-other-images">Thay kích thước đã chọn; giữ các ảnh khác</term>
+    <term name="replace-existing">Thay tệp hiện có</term>
+    <term name="replace-fragment-label"> · Thay thế: </term>
+    <term name="replace-this-image">Thay thế ảnh này</term>
+    <term name="representative-reject-flecks">Màu đại diện (loại đốm lẻ)</term>
+    <term name="requested-containing-folder-file-selection-is">Đã yêu cầu thư mục chứa; không thể chọn tệp.</term>
+    <term name="requested-file-selection-in-the-file">Đã yêu cầu chọn tệp trong trình quản lý tệp.</term>
+    <term name="required-sizes">Kích thước yêu cầu</term>
+    <term name="reset">Đặt lại</term>
+    <term name="reset-view-upright">Đưa vùng xem về thẳng</term>
+    <term name="resize">Đổi kích thước</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">Đổi kích thước nhận phần trăm hoặc kích thước pixel. Bật Giữ tỷ lệ khung hình để tránh kéo méo. Thu phóng tác phẩm dùng CONV* tái dựng ảnh; tắt để chỉ đổi biên khung vẽ. Biên nhỏ hơn cắt ảnh; biên lớn hơn thêm Alt quanh ảnh hiện có.
+
+Tay nắm tròn ngay ngoài góc trên phải vùng chọn xoay tự do. Kéo quanh đối tượng; giữ Shift để xoay từng nấc 15 độ. Thả để hoàn tất góc xoay, rồi nhấn Escape khi muốn đặt vùng chọn. Dải Vùng chọn cũng cho nhập góc tùy ý, số dương xoay theo chiều kim đồng hồ. CONV chuẩn bị chất liệu gốc một lần và dùng lại khi kéo. Vùng chọn lớn có thể cần chút thời gian chuẩn bị.
+
+Cùng menu đó có xoay chính xác một phần tư vòng, nửa vòng và lật ngang hoặc dọc. Khi có vùng chọn, chỉ nội dung đó đổi. Nếu không, cả ảnh xoay vào khung vẽ được mở rộng. Bốn tay nắm vàng nhỏ ngay ngoài trung điểm các cạnh làm nghiêng vùng chọn. Tay nắm trên/dưới trượt trái/phải; tay nắm trái/phải trượt lên/xuống. Cạnh đối diện cố định. Pixel và mặt nạ vùng chọn biến đổi cùng nhau. Đổi kích thước cũng có góc nghiêng ngang và dọc. Kéo tay nắm vuông quanh vùng chọn để đổi kích thước pixel; ba tay nắm trên biên khung vẽ đổi biên giấy. Thuộc tính cho xem kích thước, đổi cỡ khung vẽ và chất lượng JPEG.
+
+Tệp &gt; Thiết lập &gt; Bật tay nắm xoay khung vẽ tạo tay nắm trên nền ngoài một góc khung vẽ đang thấy. Kéo để xoay vùng làm việc tự do. Nhấp phải để đưa về thẳng và xem pixel gốc. Xoay mặc định tắt. Nó không đổi pixel lưu hay thêm bước hoàn tác; mọi công cụ, chữ và nội dung dán vẫn dùng tọa độ khung vẽ gốc. Bắt đầu kéo vùng xem sẽ đặt nội dung nổi và xóa vùng chọn; đặt lại vùng xem giữ nội dung đang hoạt động. Thu nhỏ nếu không còn nền trống để hiện tay nắm.
+
+Vùng xem xoay dùng tổng hợp điểm CONV sau khi chuẩn bị. Khi đang chuẩn bị hoặc vượt giới hạn trường hiện tại là một triệu pixel, nó hiển thị mẫu pixel trực tiếp. Biến đổi đối tượng dùng bản xem trước theo điểm và tích phân diện tích pixel khi xác nhận.</term>
+    <term name="resize-mask-to-image">Đổi cỡ mặt nạ theo ảnh</term>
+    <term name="resize-selected-content">Đổi kích thước nội dung đã chọn</term>
+    <term name="resize-the-picture">Đổi kích thước ảnh</term>
+    <term name="resize-tile">Đổi kích thước ô họa tiết</term>
+    <term name="return-to-main-canvas">Trở lại khung vẽ chính</term>
+    <term name="reveal-in-file-manager">Hiện trong quản lý tệp</term>
+    <term name="revealing-in-file-manager">Đang hiện trong trình quản lý tệp…</term>
+    <term name="reverse">Đảo chiều</term>
+    <term name="review-outputs">Xem lại đầu ra</term>
+    <term name="rgba-image">Ảnh RGBA · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">PNG RGBA với kích thước gốc. Không bao gồm điểm nóng con trỏ.</term>
+    <term name="right-arrow">Mũi tên phải</term>
+    <term name="right-triangle">Tam giác vuông</term>
+    <term name="ring-120">Vòng 120</term>
+    <term name="ring-144">Vòng 144</term>
+    <term name="ring-144-96">Vòng 144/96</term>
+    <term name="ring-150-105">Vòng 150/105</term>
+    <term name="ring-180">Vòng 180</term>
+    <term name="ring-210">Vòng 210</term>
+    <term name="ring-240">Vòng 240</term>
+    <term name="ripples">Gợn sóng</term>
+    <term name="roll-outside">Lăn bên ngoài</term>
+    <term name="rose-quartz">Thạch anh hồng</term>
+    <term name="rotate">Xoay</term>
+    <term name="rotate-180">Xoay 180°</term>
+    <term name="rotate-left-90">Xoay trái 90°</term>
+    <term name="rotate-right-90">Xoay phải 90°</term>
+    <term name="rotation">Góc xoay</term>
+    <term name="rounded-callout">Chú thích bo góc</term>
+    <term name="rounded-rectangle">Chữ nhật bo góc</term>
+    <term name="rows">Số hàng</term>
+    <term name="royal-velvet">Nhung hoàng gia</term>
+    <term name="rulers">Thước</term>
+    <term name="run">Chạy</term>
+    <term name="running">Đang chạy</term>
+    <term name="sampling">Lấy mẫu</term>
+    <term name="saturation">Độ bão hòa %</term>
+    <term name="saturation-and-value">Độ bão hòa và độ sáng</term>
+    <term name="save">Lưu</term>
+    <term name="save-a-snapshot-every-seconds">Chu kỳ lưu ảnh chụp (giây)</term>
+    <term name="save-as">Lưu thành…</term>
+    <term name="save-changes">Lưu thay đổi?</term>
+    <term name="save-changes-to">Lưu thay đổi vào </term>
+    <term name="save-fragment-label">Lưu: </term>
+    <term name="save-image">Lưu ảnh</term>
+    <term name="save-report">Lưu báo cáo…</term>
+    <term name="scale">Tỷ lệ</term>
+    <term name="scale-artwork-conv">Thu phóng tác phẩm (CONV*)</term>
+    <term name="scale-px">Tỷ lệ (px)</term>
+    <term name="scale-x">Tỷ lệ X %</term>
+    <term name="scale-y">Tỷ lệ Y %</term>
+    <term name="scrambled">Xáo trộn</term>
+    <term name="scroll-distance">Khoảng cuộn</term>
+    <term name="search">Tìm kiếm</term>
+    <term name="search-refresh">Tìm / làm mới</term>
+    <term name="select">Chọn</term>
+    <term name="select-a-peg-choose-medium">Chọn chốt · chọn chất liệu</term>
+    <term name="select-all">Chọn tất cả</term>
+    <term name="select-an-area-open-the-selection">Chọn một vùng, mở mũi tên Vùng chọn rồi chọn Rải màu / giảm cấp màu. Chọn 2-32 màu và Gió ngang, Dệt, Xáo trộn, Trôi hoặc Giảm cấp màu. Bản xem trước chuẩn bị đúng kết quả. OK áp dụng trong một bước hoàn tác; Hủy giữ nguyên. Không có vùng chọn thì xử lý cả khung vẽ. Alpha và các lỗ trong vùng chọn được giữ lại.
+
+Để thay đổi cục bộ, mở mũi tên Cọ và chọn Cọ rải màu. Vệt phun dày hơn gần tâm. Thông thường, pixel lấy mẫu dịch nửa đường về trung bình lân cận. Bật Nhiễu độ sáng / độ bão hòa trong dải Công cụ để thay bằng biến thiên màu nhỏ. Cả hai chế độ dùng ảnh hiện có, giữ alpha và tuân theo vùng chọn đang hoạt động.</term>
+    <term name="select-an-object-and-finish-the">Chọn đối tượng và hoàn tất phép biến đổi hiện tại trước khi xoay.</term>
+    <term name="select-draws-a-rectangle-around-part">Chọn vẽ một hình chữ nhật quanh phần ảnh. Mũi tên nhỏ bên dưới còn có Chọn tự do: vẽ thòng lọng quanh đối tượng. Vùng chọn trên khung vẽ vẫn hoạt động khi đổi công cụ: vẽ, cọ, tô, dấu, tẩy, đường dẫn và chữ chỉ tác động pixel đã chọn. Các lỗ vẫn được bảo vệ. Escape bỏ chọn và khôi phục vẽ không giới hạn. Ảnh dán nổi trên khung vẽ, không hạn chế việc vẽ bên dưới. Trở lại Chọn hoặc Thòng lọng để di chuyển hay biến đổi vùng chọn trên khung. Kéo bên trong để di chuyển. Phím mũi tên di chuyển vùng nhìn. Alt cộng mũi tên dịch vùng chọn một pixel; Alt+Shift dịch mười pixel. Escape đặt vùng chọn.
+
+Sao chép giữ bản gốc. Cắt bỏ nó. Dán tạo vùng chọn mới có thể di chuyển. Dán từ tệp mở ảnh thành vùng chọn. Kéo tệp ảnh từ Finder hoặc trình quản lý tệp vào cửa sổ để dán ngay. Ảnh dán lớn hơn sẽ mở rộng khung vẽ.
+
+Vùng chọn trong suốt bỏ pixel đúng bằng Alt. Cắt xén chỉ giữ hình chữ nhật được chọn. Nếu chưa chọn gì, Cắt xén chuyển sang Chọn để bạn đánh dấu vùng. Delete xóa nội dung chọn. Ctrl+A rồi Delete xóa cả ảnh mà không cần kéo. Khi không có vùng chọn, Delete xóa khung vẽ về Alt.
+
+Thòng lọng ôm sát dùng khác biệt màu theo cảm nhận để bám đối tượng liên thông gần tâm thòng lọng nhất, với biên mềm và dung sai cho biến thiên JPEG nhỏ. Đũa thần chọn mọi màu tương tự trên toàn khung vẽ từ một lần nhấp, kể cả các đảo tách rời. Dung sai dùng cùng họ màu theo cảm nhận. Thòng lọng chọn khoảng trống bên trong lấy vùng nền liên thông trong hình và mở rộng qua vòng đã vẽ. Ctrl thêm vùng thòng lọng tự do; Alt trừ vùng, bất kể chế độ thòng lọng. Đường viền chuyển động thể hiện mọi đảo và lỗ.
+
+Khuôn dẫn, chiếc ê ke cạnh Đường dẫn, bảo vệ tác phẩm mà không đi vào ảnh. Nhấp các góc; nhấp góc cũ để nối về đó hoặc góc đầu để khép kín. Cạnh tiếp theo hiện dưới con trỏ. Nhấp phải hủy cạnh chờ và bỏ điểm neo đầu lẻ loi; Thiết lập khuôn dẫn khép đường bao còn lại. Kéo nút hoặc thân để di chuyển. Bảo vệ phần trong, cũng điều khiển bằng ô vuông đặc, chặn phần trong. Nếu tắt, chỉ các đường chặn Bút chì, Cọ, Tô và Con dấu. Chọn Khuôn dẫn khi có vùng chọn để bảo vệ trực tiếp đường bao của nó. Nhấp lại Khuôn dẫn hoặc chọn Gỡ khuôn dẫn trong menu mũi tên để bỏ. Menu còn có Sửa khuôn dẫn và Đổi đoạn: chọn Bézier hoặc Cung tròn, nhấp đoạn rồi kéo tay nắm. Nhấp phải trở lại sửa khuôn thông thường. Cắt khi chỉ có khuôn, không chọn pixel, chỉ gỡ khuôn và giữ ảnh nguyên vẹn. Chọn, Đường dẫn, hình, chữ, cắt, dán, cắt xén, đổi kích thước, nắn hình và đổi khung tập ảnh đều xóa khuôn dẫn.</term>
+    <term name="select-or-lasso-an-object-before">Chọn đối tượng bằng công cụ chọn hoặc thòng lọng trước khi nắn hình.</term>
+    <term name="select-peg">Chọn bút</term>
+    <term name="selected">, đã chọn</term>
+    <term name="selected-gradient-stop">Điểm chuyển màu đã chọn</term>
+    <term name="selected-sequence">Dãy đã chọn</term>
+    <term name="selection">Vùng chọn</term>
+    <term name="separate-copies-your-original-file-stays">Các bản sao riêng; tệp gốc không thay đổi.</term>
+    <term name="set-as-desktop-background">Đặt làm hình nền</term>
+    <term name="set-guide">Thiết lập khuôn dẫn</term>
+    <term name="set-source">Đặt nguồn</term>
+    <term name="settings">Thiết lập</term>
+    <term name="settings-ellipsis">Thiết lập…</term>
+    <term name="shadow">Bóng đổ</term>
+    <term name="shape">Hình</term>
+    <term name="shapes">Hình</term>
+    <term name="shared-palette">Bảng màu dùng chung</term>
+    <term name="sharpen">Làm sắc nét</term>
+    <term name="shield-300">Khiên 300</term>
+    <term name="shield-42">Khiên 42</term>
+    <term name="show-or-hide">Hiện hoặc ẩn</term>
+    <term name="six-point-star">Sao sáu cánh</term>
+    <term name="size">Kích thước</term>
+    <term name="size-3-px">Kích thước: 3 px</term>
+    <term name="size-fragment-label">Kích thước: </term>
+    <term name="size-in-pixels">Kích thước tính bằng pixel</term>
+    <term name="size-px">Kích thước (px)</term>
+    <term name="skew">Nghiêng hình</term>
+    <term name="skew-angles-must-be-between-80">Góc nghiêng phải từ -80 đến 80 độ.</term>
+    <term name="skew-degrees">Nghiêng hình (độ)</term>
+    <term name="skip-existing">Bỏ qua tệp hiện có</term>
+    <term name="skipped">Đã bỏ qua</term>
+    <term name="slate-felt">Nỉ đá phiến</term>
+    <term name="small-average-5-5">Trung bình vùng nhỏ (5 × 5)</term>
+    <term name="smooth">Mượt</term>
+    <term name="smooth-lines">Làm mượt đường</term>
+    <term name="smudge">Miết màu</term>
+    <term name="snapshot">?
+Ảnh chụp: </term>
+    <term name="soft-eraser">Tẩy mềm</term>
+    <term name="soft-pastel">Phấn màu mềm</term>
+    <term name="solid">Đặc</term>
+    <term name="solid-color">Màu đơn</term>
+    <term name="solid-color-hex">Màu đơn (hex)</term>
+    <term name="solid-material-fill">Tô đặc / chất liệu</term>
+    <term name="source">Nguồn: </term>
+    <term name="source-current-image">Nguồn: ảnh hiện tại</term>
+    <term name="source-files">Tệp nguồn</term>
+    <term name="source-image">Ảnh nguồn</term>
+    <term name="spacing-px">Khoảng cách (px)</term>
+    <term name="spirograph">Thước xoắn</term>
+    <term name="spirograph-guides-inserts-and-pegs">Khuôn dẫn, miếng lồng và chốt thước xoắn</term>
+    <term name="spirograph-tools">Công cụ thước xoắn</term>
+    <term name="split-a-sprite-sheet-or-create">Tách bảng sprite hoặc tạo bộ kích thước biểu tượng hay con trỏ.</term>
+    <term name="split-the-whole-image-into-equal">Chia toàn ảnh thành các khung hình cùng kích thước.</term>
+    <term name="spray-can">Bình phun</term>
+    <term name="sprite-grid">Lưới sprite…</term>
+    <term name="sprite-sheet-grid">Lưới bảng sprite</term>
+    <term name="square-288">Vuông 288</term>
+    <term name="square-48">Vuông 48</term>
+    <term name="stabilizer">Ổn định nét</term>
+    <term name="stamp">Con dấu</term>
+    <term name="stamp-image">Ảnh con dấu…</term>
+    <term name="stamp-shape">Hình con dấu</term>
+    <term name="stamp-size">Kích thước con dấu</term>
+    <term name="start-marker">Dấu đầu</term>
+    <term name="start-mesh">Bắt đầu lưới biến dạng</term>
+    <term name="start-stroke">Bắt đầu nét</term>
+    <term name="states">Trạng thái…</term>
+    <term name="status-bar">Thanh trạng thái</term>
+    <term name="step-pixels">Bước (pixel)</term>
+    <term name="sticky-note">Giấy ghi chú</term>
+    <term name="stop">Điểm dừng</term>
+    <term name="stop-color">Màu của điểm</term>
+    <term name="stop-fragment">Điểm </term>
+    <term name="straw-mat">Chiếu rơm</term>
+    <term name="strength">Cường độ</term>
+    <term name="strength-percent">Cường độ %</term>
+    <term name="strikeout">Gạch ngang</term>
+    <term name="stroke-style">Kiểu nét</term>
+    <term name="sunset-fire">Lửa hoàng hôn</term>
+    <term name="superimpose">Chồng lên</term>
+    <term name="support-braid">Bện miền hỗ trợ</term>
+    <term name="support-lens">Thấu kính miền hỗ trợ</term>
+    <term name="swap-orientation">Đổi hướng</term>
+    <term name="swap-segment">Hoán đổi đoạn</term>
+    <term name="target-images">Ảnh đích</term>
+    <term name="teardrop">Giọt nước</term>
+    <term name="terracotta-felt">Nỉ đất nung</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">Hãy kiểm tra kích thước tùy chỉnh và điểm nóng con trỏ trong ứng dụng đích.</term>
+    <term name="text">Chữ</term>
+    <term name="text-size">Cỡ chữ</term>
+    <term name="text-tools">Công cụ văn bản</term>
+    <term name="the-bucket-fills-the-connected-patch">Thùng tô lấp vùng liên thông bạn nhấp. Đường bao kín giữ màu bên trong; khe hở dù nhỏ cũng cho màu tràn ra ngoài. Hoàn tác nếu màu đi xa hơn ý muốn. Họa tiết dùng cùng vùng đó, với Chính và Alt tạo mẫu.
+
+Nhấp biểu tượng tẩy để chọn Cứng hoặc Mềm từ menu mũi tên, hoặc chọn Làm mờ, Làm sắc nét hay Miết màu. Thẻ Tẩy giữ các điều khiển hiệu ứng. Dùng Kích thước đặt đường kính. Kích thước tùy chỉnh nằm sau 64 px; nút kích thước bên dưới cũng nhận 1–1024 px. Vòng xem trước màu hồng thể hiện vùng sẽ chạm. Cứng xóa mọi pixel chạm thành trong suốt. Mềm xóa mạnh nhất ở tâm rồi giảm dần về biên. Làm mờ, Làm sắc nét và Miết màu tác động pixel sẵn có thay vì xóa. Hoàn tác khôi phục thay đổi. Ống lấy màu cầm tay đặt Chính khi nhấp trái, Alt khi nhấp phải. Giữ và kéo để di chuyển vùng nhìn. Mặc định lấy Đúng một pixel; Trung bình vùng nhỏ và Màu đại diện lấy vùng 5×5. Màu đại diện loại đốm sáng tối riêng lẻ. Thấu kính tùy chọn xem trước mẫu.
+
+Kính lúp hiện vòng xem trước pixel 8× quanh con trỏ. Nhấp để phóng to quanh điểm đó; nhấp phải thu nhỏ. Thanh trượt dưới cùng lên tới 1600%. Bút chì xem trước đúng pixel dưới đầu bút trước khi nhấp. Xem trước khi rê và thu phóng không đổi ảnh đã lưu.</term>
+    <term name="the-clipboard-has-no-image">Bảng nhớ tạm không có ảnh.</term>
+    <term name="the-clipboard-image-has-invalid-or">Ảnh trong bảng tạm có kích thước pixel không hợp lệ hoặc không an toàn.</term>
+    <term name="the-desktop-display-size-is-unavailable">Không lấy được kích thước màn hình nền.</term>
+    <term name="the-file-changed-or-became-unavailable">Tệp đã thay đổi hoặc không còn khả dụng. Ghi đè bằng hình cục bộ?</term>
+    <term name="the-generated-texture-follows-your-brush">Kết cấu đã tạo đi theo nét cọ.
+Ánh sáng và thuốc nhuộm là một phần của kết cấu.</term>
+    <term name="the-hotspot-is-the-pixel-used">Điểm tác động là pixel dùng làm vị trí nhấp của con trỏ.</term>
+    <term name="the-image-exceeds-the-window-s">Ảnh vượt quá ngân sách tài nguyên hiển thị của cửa sổ</term>
+    <term name="the-margins-must-leave-room-for">Lề phải chừa đủ chỗ cho ảnh.</term>
+    <term name="the-name-plan-paint">Tên gọi Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">Dịch vụ hộp thoại gốc không hoàn tất được yêu cầu</term>
+    <term name="the-stamp-is-still-preparing-try">Con dấu vẫn đang được chuẩn bị. Hãy thử nắn hình sau khi hoàn tất.</term>
+    <term name="the-stamp-preview-exceeds-the-display">Bản xem trước con dấu vượt quá ngân sách tài nguyên hiển thị.</term>
+    <term name="the-transform-preview-exceeds-the-display">Bản xem trước biến đổi vượt quá ngân sách tài nguyên hiển thị.</term>
+    <term name="themed">Theo chủ đề</term>
+    <term name="this-skew-collapses-the-picture-choose">Độ nghiêng này làm ảnh bị ép sập. Hãy chọn góc nhỏ hơn.</term>
+    <term name="tightening-lasso">Thòng lọng ôm sát</term>
+    <term name="tile">Lát</term>
+    <term name="to-the-holy-one-blessed-be-lines">Kính dâng Đấng Thánh, nguồn của mọi điều tốt lành; nguyện Ngài được chúc tụng.
+Tác phẩm này được dâng với lòng biết ơn vì nguồn nuôi dưỡng sự sống con người, năng lượng vận hành công cụ và cơ hội dệt thông tin thành những tác phẩm hữu ích, đẹp đẽ.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">Kính dâng Đấng Thánh, nguồn của mọi điều tốt lành; nguyện Ngài được chúc tụng. Tác phẩm này được dâng với lòng biết ơn vì nguồn nuôi dưỡng sự sống con người, năng lượng vận hành công cụ và cơ hội dệt thông tin thành những tác phẩm hữu ích, đẹp đẽ.
+
+Tác giả: Astra
+Nhà tài trợ: Rainstar
+Copyright (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint được cấp phép theo PolyForm Noncommercial License 1.0.0: bạn có thể sử dụng, nghiên cứu, sửa đổi và chia sẻ miễn phí cho mục đích phi thương mại. Xem LICENSE để biết các điều khoản. Giấy phép không cam kết bảo hành.
+
+Tranh của bạn thuộc về bạn. Quy trình vẽ không có tài khoản, đăng ký thuê bao, quảng cáo hay dịch vụ tải lên. Dự án cung cấp đầy đủ mã nguồn và thông báo về các thư viện phụ thuộc.</term>
+    <term name="tool">Công cụ</term>
+    <term name="tool-settings">Thiết lập công cụ</term>
+    <term name="tool-size">Kích thước công cụ</term>
+    <term name="toolbar-strip">Dải biểu tượng</term>
+    <term name="tools">Công cụ</term>
+    <term name="top-center">Trên giữa</term>
+    <term name="top-left">Trên trái</term>
+    <term name="top-right">Trên phải</term>
+    <term name="transform">Biến đổi</term>
+    <term name="transparency">Độ trong suốt</term>
+    <term name="transparency-background-color-hex-rgb">Màu nền vùng trong suốt, RGB dạng hex</term>
+    <term name="transparency-display">Hiển thị độ trong suốt</term>
+    <term name="transparent">Trong suốt</term>
+    <term name="transparent-pixels">Điểm ảnh trong suốt</term>
+    <term name="transparent-second-color">Màu thứ hai trong suốt</term>
+    <term name="transparent-selection">Vùng chọn trong suốt</term>
+    <term name="transparent-stamp">Con dấu trong suốt</term>
+    <term name="trapezoid">Hình thang</term>
+    <term name="triangle">Tam giác</term>
+    <term name="triangle-288">Tam giác 288</term>
+    <term name="triangle-42">Tam giác 42</term>
+    <term name="triangle-54">Tam giác 54</term>
+    <term name="turn-scaling-off-to-change-the">Tắt thu phóng để thay đổi biên khung vẽ.</term>
+    <term name="unable-to-allocate-the-rotated-view">Không thể cấp phát vùng xem đã xoay.</term>
+    <term name="underline">Gạch chân</term>
+    <term name="undo">Hoàn tác</term>
+    <term name="undo-ctrl-command-z">Hoàn tác (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">Có thể khôi phục tác phẩm chưa hoàn tất: Tệp &gt; Khôi phục tác phẩm chưa hoàn tất…</term>
+    <term name="unset-guide">Gỡ khuôn dẫn</term>
+    <term name="untitled">Chưa đặt tên</term>
+    <term name="up">Lên</term>
+    <term name="up-arrow">Mũi tên lên</term>
+    <term name="upscaling">Phóng lớn</term>
+    <term name="use-alt-color">Dùng màu Alt</term>
+    <term name="use-as-stamp">Dùng làm con dấu</term>
+    <term name="use-canvas-controls-to-position-the">Dùng điều khiển khung vẽ để định vị con trỏ vẽ và vẽ mà không cần kéo.</term>
+    <term name="use-gradient">Dùng chuyển màu</term>
+    <term name="use-system-language">Dùng ngôn ngữ hệ thống</term>
+    <term name="validate">Kiểm tra</term>
+    <term name="variant-exported">Đã xuất biến thể.</term>
+    <term name="vary">Biến đổi</term>
+    <term name="velvet-felt">Nhung → nỉ</term>
+    <term name="vertical">Dọc</term>
+    <term name="vertical-gap">Khoảng dọc</term>
+    <term name="vertical-margin">Lề dọc</term>
+    <term name="vertical-spacing">Khoảng cách dọc</term>
+    <term name="view">Xem</term>
+    <term name="view-has-zoom-in-zoom-out">Xem có Phóng to, Thu nhỏ, 100%, thước, đường lưới, thanh trạng thái, Toàn màn hình và Vừa cửa sổ. Lưới pixel hiện ở mức thu phóng từ 400%. Ctrl hoặc Command cùng bánh xe chuột đổi mức thu phóng. Phím mũi tên di chuyển vùng nhìn; Shift đi xa hơn. Alt+mũi tên dịch vùng chọn hoặc chuyển khung trong tập ảnh. F11 bật/tắt toàn màn hình.
+
+Phím tắt Ctrl / Command:
+N: Mới    O: Mở    S: Lưu
+Shift+S hoặc F12: Lưu thành
+Z: Hoàn tác    Y hoặc Shift+Z: Làm lại
+X: Cắt    C: Sao chép    V: Dán
+A: Chọn tất cả    P: In
+E: Thuộc tính    W: Đổi kích thước    I: Đảo màu
+G: Đường lưới
+
+Escape đặt vùng chọn hoặc giải phóng đường dẫn, xóa con dấu đã nạp hay hủy chữ. F1 mở hướng dẫn này. R và +/- thay đổi con dấu đã nạp.</term>
+    <term name="view-tilt">Góc nghiêng vùng xem (°)</term>
+    <term name="wallpaper">Hình nền</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">Tích hợp hình nền hỗ trợ GNOME, Cinnamon, Budgie và KDE. Dùng ảnh đã lưu trong phần thiết lập hình nền của môi trường này.</term>
+    <term name="warp-edges">Nối qua biên</term>
+    <term name="watercolor">Màu nước</term>
+    <term name="watercolor-brush">Cọ màu nước</term>
+    <term name="waves">Sóng</term>
+    <term name="weave">Dệt</term>
+    <term name="wheel">Bánh xe</term>
+    <term name="wheel-12">Bánh xe 12</term>
+    <term name="wheel-18">Bánh xe 18</term>
+    <term name="wheel-24">Bánh xe 24</term>
+    <term name="wheel-30">Bánh xe 30</term>
+    <term name="wheel-32">Bánh xe 32</term>
+    <term name="wheel-36">Bánh xe 36</term>
+    <term name="wheel-40">Bánh xe 40</term>
+    <term name="wheel-42">Bánh xe 42</term>
+    <term name="wheel-45">Bánh xe 45</term>
+    <term name="wheel-48">Bánh xe 48</term>
+    <term name="wheel-52">Bánh xe 52</term>
+    <term name="wheel-56">Bánh xe 56</term>
+    <term name="wheel-60">Bánh xe 60</term>
+    <term name="wheel-63">Bánh xe 63</term>
+    <term name="wheel-64">Bánh xe 64</term>
+    <term name="wheel-72">Bánh xe 72</term>
+    <term name="wheel-75">Bánh xe 75</term>
+    <term name="wheel-80">Bánh xe 80</term>
+    <term name="wheel-84">Bánh xe 84</term>
+    <term name="whole-sheet">Toàn bảng</term>
+    <term name="width">Chiều rộng</term>
+    <term name="width-px">Chiều rộng (px)</term>
+    <term name="wigner-counterflow">Dòng ngược Wigner</term>
+    <term name="wordart-style">Kiểu chữ nghệ thuật</term>
+    <term name="wove-paper">Giấy vân dệt</term>
+    <term name="woven-cloth">Vải dệt</term>
+    <term name="wrap">Ngắt dòng</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+Có sẽ mở bản sao đã khôi phục. Không giữ ảnh chụp này để dùng sau. Hủy dừng việc duyệt.
+Tệp gốc sẽ không bị ghi đè.</term>
+    <term name="your-own-pattern-canvas">Khung vẽ họa tiết của riêng bạn</term>
+    <term name="zero-or-more">Không hoặc nhiều</term>
+    <term name="zero-or-one">Không hoặc một</term>
+    <term name="zoom">Thu phóng</term>
+    <term name="zoom-in">Phóng to</term>
+    <term name="zoom-out">Thu nhỏ</term>
+    <term name="zoom-percentage">Tỷ lệ thu phóng</term>
+    <term name="zoom-percentage-reset-to-100">Tỷ lệ thu phóng; đặt lại 100%</term>
+  </terms>
+</locale>

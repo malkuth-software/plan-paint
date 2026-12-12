@@ -44,10 +44,10 @@ static void publish_pixels(const Image& source, gui_forms::RasterCanvas& canvas,
     if (replacement) {
         canvas.bitmap = bitmap;
         if (canvas.last_resource_error() != gui_forms::ImageResourceError::none) {
-            throw std::runtime_error(tr("The image exceeds the window's display resource budget"));
+            throw std::runtime_error(tr("the-image-exceeds-the-window-s", "The image exceeds the window's display resource budget"));
         }
     } else if (!canvas.synchronize_bitmap()) {
-        throw std::runtime_error(tr("Canvas resource synchronization failed"));
+        throw std::runtime_error(tr("canvas-resource-synchronization-failed", "Canvas resource synchronization failed"));
     }
 }
 void publish_image(const Image& source, gui_forms::RasterCanvas& canvas, Rect damage) {
@@ -190,7 +190,7 @@ void PaintCanvas::publish_pixels(const Image& source, Rect damage) {
         write = (*display_surface_).try_acquire_write();
         damage = {0, 0, source.width, source.height};
     }
-    if (!write) { throw std::runtime_error(tr("Canvas resource synchronization failed")); }
+    if (!write) { throw std::runtime_error(tr("canvas-resource-synchronization-failed", "Canvas resource synchronization failed")); }
 #if defined(PLAN_PAINT_DRAG_TRACE)
     drag_trace::pixels(0U, static_cast<std::size_t>(damage.w) * damage.h);
 #endif

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The About dialog's content: EditorDialog moves these controls into its
    panel at their bounds, translates their text through the catalogue (the
-   texts here are its English keys), sets the version line, and adds the
+   texts here are declared messages in src/declared_messages.inc), sets the version line, and adds the
    Close button. Fonts and colours stay with the dialog until the colour move
    (track step 2.3). -->
 <panel xmlns="urn:gui-forms:form:1" id="about-form">

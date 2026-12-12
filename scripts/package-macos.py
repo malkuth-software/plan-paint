@@ -28,7 +28,7 @@ def main():
     parser.add_argument("--frontend", choices=("legacy", "forms"), default="forms")
     parser.add_argument("--output")
     parser.add_argument("--gui-forms-sdk", type=Path)
-    parser.add_argument("--runtime", type=Path, help="Verified LLVM 22 runtime for macOS 14")
+    parser.add_argument("--runtime", type=Path, help="Verified LLVM 23 runtime for macOS 14")
     parser.add_argument("--version", default=project_version())
     args = parser.parse_args()
     forms = args.frontend == "forms"
@@ -47,7 +47,7 @@ def main():
     # One module: the program imports only /System and /usr/lib. The shared
     # libc++, libc++abi and libunwind are admitted (and bundled below) only
     # while the harness toolchain found no static archives in the runtime
-    # tree (HARNESS_STATIC_CXX_RUNTIME OFF, template_harness llvm22.cmake);
+    # tree (HARNESS_STATIC_CXX_RUNTIME OFF, template_harness llvm.cmake);
     # a tree without the entry predates that selection and links them shared.
     static_runtime = re.search(r"^HARNESS_STATIC_CXX_RUNTIME:BOOL=ON$", cache, re.MULTILINE) is not None
     shared_runtime = not static_runtime

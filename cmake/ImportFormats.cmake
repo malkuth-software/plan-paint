@@ -9,8 +9,46 @@
 # WEBP_INCLUDE_DIR (the directory holding webp/decode.h) and the avif target.
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 
-# Writes the meson cross file for dav1d on x86_64-pc-windows-msvc (the own
-# runtime) and sets `out` to its path. Meson takes each array element as one
+# Writes the meson cross file for dav1d in the browser build (Emscripten,
+# wasm32) and sets `out` to its path. Without one, LocalDav1d's meson built
+# dav1d for the build machine (arm64 objects) and the program's link found
+# none of its symbols. The compilers are the emsdk's emcc and emar, with this
+# build's C flags (cmake/emscripten.cmake: -pthread, -msimd128, the exception
+# and longjmp settings), so dav1d's threads and objects match the program's.
+# dav1d has no WebAssembly assembly: enable_asm selects none for wasm32.
+function(rainstar_dav1d_emscripten_cross_file out)
+  separate_arguments(c_args NATIVE_COMMAND "${CMAKE_C_FLAGS} ${CMAKE_C_FLAGS_RELEASE}")
+  set(quoted "")
+  foreach(word IN LISTS c_args)
+    list(APPEND quoted "'${word}'")
+  endforeach()
+  list(JOIN quoted ", " c_args_meson)
+  set(file "${CMAKE_BINARY_DIR}/dav1d-emscripten.meson")
+  file(WRITE "${file}" "[binaries]
+c = '${EMSCRIPTEN_ROOT_PATH}/emcc'
+ar = '${EMSCRIPTEN_ROOT_PATH}/emar'
+strip = 'true'
+
+[built-in options]
+c_args = [${c_args_meson}]
+c_link_args = [${c_args_meson}]
+
+[properties]
+# The sanity program is a .js file the build machine does not run.
+needs_exe_wrapper = true
+
+[host_machine]
+system = 'emscripten'
+cpu_family = 'wasm32'
+cpu = 'wasm32'
+endian = 'little'
+")
+  set(${out} "${file}" PARENT_SCOPE)
+endfunction()
+
+# Writes the meson cross file for dav1d on x86_64- or aarch64-pc-windows-msvc
+# (the own runtime; GUI.Forms' toolchain file sets CMAKE_SYSTEM_PROCESSOR to
+# AMD64 or ARM64 from its target) and sets `out` to its path. Meson takes each array element as one
 # argument, so the flags CMake holds as command lines are split into words.
 function(rainstar_dav1d_cross_file out)
   separate_arguments(c_args NATIVE_COMMAND "${CMAKE_C_FLAGS}")
@@ -49,6 +87,12 @@ function(rainstar_dav1d_cross_file out)
     endforeach()
     list(JOIN quoted ", " ${list_name}_meson)
   endforeach()
+  # Meson's CPU family names: x86_64 and aarch64 (its reference tables).
+  if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
+    set(cpu_family "aarch64")
+  else()
+    set(cpu_family "x86_64")
+  endif()
   set(file "${CMAKE_BINARY_DIR}/dav1d-windows-msvc-own.meson")
   file(WRITE "${file}" "[binaries]
 c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}']
@@ -68,8 +112,8 @@ needs_exe_wrapper = false
 
 [host_machine]
 system = 'windows'
-cpu_family = 'x86_64'
-cpu = 'x86_64'
+cpu_family = '${cpu_family}'
+cpu = '${cpu_family}'
 endian = 'little'
 ")
   set(${out} "${file}" PARENT_SCOPE)
@@ -135,13 +179,15 @@ else()
     set(ENV{MACOSX_DEPLOYMENT_TARGET} "${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
   set(AVIF_CODEC_DAV1D LOCAL CACHE STRING "" FORCE)
-  # Windows: x86_64-pc-windows-msvc on GUI.Forms' own runtime. LocalDav1d
+  # Windows: x86_64- or aarch64-pc-windows-msvc on GUI.Forms' own runtime. LocalDav1d
   # runs meson at build time and passes CROSS_FILE as --cross-file when it is
   # set (libavif cmake/Modules/LocalDav1d.cmake). This cross file gives meson
   # this build's compiler, target, headers and link line, so dav1d reads the
   # own runtime and nothing else, as the program does.
   if(WIN32 AND GUI_FORMS_MSVC_RUNTIME STREQUAL "OWN")
     rainstar_dav1d_cross_file(CROSS_FILE)
+  elseif(EMSCRIPTEN)
+    rainstar_dav1d_emscripten_cross_file(CROSS_FILE)
   endif()
 endif()
 
@@ -158,9 +204,3 @@ FetchContent_Declare(avif
 FetchContent_MakeAvailable(avif)
 unset(CROSS_FILE)
 
-set(LUNASVG_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(lunasvg
-  URL https://codeload.github.com/sammycage/lunasvg/tar.gz/83c58df8103dc7dca423dfd824992af94d49bed6
-  URL_HASH SHA256=37f051e6f95ca53d4d17aebb548eaea14536de87edaf105073260d5e5f6ffd1a
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-FetchContent_MakeAvailable(lunasvg)

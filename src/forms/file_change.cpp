@@ -27,10 +27,10 @@ void Editor::file_watch_tick() {
             disk_stamp_ = current;
             const std::string notice = current == watched_stamp_ ? ""
                                        : current.availability == FileAvailability::Missing
-                                           ? tr("File missing from disk.")
+                                           ? tr("file-missing-from-disk", "File missing from disk.")
                                        : current.availability == FileAvailability::Unavailable
-                                           ? tr("File unavailable on disk.")
-                                           : tr("File changed outside Plan Paint.");
+                                           ? tr("file-unavailable-on-disk", "File unavailable on disk.")
+                                           : tr("file-changed-outside-plan-paint", "File changed outside Plan Paint.");
             if (notice != file_notice_) {
                 file_notice_ = notice;
                 invalidate(gf::Dirty::layout | gf::Dirty::paint);
@@ -61,7 +61,7 @@ void Editor::reload_file() {
     }
     // Do not commit a live text/selection/curve session before the user chooses to replace it.
     if ((document.dirty() || text.active || document.selection.active || warp_active()) &&
-        !confirm_disk_action(tr("Reload and discard local edits? Save a copy first to keep them."))) {
+        !confirm_disk_action(tr("reload-and-discard-local-edits-save", "Reload and discard local edits? Save a copy first to keep them."))) {
         return;
     }
     // Decode and verify before touching any live document state. A missing or corrupt file is harmless.

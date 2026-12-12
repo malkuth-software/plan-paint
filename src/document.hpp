@@ -181,6 +181,20 @@ struct Document {
     void move_path_node(std::size_t index, Point point);
     std::vector<PathEdge> path_edges() const;
     int swap_path_segment(PathEdge edge, CurveKind kind);
+    // The polygon editor's knob edits (the Path tool). A run keeps at least
+    // path_run_minimum nodes: three when closed, two when open.
+    // The straight edge of path_edges() nearest `point` within `reach`
+    // picture pixels; none (first == last) when there is none. Curved edges
+    // keep their own handles and are not split.
+    PathEdge nearest_straight_path_edge(Point point, double reach) const;
+    // Inserts a node at `point` on the straight edge `edge`, one undo step;
+    // returns its index, or -1 (nothing changes) when `edge` is not a
+    // straight edge of the path.
+    int split_path_edge(PathEdge edge, Point point);
+    // Removes node `index` with every node at the same place (a junction of
+    // snapped runs), one undo step. False, changing nothing, when a run would
+    // fall below its minimum.
+    bool remove_path_node(std::size_t index);
     std::vector<Point> path_contour(std::size_t start, std::size_t count, bool closed,
                                     double tolerance = 0.125) const;
     void sync_path();

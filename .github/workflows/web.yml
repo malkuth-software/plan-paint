@@ -1,0 +1,159 @@
+name: Web build
+# Plan Paint for the browser (cmake/GUIFormsFrontend.cmake, the web site)
+# as a pull request to main changes it, against the GUI.Forms source
+# third_party/gui-forms.lock.json pins. Every step is that checkout's
+# tools/web_ci.sh: the native build-time tools a cross build runs (cached
+# by the pin), then emsdk at the release GUI.Forms pins and the
+# paint-web-site target. Two jobs, each inside 30 minutes.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  BUILD_JOBS: '4'
+jobs:
+  host-tools:
+    name: Native build-time tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CC: clang
+      CXX: clang++
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content
+      CCACHE_MAXSIZE: 2G
+      HARNESS_PROJECT: ${{ github.workspace }}/template_harness/projects/plan-paint.toml
+      HARNESS_WORKSPACE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      # The tools follow the GUI.Forms pin alone.
+      - uses: actions/cache/restore@v4
+        id: tools
+        with:
+          path: host-tools.tar
+          key: paint-web-host-tools-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
+      - name: Read the harness pin
+        id: harness
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          echo "repository=$(sed -n 's/^repository = "\(.*\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(sed -n 's/^commit = "\([0-9a-f]\{40\}\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.tools.outputs.cache-hit != 'true'
+        with:
+          repository: ${{ steps.harness.outputs.repository }}
+          ref: ${{ steps.harness.outputs.commit }}
+          path: template_harness
+      - name: Name the Linux package cache
+        id: linux-image
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: echo "image=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        if: steps.tools.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/apt-archives
+          key: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'template_harness/projects/plan-paint.toml') }}-${{ steps.linux-image.outputs.image }}
+          restore-keys: plan-paint-debs-v1-paint-${{ runner.arch }}-
+      - name: Install the Linux compiler
+        if: steps.tools.outputs.cache-hit != 'true'
+        timeout-minutes: 15
+        run: sh template_harness/harness/install_linux_ci_packages.sh paint "$RUNNER_TEMP/apt-archives"
+      - name: Select the Linux LLVM runtime
+        id: linux-runtime
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          directory="$(python3 template_harness/harness/linux_runtime_manifest.py --directory-name)"
+          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/$directory" >> "$GITHUB_ENV"
+          echo "directory=$directory" >> "$GITHUB_OUTPUT"
+      # The key build.yml uses, so either workflow fills it.
+      - uses: actions/cache@v4
+        if: steps.tools.outputs.cache-hit != 'true'
+        with:
+          path: .build/toolchain/${{ steps.linux-runtime.outputs.directory }}
+          key: linux-llvm-runtime-v1-${{ steps.linux-runtime.outputs.directory }}-${{ hashFiles('template_harness/harness/build_linux_runtimes.py', 'template_harness/harness/linux_runtime_manifest.py') }}
+      - name: Build the static Linux LLVM runtime
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          if [ ! -f "$GUI_FORMS_LLVM_RUNTIME/runtime-manifest.json" ]; then
+            python3 template_harness/harness/build_linux_runtimes.py --work "$RUNNER_TEMP/llvm-runtimes" --prefix "$GUI_FORMS_LLVM_RUNTIME" --jobs 4
+          fi
+          python3 template_harness/harness/linux_runtime_manifest.py "$GUI_FORMS_LLVM_RUNTIME"
+      - name: Fetch the pinned GUI.Forms source
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: python3 scripts/fetch-gui-forms.py
+      - uses: actions/cache/restore@v4
+        if: steps.tools.outputs.cache-hit != 'true'
+        with:
+          path: .ccache
+          key: paint-web-host-tools-ccache-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
+          restore-keys: paint-web-host-tools-ccache-v1-
+      - name: Build the native tools
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: sh gui_forms/tools/web_ci.sh host-tools "$GITHUB_WORKSPACE/.build/web-host-tools"
+      - name: Pack the tools
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          tar -cf host-tools.tar .build/web-host-tools/gui_forms_host_tools.cmake \
+            .build/web-host-tools/gui_forms_form_compiler .build/web-host-tools/gui_forms_theme_check \
+            .build/web-host-tools/gui_forms_stock_icon_generator .build/web-host-tools/stx-package/stx/bin
+      - uses: actions/cache/save@v4
+        if: steps.tools.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        with:
+          path: .ccache
+          key: paint-web-host-tools-ccache-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
+      - uses: actions/cache/save@v4
+        if: steps.tools.outputs.cache-hit != 'true'
+        with:
+          path: host-tools.tar
+          key: ${{ steps.tools.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-host-tools
+          path: host-tools.tar
+          retention-days: 3
+  site:
+    name: Plan Paint web site
+    needs: host-tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EMSDK_PYTHON: python3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-host-tools
+      - name: Unpack the native tools
+        run: tar -xf host-tools.tar
+      - name: Fetch the pinned GUI.Forms source
+        run: python3 scripts/fetch-gui-forms.py
+      - name: Read the pinned emsdk release
+        id: emsdk
+        run: echo "version=$(sed -n 's/^set(GUI_FORMS_EMSDK_VERSION "\([0-9.]*\)".*$/\1/p' gui_forms/cmake/emscripten.cmake)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: emsdk
+          key: emsdk-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.emsdk.outputs.version }}
+      # dav1d builds through meson (libavif's LocalDav1d, an Emscripten cross
+      # file: cmake/ImportFormats.cmake).
+      - name: Install Ninja and meson
+        run: sudo apt-get install -y --no-install-recommends ninja-build meson
+      - name: Install emsdk
+        run: sh gui_forms/tools/web_ci.sh emsdk "$GITHUB_WORKSPACE/emsdk"
+      - name: Build the web site
+        run: sh gui_forms/tools/web_ci.sh paint "$GITHUB_WORKSPACE/emsdk" "$GITHUB_WORKSPACE/.build/web-host-tools" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/.build/web"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan-paint-web-site
+          path: .build/web/site
+          retention-days: 7

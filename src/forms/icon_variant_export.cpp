@@ -38,7 +38,7 @@ bool variant_replaces_source(const std::string& destination, const std::string& 
 } // namespace
 std::string Editor::choose_palette_file() {
     gf::HostOpenFileDialogRequest request;
-    request.title = tr("Import palette…");
+    request.title = tr("import-palette", "Import palette…");
     request.filters = {{"GIMP Palette", {"gpl"}}};
     const gf::HostPathDialogResult result = std::get<gf::HostPathDialogResult>(dialog(request).payload);
     return result.outcome == gf::HostDialogOutcome::accepted && !result.paths.empty() ? result.paths.front()
@@ -47,7 +47,7 @@ std::string Editor::choose_palette_file() {
 bool Editor::export_palette(const std::vector<Color>& colors) {
     const std::string text = encode_icon_palette(colors);
     gf::HostSaveFileDialogRequest request;
-    request.title = tr("Export palette…");
+    request.title = tr("export-palette", "Export palette…");
     request.suggested_name = "icon-palette.gpl";
     request.default_extension = "gpl";
     request.filters = {{"GIMP Palette", {"gpl"}}};
@@ -64,7 +64,7 @@ bool Editor::export_palette(const std::vector<Color>& colors) {
         throw std::runtime_error("Choose a palette filename ending in .gpl.");
     }
     if (variant_replaces_source(destination, document.filename)) {
-        throw std::runtime_error(tr("Export to a separate file; the source cannot be replaced."));
+        throw std::runtime_error(tr("export-to-a-separate-file-the", "Export to a separate file; the source cannot be replaced."));
     }
     write_file_atomic(std::vector<std::uint8_t>(text.begin(), text.end()), destination,
                       "Could not write the palette file.",
@@ -77,7 +77,7 @@ bool Editor::export_icon_variant(const std::vector<std::uint8_t>& bytes, bool cu
         return false;
     }
     gf::HostSaveFileDialogRequest request;
-    request.title = tr("Export…");
+    request.title = tr("export", "Export…");
     request.suggested_name = suggested_name;
     request.default_extension = cursor ? "cur" : "ico";
     request.filters = {{cursor ? "CUR" : "ICO", {request.default_extension}}};
@@ -92,11 +92,11 @@ bool Editor::export_icon_variant(const std::vector<std::uint8_t>& bytes, bool cu
         destination += extension;
     }
     if (image_extension(destination) != extension) {
-        throw std::runtime_error(tr("Choose an ICO/CUR filename matching this export."));
+        throw std::runtime_error(tr("choose-an-ico-cur-filename-matching", "Choose an ICO/CUR filename matching this export."));
     }
     if (variant_replaces_source(destination, source_path) ||
         variant_replaces_source(destination, document.filename)) {
-        throw std::runtime_error(tr("Export to a separate file; the source cannot be replaced."));
+        throw std::runtime_error(tr("export-to-a-separate-file-the", "Export to a separate file; the source cannot be replaced."));
     }
     const bool exists = std::filesystem::exists(path_from_utf8(destination));
     write_file_atomic(bytes, destination, "Could not write the icon state variant.", exists);

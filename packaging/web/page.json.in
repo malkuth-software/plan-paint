@@ -1,0 +1,13 @@
+{
+  "program": "plan_paint.js",
+  "version": "@PAINT_WEB_VERSION@",
+  "arguments": [],
+  "persist": "/home/web_user",
+  "packs": [
+    { "script": "assets.js", "required": true }
+  ],
+  "fonts": {
+    "required": [],
+    "lazy": []
+  }
+}

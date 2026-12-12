@@ -2,10 +2,31 @@
 #include "safe_file.hpp"
 #define STB_TRUETYPE_IMPLEMENTATION
 #include "stb_truetype.h"
+#if defined(RAINSTAR_GUI_DRAWING)
+#include <gui_forms/metrics/font_sources/bundled_font_sources.hpp>
+#endif
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <cstddef>
+#include <stdexcept>
 namespace paint {
 EmbeddedFont portsmouth_face(const TextStyle& style) {
+#if defined(RAINSTAR_GUI_DRAWING)
+    // GUI.Forms ships Portsmouth in its font pack: the canvas draws with the
+    // same verified bytes the windows do, so Plan Paint carries no copy.
+    // Taken once, on first use, and held for the run.
+    static const std::array<gui_forms::BundledFaceBytes, 5> faces{
+        gui_forms::bundled_face_bytes("PortsmouthMono.ttf"), gui_forms::bundled_face_bytes("Portsmouth-BoldItalic.ttf"),
+        gui_forms::bundled_face_bytes("Portsmouth-Bold.ttf"), gui_forms::bundled_face_bytes("Portsmouth-Italic.ttf"),
+        gui_forms::bundled_face_bytes("Portsmouth.ttf")};
+    const std::size_t index = style.mono ? 0 : style.bold && style.italic ? 1 : style.bold ? 2 : style.italic ? 3 : 4;
+    const gui_forms::BundledFaceBytes& face = faces[index];
+    // Missing only when GUI.Forms' own interface faces are: its windows
+    // then draw no text either.
+    if (face.bytes.empty()) { throw std::runtime_error("Plan Paint's text face is not available."); }
+    return {reinterpret_cast<const unsigned char*>(face.bytes.data()), static_cast<unsigned int>(face.bytes.size())};
+#else
     if (style.mono) {
         return {embedded_font_mono, embedded_font_mono_size};
     }
@@ -19,6 +40,7 @@ EmbeddedFont portsmouth_face(const TextStyle& style) {
         return {embedded_font_italic, embedded_font_italic_size};
     }
     return {embedded_font, embedded_font_size};
+#endif
 }
 static std::uint32_t next_codepoint(const std::string& text, std::size_t& cursor) {
     std::uint32_t value = static_cast<unsigned char>(text[cursor++]);

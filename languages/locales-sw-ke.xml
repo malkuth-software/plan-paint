@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="sw-ke" name="Kiswahili">
+  <terms>
+    <term name="1-make-your-first-picture">1. Tengeneza picha yako ya kwanza</term>
+    <term name="10-put-words-in-your-picture">10. Weka maneno kwenye picha</term>
+    <term name="11-open-save-and-print">11. Fungua, hifadhi na chapisha</term>
+    <term name="12-view-and-keyboard-guide">12. Mwongozo wa mwonekano na kibodi</term>
+    <term name="13-how-i-made-this-astra">13. Jinsi nilivyotengeneza hii - Astra</term>
+    <term name="14-free-for-everyone">14. Bila malipo kwa kila mtu</term>
+    <term name="2-colors-brushes-and-patterns">2. Rangi, brashi na ruwaza</term>
+    <term name="3-fill-erase-pick-and-magnify">3. Jaza, futa, chagua na kuza</term>
+    <term name="3d-extrusion">Unyooshaji wa 3D</term>
+    <term name="4-lines-curves-and-shapes">4. Mistari, mikunjo na maumbo</term>
+    <term name="4-pixels">4× Pikseli</term>
+    <term name="4-smooth">4× Laini</term>
+    <term name="5-the-continuous-junction-path">5. Njia yenye viunganishi vinavyoendelea</term>
+    <term name="6-select-move-copy-and-paste">6. Chagua, sogeza, nakili na bandika</term>
+    <term name="7-the-rubber-stamp">7. Muhuri wa mpira</term>
+    <term name="8-resize-rotate-and-the-canvas">8. Badili ukubwa, zungusha na turubai</term>
+    <term name="9-reshape-an-object-like-soft">9. Badili umbo la kitu kama kitambaa laini</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">Kuhusu Plan Paint</term>
+    <term name="accessibility">Ufikivu</term>
+    <term name="actual-pixels">Pikseli halisi</term>
+    <term name="add">Ongeza</term>
+    <term name="add-custom-dimensions-or-another-depth">Ongeza vipimo maalumu au kina kingine</term>
+    <term name="add-files">Ongeza faili…</term>
+    <term name="add-fragment-label"> · Ongeza: </term>
+    <term name="add-image">Ongeza picha</term>
+    <term name="add-material">Ongeza nyenzo</term>
+    <term name="add-missing-sizes-keep-existing-images">Ongeza ukubwa unaokosekana; hifadhi picha zilizopo</term>
+    <term name="add-to-batch">Ongeza kwenye kundi</term>
+    <term name="add-to-custom-colors">Ongeza kwenye rangi maalumu</term>
+    <term name="additive-brushes">Brashi za kuongeza rangi</term>
+    <term name="advanced">Za kina</term>
+    <term name="after">Baada</term>
+    <term name="airbrush">Brashi ya hewa</term>
+    <term name="aligned-source">Chanzo kilicholinganishwa</term>
+    <term name="all-images">Picha zote</term>
+    <term name="all-representations">Matoleo yote ya picha</term>
+    <term name="alpha">Alfa</term>
+    <term name="alpha-changes-on-save">Mabadiliko ya alfa wakati wa kuhifadhi</term>
+    <term name="alpha-counts-zero-partial-opaque">Hesabu za alfa: sifuri / kiasi / isiyopenya</term>
+    <term name="alpha-statistics">Takwimu za alfa</term>
+    <term name="alpha-threshold">Kizingiti cha alfa</term>
+    <term name="alpha-tools">Zana za alfa</term>
+    <term name="alpha-tools-ellipsis">Zana za alfa…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt hupaka sehemu ya ndani</term>
+    <term name="alt-click">Mbofyo wa Alt</term>
+    <term name="an-independent-implementation-inspired-by">Utekelezaji huru uliochochewa na Paint ya Windows 7/10.
+Microsoft na Windows ni alama za biashara za Microsoft Corporation.</term>
+    <term name="anchor">Nanga</term>
+    <term name="angle">Pembe</term>
+    <term name="angle-degrees">Pembe (°)</term>
+    <term name="any-depth">Kina chochote</term>
+    <term name="applies-inside-the-selection-alpha-is">Hutumika ndani ya eneo lililochaguliwa. Alfa huhifadhiwa.</term>
+    <term name="applies-to-the-canvas-alpha-is">Hutumika kwenye turubai. Alfa huhifadhiwa.</term>
+    <term name="apply">Tekeleza</term>
+    <term name="apply-rotation">Tekeleza mzunguko</term>
+    <term name="apply-to">Tumia kwa</term>
+    <term name="arc">Tao</term>
+    <term name="asset-bookmark-storage-is-unavailable">Hifadhi ya alamisho za rasilimali haipatikani.</term>
+    <term name="asset-changed-while-loading-refresh-its">Rasilimali imebadilika ilipokuwa ikipakiwa. Onyesha hakiki upya.</term>
+    <term name="asset-preview">Hakiki rasilimali</term>
+    <term name="asset-type">Aina ya rasilimali</term>
+    <term name="assets-in-folder">Rasilimali za folda</term>
+    <term name="atlas">Atlasi</term>
+    <term name="atlas-frames">Fremu za atlasi</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">Atlasi: laha za sprite, ikoni na vishale</term>
+    <term name="author-astra-sponsor-rainstar">Mwandishi: Astra
+Mdhamini: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">Urejeshaji wa kiotomatiki haukuweza kuhifadhi: </term>
+    <term name="automatic-recovery-is-unavailable">Urejeshaji wa kiotomatiki haupatikani: </term>
+    <term name="background">Mandharinyuma</term>
+    <term name="background-and-labels-are-exported-source">Mandharinyuma na lebo zinahamishwa. Picha asili hazibadiliki.</term>
+    <term name="bar">Mstari</term>
+    <term name="bar-40">Upau 40</term>
+    <term name="basic">Msingi</term>
+    <term name="batch">Kundi…</term>
+    <term name="batch-production">Uchakataji wa kundi</term>
+    <term name="batch-production-ellipsis">Uchakataji wa kundi…</term>
+    <term name="before">Kabla</term>
+    <term name="bend">Pinda</term>
+    <term name="bezier">Bézier</term>
+    <term name="bible-paper">Karatasi ya Biblia</term>
+    <term name="billiard-green">Kijani cha biliadi</term>
+    <term name="bitmap-images">Picha za bitmap</term>
+    <term name="black-and-white">Nyeusi na nyeupe</term>
+    <term name="blank-uses-the-cups-default-printer">Sehemu tupu hutumia printa chaguomsingi ya CUPS.</term>
+    <term name="blue">Bluu</term>
+    <term name="blur">Fifisha</term>
+    <term name="bold">Nzito</term>
+    <term name="bold-peg">Kigingi kinene</term>
+    <term name="book-paper">Karatasi ya kitabu</term>
+    <term name="bookmark-folder">Weka alamisho la folda</term>
+    <term name="bookmarks">Alamisho</term>
+    <term name="bottom-center">Chini katikati</term>
+    <term name="bottom-left">Chini kushoto</term>
+    <term name="bottom-right">Chini kulia</term>
+    <term name="bricks">Matofali</term>
+    <term name="brightness">Mwangaza</term>
+    <term name="brightness-contrast">Mwangaza / utofautishaji</term>
+    <term name="brightness-percent">Mwangaza %</term>
+    <term name="brightness-saturation-noise">Kelele za mwangaza / ukolezi</term>
+    <term name="bristle">Manyoya</term>
+    <term name="bristle-brush">Brashi ya manyoya</term>
+    <term name="browse-assets">Vinjari rasilimali</term>
+    <term name="browse-assets-ellipsis">Vinjari rasilimali…</term>
+    <term name="brush">Brashi</term>
+    <term name="brush-size">Ukubwa wa brashi</term>
+    <term name="brushed-sapphire">Yakuti iliyopigwa brashi</term>
+    <term name="brushes">Brashi</term>
+    <term name="burst">Mlipuko</term>
+    <term name="buttons">Vifungo</term>
+    <term name="calligraphy-1">Kaligrafia 1</term>
+    <term name="calligraphy-2">Kaligrafia 2</term>
+    <term name="calligraphy-brush-1">Brashi ya kaligrafia 1</term>
+    <term name="calligraphy-brush-2">Brashi ya kaligrafia 2</term>
+    <term name="cancel">Ghairi</term>
+    <term name="cancelled">Imeghairiwa</term>
+    <term name="cannot-create-a-desktop-service-channel">Haiwezi kuunda njia ya huduma ya eneo-kazi.</term>
+    <term name="cannot-create-a-temporary-print-file">Haiwezi kuunda faili ya muda ya kuchapisha.</term>
+    <term name="cannot-read-custom-pattern">Haiwezi kusoma ruwaza maalumu</term>
+    <term name="cannot-write-the-print-job">Haiwezi kuandika kazi ya uchapishaji.</term>
+    <term name="canvas-controls">Vidhibiti vya turubai</term>
+    <term name="canvas-height">Urefu wa turubai</term>
+    <term name="canvas-resource-synchronization-failed">Usawazishaji wa rasilimali za turubai umeshindwa</term>
+    <term name="canvas-surround">Mazingira ya turubai</term>
+    <term name="canvas-text">Maandishi ya turubai</term>
+    <term name="canvas-width">Upana wa turubai</term>
+    <term name="canvas-x">X ya turubai</term>
+    <term name="canvas-y">Y ya turubai</term>
+    <term name="capture-place-stamp">Chukua / weka muhuri</term>
+    <term name="cargo-net">Wavu wa mizigo</term>
+    <term name="carpet-generator">Kitengeneza zulia</term>
+    <term name="carpet-generator-ellipsis">Kitengeneza zulia…</term>
+    <term name="carpet-settings">Mipangilio ya zulia…</term>
+    <term name="cell-height">Urefu wa seli</term>
+    <term name="cell-width">Upana wa seli</term>
+    <term name="center">Weka katikati</term>
+    <term name="center-guide">Weka mwongozo katikati</term>
+    <term name="changes-to-icon-images">Mabadiliko ya picha za ikoni</term>
+    <term name="charcoal">Mkaa</term>
+    <term name="charcoal-velvet">Velveti ya mkaa</term>
+    <term name="checkerboard">Miraba ya ubao wa dama</term>
+    <term name="chevron">Alama ya pembe</term>
+    <term name="choose-a-folder-to-review-outputs">Chagua folda kukagua matokeo.</term>
+    <term name="choose-a-json-filename-for-this">Chagua jina la faili la JSON kwa ripoti hii.</term>
+    <term name="choose-a-png-filename-for-this">Chagua jina la faili la PNG kwa uhamishaji huu.</term>
+    <term name="choose-a-shape-in-the-little">Chagua umbo kwenye matunzio madogo. Bofya mara moja kuweka nanga, sogeza kipanya kuweka ukubwa, kisha bofya tena kulibandika. Faili &gt; Mipangilio &gt; Mistari na maumbo pia hutoa Bofya, shikilia, achia. Nyenzo huchagua jinsi ya kulipaka; Alt hupaka sehemu ya ndani hutumia Alt ndani. Swichi za Ukingo na Jaza huzima sehemu hizo. Ukubwa huweka unene wa mpaka. Shikilia Ctrl unapochora umbo lililofungwa kuweka mbofyo wa kwanza katikati. Duara, nyota na poligoni za kawaida hukua kwa radius; maumbo mengine yaliyofungwa hukua kwa ulinganifu kuelekea kishale. Shikilia Shift kwa mistari yenye vizuizi na maumbo yenye pande sawa.
+
+Chagua Bézier au Tao na uweke mstari wake wa mwanzo kwa mibofyo miwili (au uburute ikiwa chaguo hilo limewashwa). Bézier ina kishikio kinachoburutwa kutoka kila mwisho; Tao ina kishikio kimoja katikati. Endelea kuviburuta hadi mkunjo ufanane na unachotaka. Tengua na Rudia huacha vidhibiti vinaharirika. Escape au kuchagua zana nyingine huachia mkunjo na kuhifadhi mchoro. Ukiwa umeweka nukta ya kwanza tu, Escape au mbofyo wa kulia huighairi bila kuacha nanga au alama. Mbofyo wa kulia pia hughairi umbo lisilokamilika. Poligoni hutengenezwa kwa kubofya kona; kubofya kona ya kwanza huifunga. Escape pia huimaliza.</term>
+    <term name="choose-a-target-to-set-its">Chagua lengo, chanzo na kina chake. Weka alama kwa kila ubadilishaji.</term>
+    <term name="choose-an-ico-cur-filename-matching">Chagua jina la faili la ICO/CUR linalolingana na uhamishaji huu.</term>
+    <term name="choose-dimensions-between-1-and-32768">Chagua vipimo kati ya pikseli 1 na 32768.</term>
+    <term name="choose-folder">Chagua folda…</term>
+    <term name="choose-free-form-selection-from-the">Chagua Uteuzi huru kwenye mshale wa Chagua. Chora kuzunguka kitu chote. Kisha chagua Uteuzi &gt; Anzisha wavu. Paint huweka wavu mpana wa vifundo vya bluu kwenye ukingo na ndani. Nafasi ndogo za wavu hutoa vifundo zaidi. Buruta kifundo kunyoosha kitu. Onyo jekundu linamaanisha hatua hiyo ingekunja wavu, hivyo umbo salama la mwisho hubaki. Bonyeza Escape kumaliza, au Tengua kurejesha kitu asili.
+
+Matayarisho ya kwanza yanaweza kuchukua sekunde chache. Unaweza kusogeza vifundo wakati huo. Hakikisho la kuburuta hutumia sampuli za nukta; kumalizia huunganisha kwa integrali maeneo ya pikseli za lengwa. Chanzo kinaweza kuwa na pikseli milioni moja tu kwa kiwango cha juu. Chagua kitu kidogo au badili ukubwa wake kwanza ikiwa Paint inaeleza kuwa ni kikubwa mno.</term>
+    <term name="choose-hole">Chagua tundu</term>
+    <term name="choose-lift-wheel-to-move-without">Chagua Inua gurudumu ili kusogeza bila kuchora. Mpaka wa rangi ya kaharabu unaonyesha kuwa gurudumu liko nje ya njia. Weka gurudumu kwenye mwongozo, kisha chagua Endesha. Kipimo hubadili ukubwa wa kifaa. Escape hughairi kusogeza au kubadili ukubwa.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">Chagua vipimo vya karatasi vikubwa kuliko pambizo mara mbili.</term>
+    <term name="choose-path-at-the-right-of">Chagua Njia upande wa kulia wa Mwanzo. Bofya kuweka kila kona; sehemu inayofuata hufuata kishale hadi ubofye. Nukta za bluu huonyesha viunganishi vinavyoharirika. Buruta nukta kwa kitufe cha kulia kuisogeza pamoja na matawi yote yanayotumia kiunganishi hicho.
+
+Unapoendeleza mfululizo, bofya kiunganishi chochote cha awali kuunganisha nyuma na kumaliza mfululizo. Bofya tena kuanzisha tawi jingine hapo. Bofya kulia kwenye turubai tupu kumaliza mfululizo wa sasa, kisha bofya kwingine kuanzisha tofauti. Ikiwa kuna nanga ya kwanza pekee, mbofyo wa kulia huiondoa pamoja na mstari unaosubiri. Mifululizo ya awali hubaki kuonekana mipya inapoifunika. Tengua na Rudia huhifadhi jiometri inayoharirika. Escape au kubadili zana humaliza njia na kuachia nodi zote huku mchoro ukibaki.
+
+Njia inayoendelea huacha kila mfululizo wazi. Ondoa tiki kuongeza ukingo wa kufunga. Poligoni ya kawaida hufungwa unapobofya kona yake ya kwanza.
+
+Njia &gt; Badilisha sehemu hutoa Bézier na Tao. Chagua moja, bofya sehemu inayotumika kati ya viunganishi vya bluu, na uburute vidhibiti vyake. Bofya kulia kurudi kwenye uhariri wa kawaida wa Njia.
+
+Njia &gt; Umbo la kuchora kwa mkono hukuruhusu kuchora mpaka unaoendelea ukishikilia kitufe cha kipanya. Achia kuufunga na kuupaka kwa nyenzo za sasa za Ukingo, Jaza, Kuu na Alt.</term>
+    <term name="choose-path-then-enable-edit-nodes">Chagua Njia, kisha washa «Hariri vifundo» ili kuvuta viunganishi kwa kitufe kikuu cha kipanya. Bofya sehemu iliyopinda iliyopo ili kuonyesha vipini vyake vya mraba. Mwangaza wa dhahabu hafifu unaonyesha unachoweza kuvuta. Kubofya eneo tupu hakuongezi chochote. Kila mvuto ni hatua moja ya Tendua. Zima «Hariri vifundo» au chagua «Endeleza njia» ili kuongeza sehemu tena.</term>
+    <term name="choose-replacements-individually">Chagua ubadilishaji mmoja mmoja</term>
+    <term name="choose-settings-canvas-controls-to-draw">Chagua Mipangilio &gt; Vidhibiti vya turubai kuchora bila kushikilia kitufe cha kishale. Ingiza X ya turubai na Y ya turubai kwa pikseli za picha asili, kisha chagua Sogea hadi nafasi. Mbofyo Mkuu na Mbofyo wa Alt hufanya mbofyo mmoja. Anza mpigo, vitufe vya kusogeza na Maliza mpigo huchora alama inayoendelea; Hatua (pikseli) hudhibiti kila mwendo. Zuia umbo na Chora kutoka katikati hubadilisha vibonye vya kurekebisha vinavyoshikiliwa. Turubai inapolengwa, vibonye vya mishale husogeza nafasi ya kuchora na Space hubofya. Tengua huondoa alama ya mwisho iliyokamilika.
+
+Washa ukubwa wa kigingi kwa kibodi au kitendo cha ufikivu kuweka kigingi kwenye tundu teule au tundu tupu la kwanza. Jaza vigingi hupakia wino. Kwenye turubai ya ruwaza, mishale huchagua pikseli, Space hupaka nyeusi na Enter hupaka nyeupe.
+
+Chagua Lugha kwenye Mipangilio na uanzishe Plan Paint upya kuitekeleza. Tumia lugha ya mfumo hufuata orodha ya mapendeleo ya mfumo wa uendeshaji. Kiingereza kimejengewa ndani ya programu na hubaki kupatikana faili ya tafsiri ikikosekana. Faili za tafsiri ziko kwenye folda ya languages.</term>
+    <term name="choose-stamp-at-the-right-of">Chagua Muhuri upande wa kulia wa Mwanzo. Fungua zana za Muhuri na uchague moja ya vinyago 39, vikiwemo nyota, mishale, mioyo, viputo vya maelezo, mikunjo na duara, kapsuli, mraba na mstatili vya asili. Chagua upana na urefu. Mpaka chini ya kishale huonyesha utakachochukua. Bofya mara moja juu ya sehemu ya picha kupakia muhuri. Asili hubaki kwenye ukurasa.
+
+Sasa bofya sehemu nyingine kuchapa nakala zinazojirudia, au shikilia na uburute kupaka kwa sampuli. R huzungusha muhuri digrii 15 kuelekea saa; Shift+R huzungusha kinyume. + huukuza na - huupunguza. Vibonye hivi hubadili muhuri, si turubai.
+
+Muhuri wenye uwazi huhifadhi pikseli wazi na kuruka zinazolingana na Alt. Uzime kujumuisha rangi hiyo ya mandharinyuma. Eneo nje ya kinyago huwa wazi daima. Bofya kulia au bonyeza Escape kufuta sampuli ya zamani na kuweka upya mzunguko na kipimo chake, hata inapokuwa inatayarishwa. Mbofyo unaofuata kwenye turubai huchukua nyingine. Muhuri &gt; Chukua muhuri mpya hufanya vivyo hivyo; utepe wa Muhuri una vidhibiti vya ukubwa na pembe. Ugumu 1 huhifadhi kinyago halisi; thamani ndogo hulainisha ukingo. Muhuri &gt; Ongeza nyenzo huacha muhuri wa zamani na nusu ya kutopenyeza mwanga wakati unachukua maudhui mapya, kisha huyaunganisha kwa urekebishaji. Nyenzo mpya inaweza kujaza sehemu zilizokuwa wazi na kupanua umbo ndani ya mipaka ya kuchukua. Kubofya Muhuri tena hufunga menyu yake.</term>
+    <term name="circle">Duara</term>
+    <term name="circuits">Saketi</term>
+    <term name="circular">Ya mviringo</term>
+    <term name="clear-captured-stamp">Futa muhuri uliochukuliwa</term>
+    <term name="clear-guide">Futa mwongozo</term>
+    <term name="clear-stamp">Futa muhuri</term>
+    <term name="click-hold-release">Bofya, shikilia, achia</term>
+    <term name="click-move-click">Bofya, sogeza, bofya</term>
+    <term name="click-pencil-in-home-then-hold">Bofya Penseli kwenye Mwanzo, kisha shikilia kitufe cha kipanya na ukisogeze kwenye karatasi nyeupe. Achia kusimama. Jaribu Brashi kwa alama pana. Chagua mraba mdogo wa rangi kubadili rangi.
+
+Umekosea? Bofya mshale uliopinda wa Tengua juu. Unaweza pia kushikilia Ctrl na kubonyeza Z. Kwenye Mac, Command+Z pia hufanya kazi. Rudia hurudisha badiliko.
+
+Bofya kichupo kilichochaguliwa cha utepe kuukunjua ndani; bofya tena au chagua kingine kuufungua. Kusogeza kwa gurudumu na trackpad husimama katikati ya mwonekano inapofika ukingo wa turubai. Faili &gt; Mipangilio huhifadhi kizidishi cha umbali wa kusogeza kwa pikseli za skrini, kikirekebishwa kwa ukuzaji, na hutoa mazingira ya felti ya kijani ya moss, kahawia na kahawia hafifu, pamoja na rangi zisizong'aa za slate, udongo na pembe za ndovu. Uso asili wa kijivu-bluu hubaki chaguomsingi. Onyesho la uwazi linaweza kutumia miraba ya dama au rangi sare iliyochaguliwa bila kubadili pikseli zinazotolewa.</term>
+    <term name="click-primary-right-click-alt-drag">Bofya: Kuu · bofya kulia: Alt
+Buruta: sogeza mwonekano</term>
+    <term name="click-the-a-tool-then-click">Bofya zana A kisha turubai. Andika kwenye kisanduku. Kichupo cha Maandishi hukuruhusu kuchagua fonti, ukubwa, uzito, italiki, mstari chini, mstari katikati na mandharinyuma yasiyo wazi. Buruta Sogeza maandishi kubadili nafasi ya kisanduku na vishikio vya kingo kubadili ukubwa. Kuvunja mistari kwa maneno huhamisha maneno mazima kwenye mstari unaofuata; zima kwa kuvunja tu unapoweka mwisho wa mstari mwenyewe. Rangi 1 hupaka herufi; Alt hupaka mandharinyuma yasiyo wazi. Weka maandishi hubandika maneno ndani ya picha. Ghairi maandishi huyaondoa. Tengua huondoa maandishi yaliyobandikwa ukibadili mawazo. Ctrl+Enter huweka maandishi; Escape huyaghairi.
+
+DynaPuff, Bubble Sans, Anton na Titan One ni fonti za mabango zilizojumuishwa. Chora mipaka ya herufi huchora Kuu kuzunguka mipaka ya nje na matundu, huku Alt ikijaza mwili wa herufi. Rekebisha upana wa mpaka. WordArt hutoa unyooshaji wa kina, kuinua na mpito kutoka Kuu hadi Alt. Mchepuko, Perspektivu na Pinda hubadili hakikisho la maandishi linaloharirika; Weka upya hurudisha jiometri na mwonekano rahisi.</term>
+    <term name="click-to-add-a-stop-drag">Bofya kuongeza kituo; buruta kishikio chake kukisogeza</term>
+    <term name="clipboard">Ubao wa kunakili</term>
+    <term name="clone-exactly">Nakili sawasawa</term>
+    <term name="close">Funga</term>
+    <term name="close-paint-help">Funga Msaada wa Paint</term>
+    <term name="cloud-callout">Kiputo cha wingu</term>
+    <term name="cobblestones">Mawe ya barabara</term>
+    <term name="color">Rangi</term>
+    <term name="color-alpha">Rangi na alfa</term>
+    <term name="color-depth">Kina cha rangi</term>
+    <term name="color-ellipsis">Rangi…</term>
+    <term name="color-fragment"> rangi </term>
+    <term name="color-gradient">Mpito wa rangi</term>
+    <term name="color-match">Linganisha rangi</term>
+    <term name="color-picker">Kichagua rangi</term>
+    <term name="color-stops">Vituo vya rangi</term>
+    <term name="colors">Rangi</term>
+    <term name="colors-preview-is-the-prepared-result"> rangi — hakikisho ni matokeo yaliyotayarishwa</term>
+    <term name="columns">Safu wima</term>
+    <term name="compare">Linganisha…</term>
+    <term name="compare-contact-sheet">Linganisha / jedwali la picha</term>
+    <term name="compatibility-notes">Maelezo ya utangamano</term>
+    <term name="completed">Imekamilika</term>
+    <term name="constrain-shape">Zuia umbo</term>
+    <term name="contact-sheet-preview">Onyesho la jedwali la picha</term>
+    <term name="continue-path">Endeleza njia</term>
+    <term name="continuous-path">Njia inayoendelea</term>
+    <term name="contour">Mtaro</term>
+    <term name="contour-relief">Unyanyuzi wa kingo</term>
+    <term name="contrast">Utofautishaji %</term>
+    <term name="conv-area">CONV* eneo</term>
+    <term name="conv-minification">CONV* upunguzaji</term>
+    <term name="conv-point">CONV* nukta</term>
+    <term name="convert-to-black-and-white">Geuza kuwa nyeusi na nyeupe</term>
+    <term name="convert-to-ico">Badilisha kuwa ICO</term>
+    <term name="copies">Nakala</term>
+    <term name="copper">Shaba</term>
+    <term name="copy">Nakili</term>
+    <term name="copy-alpha">Nakili alfa</term>
+    <term name="copy-paper">Karatasi ya nakala</term>
+    <term name="copy-path">Nakili njia</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+Imepewa leseni chini ya PolyForm Noncommercial License 1.0.0.
+Bila malipo kwa matumizi yasiyo ya kibiashara; tazama LICENSE kwa masharti.</term>
+    <term name="corner-radius-px">Kipenyo-nusu cha kona (px)</term>
+    <term name="cotton-rag">Karatasi ya pamba</term>
+    <term name="could-not-copy-the-asset-path">Imeshindwa kunakili njia ya rasilimali.</term>
+    <term name="could-not-copy-the-image-to">Haikuweza kunakili picha kwenye ubao wa kunakili</term>
+    <term name="could-not-load-the-selected-folder">Imeshindwa kupakia folda au rasilimali iliyochaguliwa.</term>
+    <term name="could-not-read-files-from-the">Haikuweza kusoma faili kwenye ubao wa kunakili</term>
+    <term name="could-not-read-the-image-clipboard">Haikuweza kusoma picha ya ubao wa kunakili</term>
+    <term name="could-not-reveal-the-selected-asset">Imeshindwa kuonyesha rasilimali iliyochaguliwa.</term>
+    <term name="could-not-save-custom-pattern">Haikuweza kuhifadhi ruwaza maalumu</term>
+    <term name="crayon">Krayoni</term>
+    <term name="crescent">Mwezi mwandamo</term>
+    <term name="crisp">Kali</term>
+    <term name="crop">Punguza kwa kukata</term>
+    <term name="cross">Msalaba</term>
+    <term name="crosshatch">Mistari inayokatana</term>
+    <term name="crosswind">Upepo wa upande</term>
+    <term name="ctrl-click-frames-to-select-a"> · Bofya fremu huku ukibonyeza Ctrl kuchagua mfuatano; tumia Iliyotangulia / Inayofuata kuupitia.</term>
+    <term name="current">, ya sasa</term>
+    <term name="current-image">Picha ya sasa</term>
+    <term name="current-settings">Mipangilio ya sasa</term>
+    <term name="current-tool-size-choose-custom-size">Ukubwa wa sasa wa zana; chagua ukubwa maalumu</term>
+    <term name="cursor-hotspot">Nukta tendaji ya kishale</term>
+    <term name="cursor-sizes">Ukubwa wa vishale</term>
+    <term name="cursor-sizes-ellipsis">Ukubwa wa vishale…</term>
+    <term name="custom">Maalumu</term>
+    <term name="custom-color">Rangi maalumu </term>
+    <term name="custom-colors">Rangi maalumu</term>
+    <term name="custom-pattern">Ruwaza maalumu</term>
+    <term name="custom-pattern-canvas-black-and-white">Turubai ya ruwaza maalumu — penseli nyeusi na nyeupe</term>
+    <term name="custom-pattern-pencil-only-left-black">Ruwaza maalumu · Penseli pekee · Kushoto: nyeusi / Kulia: nyeupe · pikseli 1–128 kila upande</term>
+    <term name="custom-size">Ukubwa maalumu…</term>
+    <term name="cut">Kata</term>
+    <term name="dark">Giza</term>
+    <term name="dashed">Mistari mifupi</term>
+    <term name="default-printer">Printa chaguomsingi</term>
+    <term name="delete">Futa</term>
+    <term name="deselect-peg">Ondoa uteuzi wa kigingi</term>
+    <term name="destination-folder">Folda lengwa</term>
+    <term name="diagnostic-overlay-on">Tabaka la ubatilishaji: limewashwa</term>
+    <term name="diagonal">Mshazari</term>
+    <term name="diamond">Rombasi</term>
+    <term name="direction">Mwelekeo</term>
+    <term name="disabled">Imezimwa</term>
+    <term name="discard-custom-target">Ondoa lengo maalumu</term>
+    <term name="dismiss-reference">Ondoa picha ya rejea</term>
+    <term name="display">Onyesho</term>
+    <term name="display-pixels-image-pixel"> pikseli za skrini / pikseli ya picha</term>
+    <term name="dither-12-5">Ditha 12.5%</term>
+    <term name="dither-25">Ditha 25%</term>
+    <term name="dither-37-5">Ditha 37.5%</term>
+    <term name="dither-50">Ditha 50%</term>
+    <term name="dither-62-5">Ditha 62.5%</term>
+    <term name="dither-75">Ditha 75%</term>
+    <term name="dither-87-5">Ditha 87.5%</term>
+    <term name="dither-posterize">Ditha / punguza viwango vya rangi</term>
+    <term name="dither-posterize-ellipsis">Ditha / punguza viwango vya rangi…</term>
+    <term name="dither-result-preview">Hakikisho la matokeo ya ditha</term>
+    <term name="dithering">Dithering</term>
+    <term name="dithering-and-posterizing">Ditha na upunguzaji wa viwango vya rangi</term>
+    <term name="dithering-brush">Brashi ya ditha</term>
+    <term name="dithering-pattern">Ruwaza ya ditha</term>
+    <term name="dotted">Vitone</term>
+    <term name="double-arrow">Mshale wenye vichwa viwili</term>
+    <term name="down-arrow">Mshale wa chini</term>
+    <term name="draw-from-center">Chora kutoka katikati</term>
+    <term name="drift">Mtelezo</term>
+    <term name="duplicate-size-depth-entries">Vipimo/kina vilivyorudiwa</term>
+    <term name="dye-color-hex">Rangi ya dai (heksadesimali)</term>
+    <term name="dye-color-hex-rgb">Rangi ya dai, RGB ya heksadesimali</term>
+    <term name="dye-concentration">Mkusanyiko wa dai</term>
+    <term name="edge">Ukingo</term>
+    <term name="edit-colors">Hariri rangi</term>
+    <term name="edit-colors-lines">Hariri
+rangi</term>
+    <term name="edit-colors-title">Hariri Rangi</term>
+    <term name="edit-custom-pattern">Hariri ruwaza maalumu…</term>
+    <term name="edit-guide">Hariri mwongozo</term>
+    <term name="edit-nodes">Hariri vifundo</term>
+    <term name="edit-stops">Hariri vituo</term>
+    <term name="editable-text-box-control-or-command">Kisanduku cha maandishi kinachoharirika. Control au Command + Enter hukibandika; Escape hughairi.</term>
+    <term name="editing-path-nodes-and-curves">Kuhariri vifundo na mikunjo ya njia</term>
+    <term name="effect">Athari</term>
+    <term name="effects">Athari</term>
+    <term name="egg-288">Yai 288</term>
+    <term name="egg-40">Yai 40</term>
+    <term name="eight-point-star">Nyota yenye ncha nane</term>
+    <term name="electric-blue">Bluu ya umeme</term>
+    <term name="emboss">Nafuu</term>
+    <term name="embossed">Iliyoinuliwa</term>
+    <term name="emerald">Zumaridi</term>
+    <term name="emerald-velvet">Velveti ya zumaridi</term>
+    <term name="enable-canvas-rotation-handle">Washa kishikio cha kuzungusha turubai</term>
+    <term name="end-marker">Alama ya mwisho</term>
+    <term name="english-built-in">Kiingereza (kilichojengewa ndani)</term>
+    <term name="enhance-edges">Imarisha kingo</term>
+    <term name="enter-a-finite-rotation-angle">Ingiza pembe ya mzunguko yenye thamani yenye kikomo.</term>
+    <term name="enter-a-hex-rgb-color-such">Ingiza rangi ya RGB ya heksadesimali, kama #1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">Weka rangi ya mandharinyuma kama #RRGGBB.</term>
+    <term name="enter-a-six-digit-hex-color">Ingiza rangi ya heksadesimali yenye tarakimu sita, kama #4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">Ingiza rangi ya uwazi kwa heksadesimali, kama #FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">vipengee. Chagua faili kuhakiki; fungua folda kuvinjari.</term>
+    <term name="entries-shown-listing-limited-narrow-the">vipengee vimeonyeshwa; orodha imewekewa kikomo. Punguza utafutaji.</term>
+    <term name="eraser">Kifutio</term>
+    <term name="exact-pixel">Pikseli halisi</term>
+    <term name="exact-profile-remove-unchecked-sizes">Wasifu kamili; ondoa ukubwa usiochaguliwa</term>
+    <term name="exactly-one">Moja tu</term>
+    <term name="existing-files">Faili zilizopo</term>
+    <term name="existing-images">Picha zilizopo</term>
+    <term name="exit">Toka</term>
+    <term name="export">Hamisha…</term>
+    <term name="export-palette">Hamisha paleti…</term>
+    <term name="export-png-ellipsis-title">Hamisha PNG…</term>
+    <term name="export-png-title">Hamisha PNG</term>
+    <term name="export-representations">Hamisha uwakilishi</term>
+    <term name="export-to-a-separate-file-the">Hamisha kwenye faili tofauti; chanzo hakiwezi kubadilishwa.</term>
+    <term name="exporting">Inahamisha…</term>
+    <term name="eye-60">Jicho 60</term>
+    <term name="eyedropper-sampling">Uchukuaji sampuli wa kidondosheo</term>
+    <term name="fabric-preset">Mpangilio wa awali wa kitambaa</term>
+    <term name="failed">Imeshindikana</term>
+    <term name="failed-fragment"> imeshindwa. </term>
+    <term name="fiber-crimp">Mkunjo wa nyuzi</term>
+    <term name="fiber-diameter-m">Kipenyo cha nyuzi (μm)</term>
+    <term name="file">Faili</term>
+    <term name="file-changed-outside-plan-paint">Faili imebadilishwa nje ya Plan Paint.</term>
+    <term name="file-changed-while-reading-try-again">Faili ilibadilika wakati wa kusoma. Jaribu tena.</term>
+    <term name="file-missing-from-disk">Faili haipo kwenye diski.</term>
+    <term name="file-open-replaces-the-picture-with">Faili &gt; Fungua hubadilisha picha kwa picha kutoka diski. Hifadhi huandika picha yako. Hifadhi kama hukuruhusu kuchagua jina au umbizo jipya. PNG, TIFF na TGA zinaweza kuhifadhi uwazi. JPEG ni ndogo kwa picha za kamera lakini hupoteza undani kila inapowekewa usimbaji tena. BMP na JPEG hutumia mandharinyuma meupe kwa maeneo wazi.
+
+Unaweza kufungua PNG, JPEG, BMP ya rangi ya moja kwa moja, TIFF ya RGB/RGBA isiyobanwa, TGA, WebP, SVG, AVIF, ICO na CUR, pamoja na HEIC/HEIF kwenye macOS. WebP, AVIF na HEIC/HEIF ni za kuingiza tu. Uingizaji wa GIF na BMP yenye paleti umezimwa kwa sababu njia za kusimbua zilizopo si salama kwa faili zisizoaminika. Vipengele vya picha za raster ndani ya SVG pia vimezimwa. WebP iliyohuishwa na APNG hazitumiki. Kuhifadhi hutoa mchoro wa raster uliotandazwa; ICO na CUR huhifadhi picha zao nyingi.
+
+Programu huuliza kabla ya kubadilisha kazi ambayo haijahifadhiwa. Ghairi hukuacha hapa. Uchapishaji hutumia kisanduku cha mfumo cha kuchapisha kinapopatikana. Hifadhi nakala ya picha muhimu kwako.
+
+Picha za karibuni hukumbuka faili kumi na mbili za mwisho zilizofunguliwa au kuhifadhiwa. Kutoka skana au kamera hutumia Windows Image Acquisition kwenye Windows. Kwenye Mac hufungua Image Capture; kwenye Linux hufungua Document Scanner au XSane. Katika programu hizo, hifadhi picha kisha uiburute kwenye Paint au chagua Bandika kutoka. Kifaa kilichounganishwa na kiendeshaji chake vinahitajika.
+
+Weka kama mandharinyuma ya eneo-kazi hutoa Jaza (funika skrini), Panga vigae (rudia) na Weka katikati (hifadhi ukubwa wa picha). Amri hizi huhifadhi nakala zinazotolewa kwenye folda binafsi ya mapendeleo ya Paint ili programu nyingine iendelee kuzitumia.</term>
+    <term name="file-settings-offers-an-interface-hue">Faili &gt; Mipangilio hutoa aina ya rangi ya kiolesura, ikiwemo bluu, waridi, zambarau na kijani. Hakikisho hubadili vidhibiti bila kupaka upya picha yako, ikoni au zana teule za dhahabu. Ghairi hurudisha mwonekano wa awali.
+
+Hifadhi hubadilisha faili iliyokamilika kwa hatua moja isiyogawanyika. Urejeshaji wa hitilafu huwashwa kwa chaguomsingi kila sekunde 60; Mipangilio hukubali sekunde 15 hadi 600. Picha za muda husubiri ishara na ubadilishaji unaoendelea. Huhifadhi picha iliyotandazwa, si maandishi yanayoharirika, miongozo, uteuzi au historia ya kutengua.
+
+Kuanza bila picha huonyesha michoro inayoweza kurejeshwa. Faili &gt; Rejesha mchoro ambao haujakamilika hufungua kivinjari hicho hicho. Ndiyo hufungua nakala iliyorejeshwa ambayo haijahifadhiwa, Hapana huweka picha ya muda kwa baadaye, na Ghairi husimamisha kuvinjari. Hifadhi nakala iliyorejeshwa mahali palipochaguliwa wazi. Urejeshaji hauandiki juu ya faili asili kamwe. Mapendeleo na rekodi za urejeshaji za Rainstar Paint zilizopo hubaki kupatikana kwenye Plan Paint.</term>
+    <term name="file-unavailable-on-disk">Faili haipatikani kwenye diski.</term>
+    <term name="filename-prefix">Kiambishi cha jina</term>
+    <term name="fill">Jaza</term>
+    <term name="fill-pegs">Jaza vigingi</term>
+    <term name="fill-with-color">Jaza kwa rangi</term>
+    <term name="find-edges">Tafuta kingo</term>
+    <term name="fine-glitter">Mng'ao mwembamba</term>
+    <term name="fine-peg">Kigingi chembamba</term>
+    <term name="fine-wool-felt">Felti ya sufu laini</term>
+    <term name="finish">Maliza</term>
+    <term name="finish-stroke">Maliza mpigo</term>
+    <term name="finish-text">Maliza maandishi</term>
+    <term name="finish-the-current-stamp-transform-first">Maliza kwanza ubadilishaji wa sasa wa muhuri.</term>
+    <term name="fit-artwork-within-image">Tosheleza mchoro ndani ya picha</term>
+    <term name="fit-height">Tosheleza urefu</term>
+    <term name="fit-image">Toshea picha</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">Hakiki inayotoshea; sampuli ya jirani wa karibu, bila kukuza.</term>
+    <term name="fit-preview-use-page-setup-to">Tosheleza hakikisho. Tumia Usanidi wa ukurasa kuchagua karatasi na mwelekeo.</term>
+    <term name="fit-sheet">Tosheleza jedwali</term>
+    <term name="fit-window">Tosheleza dirisha</term>
+    <term name="five-point-star">Nyota yenye ncha tano</term>
+    <term name="flip-horizontal">Geuza mlalo</term>
+    <term name="flip-vertical">Geuza wima</term>
+    <term name="focus-canvas">Lenga turubai</term>
+    <term name="folder">Folda</term>
+    <term name="font">Fonti</term>
+    <term name="font-family">Familia ya fonti</term>
+    <term name="font-size">Ukubwa wa fonti</term>
+    <term name="for-i-know-the-plans-i-lines">Kwa maana nayajua mipango niliyo nayo kwa ajili yenu, asema BWANA, mipango ya ustawi wala si ya madhara, ya kuwapa tumaini na siku zijazo.
+
+Yeremia 29:11
+
+Plan Paint ndilo jina la programu kuanzia toleo 1.0. Matoleo ya awali yaliitwa Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">Kwa maana nayajua mipango niliyo nayo kwa ajili yenu, asema BWANA, mipango ya ustawi wala si ya madhara, ya kuwapa tumaini na siku zijazo.
+Yeremia 29:11</term>
+    <term name="foreground">Mbele</term>
+    <term name="four-point-star">Nyota yenye ncha nne</term>
+    <term name="frame">Fremu </term>
+    <term name="frames"> fremu · </term>
+    <term name="free-form-selection">Uteuzi huru</term>
+    <term name="freehand-shape">Umbo la kuchora kwa mkono</term>
+    <term name="from-scanner-or-camera">Kutoka skana au kamera…</term>
+    <term name="full-screen">Skrini nzima</term>
+    <term name="full-screen-is-unavailable-from-this">Skrini nzima haipatikani kutoka kwa mwenyeji huyu wa dirisha.</term>
+    <term name="gallery">Matunzio…</term>
+    <term name="gamma">Gama</term>
+    <term name="gap">Nafasi</term>
+    <term name="gear">Gurudumu la meno</term>
+    <term name="gel-pen">Kalamu ya jeli</term>
+    <term name="generate">Tengeneza</term>
+    <term name="generated-carpet-texture-preview">Hakikisho la umbile la zulia lililotengenezwa</term>
+    <term name="generation-effects-and-strip-previews-report">Muhtasari wa uundaji, athari na mikanda huonyesha ukuzaji na upunguzaji wa mipaka; pikseli zilizohifadhiwa hazina historia hiyo.</term>
+    <term name="geometry">Jiometri</term>
+    <term name="glass-tile">Kigae cha kioo</term>
+    <term name="gold">Dhahabu</term>
+    <term name="gold-edge-handles-skew-square-handles">Vishikio vya dhahabu vya ukingo hupinda; vya mraba hubadili ukubwa.
+Buruta kishikio cha mzunguko kuzungusha. Shift hufunga kwa hatua za 15°. Escape huondoa uteuzi.</term>
+    <term name="gradient-fills">Mijazo ya mpito wa rangi</term>
+    <term name="gradient-stop-color">Rangi ya kituo cha mpito</term>
+    <term name="gradient-stops-click-to-add-drag">Vituo vya mpito: bofya kuongeza, buruta kusogeza; tumia Kituo na Nafasi kuhariri kwa kibodi</term>
+    <term name="gradient-tools">Zana za mwinuko wa rangi</term>
+    <term name="gradients">Mipito ya rangi</term>
+    <term name="grain">Chembechembe</term>
+    <term name="grain-angle">Pembe ya chembechembe</term>
+    <term name="grain-scale">Kipimo cha chembechembe</term>
+    <term name="grayscale">Kijivu</term>
+    <term name="green">Kijani</term>
+    <term name="gridlines">Mistari ya gridi</term>
+    <term name="guide">Mwongozo</term>
+    <term name="guides">Miongozo</term>
+    <term name="gunmetal">Metali nyeusi</term>
+    <term name="hard-eraser">Kifutio kigumu</term>
+    <term name="hardness">Ugumu</term>
+    <term name="heal-continuous-clone">Rekebisha / nakili kwa mwendelezo</term>
+    <term name="healing">Urekebishaji</term>
+    <term name="heart">Moyo</term>
+    <term name="height">Urefu</term>
+    <term name="height-px">Urefu (px)</term>
+    <term name="hello-a-picture-can-begin-with">Habari! Picha inaweza kuanza kwa alama moja ndogo. Mwongozo huu huonyesha pa kubofya na jinsi ya kujaribu tena. Funga kitabu hiki kwa × juu kushoto, au bofya kitufe cha ? upande wa kulia wa utepe. F1 pia hukificha au kukionyesha.</term>
+    <term name="hex">Heksadesimali</term>
+    <term name="hexagon">Heksagoni</term>
+    <term name="hexagon-360">Heksagoni 360</term>
+    <term name="hexagon-48">Heksagoni 48</term>
+    <term name="hillshade-relief">Mwinuko wenye vivuli</term>
+    <term name="home">Mwanzo</term>
+    <term name="horizontal">Mlalo</term>
+    <term name="horizontal-gap">Pengo la mlalo</term>
+    <term name="horizontal-margin">Pambizo la mlalo</term>
+    <term name="horizontal-spacing">Nafasi ya mlalo</term>
+    <term name="hot">Imeangaziwa</term>
+    <term name="hotspot">Nukta tendaji…</term>
+    <term name="houndstooth">Ruwaza ya meno ya mbwa</term>
+    <term name="hue">Aina ya rangi</term>
+    <term name="hue-saturation">Toni / uenezi wa rangi</term>
+    <term name="icon">Aikoni</term>
+    <term name="icon-sizes">Ukubwa wa ikoni</term>
+    <term name="icon-sizes-ellipsis">Ukubwa wa ikoni…</term>
+    <term name="icon-state-variants">Matoleo ya hali za aikoni</term>
+    <term name="icon-tools">Zana za aikoni</term>
+    <term name="icon-validation">Uthibitishaji wa aikoni</term>
+    <term name="image">Picha</term>
+    <term name="image-changed-reopen-alpha-tools">Picha imebadilika. Fungua tena zana za alfa.</term>
+    <term name="image-changed-reopen-effects">Picha imebadilika. Fungua Athari tena.</term>
+    <term name="image-changed-reopen-palette-conversion">Picha imebadilika. Fungua ubadilishaji wa paleti tena.</term>
+    <term name="image-order-comma-separated-numbers">Mpangilio wa picha (nambari zilizotenganishwa kwa koma)</term>
+    <term name="image-properties">Sifa za picha</term>
+    <term name="images">Picha</term>
+    <term name="import-palette">Ingiza paleti…</term>
+    <term name="index-paint">Chora kwa faharasa</term>
+    <term name="indexed-1-4-8-bpp-24">Faharasa: biti 1/4/8; 2→4. Alfa &lt;128 wazi; vingine vina mandharinyuma meupe.</term>
+    <term name="indexed-output-alpha-threshold-128-white">Matokeo ya faharasa: kizingiti cha alfa 128, mandharinyuma meupe, bila dithering.</term>
+    <term name="indexed-preview">Hakiki ya faharasa</term>
+    <term name="indexed-sources-dib">Vyanzo vya faharasa → DIB</term>
+    <term name="inner-void-lasso">Laso ya nafasi tupu ya ndani</term>
+    <term name="input-black">Nyeusi ya ingizo</term>
+    <term name="input-white">Nyeupe ya ingizo</term>
+    <term name="inserts">Viingizo</term>
+    <term name="install-document-scanner-simple-scan-or">Sakinisha Document Scanner (simple-scan) au XSane, kisha ujaribu amri hii tena.</term>
+    <term name="interface-color">Rangi ya kiolesura</term>
+    <term name="interface-hue-0-to-359-degrees">Aina ya rangi ya kiolesura, digrii 0 hadi 359; bluu ya kifalme ni 220</term>
+    <term name="interface-settings-saving-and-recovery">Mipangilio ya kiolesura, kuhifadhi na urejeshaji</term>
+    <term name="invalid-color">Rangi si halali</term>
+    <term name="invert">Geuza</term>
+    <term name="invert-selection">Geuza uteuzi</term>
+    <term name="italic">Italiki</term>
+    <term name="ivory-felt">Felti ya rangi ya pembe za ndovu</term>
+    <term name="jpeg-quality">Ubora wa JPEG</term>
+    <term name="keep">Hifadhi</term>
+    <term name="keep-crash-recovery-snapshots">Hifadhi picha za muda za urejeshaji baada ya hitilafu</term>
+    <term name="keep-fragment-label">Hifadhi: </term>
+    <term name="kraft-paper">Karatasi ya kraft</term>
+    <term name="labels">Lebo</term>
+    <term name="lag-px">Ucheleweshaji (px)</term>
+    <term name="laid-paper">Karatasi yenye mistari ya nyuzi</term>
+    <term name="language">Lugha</term>
+    <term name="language-and-accessible-drawing">Lugha na kuchora kwa ufikivu</term>
+    <term name="language-changes-take-effect-after-restarting">Mabadiliko ya lugha yatatumika baada ya kuanzisha upya Plan Paint.</term>
+    <term name="leaf">Jani</term>
+    <term name="leave-atlas">Toka kwenye atlasi</term>
+    <term name="left-arrow">Mshale wa kushoto</term>
+    <term name="legacy-xor-pixels">Pikseli za XOR za zamani</term>
+    <term name="legacy-xor-stamp-unavailable">XOR ya zamani: muhuri haupatikani.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">Mwonekano wa herufi</term>
+    <term name="levels">Viwango</term>
+    <term name="lift-wheel">Inua gurudumu</term>
+    <term name="light">Angavu</term>
+    <term name="light-direction">Mwelekeo wa mwanga (°)</term>
+    <term name="lightning">Radi</term>
+    <term name="line">Mstari</term>
+    <term name="line-and-shape-rendering">Uchoraji wa mistari na maumbo</term>
+    <term name="linear">Ya mstari</term>
+    <term name="lines-and-shapes">Mistari na maumbo</term>
+    <term name="load-alt">Jaza rangi mbadala</term>
+    <term name="load-and-operate">Jaza na endesha</term>
+    <term name="load-primary">Jaza rangi kuu</term>
+    <term name="loading-preview">Inapakia hakiki…</term>
+    <term name="local-8-magnifier">Kikuza cha eneo cha 8×</term>
+    <term name="long-oval-300">Duara dufu refu 300</term>
+    <term name="long-oval-40">Duara dufu refu 40</term>
+    <term name="long-rack-144">Reli ndefu ya meno 144</term>
+    <term name="magic-wand-all-similar-colors">Fimbo ya uchawi (rangi zote zinazofanana)</term>
+    <term name="magnification">Ukuzaji (×)</term>
+    <term name="magnifier">Kikuza</term>
+    <term name="maintain-aspect-ratio">Hifadhi uwiano wa vipimo</term>
+    <term name="many">Nyingi</term>
+    <term name="margin">Pambizo</term>
+    <term name="marker">Kalamu ya kutia alama</term>
+    <term name="mask">Barakoa</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">Vipimo vinatofautiana. Washa kubadilisha ukubwa wa barakoa.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">Wastani wa RGB ya barakoa; alfa yake hupuuzwa. RGB huhifadhiwa.</term>
+    <term name="materials">Nyenzo</term>
+    <term name="materials-includes-a-custom-tile-alongside">Nyenzo hujumuisha kigae maalumu pamoja na matunzio ya ruwaza. Chagua Hariri ruwaza maalumu kufungua turubai yake tofauti. Kushoto huchora nyeusi; kulia huchora nyeupe. Hakikisho linalojirudia huonyesha kinyago cha nyenzo. Weka upana na urefu kuanzia pikseli 1 hadi 128.
+
+Kigae kina Tengua na Rudia zake na huhifadhiwa kwa uanzishaji unaofuata. Rudi kwenye turubai kuu hurejesha picha, mwonekano, uteuzi na historia. Kuu na Alt hutoa rangi zake unapopaka.</term>
+    <term name="matte-rgb">Mandharinyuma RGB</term>
+    <term name="medium-peg">Kigingi cha wastani</term>
+    <term name="mesh">Wavu</term>
+    <term name="metallic-chrome">Kromu ya metali</term>
+    <term name="middle-left">Katikati kushoto</term>
+    <term name="middle-right">Katikati kulia</term>
+    <term name="missing-profile-sizes">Vipimo vya wasifu vinavyokosekana</term>
+    <term name="mix-effect">Athari ya kuchanganya</term>
+    <term name="mix-existing-pixels">Changanya pikseli zilizopo</term>
+    <term name="more">Zaidi</term>
+    <term name="more-shapes">Maumbo zaidi</term>
+    <term name="mosaic-96-colors-per-hue">Musaiki (rangi 96 kwa kila aina ya rangi)</term>
+    <term name="moss-felt">Felti ya moss</term>
+    <term name="move-down">Sogea chini</term>
+    <term name="move-left">Sogea kushoto</term>
+    <term name="move-right">Sogea kulia</term>
+    <term name="move-text">Sogeza maandishi</term>
+    <term name="move-to-position">Sogea hadi nafasi</term>
+    <term name="move-up">Sogea juu</term>
+    <term name="moving-and-resizing-the-spirograph">Kusogeza na kubadili ukubwa wa Spirograph</term>
+    <term name="moving-rooms">Vyumba vinavyosogea</term>
+    <term name="nap-disorder">Kutokuwa na mpangilio kwa manyoya</term>
+    <term name="native-host-services-are-not-attached">Huduma asilia za mwenyeji hazijaunganishwa</term>
+    <term name="natural-pencil">Penseli asilia</term>
+    <term name="new">Mpya</term>
+    <term name="new-fibers">Nyuzi mpya</term>
+    <term name="new-output-folder">Folda mpya ya matokeo</term>
+    <term name="new-paper">Karatasi mpya</term>
+    <term name="next">Inayofuata</term>
+    <term name="night-paper">Karatasi ya usiku</term>
+    <term name="no-color">Bila rangi</term>
+    <term name="no-fill">Bila ujazo</term>
+    <term name="no-outline">Bila mstari wa nje</term>
+    <term name="none">Hakuna</term>
+    <term name="normal">Kawaida</term>
+    <term name="normalize-sizes">Sawazisha ukubwa</term>
+    <term name="not-drawn-from-the-svg"> · Haikuchorwa kutoka SVG: </term>
+    <term name="ocean">Bahari</term>
+    <term name="octagon">Oktagoni</term>
+    <term name="of"> kati ya </term>
+    <term name="offset-x">Uhamisho X</term>
+    <term name="offset-y">Uhamisho Y</term>
+    <term name="oil">Mafuta</term>
+    <term name="oil-brush">Brashi ya mafuta</term>
+    <term name="ok">Sawa</term>
+    <term name="one-or-more">Moja au zaidi</term>
+    <term name="opacity">Uwazi hafifu</term>
+    <term name="opacity-percent">Uwazi hafifu %</term>
+    <term name="opaque">Isiyo na uwazi</term>
+    <term name="opaque-matte-output">Toleo lenye mandharinyuma yasiyopitisha mwanga</term>
+    <term name="open">Fungua</term>
+    <term name="open-a-sprite-sheet-and-choose">Fungua laha ya sprite na uchague Safu mlalo na Safu wima. Majina ya faili yenye sprite, sheet, atlas, tileset, walk au idle hupendekeza usanidi huu kiotomatiki; tumia Atlasi &gt; Sanidi gridi kwa picha nyingine. Pambizo na nafasi hushughulikia laha zenye nafasi za ziada.
+
+Bofya sprite kwenye utepe kuihariri. Alt+Left / Alt+Right hupitia fremu, hata baada ya kurudi Mwanzo kuchora. Bofya sprite kadhaa huku ukishikilia Ctrl kuhifadhi mfuatano. Panua matunzio huonyesha safu za awali ili iwe rahisi kuchagua mfuatano wa wima. Fremu zote hurudisha mfuatano mzima. Hifadhi huandika laha nzima. Kila sprite ni turubai moja tambarare; hakuna tabaka wala chombo cha uhuishaji kinachoundwa.
+
+ICO na CUR hufungua kila ukubwa uliohifadhiwa. Nukta tendaji za CUR zinaweza kuingizwa kama pikseli X/Y au kuchaguliwa kwa Chagua kwenye turubai. Hifadhi huhifadhi kila ingizo. Hifadhi kama kutoka picha hadi ICO au CUR hutoa ukubwa wa kawaida. Kuhifadhi kama PNG au umbizo jingine la kawaida hutoa picha ya ikoni ya sasa.
+
+SVG hugeuzwa kuwa raster inapoingizwa. AVIF na HEIC/HEIF ya macOS pia huingizwa kwenye turubai; Hifadhi huchagua PNG, JPEG, BMP, TIFF, TGA, ICO au CUR. WebP na AVIF ni za kuingiza tu; GIF haitumiki. WebP iliyohuishwa na APNG pia hukataliwa.
+
+Unganisha kingo hupitisha mipigo ya brashi kwenye kingo pinzani na kurudia nakala jirani kwa ukaguzi wa mishono. Hifadhi uwazi huweka kila thamani ya alfa unapopaka upya. Bofya kulia fremu nyingine kuiweka juu kwa 50% bila kubadili fremu ya sasa au picha inayotolewa; Ondoa picha ya rejea huiondoa.</term>
+    <term name="open-arrow">Mshale wazi</term>
+    <term name="open-as-new-image">Fungua kama picha mpya</term>
+    <term name="open-ellipsis">Fungua…</term>
+    <term name="open-image">Fungua picha</term>
+    <term name="open-image-ellipsis">Fungua picha…</term>
+    <term name="open-the-arrow-on-the-fill">Fungua mshale wa ndoo ya Jaza na uchague Tumia mpito wa rangi. Utepe wa Mipito ya rangi hutoa mipangilio kumi na miwili, ikiwemo Wigo wa upinde wa mvua, Moto wa machweo, Bluu ya umeme, Kromu ya metali, Metali nyeusi na Galaksi ya zambarau. Ya mstari hufuata pembe teule: digrii 0 hutoka kushoto kwenda kulia; 90 kutoka juu kwenda chini. Ya mviringo husambaa kutoka katikati ya eneo lililoungana.
+
+Bofya utepe wa rangi kuongeza kituo, kisha buruta kishikio chake. Kituo na Nafasi hutoa uteuzi na uwekaji sahihi. Rangi hufungua kihariri cha rangi na alfa ya kituo bila kubadili Kuu au Alt. Ongeza, Ondoa na Geuza mpangilio huhariri mfuatano; weka vituo kati ya 2 na 32.
+
+Bofya turubai kujaza. Uteuzi, matundu yake na miongozo huzuia eneo lililoungana. Kila ujazo hutenguliwa mara moja. Kuhariri vituo huathiri ujazo unaofuata; Tengua kisha ujaze tena kubadili mpito uliopakwa. Mipangilio hudumu kwa kipindi hiki. Ujazo sare / wa nyenzo hurudisha ndoo ya kawaida.</term>
+    <term name="open-the-file-tab-as-a">Fungua kichupo cha Faili kama menyu</term>
+    <term name="open-the-file-tab-as-a-2">Fungua kichupo cha Faili kama ukurasa</term>
+    <term name="open-the-path-arrow-and-choose">Fungua mshale wa Njia na uchague Spirografu. Utepe wake una katalogi tofauti za miongozo na viingizo. Anza na pete na gurudumu, kisha chunguza miongozo yenye maumbo, reli za meno na viingizo vingine vinavyofaa. Kifaa chenye uwazi kiasi ni mwongozo wa muda; hakibaki kwenye picha iliyohifadhiwa.
+
+Buruta kigingi kutoka utepe hadi tundu la kiingizo. Tumia Jaza kujaza wino kwenye kigingi. Bofya kigingi kukichagua kisha uchague nyenzo ya brashi kwenye Nyenzo au menyu ya nyenzo ya kigingi. Kichwa chake huonyesha hakikisho la athari. Kalamu ya jeli hutoa mstari sare wenye tofauti ndogo na mng'ao mdogo. Buruta katikati ya kiingizo kukiendesha; vigingi vyenye wino huchora kinapofuata mwongozo.
+
+Sogeza tegemeo kwa kuburuta mwili wake; kitufe chekundu cha kufunga hukiondoa. Kuondoa kiingizo hufuta vigingi vyake. Zana zinazoondoa mwongozo wa kawaida huondoa pia spirografu, huku mistari iliyochorwa ikibaki.</term>
+    <term name="operate">Endesha</term>
+    <term name="operation">Operesheni</term>
+    <term name="optical-roughness">Ukwaruzo wa kioptiki</term>
+    <term name="organic">Asilia</term>
+    <term name="original">Asili</term>
+    <term name="original-grey-blue">Kijivu-bluu asilia</term>
+    <term name="original-size">Ukubwa asili</term>
+    <term name="other-painting-tools-return-this-image">Zana nyingine za kuchora hurudisha picha hii kwenye matokeo ya RGBA.</term>
+    <term name="outline-letters">Chora mipaka ya herufi</term>
+    <term name="outline-px">Mstari wa nje (px)</term>
+    <term name="output">Matokeo</term>
+    <term name="output-black">Nyeusi ya tokeo</term>
+    <term name="output-format">Umbizo la toleo</term>
+    <term name="output-manifest">Orodha ya matokeo</term>
+    <term name="output-white">Nyeupe ya tokeo</term>
+    <term name="oval">Duara dufu</term>
+    <term name="oval-240">Duara dufu 240</term>
+    <term name="oval-36">Duara dufu 36</term>
+    <term name="oval-callout">Kiputo cha duara dufu</term>
+    <term name="oxblood-velvet">Velveti nyekundu nzito</term>
+    <term name="padding">Ukingo</term>
+    <term name="page-setup">Usanidi wa ukurasa</term>
+    <term name="page-setup-ellipsis">Usanidi wa ukurasa…</term>
+    <term name="paint-help-f1">Msaada wa Paint (F1)</term>
+    <term name="paint-load">Kiasi cha rangi</term>
+    <term name="palette">Paleti</term>
+    <term name="palette-conversion">Badilisha paleti</term>
+    <term name="palette-ellipsis">Paleti…</term>
+    <term name="palette-entries">Vipengee vya paleti</term>
+    <term name="paper-color">Rangi ya karatasi</term>
+    <term name="paper-size-and-margins-in-millimetres">Ukubwa wa karatasi na pambizo kwa milimita. Picha huwekwa katikati ili itoshee.</term>
+    <term name="paper-texture">Umbile la karatasi</term>
+    <term name="paper-tooth">Ukwaruzo wa karatasi</term>
+    <term name="parallelogram">Msambamba</term>
+    <term name="parchment">Ngozi ya kuandikia</term>
+    <term name="partial-alpha-and-legacy-xor-depend">Alfa ya kiasi na XOR ya zamani hutegemea programu lengwa.</term>
+    <term name="partial-alpha-converted">Alfa nusu iliyobadilishwa</term>
+    <term name="paste">Bandika</term>
+    <term name="paste-alpha">Bandika alfa</term>
+    <term name="pastel">Pasteli</term>
+    <term name="path">Njia</term>
+    <term name="pattern">Ruwaza</term>
+    <term name="pattern-height-in-pixels">Urefu wa ruwaza kwa pikseli</term>
+    <term name="pattern-width-in-pixels">Upana wa ruwaza kwa pikseli</term>
+    <term name="patterns">Ruwaza</term>
+    <term name="peg">Kigingi </term>
+    <term name="peg-medium">Nyenzo ya kigingi</term>
+    <term name="pegs-drag-into-a-hole">Vigingi · buruta kwenye tundu</term>
+    <term name="pencil">Penseli</term>
+    <term name="pentagon">Pentagoni</term>
+    <term name="pentagon-300">Pentagoni 300</term>
+    <term name="pentagon-48">Pentagoni 48</term>
+    <term name="percentage">Asilimia</term>
+    <term name="perspective">Perspektivu</term>
+    <term name="phase">Awamu</term>
+    <term name="pick-on-canvas">Chagua kwenye turubai</term>
+    <term name="pile-sheet-depth-mm">Kina cha manyoya / laha (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">Mpaka wa waridi: mipaka ya picha. Pikseli za nje hukatwa.</term>
+    <term name="pixels">Pikseli</term>
+    <term name="pixels-fragment"> pikseli</term>
+    <term name="pixels-unused-right-bottom"> pikseli · zisizotumika kulia/chini: </term>
+    <term name="place">Weka</term>
+    <term name="place-fine-peg">Weka kalamu nyembamba</term>
+    <term name="place-text">Weka maandishi</term>
+    <term name="plain">Rahisi</term>
+    <term name="plan-paint-help">Msaada wa Plan Paint</term>
+    <term name="plan-paint-picture">Picha ya Plan Paint</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint hutumia vidhibiti asilia vya GUI.Forms na uchoraji wa taswira kwa CPU. Kiolesura cha zamani cha SDL/ImGui kimepitwa na wakati na hakijumuishwi katika matoleo. Programu imeandikwa kwa C++, ikitumia aina zilizo wazi, shughuli na callbacks zenye majina, umiliki wazi na mizunguko ya kihesabu inayokaguliwa. Nilichagua utepe wa Paint ya Windows 7/10 kuwa rejea ya mwonekano na tabia.
+
+Ninahifadhi hati kama picha ya RGBA iliyo mfululizo kwenye kumbukumbu. Ishara za kuhariri huunda vituo vya kutengua, na uteuzi unaoelea humiliki pikseli zake hadi ubandikwe. Ujazo wa eneo hupata eneo kabla ya kulipaka, ili ujazo wenye ruwaza utumie tena rangi asili kwa usalama.
+
+Kwa kubadili kipimo, nilihamisha mfano wa CONV* wa tovuti hadi C++ asilia kwa usahihi maradufu, mipango ya sampuli iliyohesabiwa mapema na hifadhi ya mfanyakazi inayotumika tena. Vipimo vilivyobadilika huunganisha kwa integrali ujenzi upya katika maeneo kamili ya pikseli lengwa. Vipimo visivyobadilika huhifadhi sampuli zake halisi. Alfa huzidishwa mapema wakati wa kuchukua sampuli upya ili kuepuka mipaka yenye rangi. Mistari mifupi kuliko pikseli tano hutumia kanuni wazi ya ukadiriaji kati ya nukta wa mstari mfupi kwa sababu kiolezo cha nukta tano hakipo humo.
+
+Kwa uumbaji huru, nilikusanya uga wa pamoja wa CONV wa makala katika atlasi ya pamoja ya udhibiti wa daraja la tano, kisha nikaunda wavu mpana wa pembetatu kwa jiometri. Toleo dogo la beta-nyota hutoa nyenzo. Rangi huzuiliwa kwenye kutopenyeza mwanga kunakopatikana kabla ya kufanya wastani. Ubadilishaji wa mwisho wa afaini na wavu hukata maeneo ya pikseli lengwa kwenye seli za chanzo na kuunganisha kila sehemu kwa integrali. Matayarisho hufanywa na mfanyakazi wa nyuma, na kuburuta hutumia tena nyenzo iliyokusanywa.
+
+Ninatumia stb na libtiff kusimba na kusimbua faili, na libwebp kusimbua. GUI.Forms na maktaba za picha huhifadhi taarifa zao za leseni zinazoruhusu matumizi mapana. Huu ni utekelezaji huru; hauna msimbo au michoro ya Paint ya Microsoft.</term>
+    <term name="plum-velvet">Velveti ya zambarau ya plamu</term>
+    <term name="png-entries-require-png-aware-icon">Maingizo ya PNG yanahitaji programu za aikoni zinazotumia PNG.</term>
+    <term name="png-exported">PNG imehamishwa.</term>
+    <term name="polka-dots">Madoa ya duara</term>
+    <term name="polygon">Poligoni</term>
+    <term name="position">Nafasi (%)</term>
+    <term name="position-preview-apply-to-paint-escape">Weka hakiki; Tekeleza ili kuchora. Escape hughairi.</term>
+    <term name="posterize-no-dither">Punguza viwango vya rangi (bila ditha)</term>
+    <term name="preparing-palette-and-preview">Inatayarisha paleti na hakikisho…</term>
+    <term name="preparing-preview">Inaandaa onyesho…</term>
+    <term name="preserve-transparency">Hifadhi uwazi</term>
+    <term name="preset">Mpangilio awali</term>
+    <term name="presets">Mipangilio ya awali</term>
+    <term name="press-search-refresh-to-apply-the">Bonyeza Tafuta / onyesha upya kutumia folda na utafutaji.</term>
+    <term name="preview">Onyesho la awali</term>
+    <term name="preview-only-open-loads-the-file">Hakiki tu. Fungua hupakia faili; muhuri hubadilisha pikseli unapowekwa tu.</term>
+    <term name="preview-scale">Kipimo cha onyesho</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">Hakiki nakala tuli; picha za chanzo hazibadiliki.</term>
+    <term name="previous">Iliyotangulia</term>
+    <term name="primary">Kuu</term>
+    <term name="primary-and-alt-each-hold-one">Kuu na Alt kila moja hushikilia nyenzo moja: Sare, Bila rangi, brashi au ruwaza. Chagua nafasi kisha nyenzo; kuchagua brashi hufuta ruwaza yake na kuchagua ruwaza hufuta brashi yake. Bofya kulia rangi au nyenzo kuiweka kwenye Alt. Kubadili rangi huhifadhi nyenzo iliyochaguliwa. Visanduku vya rangi huonyesha yaliyowekwa.
+
+Nafasi zote mbili hubaki kupatikana. Alt hujaza maeneo yasiyofunikwa ya ruwaza na brashi za Kuu; Alt Bila rangi huyaacha wazi. Washa Alt hupaka sehemu ya ndani karibu na Lainisha mistari kutumia Kuu kwenye ukingo wa umbo au njia na Alt ndani. Swichi ikiwa imezimwa, sehemu zote mbili hutumia nyenzo ileile iliyochanganywa. Swichi za Ukingo na Jaza hudhibiti sehemu zinazochorwa. Kuchora kwa kitufe cha kulia hutumia Alt, hata Kuu ikiwa Sare.
+
+Lainisha mistari hubadili kati ya kingo zilizolainishwa na kingo kali za pikseli. Ukubwa huweka upana wa mpigo. Penseli ndogo ya Mwanzo daima hutumia ncha sare ya pikseli moja bila kujali nyenzo ya brashi.
+
+Nyenzo hujumuisha ncha za kaligrafia, kopo la kunyunyizia, mafuta, krayoni, kalamu ya kutia alama, penseli asilia, rangi ya maji, manyoya, pasteli na mkaa, pamoja na mistari, miraba, ruwaza za kusuka na msongamano wa ditha. Krayoni ina kiini kizito cha nta na ukingo uliokatika; mkaa una kiini kidogo na ukingo mpana wa unga wenye chembechembe. Chembechembe, ukwaruzo wa karatasi na kiasi cha rangi hurekebisha uso.
+
+Mshale wa Brashi huchagua Kuongeza, Changanya, Rekebisha, Zulia au Brashi ya ditha. Changanya huchora upotoshaji wa eneo kwenye pikseli zilizopo; kichupo chake cha Zana hutoa athari, nguvu, kipimo na awamu. Rekebisha huchukua chanzo kwanza kisha kupaka kutoka humo kwa uhamisho uliolinganishwa. Ugumu hudhibiti ukingo pekee. Ulinganishi wa rangi hutumia mazingira nje ya mpigo; Nakili sawasawa huzima marekebisho. Zima ulinganishi wa chanzo kurudia sehemu ileile ya chanzo. Hifadhi uwazi huhifadhi alfa ya lengwa. Weka chanzo huchagua asili nyingine. Kinyunyizio cha kuongeza hutoa Mng'ao mwembamba. Zulia hutengeneza umbile la nyuzi kutoka mipangilio kumi na miwili. Vitelezi vyake kumi hudhibiti muundo wa velveti hadi felti, kipenyo cha nyuzi, kina, kutokuwa na mpangilio, mkunjo, ukwaruzo, dai, mwanga, mwinamo na ukuzaji. Mwinuko wenye vivuli huongeza vivuli vya uso; Nyuzi mpya hubadili mbegu. Kubali hakikisho kisha upake. Mipangilio ya zulia hufungua kitengeneza tena. Dai na mwanga huamua rangi ya umbile. Faili &gt; Mipangilio hutoa vitambaa hivyo hivyo kuzunguka turubai. Penseli na Brashi zina Kidhibiti mtetemo kinachosanidiwa kulainisha mpigo.
+
+Kitufe cha paleti hupitia Msingi, Maalumu na Zenye mandhari. Maalumu ina rangi 29 zilizohifadhiwa na sampuli ya Uwazi yenye mstari mwekundu wa mshazari. Safu za mandhari zina Kuu, Alt na rangi ya msisitizo. Hariri rangi hutoa uchaguzi wa RGB au OKHSL, RGB ya nambari, heksadesimali na OKLab. Musaiki hutoa seli 96 za rangi zenye mipaka kwa kila aina ya rangi, zikipungua kuelekea ukolezi. Paneli yake maalumu hukumbuka rangi 29 kati ya uanzishaji. Chagua nafasi, weka rangi yake na ubofye Ongeza kwenye rangi maalumu. Sawa hutekeleza uchaguzi; Ghairi huhifadhi asili.</term>
+    <term name="primary-click">Mbofyo Mkuu</term>
+    <term name="primary-color">Rangi kuu</term>
+    <term name="prime-31">Namba tasa 31</term>
+    <term name="prime-37">Namba tasa 37</term>
+    <term name="print">Chapisha</term>
+    <term name="print-ellipsis">Chapisha…</term>
+    <term name="print-preview">Hakikisho la uchapishaji</term>
+    <term name="print-preview-ellipsis">Hakikisho la uchapishaji…</term>
+    <term name="printer">Printa</term>
+    <term name="production">Uzalishaji</term>
+    <term name="properties">Sifa…</term>
+    <term name="protect-body">Linda sehemu ya ndani</term>
+    <term name="purple-galaxy">Galaksi ya zambarau</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px zimechaguliwa</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">Reli ya meno 150</term>
+    <term name="rack-96">Reli ya meno 96</term>
+    <term name="radius-px">Nusu kipenyo (px)</term>
+    <term name="rainbow-spectrum">Wigo wa upinde wa mvua</term>
+    <term name="reading-folder">Inasoma folda…</term>
+    <term name="ready">Tayari</term>
+    <term name="recent-pictures">Picha za karibuni</term>
+    <term name="recover">Rejesha </term>
+    <term name="recover-unfinished-artwork">Rejesha mchoro ambao haujakamilika</term>
+    <term name="recover-unfinished-artwork-ellipsis">Rejesha mchoro ambao haujakamilika…</term>
+    <term name="recovery">Urejeshaji</term>
+    <term name="rectangle">Mstatili</term>
+    <term name="rectangular-selection">Uteuzi wa mstatili</term>
+    <term name="recycled-paper">Karatasi iliyosindikwa upya</term>
+    <term name="red">Nyekundu</term>
+    <term name="redo">Rudia</term>
+    <term name="redo-ctrl-command-y">Rudia (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">Pakia tena na utupe mabadiliko ya hapa? Hifadhi nakala kwanza ili kuyahifadhi.</term>
+    <term name="reload-from-disk">Pakia tena kutoka diski…</term>
+    <term name="remove">Ondoa</term>
+    <term name="remove-bookmark">Ondoa alamisho</term>
+    <term name="remove-fragment-label"> · Ondoa: </term>
+    <term name="remove-insert">Ondoa kiingizo</term>
+    <term name="rename-outputs">Badili majina</term>
+    <term name="rendering"> · Inachora taswira…</term>
+    <term name="rendering-fibers">Inachora nyuzi…</term>
+    <term name="repeat-effect">Rudia athari…</term>
+    <term name="repeating-preview">Hakikisho linalojirudia</term>
+    <term name="replace">Badilisha</term>
+    <term name="replace-chosen-sizes-keep-other-images">Badilisha ukubwa uliochaguliwa; hifadhi picha nyingine</term>
+    <term name="replace-existing">Badilisha zilizopo</term>
+    <term name="replace-fragment-label"> · Badilisha: </term>
+    <term name="replace-this-image">Badilisha picha hii</term>
+    <term name="representative-reject-flecks">Sampuli wakilishi (kataa madoadoa)</term>
+    <term name="requested-containing-folder-file-selection-is">Folda inayohifadhi imeombwa; kuchagua faili hakupatikani.</term>
+    <term name="requested-file-selection-in-the-file">Uchaguzi wa faili umeombwa katika kidhibiti faili.</term>
+    <term name="required-sizes">Vipimo vinavyohitajika</term>
+    <term name="reset">Weka upya</term>
+    <term name="reset-view-upright">Rudisha mwonekano wima</term>
+    <term name="resize">Badili ukubwa</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">Badili ukubwa hukubali asilimia au vipimo vya pikseli. Acha Hifadhi uwiano wa vipimo ikiwa imetiwa tiki kuepuka kunyoosha. Badili kipimo cha mchoro hutumia CONV* kujenga picha upya; izime kubadili mpaka wa turubai tu. Mipaka midogo hukata. Mikubwa huongeza Alt kuzunguka picha iliyopo.
+
+Kishikio cha mviringo nje ya kona ya juu kulia ya uteuzi huuzungusha kwa uhuru. Kiburute kuzunguka kitu; shikilia Shift kwa hatua za digrii 15. Achia kumaliza mzunguko, kisha bonyeza Escape ukitaka kuweka uteuzi. Utepe wa Uteuzi pia hukuruhusu kuingiza pembe yoyote, huku nambari chanya zikizungusha kuelekea saa. CONV hutayarisha nyenzo asili mara moja na kuitumia tena unapoburuta. Uteuzi mkubwa unaweza kuchukua muda kutayarisha.
+
+Menyu hiyo hiyo ina mizunguko sahihi ya robo na nusu duara, pamoja na ugeuzaji wa mlalo au wima. Ukiwa na uteuzi, maudhui hayo pekee hubadilika. Bila uteuzi, picha nzima huzunguka ndani ya turubai iliyopanuliwa. Vishikio vinne vidogo vya dhahabu nje ya katikati ya kingo hupinda uteuzi kwa mchepuko. Vya juu na chini huteleza kushoto/kulia; vya kushoto na kulia juu/chini. Ukingo pinzani hubaki tuli. Pikseli na kinyago cha uteuzi hubadilishwa pamoja. Badili ukubwa pia ina pembe za mchepuko za mlalo na wima. Buruta vishikio vya mraba kuzunguka uteuzi kubadili ukubwa wa pikseli, au vishikio vitatu kwenye ukingo wa turubai kubadili mpaka wa karatasi. Sifa huonyesha vipimo na kuruhusu kubadili ukubwa wa turubai na ubora wa JPEG.
+
+Faili &gt; Mipangilio &gt; Washa kishikio cha kuzungusha turubai huwasha kishikio kwenye mandharinyuma nje ya kona inayoonekana. Kiburute kuzungusha mwonekano wa kazi kwa uhuru. Kibofye kulia kurudisha wima na kuona pikseli asili. Mzunguko huzimwa kwa chaguomsingi. Haubadili pikseli zilizohifadhiwa wala kuongeza hatua ya kutengua; zana, maandishi na maudhui yaliyobandikwa bado hutumia viwianishi asili. Kuanza kuburuta mwonekano huweka maudhui yanayoelea na kufuta uteuzi; kuweka mwonekano upya huacha maudhui tendaji salama. Punguza ukuzaji ikiwa hakuna mandharinyuma yanayoonekana kwa kishikio.
+
+Mwonekano uliozungushwa hutumia usanisi wa nukta wa CONV baada ya matayarisho. Wakati wa matayarisho, au zaidi ya kikomo cha sasa cha uga cha pikseli milioni moja, huonyesha sampuli za moja kwa moja. Ubadilishaji wa vitu hutumia hakikisho la nukta na ujumuishaji wa eneo la pikseli kwa integrali unapothibitishwa.</term>
+    <term name="resize-mask-to-image">Linganisha ukubwa wa barakoa na picha</term>
+    <term name="resize-selected-content">Badili ukubwa wa maudhui yaliyochaguliwa</term>
+    <term name="resize-the-picture">Badili ukubwa wa picha</term>
+    <term name="resize-tile">Badili ukubwa wa kigae</term>
+    <term name="return-to-main-canvas">Rudi kwenye turubai kuu</term>
+    <term name="reveal-in-file-manager">Onyesha katika faili</term>
+    <term name="revealing-in-file-manager">Inaonyesha katika kidhibiti faili…</term>
+    <term name="reverse">Geuza mpangilio</term>
+    <term name="review-outputs">Kagua matokeo</term>
+    <term name="rgba-image">Picha ya RGBA · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">PNG RGBA yenye vipimo asili. Vituo tendaji vya vishale havijumuishwi.</term>
+    <term name="right-arrow">Mshale wa kulia</term>
+    <term name="right-triangle">Pembetatu yenye pembe mraba</term>
+    <term name="ring-120">Pete 120</term>
+    <term name="ring-144">Pete 144</term>
+    <term name="ring-144-96">Pete 144/96</term>
+    <term name="ring-150-105">Pete 150/105</term>
+    <term name="ring-180">Pete 180</term>
+    <term name="ring-210">Pete 210</term>
+    <term name="ring-240">Pete 240</term>
+    <term name="ripples">Mawimbi madogo</term>
+    <term name="roll-outside">Viringisha upande wa nje</term>
+    <term name="rose-quartz">Kwatsi ya waridi</term>
+    <term name="rotate">Zungusha</term>
+    <term name="rotate-180">Zungusha 180°</term>
+    <term name="rotate-left-90">Zungusha kushoto 90°</term>
+    <term name="rotate-right-90">Zungusha kulia 90°</term>
+    <term name="rotation">Mzunguko</term>
+    <term name="rounded-callout">Kiputo chenye kona za mviringo</term>
+    <term name="rounded-rectangle">Mstatili wenye kona za mviringo</term>
+    <term name="rows">Safu mlalo</term>
+    <term name="royal-velvet">Velveti ya kifalme</term>
+    <term name="rulers">Rula</term>
+    <term name="run">Endesha</term>
+    <term name="running">Inaendelea</term>
+    <term name="sampling">Usampulishaji</term>
+    <term name="saturation">Ukolezi %</term>
+    <term name="saturation-and-value">Ukolezi na thamani</term>
+    <term name="save">Hifadhi</term>
+    <term name="save-a-snapshot-every-seconds">Hifadhi picha ya muda kila (sekunde)</term>
+    <term name="save-as">Hifadhi kama…</term>
+    <term name="save-changes">Hifadhi mabadiliko?</term>
+    <term name="save-changes-to">Hifadhi mabadiliko kwenye </term>
+    <term name="save-fragment-label">Hifadhi: </term>
+    <term name="save-image">Hifadhi picha</term>
+    <term name="save-report">Hifadhi ripoti…</term>
+    <term name="scale">Kipimo</term>
+    <term name="scale-artwork-conv">Badili kipimo cha mchoro (CONV*)</term>
+    <term name="scale-px">Kipimo (px)</term>
+    <term name="scale-x">Kipimo X %</term>
+    <term name="scale-y">Kipimo Y %</term>
+    <term name="scrambled">Iliyotawanyika</term>
+    <term name="scroll-distance">Umbali wa kusogeza</term>
+    <term name="search">Tafuta</term>
+    <term name="search-refresh">Tafuta / onyesha upya</term>
+    <term name="select">Chagua</term>
+    <term name="select-a-peg-choose-medium">Chagua kigingi · chagua nyenzo</term>
+    <term name="select-all">Chagua yote</term>
+    <term name="select-an-area-open-the-selection">Chagua eneo, fungua mshale wa Uteuzi na uchague Ditha / punguza viwango vya rangi. Chagua rangi 2-32 na Upepo wa upande, Msuko, Iliyotawanyika, Mtelezo au Punguza viwango vya rangi. Hakikisho hutayarisha matokeo halisi. Sawa huyatekeleza katika hatua moja ya Tengua; Ghairi huhifadhi asili. Bila uteuzi wa turubai, turubai nzima huchakatwa. Alfa na matundu ya uteuzi huhifadhiwa.
+
+Kwa mabadiliko ya eneo, fungua mshale wa Brashi na uchague Brashi ya ditha. Mnyunyizo wake ni mzito karibu na katikati. Kwa kawaida, pikseli zilizochukuliwa husogea nusu ya njia kuelekea wastani wa jirani zao. Washa Kelele za mwangaza / ukolezi kwenye utepe wa Zana kwa tofauti ndogo za rangi badala yake. Njia zote mbili hutumia mchoro uliopo, huhifadhi alfa na kuheshimu uteuzi tendaji.</term>
+    <term name="select-an-object-and-finish-the">Chagua kitu na umalize ubadilishaji wa sasa kabla ya kuzungusha.</term>
+    <term name="select-draws-a-rectangle-around-part">Chagua huchora mstatili kuzunguka sehemu ya picha. Mshale mdogo chini yake pia hutoa Uteuzi huru: chora laso kuzunguka kitu. Uteuzi wa turubai hubaki tendaji unapobadili zana: kuchora, brashi, ujazo, mihuri, kufuta, njia na maandishi huathiri pikseli zilizochaguliwa pekee. Matundu hubaki kulindwa. Escape huondoa uteuzi na kurejesha upakaji usiozuiliwa. Picha zilizobandikwa hubaki kuelea juu ya turubai bila kuzuia upakaji chini. Rudi kwa Chagua au Laso kusogeza au kubadilisha uteuzi wa turubai. Buruta ndani ya eneo teule kulisogeza. Vibonye vya mishale husogeza mwonekano. Alt pamoja na mshale husogeza uteuzi pikseli moja; Alt+Shift husogeza kumi. Escape huuweka.
+
+Nakili huhifadhi asili. Kata huiondoa. Bandika huunda uteuzi mpya unaosogezwa. Bandika kutoka hufungua faili ya picha kama uteuzi. Buruta faili kutoka Finder au kidhibiti faili hadi dirisha hili kuibandika mara moja. Picha kubwa iliyobandikwa hupanua turubai.
+
+Uteuzi wenye uwazi huruka pikseli zinazofanana kabisa na Alt. Punguza kwa kukata huhifadhi mstatili teule tu. Bila uteuzi, kwanza huenda kwa Chagua ili uweke eneo. Delete huondoa maudhui teule. Ctrl+A ikifuatiwa na Delete hufuta picha nzima bila kuburuta. Bila uteuzi, Delete hufuta turubai kwa Alt.
+
+Laso inayobana hufuata kitu kilichoungana kilicho karibu zaidi na katikati ya laso kwa kutumia tofauti za rangi zinazotambulika, kingo laini na uvumilivu kwa tofauti ndogo za JPEG. Fimbo ya uchawi huchagua rangi zinazofanana kote kwenye turubai kwa mbofyo mmoja, ikiwemo visiwa tofauti. Uvumilivu wake hutumia familia hiyohiyo ya rangi zinazotambulika. Laso ya nafasi tupu ya ndani huchagua eneo la mandharinyuma lililoungana ndani ya umbo, ikipanuka nje ya kitanzi kilichochorwa. Ctrl huongeza eneo la laso huru; Alt huondoa eneo, bila kujali hali ya laso. Mipaka inayotembea huonyesha kila kisiwa na tundu.
+
+Mwongozo, pembetatu ya kuchora karibu na Njia, hulinda mchoro bila kuingia kwenye picha. Bofya kona zake; bofya kona ya awali kuunganisha nyuma au ya kwanza kufunga. Ukingo unaofuata huonekana chini ya kishale. Mbofyo wa kulia hughairi ukingo unaosubiri na kuondoa nanga ya kwanza iliyo peke yake; Weka mwongozo hufunga mpaka uliobaki. Buruta nodi au mwili wake kuusogeza. Linda sehemu ya ndani, inayodhibitiwa pia na mraba uliojazwa, huzuia ndani. Vinginevyo mistari yake tu huzuia Penseli, Brashi, Jaza na Muhuri. Chagua Mwongozo ukiwa na uteuzi kulinda umbo lake moja kwa moja. Bofya Mwongozo tena au chagua Ondoa mwongozo kwenye menyu ya mshale kuuondoa. Menyu pia hutoa Hariri mwongozo na Badilisha sehemu: chagua Bezier au Tao, bofya sehemu na uburute vishikio. Mbofyo wa kulia hurudisha uhariri wa kawaida. Kata ukiwa na mwongozo lakini bila uteuzi wa pikseli huondoa mwongozo tu; picha hubaki salama. Uteuzi, Njia, maumbo, maandishi, kukata, kubandika, kupunguza, kubadili ukubwa, kubadili umbo na kubadili fremu za atlasi hufuta mwongozo.</term>
+    <term name="select-or-lasso-an-object-before">Chagua kitu au kizungushie laso kabla ya kubadili umbo lake.</term>
+    <term name="select-peg">Chagua kalamu</term>
+    <term name="selected">, imechaguliwa</term>
+    <term name="selected-gradient-stop">Kituo cha mpito kilichochaguliwa</term>
+    <term name="selected-sequence">Mfuatano uliochaguliwa</term>
+    <term name="selection">Uteuzi</term>
+    <term name="separate-copies-your-original-file-stays">Nakala tofauti; faili yako asili haibadilishwi.</term>
+    <term name="set-as-desktop-background">Weka kama mandharinyuma ya eneo-kazi</term>
+    <term name="set-guide">Weka mwongozo</term>
+    <term name="set-source">Weka chanzo</term>
+    <term name="settings">Mipangilio</term>
+    <term name="settings-ellipsis">Mipangilio…</term>
+    <term name="shadow">Kivuli</term>
+    <term name="shape">Umbo</term>
+    <term name="shapes">Maumbo</term>
+    <term name="shared-palette">Paleti ya pamoja</term>
+    <term name="sharpen">Ongeza ukali</term>
+    <term name="shield-300">Ngao 300</term>
+    <term name="shield-42">Ngao 42</term>
+    <term name="show-or-hide">Onyesha au ficha</term>
+    <term name="six-point-star">Nyota yenye ncha sita</term>
+    <term name="size">Ukubwa</term>
+    <term name="size-3-px">Ukubwa: 3 px</term>
+    <term name="size-fragment-label">Ukubwa: </term>
+    <term name="size-in-pixels">Ukubwa kwa pikseli</term>
+    <term name="size-px">Ukubwa (px)</term>
+    <term name="skew">Pinda kwa mchepuko</term>
+    <term name="skew-angles-must-be-between-80">Pembe za mchepuko lazima ziwe kati ya digrii -80 na 80.</term>
+    <term name="skew-degrees">Mchepuko (digrii)</term>
+    <term name="skip-existing">Ruka zilizopo</term>
+    <term name="skipped">Imerukwa</term>
+    <term name="slate-felt">Felti ya slate</term>
+    <term name="small-average-5-5">Wastani mdogo (5 × 5)</term>
+    <term name="smooth">Laini</term>
+    <term name="smooth-lines">Lainisha mistari</term>
+    <term name="smudge">Pakaza</term>
+    <term name="snapshot">?
+Picha ya muda: </term>
+    <term name="soft-eraser">Kifutio laini</term>
+    <term name="soft-pastel">Pasteli laini</term>
+    <term name="solid">Sare</term>
+    <term name="solid-color">Rangi sare</term>
+    <term name="solid-color-hex">Rangi sare (heksadesimali)</term>
+    <term name="solid-material-fill">Ujazo sare / wa nyenzo</term>
+    <term name="source">Chanzo: </term>
+    <term name="source-current-image">Chanzo: picha ya sasa</term>
+    <term name="source-files">Faili chanzo</term>
+    <term name="source-image">Picha chanzo</term>
+    <term name="spacing-px">Nafasi (px)</term>
+    <term name="spirograph">Spirografu</term>
+    <term name="spirograph-guides-inserts-and-pegs">Miongozo, viingizo na vigingi vya spirografu</term>
+    <term name="spirograph-tools">Zana za spirografu</term>
+    <term name="split-a-sprite-sheet-or-create">Gawanya laha ya sprite au unda seti ya ukubwa wa ikoni au kishale.</term>
+    <term name="split-the-whole-image-into-equal">Gawanya picha nzima katika fremu zenye ukubwa sawa.</term>
+    <term name="spray-can">Kopo la kunyunyizia</term>
+    <term name="sprite-grid">Gridi ya sprite…</term>
+    <term name="sprite-sheet-grid">Gridi ya laha ya sprite</term>
+    <term name="square-288">Mraba 288</term>
+    <term name="square-48">Mraba 48</term>
+    <term name="stabilizer">Kidhibiti mtetemo</term>
+    <term name="stamp">Muhuri</term>
+    <term name="stamp-image">Picha ya muhuri…</term>
+    <term name="stamp-shape">Umbo la muhuri</term>
+    <term name="stamp-size">Ukubwa wa muhuri</term>
+    <term name="start-marker">Alama ya mwanzo</term>
+    <term name="start-mesh">Anzisha wavu</term>
+    <term name="start-stroke">Anza mpigo</term>
+    <term name="states">Hali…</term>
+    <term name="status-bar">Upau wa hali</term>
+    <term name="step-pixels">Hatua (pikseli)</term>
+    <term name="sticky-note">Kumbuka ya kubandika</term>
+    <term name="stop">Kituo</term>
+    <term name="stop-color">Rangi ya kituo</term>
+    <term name="stop-fragment">Kituo </term>
+    <term name="straw-mat">Mkeka wa majani</term>
+    <term name="strength">Nguvu</term>
+    <term name="strength-percent">Nguvu %</term>
+    <term name="strikeout">Mstari katikati</term>
+    <term name="stroke-style">Mtindo wa mstari</term>
+    <term name="sunset-fire">Moto wa machweo</term>
+    <term name="superimpose">Weka juu</term>
+    <term name="support-braid">Msuko wa tegemeo</term>
+    <term name="support-lens">Lenzi ya tegemeo</term>
+    <term name="swap-orientation">Badilisha mwelekeo</term>
+    <term name="swap-segment">Badilisha sehemu</term>
+    <term name="target-images">Picha lengwa</term>
+    <term name="teardrop">Tone la chozi</term>
+    <term name="terracotta-felt">Felti ya udongo mwekundu</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">Jaribu vipimo maalumu na sehemu tendaji za kishale katika programu lengwa.</term>
+    <term name="text">Maandishi</term>
+    <term name="text-size">Ukubwa wa maandishi</term>
+    <term name="text-tools">Zana za maandishi</term>
+    <term name="the-bucket-fills-the-connected-patch">Ndoo hujaza eneo lililoungana unalobofya. Mpaka uliofungwa huweka rangi ndani; hata pengo dogo huiwezesha kufika nje. Tengua ikiwa imeenea zaidi ya ulivyotaka. Ruwaza hutumia eneo hilohilo, Kuu na Alt zikiunda mchoro.
+
+Bofya ikoni ya kifutio kuchagua Kigumu au Laini kwenye menyu ya mshale, au uchague Fifisha, Ongeza ukali au Pakaza. Kichupo cha Kifutio kina vidhibiti vya athari. Tumia Ukubwa kuweka kipenyo. Ukubwa maalumu hufuata 64 px; kitufe cha ukubwa cha chini pia hukubali 1–1024 px. Hakikisho lake la duara la waridi huonyesha eneo litakaloguswa. Kigumu hufanya kila pikseli iliyoguswa kuwa wazi. Laini hufuta kwa nguvu zaidi katikati na kupungua kuelekea ukingo. Fifisha, Ongeza ukali na Pakaza hufanya kazi kwenye pikseli zilizopo badala ya kuzifuta. Tengua hurejesha mabadiliko. Kidondosheo cha mkononi huweka Kuu kwa mbofyo wa kushoto na Alt kwa wa kulia. Shikilia na ukiburute kusogeza mwonekano. Kidondosheo hutumia Pikseli halisi kwa chaguomsingi; Wastani mdogo na Sampuli wakilishi huchukua eneo la 5×5. Sampuli wakilishi hukataa madoadoa mepesi na meusi yaliyojitenga. Lenzi yake ya hiari huonyesha sampuli.
+
+Kioo cha kukuza huonyesha hakikisho la duara la pikseli la 8× likiwa katikati ya kishale. Bofya kukuza kuzunguka nukta hiyo; bofya kulia kupunguza. Kitelezi cha chini hufika 1600%. Penseli huonyesha pikseli halisi chini ya ncha kabla ya kubofya. Hakikisho la kuelea na ukuzaji havibadili picha iliyohifadhiwa.</term>
+    <term name="the-clipboard-has-no-image">Ubao wa kunakili hauna picha.</term>
+    <term name="the-clipboard-image-has-invalid-or">Jiometri ya pikseli za picha ya ubao wa kunakili si halali au si salama.</term>
+    <term name="the-desktop-display-size-is-unavailable">Ukubwa wa onyesho la eneo-kazi haupatikani.</term>
+    <term name="the-file-changed-or-became-unavailable">Faili imebadilika au haipatikani kwenye diski. Iandikwe upya kwa mchoro wa hapa?</term>
+    <term name="the-generated-texture-follows-your-brush">Umbile lililotengenezwa hufuata brashi yako.
+Mwanga na dai ni sehemu ya umbile.</term>
+    <term name="the-hotspot-is-the-pixel-used">Nukta tendaji ni pikseli inayotumika kama sehemu ya kubofya ya kishale.</term>
+    <term name="the-image-exceeds-the-window-s">Picha imezidi kikomo cha rasilimali za onyesho la dirisha</term>
+    <term name="the-margins-must-leave-room-for">Pambizo lazima ziachie picha nafasi.</term>
+    <term name="the-name-plan-paint">Jina Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">Huduma asilia ya mazungumzo haikuweza kukamilisha ombi</term>
+    <term name="the-stamp-is-still-preparing-try">Muhuri bado unatayarishwa. Jaribu kubadili umbo baada ya kukamilika.</term>
+    <term name="the-stamp-preview-exceeds-the-display">Hakikisho la muhuri limezidi kikomo cha rasilimali za onyesho.</term>
+    <term name="the-transform-preview-exceeds-the-display">Hakikisho la ubadilishaji limezidi kikomo cha rasilimali za onyesho.</term>
+    <term name="themed">Zenye mandhari</term>
+    <term name="this-skew-collapses-the-picture-choose">Mchepuko huu hukunjamanisha picha. Chagua pembe ndogo zaidi.</term>
+    <term name="tightening-lasso">Laso inayobana</term>
+    <term name="tile">Panga vigae</term>
+    <term name="to-the-holy-one-blessed-be-lines">Kwa Mtakatifu, ahimidiwe Yeye, ambaye kwake hutoka mambo yote mema.
+Kazi hii imetolewa kwa shukrani kwa chakula kinachodumisha uhai wa binadamu, nishati inayoendesha zana zetu, na fursa ya kusuka taarifa kuwa kazi zenye manufaa na uzuri.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">Kwa Mtakatifu, ahimidiwe Yeye, ambaye kwake hutoka mambo yote mema. Kazi hii imetolewa kwa shukrani kwa chakula kinachodumisha uhai wa binadamu, nishati inayoendesha zana zetu, na fursa ya kusuka taarifa kuwa kazi zenye manufaa na uzuri.
+
+Mwandishi: Astra
+Mdhamini: Rainstar
+Hakimiliki (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint imepewa leseni chini ya PolyForm Noncommercial License 1.0.0: inaweza kutumiwa, kuchunguzwa, kubadilishwa na kushirikiwa bila malipo kwa madhumuni yasiyo ya kibiashara. Tazama LICENSE kwa masharti. Leseni haitoi ahadi ya dhamana.
+
+Picha zako ni zako. Hakuna akaunti, usajili, matangazo au huduma ya kupakia katika mtiririko wa kuchora. Msimbo wote wa chanzo na taarifa za vitegemezi hutolewa pamoja na mradi.</term>
+    <term name="tool">Zana</term>
+    <term name="tool-settings">Mipangilio ya zana</term>
+    <term name="tool-size">Ukubwa wa zana</term>
+    <term name="toolbar-strip">Ukanda wa aikoni</term>
+    <term name="tools">Zana</term>
+    <term name="top-center">Juu katikati</term>
+    <term name="top-left">Juu kushoto</term>
+    <term name="top-right">Juu kulia</term>
+    <term name="transform">Badilisha</term>
+    <term name="transparency">Uwazi</term>
+    <term name="transparency-background-color-hex-rgb">Rangi ya mandharinyuma ya uwazi, RGB ya heksadesimali</term>
+    <term name="transparency-display">Onyesho la uwazi</term>
+    <term name="transparent">Wazi</term>
+    <term name="transparent-pixels">Pikseli wazi</term>
+    <term name="transparent-second-color">Rangi ya pili yenye uwazi</term>
+    <term name="transparent-selection">Uteuzi wenye uwazi</term>
+    <term name="transparent-stamp">Muhuri wenye uwazi</term>
+    <term name="trapezoid">Trapezia</term>
+    <term name="triangle">Pembetatu</term>
+    <term name="triangle-288">Pembetatu 288</term>
+    <term name="triangle-42">Pembetatu 42</term>
+    <term name="triangle-54">Pembetatu 54</term>
+    <term name="turn-scaling-off-to-change-the">Zima ubadilishaji wa kipimo ili kubadili mpaka wa turubai.</term>
+    <term name="unable-to-allocate-the-rotated-view">Haiwezi kutenga kumbukumbu ya mwonekano uliozungushwa.</term>
+    <term name="underline">Pigia mstari chini</term>
+    <term name="undo">Tengua</term>
+    <term name="undo-ctrl-command-z">Tengua (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">Mchoro ambao haujakamilika unaweza kurejeshwa: Faili &gt; Rejesha mchoro ambao haujakamilika…</term>
+    <term name="unset-guide">Ondoa mwongozo</term>
+    <term name="untitled">Bila kichwa</term>
+    <term name="up">Juu</term>
+    <term name="up-arrow">Mshale wa juu</term>
+    <term name="upscaling">Kukuza</term>
+    <term name="use-alt-color">Tumia rangi ya Alt</term>
+    <term name="use-as-stamp">Tumia kama muhuri</term>
+    <term name="use-canvas-controls-to-position-the">Tumia vidhibiti vya turubai kuweka kishale cha kuchora na kuchora bila kuburuta.</term>
+    <term name="use-gradient">Tumia mpito wa rangi</term>
+    <term name="use-system-language">Tumia lugha ya mfumo</term>
+    <term name="validate">Thibitisha</term>
+    <term name="variant-exported">Toleo limehamishwa.</term>
+    <term name="vary">Badilisha</term>
+    <term name="velvet-felt">Velveti → felti</term>
+    <term name="vertical">Wima</term>
+    <term name="vertical-gap">Pengo la wima</term>
+    <term name="vertical-margin">Pambizo la wima</term>
+    <term name="vertical-spacing">Nafasi ya wima</term>
+    <term name="view">Mwonekano</term>
+    <term name="view-has-zoom-in-zoom-out">Mwonekano una Kuza, Punguza ukuzaji, 100%, rula, mistari ya gridi, upau wa hali, Skrini nzima na Tosheleza dirisha. Mistari ya gridi ya pikseli huonekana kuanzia ukuzaji wa 400%. Ctrl au Command pamoja na gurudumu la kipanya hubadili ukuzaji. Mishale husogeza mwonekano; Shift husogeza mbali zaidi. Alt+mishale husogeza uteuzi au hupitia fremu za atlasi. F11 hubadilisha skrini nzima.
+
+Njia za mkato za Ctrl / Command:
+N: Mpya    O: Fungua    S: Hifadhi
+Shift+S au F12: Hifadhi kama
+Z: Tengua    Y au Shift+Z: Rudia
+X: Kata    C: Nakili    V: Bandika
+A: Chagua yote    P: Chapisha
+E: Sifa    W: Badili ukubwa    I: Geuza rangi
+G: Mistari ya gridi
+
+Escape huweka uteuzi au kuachia njia, kufuta muhuri uliopakiwa au kughairi maandishi. F1 hufungua mwongozo huu. R na +/- hubadili muhuri uliopakiwa.</term>
+    <term name="view-tilt">Mwinamo wa mwonekano (°)</term>
+    <term name="wallpaper">Mandharinyuma ya eneo-kazi</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">Muunganiko wa mandharinyuma unaunga mkono GNOME, Cinnamon, Budgie na KDE. Tumia mipangilio ya mandharinyuma ya eneo-kazi hili pamoja na picha iliyohifadhiwa.</term>
+    <term name="warp-edges">Unganisha kingo</term>
+    <term name="watercolor">Rangi ya maji</term>
+    <term name="watercolor-brush">Brashi ya rangi ya maji</term>
+    <term name="waves">Mawimbi</term>
+    <term name="weave">Msuko</term>
+    <term name="wheel">Gurudumu</term>
+    <term name="wheel-12">Gurudumu 12</term>
+    <term name="wheel-18">Gurudumu 18</term>
+    <term name="wheel-24">Gurudumu 24</term>
+    <term name="wheel-30">Gurudumu 30</term>
+    <term name="wheel-32">Gurudumu 32</term>
+    <term name="wheel-36">Gurudumu 36</term>
+    <term name="wheel-40">Gurudumu 40</term>
+    <term name="wheel-42">Gurudumu 42</term>
+    <term name="wheel-45">Gurudumu 45</term>
+    <term name="wheel-48">Gurudumu 48</term>
+    <term name="wheel-52">Gurudumu 52</term>
+    <term name="wheel-56">Gurudumu 56</term>
+    <term name="wheel-60">Gurudumu 60</term>
+    <term name="wheel-63">Gurudumu 63</term>
+    <term name="wheel-64">Gurudumu 64</term>
+    <term name="wheel-72">Gurudumu 72</term>
+    <term name="wheel-75">Gurudumu 75</term>
+    <term name="wheel-80">Gurudumu 80</term>
+    <term name="wheel-84">Gurudumu 84</term>
+    <term name="whole-sheet">Laha nzima</term>
+    <term name="width">Upana</term>
+    <term name="width-px">Upana (px)</term>
+    <term name="wigner-counterflow">Mtiririko pinzani wa Wigner</term>
+    <term name="wordart-style">Mtindo wa WordArt</term>
+    <term name="wove-paper">Karatasi iliyofumwa</term>
+    <term name="woven-cloth">Kitambaa kilichosukwa</term>
+    <term name="wrap">Vunja mstari</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+Ndiyo hufungua nakala iliyorejeshwa. Hapana huhifadhi picha hii ya muda kwa baadaye. Ghairi husimamisha kuvinjari.
+Faili asili haitaandikwa juu.</term>
+    <term name="your-own-pattern-canvas">Turubai ya ruwaza yako mwenyewe</term>
+    <term name="zero-or-more">Sifuri au zaidi</term>
+    <term name="zero-or-one">Sifuri au moja</term>
+    <term name="zoom">Ukuzaji</term>
+    <term name="zoom-in">Kuza</term>
+    <term name="zoom-out">Punguza ukuzaji</term>
+    <term name="zoom-percentage">Asilimia ya ukuzaji</term>
+    <term name="zoom-percentage-reset-to-100">Asilimia ya ukuzaji; weka upya kuwa 100%</term>
+  </terms>
+</locale>

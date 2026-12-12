@@ -33,6 +33,8 @@ std::size_t previous_text_boundary(const std::string& text, std::size_t cursor);
 std::size_t next_text_boundary(const std::string& text, std::size_t cursor);
 void draw_text(Image& image, Point origin, const std::string& text, const TextStyle& style, Color color,
                Color background, const std::string& font_path);
+// Plan Paint's own Portsmouth faces (src/embedded_font.cpp), compiled only
+// without the GUI.Forms frontend, which ships them (portsmouth_face).
 extern const unsigned char embedded_font[];
 extern const unsigned int embedded_font_size;
 extern const unsigned char embedded_font_bold[];
@@ -47,5 +49,7 @@ struct EmbeddedFont {
     const unsigned char* data = nullptr;
     unsigned int size = 0;
 };
+// The Portsmouth face for `style`: GUI.Forms' with its frontend, else the
+// embedded copy. Valid for the run.
 EmbeddedFont portsmouth_face(const TextStyle& style);
 } // namespace paint

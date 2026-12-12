@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="hi-in" name="हिन्दी">
+  <terms>
+    <term name="1-make-your-first-picture">1. अपना पहला चित्र बनाएँ</term>
+    <term name="10-put-words-in-your-picture">10. चित्र में शब्द जोड़ें</term>
+    <term name="11-open-save-and-print">11. खोलें, सहेजें और प्रिंट करें</term>
+    <term name="12-view-and-keyboard-guide">12. दृश्य और कीबोर्ड मार्गदर्शिका</term>
+    <term name="13-how-i-made-this-astra">13. मैंने इसे कैसे बनाया - Astra</term>
+    <term name="14-free-for-everyone">14. सभी के लिए मुफ़्त</term>
+    <term name="2-colors-brushes-and-patterns">2. रंग, ब्रश और पैटर्न</term>
+    <term name="3-fill-erase-pick-and-magnify">3. भरें, मिटाएँ, रंग चुनें और बड़ा देखें</term>
+    <term name="3d-extrusion">3D उभार</term>
+    <term name="4-lines-curves-and-shapes">4. रेखाएँ, वक्र और आकृतियाँ</term>
+    <term name="4-pixels">4× पिक्सेल</term>
+    <term name="4-smooth">4× चिकना</term>
+    <term name="5-the-continuous-junction-path">5. जोड़ बिंदुओं वाला निरंतर पथ</term>
+    <term name="6-select-move-copy-and-paste">6. चुनें, खिसकाएँ, कॉपी और पेस्ट करें</term>
+    <term name="7-the-rubber-stamp">7. रबर स्टैम्प</term>
+    <term name="8-resize-rotate-and-the-canvas">8. आकार बदलना, घुमाना और कैनवास</term>
+    <term name="9-reshape-an-object-like-soft">9. वस्तु को मुलायम कपड़े की तरह ढालें</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">Plan Paint के बारे में</term>
+    <term name="accessibility">सुलभता</term>
+    <term name="actual-pixels">वास्तविक पिक्सेल</term>
+    <term name="add">जोड़ें</term>
+    <term name="add-custom-dimensions-or-another-depth">कस्टम आयाम या दूसरी रंग गहराई जोड़ें</term>
+    <term name="add-files">फ़ाइलें जोड़ें…</term>
+    <term name="add-fragment-label"> · जोड़ें: </term>
+    <term name="add-image">चित्र जोड़ें</term>
+    <term name="add-material">सामग्री जोड़ें</term>
+    <term name="add-missing-sizes-keep-existing-images">अनुपस्थित आकार जोड़ें; मौजूदा चित्र रखें</term>
+    <term name="add-to-batch">बैच में जोड़ें</term>
+    <term name="add-to-custom-colors">कस्टम रंगों में जोड़ें</term>
+    <term name="additive-brushes">जोड़ने वाले ब्रश</term>
+    <term name="advanced">उन्नत</term>
+    <term name="after">बाद में</term>
+    <term name="airbrush">एयरब्रश</term>
+    <term name="aligned-source">संरेखित स्रोत</term>
+    <term name="all-images">सभी छवियाँ</term>
+    <term name="all-representations">सभी निरूपण</term>
+    <term name="alpha">अल्फ़ा</term>
+    <term name="alpha-changes-on-save">सहेजते समय अल्फ़ा परिवर्तन</term>
+    <term name="alpha-counts-zero-partial-opaque">अल्फ़ा गणना: शून्य / आंशिक / अपारदर्शी</term>
+    <term name="alpha-statistics">अल्फ़ा आँकड़े</term>
+    <term name="alpha-threshold">अल्फ़ा सीमा</term>
+    <term name="alpha-tools">अल्फ़ा उपकरण</term>
+    <term name="alpha-tools-ellipsis">अल्फ़ा उपकरण…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">भीतरी भाग में Alt</term>
+    <term name="alt-click">Alt क्लिक</term>
+    <term name="an-independent-implementation-inspired-by">Windows 7/10 Paint से प्रेरित स्वतंत्र कार्यान्वयन।
+Microsoft और Windows, Microsoft Corporation के ट्रेडमार्क हैं।</term>
+    <term name="anchor">एंकर</term>
+    <term name="angle">कोण</term>
+    <term name="angle-degrees">कोण (°)</term>
+    <term name="any-depth">कोई भी गहराई</term>
+    <term name="applies-inside-the-selection-alpha-is">चयन के भीतर लागू होता है। अल्फ़ा सुरक्षित रहता है।</term>
+    <term name="applies-to-the-canvas-alpha-is">कैनवास पर लागू होता है। अल्फ़ा सुरक्षित रहता है।</term>
+    <term name="apply">लागू करें</term>
+    <term name="apply-rotation">घुमाव लागू करें</term>
+    <term name="apply-to">यहाँ लागू करें</term>
+    <term name="arc">चाप</term>
+    <term name="asset-bookmark-storage-is-unavailable">संसाधन बुकमार्क संग्रहण उपलब्ध नहीं है।</term>
+    <term name="asset-changed-while-loading-refresh-its">लोड करते समय संसाधन बदला। पूर्वावलोकन ताज़ा करें।</term>
+    <term name="asset-preview">संसाधन पूर्वावलोकन</term>
+    <term name="asset-type">संसाधन प्रकार</term>
+    <term name="assets-in-folder">फ़ोल्डर के संसाधन</term>
+    <term name="atlas">एटलस</term>
+    <term name="atlas-frames">एटलस फ़्रेम</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">एटलस: स्प्राइट शीट, आइकन और कर्सर</term>
+    <term name="author-astra-sponsor-rainstar">लेखक: Astra
+प्रायोजक: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">स्वचालित पुनर्प्राप्ति सहेज नहीं सकी: </term>
+    <term name="automatic-recovery-is-unavailable">स्वचालित पुनर्प्राप्ति उपलब्ध नहीं है: </term>
+    <term name="background">पृष्ठभूमि</term>
+    <term name="background-and-labels-are-exported-source">पृष्ठभूमि और लेबल भी निर्यात होते हैं। मूल छवियाँ नहीं बदलतीं।</term>
+    <term name="bar">पट्टी</term>
+    <term name="bar-40">बार 40</term>
+    <term name="basic">मूल</term>
+    <term name="batch">बैच…</term>
+    <term name="batch-production">बैच प्रसंस्करण</term>
+    <term name="batch-production-ellipsis">बैच प्रसंस्करण…</term>
+    <term name="before">पहले</term>
+    <term name="bend">मोड़</term>
+    <term name="bezier">बेज़ियर</term>
+    <term name="bible-paper">पतला कागज़</term>
+    <term name="billiard-green">बिलियर्ड हरा</term>
+    <term name="bitmap-images">बिटमैप छवियाँ</term>
+    <term name="black-and-white">काला और सफ़ेद</term>
+    <term name="blank-uses-the-cups-default-printer">खाली छोड़ने पर CUPS का डिफ़ॉल्ट प्रिंटर इस्तेमाल होगा।</term>
+    <term name="blue">नीला</term>
+    <term name="blur">धुँधला करें</term>
+    <term name="bold">मोटा</term>
+    <term name="bold-peg">मोटी पिन</term>
+    <term name="book-paper">किताब का कागज़</term>
+    <term name="bookmark-folder">फ़ोल्डर बुकमार्क करें</term>
+    <term name="bookmarks">बुकमार्क</term>
+    <term name="bottom-center">नीचे मध्य</term>
+    <term name="bottom-left">नीचे बाएँ</term>
+    <term name="bottom-right">नीचे दाएँ</term>
+    <term name="bricks">ईंटें</term>
+    <term name="brightness">चमक</term>
+    <term name="brightness-contrast">चमक / कंट्रास्ट</term>
+    <term name="brightness-percent">चमक %</term>
+    <term name="brightness-saturation-noise">चमक / संतृप्ति का शोर</term>
+    <term name="bristle">कड़े बालों वाला ब्रश</term>
+    <term name="bristle-brush">कड़े बालों वाला ब्रश</term>
+    <term name="browse-assets">संसाधन ब्राउज़ करें</term>
+    <term name="browse-assets-ellipsis">संसाधन ब्राउज़ करें…</term>
+    <term name="brush">ब्रश</term>
+    <term name="brush-size">ब्रश का आकार</term>
+    <term name="brushed-sapphire">ब्रश किया नीलम</term>
+    <term name="brushes">ब्रश</term>
+    <term name="burst">विस्फोट</term>
+    <term name="buttons">बटन</term>
+    <term name="calligraphy-1">सुलेख 1</term>
+    <term name="calligraphy-2">सुलेख 2</term>
+    <term name="calligraphy-brush-1">सुलेख ब्रश 1</term>
+    <term name="calligraphy-brush-2">सुलेख ब्रश 2</term>
+    <term name="cancel">रद्द करें</term>
+    <term name="cancelled">रद्द</term>
+    <term name="cannot-create-a-desktop-service-channel">डेस्कटॉप सेवा चैनल नहीं बनाया जा सकता।</term>
+    <term name="cannot-create-a-temporary-print-file">अस्थायी प्रिंट फ़ाइल नहीं बनाई जा सकती।</term>
+    <term name="cannot-read-custom-pattern">कस्टम पैटर्न नहीं पढ़ा जा सकता</term>
+    <term name="cannot-write-the-print-job">प्रिंट कार्य नहीं लिखा जा सकता।</term>
+    <term name="canvas-controls">कैनवास नियंत्रण</term>
+    <term name="canvas-height">कैनवास की ऊँचाई</term>
+    <term name="canvas-resource-synchronization-failed">कैनवास संसाधनों का समन्वयन विफल हुआ</term>
+    <term name="canvas-surround">कैनवास के आसपास</term>
+    <term name="canvas-text">कैनवास का पाठ</term>
+    <term name="canvas-width">कैनवास की चौड़ाई</term>
+    <term name="canvas-x">कैनवास X</term>
+    <term name="canvas-y">कैनवास Y</term>
+    <term name="capture-place-stamp">स्टैम्प लें / लगाएँ</term>
+    <term name="cargo-net">माल का जाल</term>
+    <term name="carpet-generator">कालीन जनरेटर</term>
+    <term name="carpet-generator-ellipsis">कालीन जनरेटर…</term>
+    <term name="carpet-settings">कालीन की सेटिंग…</term>
+    <term name="cell-height">सेल ऊँचाई</term>
+    <term name="cell-width">सेल चौड़ाई</term>
+    <term name="center">केंद्र</term>
+    <term name="center-guide">गाइड को केंद्र में रखें</term>
+    <term name="changes-to-icon-images">आइकन चित्रों में बदलाव</term>
+    <term name="charcoal">चारकोल</term>
+    <term name="charcoal-velvet">चारकोल मखमल</term>
+    <term name="checkerboard">चौखाना</term>
+    <term name="chevron">शेवरॉन</term>
+    <term name="choose-a-folder-to-review-outputs">आउटपुट की समीक्षा के लिए फ़ोल्डर चुनें।</term>
+    <term name="choose-a-json-filename-for-this">इस रिपोर्ट के लिए JSON फ़ाइल नाम चुनें।</term>
+    <term name="choose-a-png-filename-for-this">इस निर्यात के लिए PNG फ़ाइल नाम चुनें।</term>
+    <term name="choose-a-shape-in-the-little">छोटी गैलरी से आकृति चुनें। एक क्लिक से एंकर रखें, माउस से आकार तय करें, फिर क्लिक करके रखें। फ़ाइल &gt; सेटिंग &gt; रेखाएँ और आकृतियाँ में क्लिक करें, दबाए रखें, छोड़ें विकल्प भी है। सामग्री से चित्रण शैली चुनें; भीतरी भाग में Alt से अंदर Alt लगाया जाता है। किनारा और भराव स्विच संबंधित भाग बंद करते हैं। आकार बाहरी रेखा की मोटाई तय करता है। बंद आकृति बनाते समय Ctrl दबाने से पहला क्लिक केंद्र बना रहता है। वृत्त, तारे और नियमित बहुभुज त्रिज्या के अनुसार बढ़ते हैं; अन्य बंद आकृतियाँ पॉइंटर की ओर सममित ढंग से बढ़ती हैं। सीमित दिशाओं की रेखाएँ और समान भुजाओं वाली आकृतियाँ बनाने के लिए Shift दबाएँ।
+
+बेज़ियर या चाप चुनकर दो क्लिक से शुरुआती रेखा रखें, या खींचने का विकल्प चालू हो तो खींचें। बेज़ियर के दोनों सिरों से नियंत्रण हैंडल निकलते हैं; चाप का एक मध्य हैंडल होता है। वक्र ठीक होने तक हैंडल खींचें। पूर्ववत करें और फिर करें के बाद भी नियंत्रण संपादन योग्य रहते हैं। Escape या दूसरा औज़ार चुनने से वक्र मुक्त होता है और चित्र रहता है। केवल पहला बिंदु रखा हो तो Escape या दायाँ क्लिक उसे बिना एंकर या निशान छोड़े रद्द करता है। दायाँ क्लिक अधूरी आकृति भी रद्द करता है। बहुभुज कोने क्लिक करके बनता है; पहले कोने पर क्लिक उसे बंद करता है। Escape भी उसे पूरा करता है।</term>
+    <term name="choose-a-target-to-set-its">लक्ष्य, स्रोत और रंग गहराई चुनें। हर प्रतिस्थापन को अलग चिह्नित करें।</term>
+    <term name="choose-an-ico-cur-filename-matching">इस निर्यात से मेल खाता ICO/CUR फ़ाइल नाम चुनें।</term>
+    <term name="choose-dimensions-between-1-and-32768">1 से 32768 पिक्सेल के बीच आकार चुनें।</term>
+    <term name="choose-folder">फ़ोल्डर चुनें…</term>
+    <term name="choose-free-form-selection-from-the">चुनें के तीर से मुक्त रूप चयन चुनें। वस्तु के चारों ओर पूरी सीमा बनाएँ। फिर चयन &gt; जाल शुरू करें चुनें। Paint किनारे और भीतर नीले बिंदुओं का मोटा जाल लगाता है। जाल का अंतर घटाने पर बिंदु बढ़ते हैं। वस्तु खींचने के लिए बिंदु खींचें। लाल चेतावनी का मतलब है कि इस चाल से जाल मुड़कर अपने ऊपर चढ़ जाएगा, इसलिए पिछला सुरक्षित आकार बना रहता है। पूरा करने के लिए Escape दबाएँ, या मूल वस्तु लौटाने के लिए पूर्ववत करें।
+
+पहली तैयारी में कुछ सेकंड लग सकते हैं। तैयारी के दौरान भी बिंदु खिसका सकते हैं। खींचते समय पूर्वावलोकन बिंदु नमूने लेता है; पूरा करते समय गंतव्य पिक्सेल के क्षेत्रफल पर समाकलन होता है। स्रोत में अधिकतम दस लाख पिक्सेल हो सकते हैं। यदि Paint आकार बहुत बड़ा बताए तो छोटी वस्तु चुनें या पहले उसका आकार घटाएँ।</term>
+    <term name="choose-hole">छेद चुनें</term>
+    <term name="choose-lift-wheel-to-move-without">बिना चित्र बनाए खिसकाने के लिए पहिया उठाएँ चुनें। अंबर रंग की सीमा बताती है कि पहिया पटरी से बाहर है। पहिए को गाइड पर रखें, फिर चलाएँ चुनें। पैमाना पूरे उपकरण का आकार बदलता है। Escape खिसकाना या आकार बदलना रद्द करता है।</term>
+    <term name="choose-paper-dimensions-larger-than-twice">कागज़ का आकार हाशिये के दोगुने से बड़ा चुनें।</term>
+    <term name="choose-path-at-the-right-of">होम के दाईं ओर पथ चुनें। हर कोना रखने के लिए क्लिक करें; अगला खंड अगले क्लिक तक पॉइंटर के साथ चलता है। नीले बिंदु संपादन योग्य जोड़ हैं। बिंदु को दाएँ बटन से खींचने पर उससे जुड़ी सभी शाखाएँ साथ चलती हैं।
+
+पथ बढ़ाते समय किसी पिछले जोड़ पर क्लिक करने से वापस जुड़कर वर्तमान क्रम समाप्त होता है। वहीं दूसरी शाखा शुरू करने के लिए फिर क्लिक करें। खाली कैनवास पर दायाँ क्लिक वर्तमान क्रम समाप्त करता है; फिर कहीं और क्लिक करके अलग क्रम शुरू करें। केवल पहला एंकर मौजूद हो तो दायाँ क्लिक उसे और अधूरी रेखा को हटा देता है। नए क्रम पुराने क्रमों पर चढ़ें तब भी पुराने दिखाई देते हैं। पूर्ववत करें और फिर करें संपादन योग्य ज्यामिति बनाए रखते हैं। Escape या औज़ार बदलने से पथ पूरे होते हैं और सभी नोड मुक्त होते हैं, लेकिन चित्र बना रहता है।
+
+निरंतर पथ हर क्रम को खुला रखता है। इसे बंद करने पर समापन किनारा जुड़ता है। साधारण बहुभुज के पहले कोने पर क्लिक करने से वह बंद होता है।
+
+पथ &gt; खंड बदलें में बेज़ियर और चाप हैं। एक चुनें, नीले जोड़ों के बीच सक्रिय खंड क्लिक करें और उसके नियंत्रण खींचें। दायाँ क्लिक साधारण पथ संपादन पर लौटाता है।
+
+पथ &gt; मुक्तहस्त आकृति में माउस दबाए रखकर निरंतर बाहरी रेखा बना सकते हैं। छोड़ने पर वह बंद होकर वर्तमान किनारा, भराव, मुख्य और Alt सामग्री से बनती है।</term>
+    <term name="choose-path-then-enable-edit-nodes">पथ चुनें, फिर «नोड संपादित करें» चालू करके माउस के मुख्य बटन से जोड़ खींचें। किसी मौजूदा वक्र खंड पर क्लिक करने से उसके चौकोर हैंडल दिखेंगे। हल्का सुनहरा रंग बताता है कि क्या खींचा जा सकता है। खाली जगह पर क्लिक करने से कुछ नहीं जुड़ता। हर खिंचाव एक पूर्ववत चरण है। फिर से खंड जोड़ने के लिए «नोड संपादित करें» बंद करें या «पथ जारी रखें» चुनें।</term>
+    <term name="choose-replacements-individually">प्रतिस्थापन अलग-अलग चुनें</term>
+    <term name="choose-settings-canvas-controls-to-draw">पॉइंटर बटन दबाए बिना चित्र बनाने के लिए सेटिंग &gt; कैनवास नियंत्रण चुनें। मूल चित्र के पिक्सेल में कैनवास X और कैनवास Y दर्ज करें, फिर स्थान पर जाएँ चुनें। मुख्य क्लिक और Alt क्लिक एक-एक क्लिक करते हैं। स्ट्रोक शुरू करें, दिशा बटन और स्ट्रोक पूरा करें से लगातार निशान बनता है; चरण (पिक्सेल) हर गति का अंतर तय करता है। आकृति सीमित करें और केंद्र से बनाएँ दबाकर रखी जाने वाली संशोधक कुंजियों की जगह लेते हैं। कैनवास पर फ़ोकस होने पर तीर कुंजियाँ चित्रण स्थान बदलती हैं और Space क्लिक करता है। पूर्ववत करें आखिरी पूरा निशान हटाता है।
+
+कीबोर्ड या सुलभता कार्रवाई से पिन का आकार सक्रिय करके पिन को चुने हुए छेद, या पहले खाली छेद में रखें। पिनों में रंग भरें स्याही भरता है। पैटर्न कैनवास पर तीर कुंजियाँ पिक्सेल चुनती हैं, Space काला और Enter सफ़ेद रंगता है।
+
+सेटिंग में भाषा चुनकर Plan Paint दोबारा शुरू करें। सिस्टम की भाषा इस्तेमाल करें ऑपरेटिंग सिस्टम की भाषा प्राथमिकता सूची मानता है। अंग्रेज़ी अनुप्रयोग में अंतर्निर्मित है और अनुवाद फ़ाइल न होने पर भी उपलब्ध रहती है। अनुवाद फ़ाइलें languages फ़ोल्डर में रहती हैं।</term>
+    <term name="choose-stamp-at-the-right-of">होम के दाईं ओर स्टैम्प चुनें। स्टैम्प औज़ार खोलकर 39 मास्क में से एक चुनें: तारे, तीर, दिल, कथन-बुलबुले, वक्र तथा मूल वृत्त, कैप्सूल, वर्ग और आयत। चौड़ाई और ऊँचाई तय करें। पॉइंटर के नीचे की सीमा बताती है कि कौन-सा भाग लिया जाएगा। चित्र के किसी भाग पर एक बार क्लिक करके स्टैम्प भरें। मूल भाग चित्र में बना रहता है।
+
+अब दूसरी जगहों पर क्लिक करके बार-बार छापें, या नमूने से लगातार रंगने के लिए दबाकर खींचें। R स्टैम्प को घड़ी की दिशा में 15 डिग्री घुमाता है; Shift+R उलटी दिशा में। + उसे बड़ा और - छोटा करता है। ये कुंजियाँ स्टैम्प बदलती हैं, कैनवास नहीं।
+
+पारदर्शी स्टैम्प पारदर्शी पिक्सेल बचाता है और Alt से मेल खाते पिक्सेल छोड़ता है। उस पृष्ठभूमि रंग को शामिल करने के लिए इसे बंद करें। चुने गए मास्क के बाहर का क्षेत्र हमेशा पारदर्शी है। दायाँ क्लिक या Escape पुराना नमूना साफ़ करके घुमाव और पैमाना रीसेट करता है, तैयारी के दौरान भी। अगला कैनवास क्लिक नया नमूना लेता है। स्टैम्प &gt; नया स्टैम्प लें भी यही करता है; स्टैम्प रिबन में आकार और कोण नियंत्रण हैं। कठोरता 1 ठीक वही मास्क रखती है; कम मान किनारे को मुलायम बनाते हैं। स्टैम्प &gt; सामग्री जोड़ें नया भाग लेते समय पुराने स्टैम्प को आधी अपारदर्शिता पर रखता है, फिर नया विवरण सुधार प्रक्रिया से उसमें मिलाता है। नई सामग्री पहले पारदर्शी हिस्से भर सकती है और नमूना लेने की सीमा के भीतर बाहरी आकार बढ़ा सकती है। स्टैम्प फिर क्लिक करने से उसका खुला मेन्यू बंद होता है।</term>
+    <term name="circle">वृत्त</term>
+    <term name="circuits">परिपथ</term>
+    <term name="circular">वृत्ताकार</term>
+    <term name="clear-captured-stamp">लिया गया स्टैम्प साफ़ करें</term>
+    <term name="clear-guide">गाइड साफ़ करें</term>
+    <term name="clear-stamp">स्टैम्प साफ़ करें</term>
+    <term name="click-hold-release">क्लिक करें, दबाए रखें, छोड़ें</term>
+    <term name="click-move-click">क्लिक करें, खिसकाएँ, क्लिक करें</term>
+    <term name="click-pencil-in-home-then-hold">होम में पेंसिल क्लिक करें, फिर माउस दबाकर सफ़ेद कागज़ पर चलाएँ। रुकने के लिए छोड़ दें। चौड़े निशानों के लिए ब्रश आज़माएँ। रंग बदलने के लिए छोटे रंगीन चौकोर पर क्लिक करें।
+
+गलती हो गई? ऊपर मुड़े हुए पूर्ववत करें तीर पर क्लिक करें। Ctrl दबाकर Z भी दबा सकते हैं। Mac पर Command+Z भी चलता है। फिर करें हटाया हुआ बदलाव वापस लाता है।
+
+चयनित रिबन टैब पर क्लिक उसे समेटता है; फिर क्लिक या दूसरा टैब चुनने पर खुलता है। दृश्य का केंद्र कैनवास के किनारे तक पहुँचने पर व्हील और ट्रैकपैड स्क्रॉल रुकते हैं। फ़ाइल &gt; सेटिंग स्क्रीन पिक्सेल में स्क्रॉल-दूरी गुणक सहेजती है, जो ज़ूम के अनुसार समायोजित होता है। कैनवास के आसपास काई-हरा, भूरा और हल्का भूरा फ़ेल्ट तथा स्लेट, मिट्टी और हाथीदाँत रंग की मैट सतह चुन सकते हैं। मूल धूसर-नीली सतह डिफ़ॉल्ट रहती है। पारदर्शिता को चौखाने या चुने हुए एकरंगी रूप में दिखा सकते हैं; निर्यात किए गए पिक्सेल नहीं बदलते।</term>
+    <term name="click-primary-right-click-alt-drag">क्लिक: मुख्य · दायाँ क्लिक: Alt
+खींचें: दृश्य खिसकाएँ</term>
+    <term name="click-the-a-tool-then-click">A औज़ार क्लिक करें, फिर कैनवास क्लिक करके बॉक्स में लिखें। पाठ टैब से फ़ॉन्ट, आकार, मोटा, तिरछा, रेखांकन, बीच की काट-रेखा और अपारदर्शी पृष्ठभूमि चुन सकते हैं। पाठ खिसकाएँ को खींचकर बॉक्स की जगह बदलें और किनारे के हैंडल से आकार बदलें। पंक्ति मोड़ें पूरे शब्द अगली पंक्ति पर ले जाता है; केवल अपने डाले हुए पंक्ति-विराम रखने के लिए इसे बंद करें। रंग 1 अक्षरों का रंग है; Alt अपारदर्शी पृष्ठभूमि का। पाठ रखें शब्दों को चित्र में छापता है। पाठ रद्द करें उन्हें हटा देता है। मन बदलने पर पूर्ववत करें से रखा हुआ पाठ हटाएँ। Ctrl+Enter पाठ रखता है; Escape रद्द करता है।
+
+DynaPuff, Bubble Sans, Anton और Titan One साथ दिए गए पोस्टर फ़ॉन्ट हैं। अक्षरों की बाहरी रेखा बाहरी और भीतरी खोखले किनारों पर मुख्य रंग लगाता है, जबकि Alt अक्षर का भाग भरता है। रेखा की चौड़ाई बदल सकते हैं। वर्डआर्ट में 3D उभार, उभरा हुआ प्रभाव और मुख्य से Alt तक ग्रेडिएंट है। तिरछापन, परिप्रेक्ष्य और मोड़ संपादन योग्य पाठ पूर्वावलोकन बदलते हैं; रीसेट सामान्य ज्यामिति और शैली लौटाता है।</term>
+    <term name="click-to-add-a-stop-drag">रंग बिंदु जोड़ने के लिए क्लिक करें; खिसकाने के लिए हैंडल खींचें</term>
+    <term name="clipboard">क्लिपबोर्ड</term>
+    <term name="clone-exactly">सटीक क्लोन</term>
+    <term name="close">बंद करें</term>
+    <term name="close-paint-help">Paint सहायता बंद करें</term>
+    <term name="cloud-callout">बादल जैसा कथन-बुलबुला</term>
+    <term name="cobblestones">पत्थर की सड़क</term>
+    <term name="color">रंग</term>
+    <term name="color-alpha">रंग और अल्फ़ा</term>
+    <term name="color-depth">रंग की गहराई</term>
+    <term name="color-ellipsis">रंग…</term>
+    <term name="color-fragment"> रंग </term>
+    <term name="color-gradient">रंग ग्रेडिएंट</term>
+    <term name="color-match">रंग मिलान</term>
+    <term name="color-picker">रंग चुनने वाला</term>
+    <term name="color-stops">रंग बिंदु</term>
+    <term name="colors">रंग</term>
+    <term name="colors-preview-is-the-prepared-result"> रंग — पूर्वावलोकन तैयार परिणाम दिखाता है</term>
+    <term name="columns">स्तंभ</term>
+    <term name="compare">तुलना…</term>
+    <term name="compare-contact-sheet">तुलना / संपर्क शीट</term>
+    <term name="compatibility-notes">संगतता टिप्पणियाँ</term>
+    <term name="completed">पूर्ण</term>
+    <term name="constrain-shape">आकृति सीमित करें</term>
+    <term name="contact-sheet-preview">संपर्क शीट पूर्वावलोकन</term>
+    <term name="continue-path">पथ जारी रखें</term>
+    <term name="continuous-path">निरंतर पथ</term>
+    <term name="contour">समोच्च</term>
+    <term name="contour-relief">किनारों का उभार</term>
+    <term name="contrast">कंट्रास्ट %</term>
+    <term name="conv-area">CONV* क्षेत्र</term>
+    <term name="conv-minification">CONV* लघुकरण</term>
+    <term name="conv-point">CONV* बिंदु</term>
+    <term name="convert-to-black-and-white">काला-सफ़ेद बनाएँ</term>
+    <term name="convert-to-ico">ICO में बदलें</term>
+    <term name="copies">प्रतियाँ</term>
+    <term name="copper">ताँबा</term>
+    <term name="copy">कॉपी करें</term>
+    <term name="copy-alpha">अल्फ़ा कॉपी करें</term>
+    <term name="copy-paper">कॉपी का कागज़</term>
+    <term name="copy-path">पथ कॉपी करें</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+PolyForm Noncommercial License 1.0.0 के अंतर्गत लाइसेंस प्राप्त।
+गैर-व्यावसायिक उपयोग के लिए मुफ़्त; शर्तों के लिए LICENSE देखें।</term>
+    <term name="corner-radius-px">कोने की त्रिज्या (px)</term>
+    <term name="cotton-rag">सूती कागज़</term>
+    <term name="could-not-copy-the-asset-path">संसाधन पथ कॉपी नहीं हो सका।</term>
+    <term name="could-not-copy-the-image-to">चित्र क्लिपबोर्ड में कॉपी नहीं किया जा सका</term>
+    <term name="could-not-load-the-selected-folder">चुना फ़ोल्डर या संसाधन लोड नहीं हो सका।</term>
+    <term name="could-not-read-files-from-the">क्लिपबोर्ड से फ़ाइलें नहीं पढ़ी जा सकीं</term>
+    <term name="could-not-read-the-image-clipboard">चित्र वाला क्लिपबोर्ड नहीं पढ़ा जा सका</term>
+    <term name="could-not-reveal-the-selected-asset">चयनित संसाधन नहीं दिखाया जा सका।</term>
+    <term name="could-not-save-custom-pattern">कस्टम पैटर्न सहेजा नहीं जा सका</term>
+    <term name="crayon">मोम रंग</term>
+    <term name="crescent">अर्धचंद्र</term>
+    <term name="crisp">तीक्ष्ण</term>
+    <term name="crop">काट-छाँट</term>
+    <term name="cross">क्रॉस</term>
+    <term name="crosshatch">आड़ी-तिरछी रेखाएँ</term>
+    <term name="crosswind">आड़ी हवा</term>
+    <term name="ctrl-click-frames-to-select-a"> · क्रम चुनने के लिए Ctrl दबाकर फ़्रेम क्लिक करें; पिछले / अगले से क्रम में आगे-पीछे जाएँ।</term>
+    <term name="current">, वर्तमान</term>
+    <term name="current-image">वर्तमान छवि</term>
+    <term name="current-settings">वर्तमान सेटिंग</term>
+    <term name="current-tool-size-choose-custom-size">वर्तमान औज़ार का आकार; कस्टम आकार चुनें</term>
+    <term name="cursor-hotspot">कर्सर हॉटस्पॉट</term>
+    <term name="cursor-sizes">कर्सर के आकार</term>
+    <term name="cursor-sizes-ellipsis">कर्सर के आकार…</term>
+    <term name="custom">कस्टम</term>
+    <term name="custom-color">कस्टम रंग </term>
+    <term name="custom-colors">कस्टम रंग</term>
+    <term name="custom-pattern">कस्टम पैटर्न</term>
+    <term name="custom-pattern-canvas-black-and-white">कस्टम पैटर्न कैनवास — काली और सफ़ेद पेंसिल</term>
+    <term name="custom-pattern-pencil-only-left-black">कस्टम पैटर्न · केवल पेंसिल · बायाँ: काला / दायाँ: सफ़ेद · प्रत्येक ओर 1–128 पिक्सेल</term>
+    <term name="custom-size">कस्टम आकार…</term>
+    <term name="cut">काटें</term>
+    <term name="dark">गहरी</term>
+    <term name="dashed">डैश वाली</term>
+    <term name="default-printer">डिफ़ॉल्ट प्रिंटर</term>
+    <term name="delete">हटाएँ</term>
+    <term name="deselect-peg">पिन का चयन हटाएँ</term>
+    <term name="destination-folder">गंतव्य फ़ोल्डर</term>
+    <term name="diagnostic-overlay-on">अमान्यकरण ओवरले: चालू</term>
+    <term name="diagonal">तिरछी रेखाएँ</term>
+    <term name="diamond">समचतुर्भुज</term>
+    <term name="direction">दिशा</term>
+    <term name="disabled">निष्क्रिय</term>
+    <term name="discard-custom-target">कस्टम लक्ष्य हटाएँ</term>
+    <term name="dismiss-reference">संदर्भ हटाएँ</term>
+    <term name="display">प्रदर्शन</term>
+    <term name="display-pixels-image-pixel"> स्क्रीन पिक्सेल / छवि पिक्सेल</term>
+    <term name="dither-12-5">डिथर 12.5%</term>
+    <term name="dither-25">डिथर 25%</term>
+    <term name="dither-37-5">डिथर 37.5%</term>
+    <term name="dither-50">डिथर 50%</term>
+    <term name="dither-62-5">डिथर 62.5%</term>
+    <term name="dither-75">डिथर 75%</term>
+    <term name="dither-87-5">डिथर 87.5%</term>
+    <term name="dither-posterize">डिथर / रंग स्तर घटाएँ</term>
+    <term name="dither-posterize-ellipsis">डिथर / रंग स्तर घटाएँ…</term>
+    <term name="dither-result-preview">डिथर परिणाम का पूर्वावलोकन</term>
+    <term name="dithering">डिथरिंग</term>
+    <term name="dithering-and-posterizing">डिथरिंग और रंग स्तर घटाना</term>
+    <term name="dithering-brush">डिथरिंग ब्रश</term>
+    <term name="dithering-pattern">डिथरिंग पैटर्न</term>
+    <term name="dotted">बिंदुओं वाली</term>
+    <term name="double-arrow">दोहरा तीर</term>
+    <term name="down-arrow">नीचे का तीर</term>
+    <term name="draw-from-center">केंद्र से बनाएँ</term>
+    <term name="drift">बहाव</term>
+    <term name="duplicate-size-depth-entries">दोहराए गए आकार/गहराई</term>
+    <term name="dye-color-hex">डाई का रंग (हेक्स)</term>
+    <term name="dye-color-hex-rgb">डाई का रंग, हेक्स RGB</term>
+    <term name="dye-concentration">डाई की सांद्रता</term>
+    <term name="edge">किनारा</term>
+    <term name="edit-colors">रंग संपादित करें</term>
+    <term name="edit-colors-lines">रंग
+संपादित करें</term>
+    <term name="edit-colors-title">रंग संपादित करें</term>
+    <term name="edit-custom-pattern">कस्टम पैटर्न संपादित करें…</term>
+    <term name="edit-guide">गाइड संपादित करें</term>
+    <term name="edit-nodes">नोड संपादित करें</term>
+    <term name="edit-stops">स्टॉप संपादित करें</term>
+    <term name="editable-text-box-control-or-command">संपादन योग्य पाठ बॉक्स। Control या Command + Enter से रखें; Escape से रद्द करें।</term>
+    <term name="editing-path-nodes-and-curves">पथ के नोड और वक्र संपादित करना</term>
+    <term name="effect">प्रभाव</term>
+    <term name="effects">प्रभाव</term>
+    <term name="egg-288">अंडा 288</term>
+    <term name="egg-40">अंडा 40</term>
+    <term name="eight-point-star">आठ नोकों वाला तारा</term>
+    <term name="electric-blue">चमकीला नीला</term>
+    <term name="emboss">उभार</term>
+    <term name="embossed">उभरा हुआ</term>
+    <term name="emerald">पन्ना</term>
+    <term name="emerald-velvet">पन्ना मखमल</term>
+    <term name="enable-canvas-rotation-handle">कैनवास घुमाने का हैंडल सक्षम करें</term>
+    <term name="end-marker">अंत चिह्न</term>
+    <term name="english-built-in">अंग्रेज़ी (अंतर्निर्मित)</term>
+    <term name="enhance-edges">किनारे बढ़ाएँ</term>
+    <term name="enter-a-finite-rotation-angle">घुमाव का परिमित कोण दर्ज करें।</term>
+    <term name="enter-a-hex-rgb-color-such">हेक्स RGB रंग दर्ज करें, जैसे #1645C5।</term>
+    <term name="enter-a-matte-color-as-rrggbb">पृष्ठभूमि रंग #RRGGBB में दें।</term>
+    <term name="enter-a-six-digit-hex-color">छह अंकों वाला हेक्स रंग दर्ज करें, जैसे #4F81BD।</term>
+    <term name="enter-the-transparency-color-as-hex">पारदर्शी भाग का रंग हेक्स में दर्ज करें, जैसे #FF80C0।</term>
+    <term name="entries-select-a-file-to-preview">प्रविष्टियाँ। पूर्वावलोकन के लिए फ़ाइल चुनें; नेविगेट करने के लिए फ़ोल्डर खोलें।</term>
+    <term name="entries-shown-listing-limited-narrow-the">प्रविष्टियाँ दिखाई गईं; सूची सीमित है। खोज सीमित करें।</term>
+    <term name="eraser">रबर</term>
+    <term name="exact-pixel">ठीक वही पिक्सेल</term>
+    <term name="exact-profile-remove-unchecked-sizes">सटीक प्रोफ़ाइल; अचयनित आकार हटाएँ</term>
+    <term name="exactly-one">ठीक एक</term>
+    <term name="existing-files">मौजूदा फ़ाइलें</term>
+    <term name="existing-images">मौजूदा चित्र</term>
+    <term name="exit">बाहर निकलें</term>
+    <term name="export">निर्यात करें…</term>
+    <term name="export-palette">पैलेट निर्यात करें…</term>
+    <term name="export-png-ellipsis-title">PNG निर्यात करें…</term>
+    <term name="export-png-title">PNG निर्यात करें</term>
+    <term name="export-representations">निरूपण निर्यात करें</term>
+    <term name="export-to-a-separate-file-the">अलग फ़ाइल में निर्यात करें; स्रोत को बदला नहीं जा सकता।</term>
+    <term name="exporting">निर्यात हो रहा है…</term>
+    <term name="eye-60">आँख 60</term>
+    <term name="eyedropper-sampling">ड्रॉपर से नमूना लेना</term>
+    <term name="fabric-preset">कपड़े का प्रीसेट</term>
+    <term name="failed">विफल</term>
+    <term name="failed-fragment"> विफल। </term>
+    <term name="fiber-crimp">रेशे का घुँघरालापन</term>
+    <term name="fiber-diameter-m">रेशे का व्यास (μm)</term>
+    <term name="file">फ़ाइल</term>
+    <term name="file-changed-outside-plan-paint">Plan Paint के बाहर फ़ाइल बदली गई।</term>
+    <term name="file-changed-while-reading-try-again">पढ़ते समय फ़ाइल बदली। फिर कोशिश करें।</term>
+    <term name="file-missing-from-disk">डिस्क पर फ़ाइल नहीं है।</term>
+    <term name="file-open-replaces-the-picture-with">फ़ाइल &gt; खोलें डिस्क के चित्र से वर्तमान चित्र बदलता है। सहेजें आपका चित्र लिखता है। इस रूप में सहेजें से नया नाम या प्रारूप चुनें। PNG, TIFF और TGA पारदर्शिता रख सकते हैं। JPEG फ़ोटो की फ़ाइल छोटी करता है, लेकिन हर बार फिर एन्कोड करने से विवरण खोता है। BMP और JPEG पारदर्शी भागों में सफ़ेद पृष्ठभूमि रखते हैं।
+
+PNG, JPEG, प्रत्यक्ष-रंग BMP, असंपीड़ित RGB/RGBA TIFF, TGA, WebP, SVG, AVIF, ICO और CUR खोल सकते हैं; macOS पर HEIC/HEIF भी। WebP, AVIF और HEIC/HEIF केवल आयात के लिए हैं। GIF और पैलेट वाले BMP का आयात बंद है, क्योंकि उपलब्ध डिकोडर अविश्वसनीय फ़ाइलों के लिए सुरक्षित नहीं हैं। SVG के रास्टर चित्र तत्व भी बंद हैं। एनिमेटेड WebP और APNG समर्थित नहीं हैं। सहेजने पर सपाट रास्टर कलाकृति निर्यात होती है; ICO और CUR के अनेक चित्र बने रहते हैं।
+
+बिना सहेजा काम बदलने से पहले अनुप्रयोग पूछता है। रद्द करें आपको यहीं रखता है। उपलब्ध होने पर प्रिंट के लिए सिस्टम का प्रिंट संवाद आता है। महत्वपूर्ण चित्रों की सहेजी हुई प्रति रखें।
+
+हाल के चित्र पिछली बार खोली या सहेजी गई बारह फ़ाइलें याद रखता है। स्कैनर या कैमरे से, Windows पर Windows Image Acquisition इस्तेमाल करता है। Mac पर Image Capture और Linux पर Document Scanner या XSane खुलता है। उन अनुप्रयोगों में चित्र सहेजकर Paint में खींचें या फ़ाइल से पेस्ट चुनें। जुड़ा हुआ उपकरण और उसका ड्राइवर चाहिए।
+
+डेस्कटॉप पृष्ठभूमि बनाएँ में भरें (स्क्रीन ढकें), टाइल (दोहराएँ) और केंद्र (चित्र का आकार बनाए रखें) हैं। ये आदेश निर्यात की प्रतियाँ Paint के निजी प्राथमिकता फ़ोल्डर में रखते हैं ताकि दूसरा अनुप्रयोग उन्हें इस्तेमाल करता रहे।</term>
+    <term name="file-settings-offers-an-interface-hue">फ़ाइल &gt; सेटिंग में नीला, गुलाबी, बैंगनी और हरा सहित इंटरफ़ेस का वर्ण चुन सकते हैं। पूर्वावलोकन नियंत्रण बदलता है, चित्र, आइकन या सुनहरे चयनित औज़ारों के रंग नहीं। रद्द करें पिछला रूप लौटाता है।
+
+सहेजें पूरी फ़ाइल को एक परमाणु कार्रवाई में बदलता है। क्रैश पुनर्प्राप्ति डिफ़ॉल्ट रूप से चालू है, अंतराल 60 सेकंड है; सेटिंग में 15 से 600 सेकंड चुन सकते हैं। स्नैपशॉट सक्रिय इशारों और रूपांतरणों के पूरा होने की प्रतीक्षा करते हैं। वे सपाट चित्र रखते हैं, संपादन योग्य पाठ, गाइड, चयन या पूर्ववत इतिहास नहीं।
+
+खाली शुरुआत पर पुनर्प्राप्त करने योग्य कलाकृति दिखाई जाती है। फ़ाइल &gt; अधूरी कलाकृति पुनर्प्राप्त करें वही ब्राउज़र खोलता है। हाँ बिना सहेजी पुनर्प्राप्त प्रति खोलता है, नहीं स्नैपशॉट बाद के लिए रखता है और रद्द करें देखना बंद करता है। पुनर्प्राप्त प्रति किसी स्पष्ट गंतव्य पर सहेजें। पुनर्प्राप्ति कभी मूल फ़ाइल के ऊपर नहीं लिखती। मौजूदा Rainstar Paint प्राथमिकताएँ और पुनर्प्राप्ति रिकॉर्ड Plan Paint में उपलब्ध रहते हैं।</term>
+    <term name="file-unavailable-on-disk">डिस्क पर फ़ाइल उपलब्ध नहीं है।</term>
+    <term name="filename-prefix">फ़ाइल नाम उपसर्ग</term>
+    <term name="fill">भराव</term>
+    <term name="fill-pegs">पिनों में रंग भरें</term>
+    <term name="fill-with-color">रंग से भरें</term>
+    <term name="find-edges">किनारे खोजें</term>
+    <term name="fine-glitter">महीन चमकी</term>
+    <term name="fine-peg">पतली पिन</term>
+    <term name="fine-wool-felt">महीन ऊनी फ़ेल्ट</term>
+    <term name="finish">पूरा करें</term>
+    <term name="finish-stroke">स्ट्रोक पूरा करें</term>
+    <term name="finish-text">पाठ पूरा करें</term>
+    <term name="finish-the-current-stamp-transform-first">पहले स्टैम्प का वर्तमान रूपांतरण पूरा करें।</term>
+    <term name="fit-artwork-within-image">चित्र के भीतर कलाकृति फ़िट करें</term>
+    <term name="fit-height">ऊँचाई में समाएँ</term>
+    <term name="fit-image">छवि में फ़िट करें</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">फ़िट पूर्वावलोकन; निकटतम पड़ोसी सैंपलिंग, बिना बड़ा किए।</term>
+    <term name="fit-preview-use-page-setup-to">पूर्वावलोकन में समाएँ। कागज़ और दिशा चुनने के लिए पृष्ठ सेटअप इस्तेमाल करें।</term>
+    <term name="fit-sheet">शीट फिट करें</term>
+    <term name="fit-window">विंडो में समाएँ</term>
+    <term name="five-point-star">पाँच नोकों वाला तारा</term>
+    <term name="flip-horizontal">क्षैतिज पलटें</term>
+    <term name="flip-vertical">ऊर्ध्वाधर पलटें</term>
+    <term name="focus-canvas">कैनवास पर फ़ोकस करें</term>
+    <term name="folder">फ़ोल्डर</term>
+    <term name="font">फ़ॉन्ट</term>
+    <term name="font-family">फ़ॉन्ट परिवार</term>
+    <term name="font-size">फ़ॉन्ट आकार</term>
+    <term name="for-i-know-the-plans-i-lines">प्रभु कहते हैं, मैं जानता हूँ कि तुम्हारे लिए मेरी क्या योजनाएँ हैं—तुम्हें हानि पहुँचाने की नहीं, तुम्हारी समृद्धि की; तुम्हें आशा और भविष्य देने की योजनाएँ।
+
+यिर्मयाह 29:11
+
+संस्करण 1.0 से अनुप्रयोग का नाम Plan Paint है। पहले के संस्करण Rainstar Paint कहलाते थे।</term>
+    <term name="for-i-know-the-plans-i-lines-2">प्रभु कहते हैं, मैं जानता हूँ कि तुम्हारे लिए मेरी क्या योजनाएँ हैं—तुम्हें हानि पहुँचाने की नहीं, तुम्हारी समृद्धि की; तुम्हें आशा और भविष्य देने की योजनाएँ।
+यिर्मयाह 29:11</term>
+    <term name="foreground">अग्रभूमि</term>
+    <term name="four-point-star">चार नोकों वाला तारा</term>
+    <term name="frame">फ़्रेम </term>
+    <term name="frames"> फ़्रेम · </term>
+    <term name="free-form-selection">मुक्त रूप चयन</term>
+    <term name="freehand-shape">मुक्तहस्त आकृति</term>
+    <term name="from-scanner-or-camera">स्कैनर या कैमरे से…</term>
+    <term name="full-screen">पूर्ण स्क्रीन</term>
+    <term name="full-screen-is-unavailable-from-this">इस विंडो होस्ट में पूर्ण स्क्रीन उपलब्ध नहीं है।</term>
+    <term name="gallery">गैलरी…</term>
+    <term name="gamma">गामा</term>
+    <term name="gap">अंतर</term>
+    <term name="gear">गियर</term>
+    <term name="gel-pen">जेल पेन</term>
+    <term name="generate">बनाएँ</term>
+    <term name="generated-carpet-texture-preview">बनी हुई कालीन बनावट का पूर्वावलोकन</term>
+    <term name="generation-effects-and-strip-previews-report">निर्माण, प्रभाव और पट्टी पूर्वावलोकन आवर्धन और कटाव दिखाते हैं; सहेजे गए पिक्सेल यह इतिहास नहीं रखते।</term>
+    <term name="geometry">ज्यामिति</term>
+    <term name="glass-tile">काँच की टाइल</term>
+    <term name="gold">सोना</term>
+    <term name="gold-edge-handles-skew-square-handles">किनारों के सुनहरे हैंडल तिरछा करते हैं; चौकोर हैंडल आकार बदलते हैं।
+घुमाने के लिए घुमाव हैंडल खींचें। Shift से 15° के चरण बनते हैं। Escape चयन हटाता है।</term>
+    <term name="gradient-fills">ग्रेडिएंट भराव</term>
+    <term name="gradient-stop-color">ग्रेडिएंट बिंदु का रंग</term>
+    <term name="gradient-stops-click-to-add-drag">ग्रेडिएंट बिंदु: जोड़ने के लिए क्लिक करें, खिसकाने के लिए खींचें; कीबोर्ड संपादन के लिए बिंदु और स्थान इस्तेमाल करें</term>
+    <term name="gradient-tools">ग्रेडिएंट टूल</term>
+    <term name="gradients">ग्रेडिएंट</term>
+    <term name="grain">दाना</term>
+    <term name="grain-angle">दाने का कोण</term>
+    <term name="grain-scale">दाने का पैमाना</term>
+    <term name="grayscale">ग्रेस्केल</term>
+    <term name="green">हरा</term>
+    <term name="gridlines">ग्रिड रेखाएँ</term>
+    <term name="guide">गाइड</term>
+    <term name="guides">गाइड</term>
+    <term name="gunmetal">गनमेटल</term>
+    <term name="hard-eraser">कठोर रबर</term>
+    <term name="hardness">कठोरता</term>
+    <term name="heal-continuous-clone">सुधार / निरंतर क्लोन</term>
+    <term name="healing">सुधार</term>
+    <term name="heart">दिल</term>
+    <term name="height">ऊँचाई</term>
+    <term name="height-px">ऊँचाई (px)</term>
+    <term name="hello-a-picture-can-begin-with">नमस्ते! एक चित्र छोटी-सी लकीर से शुरू हो सकता है। यह मार्गदर्शिका बताती है कि कहाँ क्लिक करें और फिर से कैसे कोशिश करें। इसे बंद करने के लिए ऊपर बाएँ × या रिबन के दाएँ किनारे पर ? क्लिक करें। F1 भी इसे दिखाता या छिपाता है।</term>
+    <term name="hex">हेक्स</term>
+    <term name="hexagon">षट्भुज</term>
+    <term name="hexagon-360">षट्भुज 360</term>
+    <term name="hexagon-48">षट्भुज 48</term>
+    <term name="hillshade-relief">सतह की छाया</term>
+    <term name="home">होम</term>
+    <term name="horizontal">क्षैतिज</term>
+    <term name="horizontal-gap">क्षैतिज अंतर</term>
+    <term name="horizontal-margin">क्षैतिज हाशिया</term>
+    <term name="horizontal-spacing">क्षैतिज अंतर</term>
+    <term name="hot">हाइलाइट</term>
+    <term name="hotspot">हॉटस्पॉट…</term>
+    <term name="houndstooth">हाउंड्सटूथ</term>
+    <term name="hue">वर्ण</term>
+    <term name="hue-saturation">वर्ण / संतृप्ति</term>
+    <term name="icon">आइकन</term>
+    <term name="icon-sizes">आइकन के आकार</term>
+    <term name="icon-sizes-ellipsis">आइकन के आकार…</term>
+    <term name="icon-state-variants">आइकन अवस्था रूपांतर</term>
+    <term name="icon-tools">आइकन टूल</term>
+    <term name="icon-validation">आइकन सत्यापन</term>
+    <term name="image">चित्र</term>
+    <term name="image-changed-reopen-alpha-tools">चित्र बदल गया। अल्फ़ा उपकरण दोबारा खोलें।</term>
+    <term name="image-changed-reopen-effects">चित्र बदल गया। प्रभाव फिर खोलें।</term>
+    <term name="image-changed-reopen-palette-conversion">चित्र बदल गया। पैलेट रूपांतरण दोबारा खोलें।</term>
+    <term name="image-order-comma-separated-numbers">चित्र क्रम (अल्पविराम से अलग संख्याएँ)</term>
+    <term name="image-properties">चित्र के गुण</term>
+    <term name="images">चित्र</term>
+    <term name="import-palette">पैलेट आयात करें…</term>
+    <term name="index-paint">इंडेक्स पेंट</term>
+    <term name="indexed-1-4-8-bpp-24">अनुक्रमित: 1/4/8 बिट; 2→4। अल्फा &lt;128 पारदर्शी; अन्यथा सफेद पृष्ठभूमि।</term>
+    <term name="indexed-output-alpha-threshold-128-white">इंडेक्स आउटपुट: अल्फा सीमा 128, सफेद पृष्ठभूमि, बिना डिथरिंग।</term>
+    <term name="indexed-preview">अनुक्रमित पूर्वावलोकन</term>
+    <term name="indexed-sources-dib">अनुक्रमित स्रोत → DIB</term>
+    <term name="inner-void-lasso">भीतरी खाली भाग का लासो</term>
+    <term name="input-black">इनपुट काला</term>
+    <term name="input-white">इनपुट सफेद</term>
+    <term name="inserts">इंसर्ट</term>
+    <term name="install-document-scanner-simple-scan-or">Document Scanner (simple-scan) या XSane स्थापित करें, फिर यह आदेश दोबारा चलाएँ।</term>
+    <term name="interface-color">इंटरफ़ेस का रंग</term>
+    <term name="interface-hue-0-to-359-degrees">इंटरफ़ेस का वर्ण, 0 से 359 डिग्री; रॉयल ब्लू 220 है</term>
+    <term name="interface-settings-saving-and-recovery">इंटरफ़ेस सेटिंग, सहेजना और पुनर्प्राप्ति</term>
+    <term name="invalid-color">अमान्य रंग</term>
+    <term name="invert">रंग उलटें</term>
+    <term name="invert-selection">चयन उलटें</term>
+    <term name="italic">तिरछा</term>
+    <term name="ivory-felt">हाथीदाँत फ़ेल्ट</term>
+    <term name="jpeg-quality">JPEG गुणवत्ता</term>
+    <term name="keep">रखें</term>
+    <term name="keep-crash-recovery-snapshots">क्रैश पुनर्प्राप्ति स्नैपशॉट रखें</term>
+    <term name="keep-fragment-label">रखें: </term>
+    <term name="kraft-paper">क्राफ्ट कागज़</term>
+    <term name="labels">लेबल</term>
+    <term name="lag-px">विलंब (px)</term>
+    <term name="laid-paper">रेशेदार धारीदार कागज़</term>
+    <term name="language">भाषा</term>
+    <term name="language-and-accessible-drawing">भाषा और सुलभ चित्रण</term>
+    <term name="language-changes-take-effect-after-restarting">भाषा बदलने का प्रभाव Plan Paint दोबारा शुरू करने पर होगा।</term>
+    <term name="leaf">पत्ता</term>
+    <term name="leave-atlas">एटलस छोड़ें</term>
+    <term name="left-arrow">बायाँ तीर</term>
+    <term name="legacy-xor-pixels">पुराने XOR पिक्सेल</term>
+    <term name="legacy-xor-stamp-unavailable">पुराना XOR: स्टैम्प उपलब्ध नहीं।</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">अक्षर प्रभाव</term>
+    <term name="levels">स्तर</term>
+    <term name="lift-wheel">पहिया उठाएँ</term>
+    <term name="light">हल्की</term>
+    <term name="light-direction">प्रकाश की दिशा (°)</term>
+    <term name="lightning">बिजली</term>
+    <term name="line">रेखा</term>
+    <term name="line-and-shape-rendering">रेखा और आकृति रेंडरिंग</term>
+    <term name="linear">रैखिक</term>
+    <term name="lines-and-shapes">रेखाएँ और आकृतियाँ</term>
+    <term name="load-alt">वैकल्पिक रंग भरें</term>
+    <term name="load-and-operate">रंग भरें और चलाएँ</term>
+    <term name="load-primary">प्राथमिक रंग भरें</term>
+    <term name="loading-preview">पूर्वावलोकन लोड हो रहा है…</term>
+    <term name="local-8-magnifier">स्थानीय 8× आवर्धक</term>
+    <term name="long-oval-300">लंबा अंडाकार 300</term>
+    <term name="long-oval-40">लंबा अंडाकार 40</term>
+    <term name="long-rack-144">लंबा रैक 144</term>
+    <term name="magic-wand-all-similar-colors">जादुई छड़ी (सभी समान रंग)</term>
+    <term name="magnification">आवर्धन (×)</term>
+    <term name="magnifier">आवर्धक</term>
+    <term name="maintain-aspect-ratio">अनुपात बनाए रखें</term>
+    <term name="many">अनेक</term>
+    <term name="margin">हाशिया</term>
+    <term name="marker">मार्कर</term>
+    <term name="mask">मास्क</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">आकार अलग हैं। मास्क का आकार बदलना सक्षम करें।</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">मास्क के RGB का औसत; उसका अल्फ़ा अनदेखा। मूल RGB सुरक्षित।</term>
+    <term name="materials">सामग्री</term>
+    <term name="materials-includes-a-custom-tile-alongside">सामग्री में पैटर्न गैलरी के साथ कस्टम टाइल भी है। अलग कैनवास खोलने के लिए कस्टम पैटर्न संपादित करें चुनें। बायाँ बटन काला और दायाँ सफ़ेद बनाता है। दोहराव का पूर्वावलोकन सामग्री का मास्क दिखाता है। चौड़ाई और ऊँचाई 1 से 128 पिक्सेल रखें।
+
+टाइल के स्वतंत्र पूर्ववत करें और फिर करें हैं और वह अगली शुरुआत के लिए सहेजी जाती है। मुख्य कैनवास पर लौटें से चित्र, दृश्य, चयन और इतिहास वापस आते हैं। रंगते समय मुख्य और Alt उसके रंग देते हैं।</term>
+    <term name="matte-rgb">RGB पृष्ठभूमि</term>
+    <term name="medium-peg">मध्यम पिन</term>
+    <term name="mesh">जाल</term>
+    <term name="metallic-chrome">धातुई क्रोम</term>
+    <term name="middle-left">मध्य बाएँ</term>
+    <term name="middle-right">मध्य दाएँ</term>
+    <term name="missing-profile-sizes">प्रोफ़ाइल में अनुपस्थित आकार</term>
+    <term name="mix-effect">मिश्रण प्रभाव</term>
+    <term name="mix-existing-pixels">मौजूदा पिक्सेल मिलाएँ</term>
+    <term name="more">और</term>
+    <term name="more-shapes">और आकृतियाँ</term>
+    <term name="mosaic-96-colors-per-hue">मोज़ेक (प्रति वर्ण 96 रंग)</term>
+    <term name="moss-felt">काई फ़ेल्ट</term>
+    <term name="move-down">नीचे जाएँ</term>
+    <term name="move-left">बाएँ जाएँ</term>
+    <term name="move-right">दाएँ जाएँ</term>
+    <term name="move-text">पाठ खिसकाएँ</term>
+    <term name="move-to-position">स्थान पर जाएँ</term>
+    <term name="move-up">ऊपर जाएँ</term>
+    <term name="moving-and-resizing-the-spirograph">स्पाइरोग्राफ को खिसकाना और आकार बदलना</term>
+    <term name="moving-rooms">चलते कमरे</term>
+    <term name="nap-disorder">रोएँ का बिखराव</term>
+    <term name="native-host-services-are-not-attached">नेटिव होस्ट सेवाएँ जुड़ी नहीं हैं</term>
+    <term name="natural-pencil">प्राकृतिक पेंसिल</term>
+    <term name="new">नया</term>
+    <term name="new-fibers">नए रेशे</term>
+    <term name="new-output-folder">नया आउटपुट फ़ोल्डर</term>
+    <term name="new-paper">नया कागज़</term>
+    <term name="next">अगला</term>
+    <term name="night-paper">रात्रि कागज़</term>
+    <term name="no-color">कोई रंग नहीं</term>
+    <term name="no-fill">भराव नहीं</term>
+    <term name="no-outline">बाहरी रेखा नहीं</term>
+    <term name="none">कोई नहीं</term>
+    <term name="normal">सामान्य</term>
+    <term name="normalize-sizes">आकार मानकीकृत करें</term>
+    <term name="not-drawn-from-the-svg"> · SVG से नहीं खींचा गया: </term>
+    <term name="ocean">समुद्र</term>
+    <term name="octagon">अष्टभुज</term>
+    <term name="of"> में से </term>
+    <term name="offset-x">X विस्थापन</term>
+    <term name="offset-y">Y विस्थापन</term>
+    <term name="oil">तेल रंग</term>
+    <term name="oil-brush">तेल रंग ब्रश</term>
+    <term name="ok">ठीक</term>
+    <term name="one-or-more">एक या अधिक</term>
+    <term name="opacity">अपारदर्शिता</term>
+    <term name="opacity-percent">अपारदर्शिता %</term>
+    <term name="opaque">अपारदर्शी</term>
+    <term name="opaque-matte-output">अपारदर्शी पृष्ठभूमि आउटपुट</term>
+    <term name="open">खोलें</term>
+    <term name="open-a-sprite-sheet-and-choose">स्प्राइट शीट खोलकर पंक्तियाँ और स्तंभ चुनें। फ़ाइल नाम में sprite, sheet, atlas, tileset, walk या idle हो तो यह सेटअप अपने आप मिलता है; अन्य चित्रों के लिए एटलस &gt; ग्रिड सेट करें इस्तेमाल करें। हाशिया और अंतर से खाली जगह वाली शीट सँभलती है।
+
+संपादन के लिए रिबन में स्प्राइट क्लिक करें। Alt+Left / Alt+Right फ़्रेम बदलता है, होम पर लौटकर चित्र बनाते समय भी। Ctrl दबाकर कई स्प्राइट क्लिक करने से क्रम बना रहता है। गैलरी फैलाएँ मूल पंक्तियाँ और स्तंभ दिखाता है ताकि ऊर्ध्वाधर क्रम आसानी से चुनें। सभी फ़्रेम पूरा क्रम लौटाता है। सहेजें पूरी शीट लिखता है। हर स्प्राइट एक सपाट कैनवास है; कोई लेयर या एनिमेशन कंटेनर नहीं बनता।
+
+ICO और CUR में मौजूद हर आकार खुलता है। CUR हॉटस्पॉट X/Y पिक्सेल में दर्ज करें या कैनवास पर चुनें इस्तेमाल करें। सहेजें सभी प्रविष्टियाँ रखता है। सामान्य चित्र को ICO या CUR के रूप में सहेजने पर मानक आकार मिलते हैं। PNG या दूसरे सामान्य चित्र प्रारूप में सहेजने पर वर्तमान आइकन चित्र निर्यात होता है।
+
+SVG आयात पर रास्टर बनता है। AVIF और macOS HEIC/HEIF भी कैनवास पर आयात होते हैं; सहेजते समय PNG, JPEG, BMP, TIFF, TGA, ICO या CUR चुनें। WebP और AVIF केवल आयात के लिए हैं; GIF समर्थित नहीं है। एनिमेटेड WebP और APNG भी अस्वीकार होते हैं।
+
+किनारों पर लपेटें ब्रश स्ट्रोक को विपरीत किनारों तक जोड़ता है और जोड़ की जाँच के लिए पड़ोसी प्रतियाँ दोहराता है। पारदर्शिता बनाए रखें दोबारा रंगते समय हर अल्फ़ा मान बचाता है। दूसरे फ़्रेम पर दायाँ क्लिक उसे 50% पर ऊपर दिखाता है, वर्तमान फ़्रेम या निर्यात चित्र बदले बिना; संदर्भ हटाएँ उसे हटाता है।</term>
+    <term name="open-arrow">खुला तीर</term>
+    <term name="open-as-new-image">नए चित्र के रूप में खोलें</term>
+    <term name="open-ellipsis">खोलें…</term>
+    <term name="open-image">चित्र खोलें</term>
+    <term name="open-image-ellipsis">चित्र खोलें…</term>
+    <term name="open-the-arrow-on-the-fill">भराव बाल्टी का तीर खोलकर ग्रेडिएंट इस्तेमाल करें चुनें। ग्रेडिएंट रिबन में बारह प्रीसेट हैं, जिनमें इंद्रधनुषी वर्णक्रम, सूर्यास्त की आग, चमकीला नीला, धातुई क्रोम, गनमेटल और बैंगनी आकाशगंगा शामिल हैं। रैखिक चुने कोण पर चलता है: 0 डिग्री बाएँ से दाएँ और 90 ऊपर से नीचे। वृत्ताकार जुड़े हुए क्षेत्र के केंद्र से फैलता है।
+
+रंग पट्टी पर क्लिक करके बिंदु जोड़ें, फिर उसका हैंडल खींचें। बिंदु और स्थान से सटीक चयन और स्थिति तय करें। रंग उस बिंदु का रंग और अल्फ़ा संपादक खोलता है, मुख्य या Alt बदले बिना। जोड़ें, हटाएँ और उलटें रंग क्रम बदलते हैं; 2 से 32 बिंदु रखें।
+
+भरने के लिए कैनवास क्लिक करें। चयन, उसके छेद और गाइड जुड़े क्षेत्र को सीमित करते हैं। हर भराव एक बार में पूर्ववत होता है। बिंदु संपादन अगले भराव को बदलता है; पहले बने ग्रेडिएंट को बदलने के लिए पूर्ववत करके फिर भरें। सेटिंग इस सत्र तक रहती हैं। ठोस / सामग्री भराव सामान्य बाल्टी लौटाता है।</term>
+    <term name="open-the-file-tab-as-a">फ़ाइल टैब को मेनू के रूप में खोलें</term>
+    <term name="open-the-file-tab-as-a-2">फ़ाइल टैब को पृष्ठ के रूप में खोलें</term>
+    <term name="open-the-path-arrow-and-choose">पथ का तीर खोलकर स्पाइरोग्राफ़ चुनें। रिबन में अलग गाइड और इंसर्ट सूचियाँ हैं। पहले रिंग और पहिया आज़माएँ, फिर अलग आकार के गाइड, रैक और अन्य संगत इंसर्ट देखें। अर्धपारदर्शी यंत्र अस्थायी गाइड है; सहेजे हुए चित्र का भाग नहीं बनता।
+
+रिबन से पिन इंसर्ट के छेद में खींचें। भराव से पिन में स्याही भरें। पिन क्लिक करके चुनें, फिर सामग्री या पिन की चित्रण सामग्री मेन्यू में ब्रश माध्यम चुनें। उसका ऊपरी भाग प्रभाव दिखाता है। जेल पेन मामूली बदलावों और छोटी चमक के साथ ठोस रेखा देता है। चलाने के लिए इंसर्ट का केंद्र खींचें; गाइड पर चलते समय भरी हुई पिनें चित्र बनाती हैं।
+
+सहारे के शरीर को खींचकर खिसकाएँ; लाल बंद बटन उसे हटा देता है। इंसर्ट हटाने से उसकी पिनें साफ़ होती हैं। साधारण गाइड हटाने वाले औज़ार स्पाइरोग्राफ़ भी हटा देते हैं, लेकिन बनी रेखाएँ बचती हैं।</term>
+    <term name="operate">चलाएँ</term>
+    <term name="operation">क्रिया</term>
+    <term name="optical-roughness">प्रकाशीय खुरदरापन</term>
+    <term name="organic">प्राकृतिक</term>
+    <term name="original">मूल</term>
+    <term name="original-grey-blue">मूल धूसर-नीला</term>
+    <term name="original-size">मूल आकार</term>
+    <term name="other-painting-tools-return-this-image">अन्य पेंटिंग टूल इस छवि को RGBA आउटपुट में वापस लाते हैं।</term>
+    <term name="outline-letters">अक्षरों की बाहरी रेखा</term>
+    <term name="outline-px">बाहरी रेखा (px)</term>
+    <term name="output">आउटपुट</term>
+    <term name="output-black">आउटपुट काला</term>
+    <term name="output-format">आउटपुट प्रारूप</term>
+    <term name="output-manifest">आउटपुट सूची</term>
+    <term name="output-white">आउटपुट सफेद</term>
+    <term name="oval">अंडाकार</term>
+    <term name="oval-240">अंडाकार 240</term>
+    <term name="oval-36">अंडाकार 36</term>
+    <term name="oval-callout">अंडाकार कथन-बुलबुला</term>
+    <term name="oxblood-velvet">गहरा लाल मखमल</term>
+    <term name="padding">हाशिया</term>
+    <term name="page-setup">पृष्ठ सेटअप</term>
+    <term name="page-setup-ellipsis">पृष्ठ सेटअप…</term>
+    <term name="paint-help-f1">Paint सहायता (F1)</term>
+    <term name="paint-load">रंग की मात्रा</term>
+    <term name="palette">पैलेट</term>
+    <term name="palette-conversion">पैलेट रूपांतरण</term>
+    <term name="palette-ellipsis">पैलेट…</term>
+    <term name="palette-entries">पैलेट प्रविष्टियाँ</term>
+    <term name="paper-color">कागज़ का रंग</term>
+    <term name="paper-size-and-margins-in-millimetres">कागज़ का आकार और हाशिये मिलीमीटर में हैं। चित्र बीच में समाने लायक रखा जाता है।</term>
+    <term name="paper-texture">कागज़ की बनावट</term>
+    <term name="paper-tooth">कागज़ का खुरदरापन</term>
+    <term name="parallelogram">समांतर चतुर्भुज</term>
+    <term name="parchment">चर्मपत्र</term>
+    <term name="partial-alpha-and-legacy-xor-depend">आंशिक अल्फ़ा और पुराना XOR लक्ष्य अनुप्रयोग पर निर्भर हैं।</term>
+    <term name="partial-alpha-converted">बदला गया आंशिक अल्फ़ा</term>
+    <term name="paste">पेस्ट</term>
+    <term name="paste-alpha">अल्फ़ा पेस्ट करें</term>
+    <term name="pastel">पेस्टल</term>
+    <term name="path">पथ</term>
+    <term name="pattern">पैटर्न</term>
+    <term name="pattern-height-in-pixels">पैटर्न की ऊँचाई पिक्सेल में</term>
+    <term name="pattern-width-in-pixels">पैटर्न की चौड़ाई पिक्सेल में</term>
+    <term name="patterns">पैटर्न</term>
+    <term name="peg">पिन </term>
+    <term name="peg-medium">पिन की चित्रण सामग्री</term>
+    <term name="pegs-drag-into-a-hole">पिन · छेद में खींचें</term>
+    <term name="pencil">पेंसिल</term>
+    <term name="pentagon">पंचभुज</term>
+    <term name="pentagon-300">पंचभुज 300</term>
+    <term name="pentagon-48">पंचभुज 48</term>
+    <term name="percentage">प्रतिशत</term>
+    <term name="perspective">परिप्रेक्ष्य</term>
+    <term name="phase">चरण</term>
+    <term name="pick-on-canvas">कैनवास पर चुनें</term>
+    <term name="pile-sheet-depth-mm">रोएँ / परत की गहराई (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">गुलाबी सीमा: चित्र की सीमा। बाहर के पिक्सेल कटेंगे।</term>
+    <term name="pixels">पिक्सेल</term>
+    <term name="pixels-fragment"> पिक्सेल</term>
+    <term name="pixels-unused-right-bottom"> पिक्सेल · दाईं/निचली ओर बचा स्थान: </term>
+    <term name="place">रखें</term>
+    <term name="place-fine-peg">पतला पेन लगाएँ</term>
+    <term name="place-text">पाठ रखें</term>
+    <term name="plain">सादा</term>
+    <term name="plan-paint-help">Plan Paint सहायता</term>
+    <term name="plan-paint-picture">Plan Paint चित्र</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint नेटिव GUI.Forms नियंत्रण और CPU रेंडरिंग इस्तेमाल करता है। पुराना SDL/ImGui फ़्रंटएंड अप्रचलित है और रिलीज़ में शामिल नहीं है। अनुप्रयोग C++ में लिखा है: स्पष्ट प्रकार, नाम वाले ऑपरेशन और कॉलबैक, स्पष्ट स्वामित्व और जाँचने योग्य संख्यात्मक लूप। दृश्य और व्यवहार के संदर्भ के लिए मैंने Windows 7/10 Paint का रिबन चुना।
+
+मैं दस्तावेज़ को लगातार RGBA चित्र के रूप में रखता हूँ। संपादन के इशारे पूर्ववत करने के चेकपॉइंट बनाते हैं, और तैरता चयन रखे जाने तक अपने पिक्सेल का मालिक होता है। फ़्लड फ़िल रंगने से पहले क्षेत्र खोजता है, इसलिए पैटर्न भराव मूल रंगों का सुरक्षित पुनः उपयोग कर सकता है।
+
+आकार बदलने के लिए मैंने वेबसाइट का CONV* प्रदर्शन नेटिव C++ में पोर्ट किया, जिसमें डबल प्रिसीज़न, पहले से गणित नमूना योजनाएँ और दोबारा इस्तेमाल होने वाली वर्कर मेमोरी है। बदले हुए आयामों में पुनर्निर्माण का समाकलन गंतव्य के पूरे पिक्सेल क्षेत्रों पर होता है। न बदले आयाम ठीक वही नमूने रखते हैं। रंगीन किनारों से बचने के लिए पुनः नमूना लेते समय अल्फ़ा का पूर्वगुणन होता है। पाँच पिक्सेल से छोटी रेखाओं में स्पष्ट लघु-रेखा अंतर्वेशन नियम है, क्योंकि वहाँ पाँच-बिंदु स्टेंसिल उपलब्ध नहीं होता।
+
+मुक्त विकृति के लिए मैंने शोधपत्र के संयुक्त CONV क्षेत्र को साझा पंचम-घात नियंत्रण एटलस में संकलित किया, फिर ज्यामिति के लिए मोटा त्रिभुज जाल बनाया। सघन beta-star रूप सामग्री देता है। औसत से पहले रंग उपलब्ध अपारदर्शिता की सीमा में रखा जाता है। अंतिम एफ़ाइन और जाल रूपांतरण स्रोत कोशिकाओं पर लक्ष्य पिक्सेल के क्षेत्र काटकर हर हिस्से का समाकलन करते हैं। तैयारी पृष्ठभूमि वर्कर में होती है और खींचते समय संकलित सामग्री फिर इस्तेमाल होती है।
+
+फ़ाइल एन्कोडिंग और डिकोडिंग के लिए मैं stb और libtiff तथा डिकोडिंग के लिए libwebp इस्तेमाल करता हूँ। GUI.Forms और चित्र लाइब्रेरी अपने उदार लाइसेंस नोटिस रखती हैं। यह स्वतंत्र कार्यान्वयन है; इसमें Microsoft के Paint का कोड या कलाकृति नहीं है।</term>
+    <term name="plum-velvet">आलूबुखारा मखमल</term>
+    <term name="png-entries-require-png-aware-icon">PNG प्रविष्टियों के लिए PNG समर्थित आइकन अनुप्रयोग चाहिए।</term>
+    <term name="png-exported">PNG निर्यात हो गया।</term>
+    <term name="polka-dots">पोल्का बिंदियाँ</term>
+    <term name="polygon">बहुभुज</term>
+    <term name="position">स्थान (%)</term>
+    <term name="position-preview-apply-to-paint-escape">पूर्वावलोकन रखें; चित्र बनाने के लिए लागू करें। Escape रद्द करता है।</term>
+    <term name="posterize-no-dither">रंग स्तर घटाएँ (बिना डिथर)</term>
+    <term name="preparing-palette-and-preview">पैलेट और पूर्वावलोकन तैयार हो रहे हैं…</term>
+    <term name="preparing-preview">पूर्वावलोकन तैयार हो रहा है…</term>
+    <term name="preserve-transparency">पारदर्शिता बनाए रखें</term>
+    <term name="preset">प्रीसेट</term>
+    <term name="presets">प्रीसेट</term>
+    <term name="press-search-refresh-to-apply-the">फ़ोल्डर और खोज लागू करने के लिए खोजें / ताज़ा करें दबाएँ।</term>
+    <term name="preview">पूर्वावलोकन</term>
+    <term name="preview-only-open-loads-the-file">केवल पूर्वावलोकन। खोलें फ़ाइल लोड करता है; स्टैम्प लगाने पर ही पिक्सेल बदलते हैं।</term>
+    <term name="preview-scale">पूर्वावलोकन पैमाना</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">स्थिर प्रति का पूर्वावलोकन; स्रोत चित्र अपरिवर्तित रहते हैं।</term>
+    <term name="previous">पिछला</term>
+    <term name="primary">मुख्य</term>
+    <term name="primary-and-alt-each-hold-one">मुख्य और Alt में एक-एक सामग्री होती है: ठोस, कोई रंग नहीं, ब्रश या पैटर्न। पहले स्थान चुनें, फिर सामग्री; ब्रश चुनने से उसका पैटर्न और पैटर्न चुनने से उसका ब्रश हटता है। रंग या सामग्री को Alt देने के लिए दायाँ क्लिक करें। रंग बदलने से चुनी सामग्री बनी रहती है। रंग बॉक्स अपनी सामग्री का पूर्वावलोकन दिखाते हैं।
+
+दोनों स्थान हमेशा उपलब्ध हैं। Alt मुख्य के पैटर्न और ब्रश में बचे क्षेत्रों को भरता है; Alt में कोई रंग नहीं होने पर वे पारदर्शी रहते हैं। चिकनी रेखाएँ के पास भीतरी भाग में Alt चालू करने पर आकृति या पथ का किनारा मुख्य से और भीतर Alt से बनता है। बंद होने पर दोनों भाग वही संयुक्त सामग्री लेते हैं। किनारा और भराव स्विच तय करते हैं कि कौन-से भाग बनें। दाएँ माउस बटन से बनाने पर Alt लगता है, मुख्य ठोस हो तब भी।
+
+चिकनी रेखाएँ एंटीअलियास किनारों और स्पष्ट पिक्सेल किनारों में बदलता है। आकार स्ट्रोक की चौड़ाई तय करता है। होम की छोटी पेंसिल हमेशा ठोस एक-पिक्सेल नोक लेती है, ब्रश सामग्री से स्वतंत्र।
+
+सामग्री में सुलेख निब, स्प्रे कैन, तेल रंग, मोम रंग, मार्कर, प्राकृतिक पेंसिल, जलरंग, कड़े बालों वाला ब्रश, पेस्टल और चारकोल के साथ धारियाँ, चौखाने, बुनाई पैटर्न और डिथर घनत्व हैं। मोम रंग का केंद्र घना और मोमी तथा किनारा टूटा होता है; चारकोल का केंद्र सघन और बाहरी किनारा चौड़ा, दानेदार पाउडर जैसा है। दाना, कागज़ का खुरदरापन और रंग की मात्रा सतह बदलते हैं।
+
+ब्रश के तीर से जोड़ने वाला, मिश्रण, सुधार, कालीन या डिथरिंग ब्रश चुनें। मिश्रण मौजूदा पिक्सेल पर स्थानीय विकृति बनाता है; औज़ार टैब में प्रभाव, तीव्रता, पैमाना और चरण हैं। सुधार पहले स्रोत लेता है, फिर उसी से संरेखित अंतर पर चित्र बनाता है। कठोरता केवल किनारे को नियंत्रित करती है। रंग मिलान स्ट्रोक के बाहर का परिवेश लेता है; सटीक क्लोन इसे बंद करता है। उसी स्रोत बिंदु से दोबारा शुरू करने के लिए संरेखित स्रोत बंद करें। पारदर्शिता बनाए रखें गंतव्य का अल्फा रखता है। स्रोत तय करें से नया आरंभ चुनें। जोड़ने वाले स्प्रे में महीन चमकी है। कालीन बारह प्रीसेट से रेशेदार बनावट बनाता है। दस स्लाइडर मखमल से फ़ेल्ट की बनावट, रेशे का व्यास, गहराई, बिखराव, घुँघरालापन, खुरदरापन, डाई, प्रकाश, झुकाव और आवर्धन नियंत्रित करते हैं। सतह की छाया सतही छायांकन जोड़ती है; नए रेशे यादृच्छिक बीज बदलते हैं। पूर्वावलोकन स्वीकार करके रंगें। कालीन की सेटिंग जनरेटर फिर खोलती है। डाई और प्रकाश बनावट का रंग तय करते हैं। फ़ाइल &gt; सेटिंग में वही कपड़े के प्रीसेट कैनवास के आसपास मिलते हैं। पेंसिल और ब्रश में स्ट्रोक चिकना करने वाला समायोज्य स्थिरीकरण है।
+
+पैलेट बटन मूल, कस्टम और थीम के बीच घूमता है। कस्टम में 29 सहेजे रंग और लाल तिरछी रेखा वाला पारदर्शिता नमूना है। थीम के स्तंभों में मुख्य, Alt और उभार रंग हैं। रंग संपादित करें में RGB या OKHSL चयन, संख्यात्मक RGB, हेक्स और OKLab हैं। मोज़ेक हर वर्ण के 96 सीमांकित रंग खाने देता है, संतृप्ति की ओर छोटे खानों के साथ। उसका कस्टम पैन अगली शुरुआत तक 29 सहेजे रंग याद रखता है। स्थान चुनें, रंग तय करें और कस्टम रंगों में जोड़ें क्लिक करें। ठीक चयन लागू करता है; रद्द करें मूल रंग रखता है।</term>
+    <term name="primary-click">मुख्य क्लिक</term>
+    <term name="primary-color">मुख्य रंग</term>
+    <term name="prime-31">अभाज्य 31</term>
+    <term name="prime-37">अभाज्य 37</term>
+    <term name="print">प्रिंट</term>
+    <term name="print-ellipsis">प्रिंट…</term>
+    <term name="print-preview">प्रिंट पूर्वावलोकन</term>
+    <term name="print-preview-ellipsis">प्रिंट पूर्वावलोकन…</term>
+    <term name="printer">प्रिंटर</term>
+    <term name="production">उत्पादन</term>
+    <term name="properties">गुण…</term>
+    <term name="protect-body">भीतरी भाग सुरक्षित करें</term>
+    <term name="purple-galaxy">बैंगनी आकाशगंगा</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px चयनित</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">रैक 150</term>
+    <term name="rack-96">रैक 96</term>
+    <term name="radius-px">त्रिज्या (पिक्सेल)</term>
+    <term name="rainbow-spectrum">इंद्रधनुषी वर्णक्रम</term>
+    <term name="reading-folder">फ़ोल्डर पढ़ रहे हैं…</term>
+    <term name="ready">तैयार</term>
+    <term name="recent-pictures">हाल के चित्र</term>
+    <term name="recover">पुनर्प्राप्त करें </term>
+    <term name="recover-unfinished-artwork">अधूरी कलाकृति पुनर्प्राप्त करें</term>
+    <term name="recover-unfinished-artwork-ellipsis">अधूरी कलाकृति पुनर्प्राप्त करें…</term>
+    <term name="recovery">पुनर्प्राप्ति</term>
+    <term name="rectangle">आयत</term>
+    <term name="rectangular-selection">आयताकार चयन</term>
+    <term name="recycled-paper">पुनर्चक्रित कागज़</term>
+    <term name="red">लाल</term>
+    <term name="redo">फिर करें</term>
+    <term name="redo-ctrl-command-y">फिर करें (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">फिर लोड करके स्थानीय बदलाव हटाएँ? उन्हें रखने के लिए पहले एक प्रति सहेजें।</term>
+    <term name="reload-from-disk">डिस्क से फिर लोड करें…</term>
+    <term name="remove">हटाएँ</term>
+    <term name="remove-bookmark">बुकमार्क हटाएँ</term>
+    <term name="remove-fragment-label"> · हटाएँ: </term>
+    <term name="remove-insert">इंसर्ट हटाएँ</term>
+    <term name="rename-outputs">आउटपुट का नाम बदलें</term>
+    <term name="rendering"> · रेंडर हो रहा है…</term>
+    <term name="rendering-fibers">रेशे रेंडर हो रहे हैं…</term>
+    <term name="repeat-effect">प्रभाव दोहराएँ…</term>
+    <term name="repeating-preview">दोहराव का पूर्वावलोकन</term>
+    <term name="replace">बदलें</term>
+    <term name="replace-chosen-sizes-keep-other-images">चुने आकार बदलें; अन्य चित्र रखें</term>
+    <term name="replace-existing">मौजूदा बदलें</term>
+    <term name="replace-fragment-label"> · बदलें: </term>
+    <term name="replace-this-image">यह चित्र बदलें</term>
+    <term name="representative-reject-flecks">प्रतिनिधि रंग (छोटे धब्बे छोड़ें)</term>
+    <term name="requested-containing-folder-file-selection-is">संबंधित फ़ोल्डर का अनुरोध किया गया; फ़ाइल चयन उपलब्ध नहीं है।</term>
+    <term name="requested-file-selection-in-the-file">फ़ाइल प्रबंधक में फ़ाइल चयन का अनुरोध किया गया।</term>
+    <term name="required-sizes">आवश्यक आकार</term>
+    <term name="reset">रीसेट</term>
+    <term name="reset-view-upright">दृश्य सीधा करें</term>
+    <term name="resize">आकार बदलें</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">आकार बदलें में प्रतिशत या पिक्सेल आयाम दें। खिंचाव रोकने के लिए अनुपात बनाए रखें चुना रखें। कलाकृति का आकार बदलें CONV* से चित्र पुनर्निर्मित करता है; इसे बंद करने पर केवल कैनवास सीमा बदलती है। छोटी सीमा काटती है। बड़ी सीमा मौजूदा चित्र के आसपास Alt जोड़ती है।
+
+चयन के ऊपर-दाएँ कोने के बाहर गोल हैंडल उसे स्वतंत्र घुमाता है। वस्तु के चारों ओर खींचें; 15 डिग्री के चरणों के लिए Shift दबाएँ। छोड़ने पर घुमाव पूरा होता है; चयन रखना हो तो Escape दबाएँ। चयन रिबन में कोई भी कोण लिख सकते हैं; धनात्मक मान घड़ी की दिशा में घुमाते हैं। CONV मूल सामग्री एक बार तैयार करके खींचने में फिर इस्तेमाल करता है। बड़े चयन की तैयारी में कुछ समय लग सकता है।
+
+इसी मेन्यू में ठीक चौथाई चक्कर, आधा चक्कर और क्षैतिज या ऊर्ध्वाधर पलटाव हैं। चयन हो तो केवल वही बदलता है। चयन न हो तो पूरा चित्र बढ़े हुए कैनवास में घूमता है। किनारों के मध्यबिंदु के बाहर चार छोटे सुनहरे हैंडल चयन तिरछा करते हैं। ऊपर और नीचे के हैंडल दाएँ-बाएँ, बाएँ और दाएँ के हैंडल ऊपर-नीचे चलते हैं। विपरीत किनारा स्थिर रहता है। पिक्सेल और चयन मास्क साथ बदलते हैं। आकार बदलें में क्षैतिज और ऊर्ध्वाधर तिरछेपन के कोण भी हैं। चयन के चौकोर हैंडल पिक्सेल का आकार बदलते हैं; कैनवास किनारे के तीन हैंडल कागज़ की सीमा बदलते हैं। गुण आयाम दिखाता है और कैनवास आकार तथा JPEG गुणवत्ता बदलने देता है।
+
+फ़ाइल &gt; सेटिंग &gt; कैनवास घुमाने का हैंडल सक्षम करें से दिखाई देते कोने के बाहर पृष्ठभूमि पर पकड़ मिलती है। उसे खींचकर कार्य-दृश्य स्वतंत्र घुमाएँ। दायाँ क्लिक दृश्य सीधा करके मूल पिक्सेल दिखाता है। घुमाव डिफ़ॉल्ट रूप से बंद है। इससे सहेजे पिक्सेल या पूर्ववत चरण नहीं बदलते; सभी औज़ार, पाठ और पेस्ट सामग्री मूल कैनवास निर्देशांक इस्तेमाल करते हैं। दृश्य खींचना शुरू करने पर तैरती सामग्री रखी जाती है और चयन हटता है; दृश्य रीसेट करने पर सक्रिय सामग्री बनी रहती है। पकड़ के लिए पृष्ठभूमि न दिखे तो ज़ूम घटाएँ।
+
+तैयारी के बाद घूमा दृश्य CONV बिंदु संश्लेषण लेता है। तैयारी के दौरान, या वर्तमान दस लाख पिक्सेल क्षेत्र सीमा से बाहर, सीधे पिक्सेल नमूने दिखते हैं। वस्तु रूपांतरण बिंदु पूर्वावलोकन और अंतिम रूप देने पर पिक्सेल-क्षेत्र समाकलन इस्तेमाल करते हैं।</term>
+    <term name="resize-mask-to-image">मास्क को चित्र के आकार में बदलें</term>
+    <term name="resize-selected-content">चयनित सामग्री का आकार बदलें</term>
+    <term name="resize-the-picture">चित्र का आकार बदलें</term>
+    <term name="resize-tile">टाइल का आकार बदलें</term>
+    <term name="return-to-main-canvas">मुख्य कैनवास पर लौटें</term>
+    <term name="reveal-in-file-manager">फ़ाइल प्रबंधक में दिखाएँ</term>
+    <term name="revealing-in-file-manager">फ़ाइल प्रबंधक में दिखा रहे हैं…</term>
+    <term name="reverse">उलटें</term>
+    <term name="review-outputs">आउटपुट की समीक्षा</term>
+    <term name="rgba-image">RGBA चित्र · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">मूल आयामों में RGBA PNG। कर्सर हॉटस्पॉट शामिल नहीं हैं।</term>
+    <term name="right-arrow">दायाँ तीर</term>
+    <term name="right-triangle">समकोण त्रिभुज</term>
+    <term name="ring-120">रिंग 120</term>
+    <term name="ring-144">रिंग 144</term>
+    <term name="ring-144-96">रिंग 144/96</term>
+    <term name="ring-150-105">रिंग 150/105</term>
+    <term name="ring-180">रिंग 180</term>
+    <term name="ring-210">रिंग 210</term>
+    <term name="ring-240">रिंग 240</term>
+    <term name="ripples">तरंगें</term>
+    <term name="roll-outside">बाहर की ओर घुमाएँ</term>
+    <term name="rose-quartz">गुलाबी स्फटिक</term>
+    <term name="rotate">घुमाएँ</term>
+    <term name="rotate-180">180° घुमाएँ</term>
+    <term name="rotate-left-90">बाएँ 90° घुमाएँ</term>
+    <term name="rotate-right-90">दाएँ 90° घुमाएँ</term>
+    <term name="rotation">घुमाव</term>
+    <term name="rounded-callout">गोल कोनों वाला कथन-बुलबुला</term>
+    <term name="rounded-rectangle">गोल कोनों वाला आयत</term>
+    <term name="rows">पंक्तियाँ</term>
+    <term name="royal-velvet">शाही मखमल</term>
+    <term name="rulers">मापनियाँ</term>
+    <term name="run">चलाएँ</term>
+    <term name="running">चल रहा है</term>
+    <term name="sampling">सैंपलिंग</term>
+    <term name="saturation">संतृप्ति %</term>
+    <term name="saturation-and-value">संतृप्ति और चमक</term>
+    <term name="save">सहेजें</term>
+    <term name="save-a-snapshot-every-seconds">हर इतने सेकंड में स्नैपशॉट सहेजें</term>
+    <term name="save-as">इस रूप में सहेजें…</term>
+    <term name="save-changes">बदलाव सहेजें?</term>
+    <term name="save-changes-to">इसमें बदलाव सहेजें </term>
+    <term name="save-fragment-label">सहेजें: </term>
+    <term name="save-image">चित्र सहेजें</term>
+    <term name="save-report">रिपोर्ट सहेजें…</term>
+    <term name="scale">पैमाना</term>
+    <term name="scale-artwork-conv">कलाकृति का आकार बदलें (CONV*)</term>
+    <term name="scale-px">पैमाना (px)</term>
+    <term name="scale-x">X स्केल %</term>
+    <term name="scale-y">Y स्केल %</term>
+    <term name="scrambled">बेतरतीब</term>
+    <term name="scroll-distance">स्क्रॉल दूरी</term>
+    <term name="search">खोजें</term>
+    <term name="search-refresh">खोजें / ताज़ा करें</term>
+    <term name="select">चुनें</term>
+    <term name="select-a-peg-choose-medium">पिन चुनें · चित्रण सामग्री चुनें</term>
+    <term name="select-all">सभी चुनें</term>
+    <term name="select-an-area-open-the-selection">क्षेत्र चुनें, चयन का तीर खोलें और डिथर / रंग स्तर घटाएँ चुनें। 2-32 रंग और आड़ी हवा, बुनाई, बेतरतीब, बहाव या रंग स्तर घटाएँ चुनें। पूर्वावलोकन सटीक परिणाम तैयार करता है। ठीक उसे एक पूर्ववत चरण में लागू करता है; रद्द करें मूल रखता है। कैनवास चयन न हो तो पूरा कैनवास संसाधित होता है। अल्फ़ा और चयन के छेद सुरक्षित रहते हैं।
+
+स्थानीय बदलाव के लिए ब्रश का तीर खोलकर डिथरिंग ब्रश चुनें। उसका स्प्रे केंद्र के पास घना है। सामान्यतः नमूना पिक्सेल पड़ोस के औसत की ओर आधे रास्ते जाते हैं। इसके बजाय छोटे रंग बदलावों के लिए औज़ार रिबन में चमक / संतृप्ति का शोर चालू करें। दोनों मोड मौजूदा कलाकृति पर काम करते हैं, अल्फ़ा बचाते हैं और सक्रिय चयन मानते हैं।</term>
+    <term name="select-an-object-and-finish-the">घुमाने से पहले वस्तु चुनें और वर्तमान रूपांतरण पूरा करें।</term>
+    <term name="select-draws-a-rectangle-around-part">चुनें चित्र के किसी भाग के चारों ओर आयत बनाता है। नीचे के छोटे तीर में मुक्त रूप चयन भी है: वस्तु के चारों ओर लासो बनाएँ। औज़ार बदलने पर कैनवास चयन सक्रिय रहता है: चित्रण, ब्रश, भराव, स्टैम्प, मिटाना, पथ और पाठ केवल चुने पिक्सेल बदलते हैं। छेद सुरक्षित रहते हैं। Escape चयन हटाकर निर्बाध चित्रण लौटाता है। पेस्ट किए चित्र कैनवास पर तैरते हैं और नीचे के चित्रण को सीमित नहीं करते। कैनवास चयन खिसकाने या बदलने के लिए चुनें या लासो पर लौटें। चयन के अंदर खींचकर खिसकाएँ। तीर कुंजियाँ दृश्य खिसकाती हैं। Alt और तीर चयन को एक पिक्सेल, Alt+Shift दस पिक्सेल खिसकाता है। Escape उसे रखता है।
+
+कॉपी मूल रखता है। कट उसे हटाता है। पेस्ट नया चलने योग्य चयन बनाता है। फ़ाइल से पेस्ट चित्र फ़ाइल को चयन के रूप में खोलता है। Finder या फ़ाइल प्रबंधक से चित्र इस विंडो पर खींचने से तुरंत पेस्ट होता है। बड़ा पेस्ट किया चित्र कैनवास बढ़ाता है।
+
+पारदर्शी चयन ठीक Alt के बराबर पिक्सेल छोड़ता है। काट-छाँट केवल चुना आयत रखती है। कुछ न चुना हो तो पहले चुनें औज़ार खुलता है ताकि क्षेत्र बनाएँ। Delete चयनित सामग्री हटाता है। Ctrl+A फिर Delete बिना खींचे पूरा चित्र साफ़ करता है। चयन न हो तो Delete कैनवास को Alt से साफ़ करता है।
+
+कसने वाला लासो अनुभूत रंग अंतर से केंद्र के पास की निकटतम जुड़ी वस्तु का अनुसरण करता है, मुलायम किनारों और छोटे JPEG बदलावों की सहनशीलता के साथ। जादुई छड़ी एक क्लिक से पूरे कैनवास में समान रंग चुनती है, अलग-अलग टापुओं सहित। उसकी सहनशीलता वही अनुभूत रंग परिवार इस्तेमाल करती है। भीतरी खाली भाग का लासो आकृति के भीतर जुड़ी पृष्ठभूमि चुनता है और खींचे घेरे के बाहर बढ़ सकता है। किसी भी लासो मोड में Ctrl मुक्तरूप क्षेत्र जोड़ता और Alt घटाता है। चलती सीमाएँ हर टापू और छेद दिखाती हैं।
+
+पथ के पास का ड्राफ़्टिंग त्रिकोण गाइड चित्र में शामिल हुए बिना कलाकृति बचाता है। उसके कोने क्लिक करें; पुराने कोने पर क्लिक वापस जोड़ता है और पहले कोने पर बंद करता है। अगला किनारा पॉइंटर के नीचे दिखता है। दायाँ क्लिक अधूरा किनारा रद्द करके अकेला शुरुआती एंकर हटाता है; गाइड तय करें बची सीमा बंद करता है। नोड या शरीर खींचकर खिसकाएँ। भीतरी भाग सुरक्षित करें, जिसे भरा वर्ग भी नियंत्रित करता है, अंदर रोक लगाता है। अन्यथा केवल उसकी रेखाएँ पेंसिल, ब्रश, भराव और स्टैम्प रोकती हैं। चयन के साथ गाइड चुनने पर उसकी परछाईं सीधे सुरक्षित होती है। गाइड फिर क्लिक करें या उसके तीर मेन्यू में गाइड हटाएँ चुनें। वहाँ गाइड संपादित करें और खंड बदलें भी हैं: बेज़ियर या चाप चुनें, खंड क्लिक करें और हैंडल खींचें। दायाँ क्लिक साधारण गाइड संपादन लौटाता है। पिक्सेल चयन बिना केवल गाइड हो तो कट सिर्फ गाइड हटाता है, चित्र सुरक्षित रहता है। चयन, पथ, आकृतियाँ, पाठ, कट, पेस्ट, काट-छाँट, आकार बदलना, दोबारा ढालना और एटलस फ़्रेम बदलना गाइड साफ़ करते हैं।</term>
+    <term name="select-or-lasso-an-object-before">दोबारा ढालने से पहले चयन या लासो से वस्तु चुनें।</term>
+    <term name="select-peg">पेन चुनें</term>
+    <term name="selected">, चयनित</term>
+    <term name="selected-gradient-stop">चयनित ग्रेडिएंट बिंदु</term>
+    <term name="selected-sequence">चयनित क्रम</term>
+    <term name="selection">चयन</term>
+    <term name="separate-copies-your-original-file-stays">अलग प्रतियाँ; आपकी मूल फ़ाइल नहीं बदलती।</term>
+    <term name="set-as-desktop-background">डेस्कटॉप पृष्ठभूमि बनाएँ</term>
+    <term name="set-guide">गाइड तय करें</term>
+    <term name="set-source">स्रोत तय करें</term>
+    <term name="settings">सेटिंग</term>
+    <term name="settings-ellipsis">सेटिंग…</term>
+    <term name="shadow">छाया</term>
+    <term name="shape">आकृति</term>
+    <term name="shapes">आकृतियाँ</term>
+    <term name="shared-palette">साझा पैलेट</term>
+    <term name="sharpen">तीखा करें</term>
+    <term name="shield-300">ढाल 300</term>
+    <term name="shield-42">ढाल 42</term>
+    <term name="show-or-hide">दिखाएँ या छिपाएँ</term>
+    <term name="six-point-star">छह नोकों वाला तारा</term>
+    <term name="size">आकार</term>
+    <term name="size-3-px">आकार: 3 px</term>
+    <term name="size-fragment-label">आकार: </term>
+    <term name="size-in-pixels">पिक्सेल में आकार</term>
+    <term name="size-px">आकार (px)</term>
+    <term name="skew">तिरछापन</term>
+    <term name="skew-angles-must-be-between-80">तिरछेपन के कोण -80 से 80 डिग्री के बीच होने चाहिए।</term>
+    <term name="skew-degrees">तिरछापन (डिग्री)</term>
+    <term name="skip-existing">मौजूदा छोड़ें</term>
+    <term name="skipped">छोड़ा गया</term>
+    <term name="slate-felt">स्लेट फ़ेल्ट</term>
+    <term name="small-average-5-5">छोटे क्षेत्र का औसत (5 × 5)</term>
+    <term name="smooth">चिकना</term>
+    <term name="smooth-lines">चिकनी रेखाएँ</term>
+    <term name="smudge">रंग घसीटें</term>
+    <term name="snapshot">?
+स्नैपशॉट: </term>
+    <term name="soft-eraser">मुलायम रबर</term>
+    <term name="soft-pastel">मुलायम पेस्टल</term>
+    <term name="solid">ठोस</term>
+    <term name="solid-color">एकरंगी</term>
+    <term name="solid-color-hex">एकरंगी (हेक्स)</term>
+    <term name="solid-material-fill">ठोस / सामग्री भराव</term>
+    <term name="source">स्रोत: </term>
+    <term name="source-current-image">स्रोत: वर्तमान चित्र</term>
+    <term name="source-files">स्रोत फ़ाइलें</term>
+    <term name="source-image">स्रोत चित्र</term>
+    <term name="spacing-px">अंतर (px)</term>
+    <term name="spirograph">स्पाइरोग्राफ़</term>
+    <term name="spirograph-guides-inserts-and-pegs">स्पाइरोग्राफ़ के गाइड, इंसर्ट और पिन</term>
+    <term name="spirograph-tools">स्पाइरोग्राफ़ औज़ार</term>
+    <term name="split-a-sprite-sheet-or-create">स्प्राइट शीट बाँटें या आइकन अथवा कर्सर के कई आकार बनाएँ।</term>
+    <term name="split-the-whole-image-into-equal">पूरा चित्र समान आकार के फ़्रेमों में बाँटें।</term>
+    <term name="spray-can">स्प्रे कैन</term>
+    <term name="sprite-grid">स्प्राइट ग्रिड…</term>
+    <term name="sprite-sheet-grid">स्प्राइट शीट ग्रिड</term>
+    <term name="square-288">वर्ग 288</term>
+    <term name="square-48">वर्ग 48</term>
+    <term name="stabilizer">स्ट्रोक स्थिरीकरण</term>
+    <term name="stamp">स्टैम्प</term>
+    <term name="stamp-image">मोहर की छवि…</term>
+    <term name="stamp-shape">स्टैम्प का आकार</term>
+    <term name="stamp-size">स्टैम्प का माप</term>
+    <term name="start-marker">आरंभ चिह्न</term>
+    <term name="start-mesh">जाल शुरू करें</term>
+    <term name="start-stroke">स्ट्रोक शुरू करें</term>
+    <term name="states">अवस्थाएँ…</term>
+    <term name="status-bar">स्थिति पट्टी</term>
+    <term name="step-pixels">चरण (पिक्सेल)</term>
+    <term name="sticky-note">चिपकने वाला नोट</term>
+    <term name="stop">स्टॉप</term>
+    <term name="stop-color">बिंदु का रंग</term>
+    <term name="stop-fragment">बिंदु </term>
+    <term name="straw-mat">पुआल की चटाई</term>
+    <term name="strength">तीव्रता</term>
+    <term name="strength-percent">तीव्रता %</term>
+    <term name="strikeout">बीच की काट-रेखा</term>
+    <term name="stroke-style">रेखा शैली</term>
+    <term name="sunset-fire">सूर्यास्त की आग</term>
+    <term name="superimpose">अध्यारोपण</term>
+    <term name="support-braid">आधार की चोटी</term>
+    <term name="support-lens">आधार का लेंस</term>
+    <term name="swap-orientation">दिशा बदलें</term>
+    <term name="swap-segment">खंड बदलें</term>
+    <term name="target-images">लक्ष्य चित्र</term>
+    <term name="teardrop">आँसू की बूँद</term>
+    <term name="terracotta-felt">टेराकोटा फ़ेल्ट</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">लक्ष्य अनुप्रयोग में कस्टम आयाम और कर्सर हॉटस्पॉट जाँचें।</term>
+    <term name="text">पाठ</term>
+    <term name="text-size">पाठ का आकार</term>
+    <term name="text-tools">टेक्स्ट टूल</term>
+    <term name="the-bucket-fills-the-connected-patch">बाल्टी क्लिक किए जुड़े भाग को भरती है। बंद सीमा रंग भीतर रखती है; छोटा अंतर भी उसे बाहर जाने देता है। अपेक्षा से अधिक फैलने पर पूर्ववत करें। पैटर्न उसी क्षेत्र में मुख्य और Alt से डिज़ाइन बनाते हैं।
+
+रबर आइकन के तीर मेन्यू से कठोर या मुलायम चुनें, या धुँधला करें, तीखा करें या रंग घसीटें चुनें। रबर टैब में प्रभाव नियंत्रण रहते हैं। आकार से व्यास तय करें। 64 px के बाद कस्टम आकार है; नीचे का आकार बटन भी 1–1024 px लेता है। गुलाबी गोल पूर्वावलोकन छूने वाला क्षेत्र दिखाता है। कठोर हर छुए पिक्सेल को पारदर्शी करता है। मुलायम बीच में सबसे अधिक मिटाता है और किनारे की ओर कम। धुँधला करें, तीखा करें और रंग घसीटें पिक्सेल साफ़ करने के बजाय मौजूदा पिक्सेल पर काम करते हैं। पूर्ववत करें बदलाव लौटाता है। हाथ वाला ड्रॉपर बाएँ क्लिक से मुख्य और दाएँ से Alt तय करता है। दबाकर खींचने से दृश्य खिसकता है। ड्रॉपर का डिफ़ॉल्ट ठीक वही पिक्सेल है; छोटे क्षेत्र का औसत और प्रतिनिधि रंग 5×5 क्षेत्र का नमूना लेते हैं। प्रतिनिधि रंग अलग चमकीले और गहरे धब्बे छोड़ता है। वैकल्पिक लेंस नमूना दिखाता है।
+
+आवर्धक पॉइंटर पर केंद्रित गोल 8× पिक्सेल पूर्वावलोकन दिखाता है। उस बिंदु के आसपास बड़ा करने के लिए क्लिक करें; दायाँ क्लिक छोटा करता है। नीचे का स्लाइडर 1600% तक जाता है। पेंसिल क्लिक से पहले नोक के नीचे का सही पिक्सेल दिखाती है। होवर पूर्वावलोकन और ज़ूम सहेजा चित्र नहीं बदलते।</term>
+    <term name="the-clipboard-has-no-image">क्लिपबोर्ड में कोई चित्र नहीं है।</term>
+    <term name="the-clipboard-image-has-invalid-or">क्लिपबोर्ड चित्र के पिक्सेल आयाम अमान्य या असुरक्षित हैं।</term>
+    <term name="the-desktop-display-size-is-unavailable">डेस्कटॉप का प्रदर्शन आकार उपलब्ध नहीं है।</term>
+    <term name="the-file-changed-or-became-unavailable">डिस्क पर फ़ाइल बदली या अनुपलब्ध हो गई। स्थानीय चित्र से अधिलेखित करें?</term>
+    <term name="the-generated-texture-follows-your-brush">बनी हुई बनावट आपके ब्रश के साथ चलती है।
+प्रकाश और डाई बनावट के भाग हैं।</term>
+    <term name="the-hotspot-is-the-pixel-used">हॉटस्पॉट वह पिक्सेल है जो कर्सर के क्लिक बिंदु के रूप में काम करता है।</term>
+    <term name="the-image-exceeds-the-window-s">चित्र विंडो के प्रदर्शन संसाधन बजट से बड़ा है</term>
+    <term name="the-margins-must-leave-room-for">हाशियों के बाद चित्र के लिए जगह बचनी चाहिए।</term>
+    <term name="the-name-plan-paint">Plan Paint नाम</term>
+    <term name="the-native-dialog-service-could-not">नेटिव संवाद सेवा अनुरोध पूरा नहीं कर सकी</term>
+    <term name="the-stamp-is-still-preparing-try">स्टैम्प अभी तैयार हो रहा है। पूरा होने पर दोबारा ढालने का प्रयास करें।</term>
+    <term name="the-stamp-preview-exceeds-the-display">स्टैम्प पूर्वावलोकन प्रदर्शन संसाधन बजट से बड़ा है।</term>
+    <term name="the-transform-preview-exceeds-the-display">रूपांतरण पूर्वावलोकन प्रदर्शन संसाधन बजट से बड़ा है।</term>
+    <term name="themed">थीम</term>
+    <term name="this-skew-collapses-the-picture-choose">यह तिरछापन चित्र को समेट देता है। छोटे कोण चुनें।</term>
+    <term name="tightening-lasso">कसने वाला लासो</term>
+    <term name="tile">टाइल</term>
+    <term name="to-the-holy-one-blessed-be-lines">उन पवित्र प्रभु को, जिनसे सभी शुभ वस्तुएँ आती हैं—उनकी स्तुति हो।
+यह कृति मानव जीवन को पोषित करने वाले आहार, हमारे औज़ारों को चलाने वाली ऊर्जा और जानकारी को उपयोगी, सुंदर कार्यों में बुनने के अवसर के प्रति कृतज्ञता से समर्पित है।</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">उन पवित्र प्रभु को, जिनसे सभी शुभ वस्तुएँ आती हैं—उनकी स्तुति हो। यह कृति मानव जीवन को पोषित करने वाले आहार, हमारे औज़ारों को चलाने वाली ऊर्जा और जानकारी को उपयोगी, सुंदर कार्यों में बुनने के अवसर के प्रति कृतज्ञता से समर्पित है।
+
+लेखक: Astra
+प्रायोजक: Rainstar
+Copyright (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint PolyForm Noncommercial License 1.0.0 के अंतर्गत लाइसेंस प्राप्त है: गैर-व्यावसायिक उद्देश्यों के लिए इसे मुफ़्त में इस्तेमाल किया, समझा, बदला और साझा किया जा सकता है। शर्तों के लिए LICENSE देखें। लाइसेंस वारंटी का वादा नहीं करता।
+
+आपके चित्र आपके हैं। चित्रण प्रक्रिया में खाता, सदस्यता, विज्ञापन या अपलोड सेवा नहीं है। परियोजना के साथ पूरा स्रोत और निर्भरता नोटिस दिए गए हैं।</term>
+    <term name="tool">टूल</term>
+    <term name="tool-settings">औज़ार की सेटिंग</term>
+    <term name="tool-size">औज़ार का आकार</term>
+    <term name="toolbar-strip">टूलबार पट्टी</term>
+    <term name="tools">औज़ार</term>
+    <term name="top-center">ऊपर मध्य</term>
+    <term name="top-left">ऊपर बाएँ</term>
+    <term name="top-right">ऊपर दाएँ</term>
+    <term name="transform">रूपांतरण</term>
+    <term name="transparency">पारदर्शिता</term>
+    <term name="transparency-background-color-hex-rgb">पारदर्शी पृष्ठभूमि का रंग, हेक्स RGB</term>
+    <term name="transparency-display">पारदर्शिता का प्रदर्शन</term>
+    <term name="transparent">पारदर्शी</term>
+    <term name="transparent-pixels">पारदर्शी पिक्सेल</term>
+    <term name="transparent-second-color">पारदर्शी दूसरा रंग</term>
+    <term name="transparent-selection">पारदर्शी चयन</term>
+    <term name="transparent-stamp">पारदर्शी स्टैम्प</term>
+    <term name="trapezoid">समलंब चतुर्भुज</term>
+    <term name="triangle">त्रिभुज</term>
+    <term name="triangle-288">त्रिभुज 288</term>
+    <term name="triangle-42">त्रिभुज 42</term>
+    <term name="triangle-54">त्रिभुज 54</term>
+    <term name="turn-scaling-off-to-change-the">कैनवास की सीमा बदलने के लिए स्केलिंग बंद करें।</term>
+    <term name="unable-to-allocate-the-rotated-view">घुमाए हुए दृश्य के लिए मेमोरी नहीं मिल सकी।</term>
+    <term name="underline">रेखांकन</term>
+    <term name="undo">पूर्ववत करें</term>
+    <term name="undo-ctrl-command-z">पूर्ववत करें (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">अधूरी कलाकृति पुनर्प्राप्त की जा सकती है: फ़ाइल &gt; अधूरी कलाकृति पुनर्प्राप्त करें…</term>
+    <term name="unset-guide">गाइड हटाएँ</term>
+    <term name="untitled">बिना शीर्षक</term>
+    <term name="up">ऊपर</term>
+    <term name="up-arrow">ऊपर का तीर</term>
+    <term name="upscaling">आकार बढ़ाना</term>
+    <term name="use-alt-color">Alt रंग इस्तेमाल करें</term>
+    <term name="use-as-stamp">स्टैम्प के रूप में उपयोग करें</term>
+    <term name="use-canvas-controls-to-position-the">कैनवास नियंत्रण से चित्रण कर्सर की जगह तय करें और बिना खींचे चित्र बनाएँ।</term>
+    <term name="use-gradient">ग्रेडिएंट इस्तेमाल करें</term>
+    <term name="use-system-language">सिस्टम की भाषा इस्तेमाल करें</term>
+    <term name="validate">जाँचें</term>
+    <term name="variant-exported">रूपांतर निर्यात हुआ।</term>
+    <term name="vary">बदलें</term>
+    <term name="velvet-felt">मखमल → फ़ेल्ट</term>
+    <term name="vertical">ऊर्ध्वाधर</term>
+    <term name="vertical-gap">ऊर्ध्वाधर अंतर</term>
+    <term name="vertical-margin">ऊर्ध्वाधर हाशिया</term>
+    <term name="vertical-spacing">ऊर्ध्वाधर अंतर</term>
+    <term name="view">दृश्य</term>
+    <term name="view-has-zoom-in-zoom-out">दृश्य में बड़ा करें, छोटा करें, 100%, मापनियाँ, ग्रिड रेखाएँ, स्थिति पट्टी, पूर्ण स्क्रीन और विंडो में समाएँ हैं। पिक्सेल ग्रिड रेखाएँ 400% या अधिक ज़ूम पर दिखती हैं। Ctrl या Command के साथ माउस व्हील ज़ूम बदलता है। तीर कुंजियाँ दृश्य खिसकाती हैं; Shift से अधिक दूरी जाती है। Alt+तीर चयन खिसकाते या एटलस फ़्रेम बदलते हैं। F11 पूर्ण स्क्रीन बदलता है।
+
+Ctrl / Command शॉर्टकट:
+N: नया    O: खोलें    S: सहेजें
+Shift+S या F12: इस रूप में सहेजें
+Z: पूर्ववत करें    Y या Shift+Z: फिर करें
+X: कट    C: कॉपी    V: पेस्ट
+A: सभी चुनें    P: प्रिंट
+E: गुण    W: आकार बदलें    I: रंग उलटें
+G: ग्रिड रेखाएँ
+
+Escape चयन रखता या पथ मुक्त करता है, भरा स्टैम्प साफ़ करता है या पाठ रद्द करता है। F1 यह मार्गदर्शिका खोलता है। R और +/- भरा हुआ स्टैम्प बदलते हैं।</term>
+    <term name="view-tilt">दृश्य का झुकाव (°)</term>
+    <term name="wallpaper">वॉलपेपर</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">वॉलपेपर एकीकरण GNOME, Cinnamon, Budgie और KDE पर काम करता है। सहेजे गए चित्र को इस डेस्कटॉप की पृष्ठभूमि सेटिंग में इस्तेमाल करें।</term>
+    <term name="warp-edges">किनारों पर लपेटें</term>
+    <term name="watercolor">जलरंग</term>
+    <term name="watercolor-brush">जलरंग ब्रश</term>
+    <term name="waves">लहरें</term>
+    <term name="weave">बुनाई</term>
+    <term name="wheel">पहिया</term>
+    <term name="wheel-12">पहिया 12</term>
+    <term name="wheel-18">पहिया 18</term>
+    <term name="wheel-24">पहिया 24</term>
+    <term name="wheel-30">पहिया 30</term>
+    <term name="wheel-32">पहिया 32</term>
+    <term name="wheel-36">पहिया 36</term>
+    <term name="wheel-40">पहिया 40</term>
+    <term name="wheel-42">पहिया 42</term>
+    <term name="wheel-45">पहिया 45</term>
+    <term name="wheel-48">पहिया 48</term>
+    <term name="wheel-52">पहिया 52</term>
+    <term name="wheel-56">पहिया 56</term>
+    <term name="wheel-60">पहिया 60</term>
+    <term name="wheel-63">पहिया 63</term>
+    <term name="wheel-64">पहिया 64</term>
+    <term name="wheel-72">पहिया 72</term>
+    <term name="wheel-75">पहिया 75</term>
+    <term name="wheel-80">पहिया 80</term>
+    <term name="wheel-84">पहिया 84</term>
+    <term name="whole-sheet">पूरी शीट</term>
+    <term name="width">चौड़ाई</term>
+    <term name="width-px">चौड़ाई (px)</term>
+    <term name="wigner-counterflow">Wigner प्रतिप्रवाह</term>
+    <term name="wordart-style">वर्डआर्ट शैली</term>
+    <term name="wove-paper">बुना कागज़</term>
+    <term name="woven-cloth">बुना कपड़ा</term>
+    <term name="wrap">पंक्ति मोड़ें</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+हाँ से पुनर्प्राप्त प्रति खुलती है। नहीं से यह स्नैपशॉट बाद के लिए बचा रहता है। रद्द करें से देखना बंद होता है।
+मूल फ़ाइल के ऊपर नहीं लिखा जाएगा।</term>
+    <term name="your-own-pattern-canvas">आपका अपना पैटर्न कैनवास</term>
+    <term name="zero-or-more">शून्य या अधिक</term>
+    <term name="zero-or-one">शून्य या एक</term>
+    <term name="zoom">ज़ूम</term>
+    <term name="zoom-in">बड़ा करें</term>
+    <term name="zoom-out">छोटा करें</term>
+    <term name="zoom-percentage">ज़ूम प्रतिशत</term>
+    <term name="zoom-percentage-reset-to-100">ज़ूम प्रतिशत; 100% पर रीसेट करें</term>
+  </terms>
+</locale>

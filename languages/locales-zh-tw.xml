@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="zh-tw" name="繁體中文">
+  <terms>
+    <term name="1-make-your-first-picture">1. 畫出你的第一幅畫</term>
+    <term name="10-put-words-in-your-picture">10. 在畫中新增文字</term>
+    <term name="11-open-save-and-print">11. 開啟、儲存和列印</term>
+    <term name="12-view-and-keyboard-guide">12. 檢視與鍵盤操作指南</term>
+    <term name="13-how-i-made-this-astra">13. 我是如何製作它的 - Astra</term>
+    <term name="14-free-for-everyone">14. 人人皆可免費使用</term>
+    <term name="2-colors-brushes-and-patterns">2. 顏色、筆刷和圖案</term>
+    <term name="3-fill-erase-pick-and-magnify">3. 填滿、擦除、取色和放大</term>
+    <term name="3d-extrusion">3D 擠出</term>
+    <term name="4-lines-curves-and-shapes">4. 直線、曲線和形狀</term>
+    <term name="4-pixels">4× 像素</term>
+    <term name="4-smooth">4× 平滑</term>
+    <term name="5-the-continuous-junction-path">5. 連續節點路徑</term>
+    <term name="6-select-move-copy-and-paste">6. 選取、移動、複製和貼上</term>
+    <term name="7-the-rubber-stamp">7. 橡皮圖章</term>
+    <term name="8-resize-rotate-and-the-canvas">8. 調整大小、旋轉和畫布</term>
+    <term name="9-reshape-an-object-like-soft">9. 像軟布一樣重塑物件</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">關於 Plan Paint</term>
+    <term name="accessibility">輔助使用</term>
+    <term name="actual-pixels">實際像素</term>
+    <term name="add">新增</term>
+    <term name="add-custom-dimensions-or-another-depth">新增自訂尺寸或其他色深變體</term>
+    <term name="add-files">新增檔案…</term>
+    <term name="add-fragment-label"> · 新增: </term>
+    <term name="add-image">新增影像</term>
+    <term name="add-material">新增素材</term>
+    <term name="add-missing-sizes-keep-existing-images">新增缺少的尺寸；保留現有影像</term>
+    <term name="add-to-batch">加入批次</term>
+    <term name="add-to-custom-colors">新增到自訂顏色</term>
+    <term name="additive-brushes">疊加筆刷</term>
+    <term name="advanced">進階</term>
+    <term name="after">之後</term>
+    <term name="airbrush">噴槍</term>
+    <term name="aligned-source">對齊源點</term>
+    <term name="all-images">所有影像</term>
+    <term name="all-representations">所有影像表示</term>
+    <term name="alpha">透明度</term>
+    <term name="alpha-changes-on-save">儲存時的 Alpha 變化</term>
+    <term name="alpha-counts-zero-partial-opaque">Alpha 計數：零 / 半透明 / 不透明</term>
+    <term name="alpha-statistics">透明度統計</term>
+    <term name="alpha-threshold">透明度閾值</term>
+    <term name="alpha-tools">透明度工具</term>
+    <term name="alpha-tools-ellipsis">透明度工具…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt 用於內部</term>
+    <term name="alt-click">Alt 按一下</term>
+    <term name="an-independent-implementation-inspired-by">受 Windows 7/10 畫圖啟發的獨立實現。
+Microsoft 和 Windows 是 Microsoft Corporation 的商標。</term>
+    <term name="anchor">錨點</term>
+    <term name="angle">角度</term>
+    <term name="angle-degrees">角度 (°)</term>
+    <term name="any-depth">任意色深</term>
+    <term name="applies-inside-the-selection-alpha-is">套用於選取範圍內。保留透明度。</term>
+    <term name="applies-to-the-canvas-alpha-is">套用於畫布。保留透明度。</term>
+    <term name="apply">套用</term>
+    <term name="apply-rotation">套用旋轉</term>
+    <term name="apply-to">套用至</term>
+    <term name="arc">圓弧</term>
+    <term name="asset-bookmark-storage-is-unavailable">素材書籤儲存空間無法使用。</term>
+    <term name="asset-changed-while-loading-refresh-its">素材在載入時發生變更。請重新整理預覽。</term>
+    <term name="asset-preview">素材預覽</term>
+    <term name="asset-type">素材類型</term>
+    <term name="assets-in-folder">資料夾中的素材</term>
+    <term name="atlas">圖集</term>
+    <term name="atlas-frames">圖集影格</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">圖集：精靈圖集、圖示和游標</term>
+    <term name="author-astra-sponsor-rainstar">作者：Astra
+贊助：Rainstar</term>
+    <term name="automatic-recovery-could-not-save">自動復原無法儲存： </term>
+    <term name="automatic-recovery-is-unavailable">自動復原不可用： </term>
+    <term name="background">背景</term>
+    <term name="background-and-labels-are-exported-source">背景與標籤會一併匯出。來源影像保持不變。</term>
+    <term name="bar">豎線</term>
+    <term name="bar-40">條形輪 40</term>
+    <term name="basic">基本</term>
+    <term name="batch">批次…</term>
+    <term name="batch-production">批次製作</term>
+    <term name="batch-production-ellipsis">批次製作…</term>
+    <term name="before">之前</term>
+    <term name="bend">彎曲</term>
+    <term name="bezier">貝塞爾曲線</term>
+    <term name="bible-paper">字典紙</term>
+    <term name="billiard-green">撞球綠</term>
+    <term name="bitmap-images">點陣影像</term>
+    <term name="black-and-white">黑白</term>
+    <term name="blank-uses-the-cups-default-printer">留空使用 CUPS 預設印表機。</term>
+    <term name="blue">藍</term>
+    <term name="blur">模糊</term>
+    <term name="bold">粗體</term>
+    <term name="bold-peg">粗筆針</term>
+    <term name="book-paper">書籍紙</term>
+    <term name="bookmark-folder">加入資料夾書籤</term>
+    <term name="bookmarks">書籤</term>
+    <term name="bottom-center">下中</term>
+    <term name="bottom-left">左下</term>
+    <term name="bottom-right">右下</term>
+    <term name="bricks">磚塊</term>
+    <term name="brightness">亮度</term>
+    <term name="brightness-contrast">亮度 / 對比度</term>
+    <term name="brightness-percent">亮度 %</term>
+    <term name="brightness-saturation-noise">亮度 / 飽和度噪點</term>
+    <term name="bristle">鬃毛筆</term>
+    <term name="bristle-brush">鬃毛筆刷</term>
+    <term name="browse-assets">瀏覽素材</term>
+    <term name="browse-assets-ellipsis">瀏覽素材…</term>
+    <term name="brush">筆刷</term>
+    <term name="brush-size">筆刷大小</term>
+    <term name="brushed-sapphire">刷毛藍寶石</term>
+    <term name="brushes">筆刷</term>
+    <term name="burst">爆炸形</term>
+    <term name="buttons">鈕扣</term>
+    <term name="calligraphy-1">書法筆 1</term>
+    <term name="calligraphy-2">書法筆 2</term>
+    <term name="calligraphy-brush-1">書法筆刷 1</term>
+    <term name="calligraphy-brush-2">書法筆刷 2</term>
+    <term name="cancel">取消</term>
+    <term name="cancelled">已取消</term>
+    <term name="cannot-create-a-desktop-service-channel">無法建立桌面服務通道。</term>
+    <term name="cannot-create-a-temporary-print-file">無法建立臨時列印檔案。</term>
+    <term name="cannot-read-custom-pattern">無法讀取自訂圖案</term>
+    <term name="cannot-write-the-print-job">無法寫入列印工作。</term>
+    <term name="canvas-controls">畫布控制</term>
+    <term name="canvas-height">畫布高度</term>
+    <term name="canvas-resource-synchronization-failed">畫布資源同步失敗</term>
+    <term name="canvas-surround">畫布周圍背景</term>
+    <term name="canvas-text">畫布文字</term>
+    <term name="canvas-width">畫布寬度</term>
+    <term name="canvas-x">畫布 X</term>
+    <term name="canvas-y">畫布 Y</term>
+    <term name="capture-place-stamp">採集 / 放置圖章</term>
+    <term name="cargo-net">貨物網</term>
+    <term name="carpet-generator">地毯產生器</term>
+    <term name="carpet-generator-ellipsis">地毯產生器…</term>
+    <term name="carpet-settings">地毯設定…</term>
+    <term name="cell-height">儲存格高度</term>
+    <term name="cell-width">儲存格寬度</term>
+    <term name="center">置中</term>
+    <term name="center-guide">輔助尺置中</term>
+    <term name="changes-to-icon-images">圖示影像的變更</term>
+    <term name="charcoal">炭筆</term>
+    <term name="charcoal-velvet">炭灰天鵝絨</term>
+    <term name="checkerboard">棋盤格</term>
+    <term name="chevron">山形</term>
+    <term name="choose-a-folder-to-review-outputs">選擇資料夾以檢查輸出。</term>
+    <term name="choose-a-json-filename-for-this">請為此報告選擇 JSON 檔名。</term>
+    <term name="choose-a-png-filename-for-this">請為此匯出選擇 PNG 檔名。</term>
+    <term name="choose-a-shape-in-the-little">在小型圖庫中選取形狀。按一下一次固定起點，移動滑鼠設定大小，再按一下一次放置。「檔案 &gt; 設定 &gt; 線條和形狀」也提供「按一下、按住、放開」方式。「材質」選取繪製效果；「Alt 用於內部」將 Alt 配置給內部。「邊緣」和「填滿」開關可分別關閉對應部分。「大小」設定輪廓粗細。繪製閉合形狀時按住 Ctrl，可讓初次按一下點保持在中心。圓形、星形和正多邊形按半徑生長；其他閉合形狀向指針方向對稱伸展。按住 Shift 可約束線條方向或繪製等邊形狀。
+
+選取「貝塞爾曲線」或「圓弧」，用兩次按一下放置初始直線（啟用拖曳選項時也可以拖出）。貝塞爾曲線在兩個端點各有一個可拖曳的控制點；圓弧有一個中間控點。反復拖曳控點，直到曲線合適。「復原」和「取消復原」會保留控點的可編輯狀態。按 Escape 或選取其他工具會釋放曲線，保留繪圖。如果只放置了第一個點，Escape 或按一下右鍵會將其取消，不留下錨點或痕跡。按一下右鍵也可取消尚未完成的形狀。多邊形通過逐個按一下轉角繪製；按一下第一個轉角即可閉合。Escape 也可完成多邊形。</term>
+    <term name="choose-a-target-to-set-its">選擇目標並設定來源影像和色深。逐一勾選要取代的影像。</term>
+    <term name="choose-an-ico-cur-filename-matching">請選擇與本次匯出相符的 ICO/CUR 檔名。</term>
+    <term name="choose-dimensions-between-1-and-32768">請選取 1 到 32768 像素的尺寸。</term>
+    <term name="choose-folder">選擇資料夾…</term>
+    <term name="choose-free-form-selection-from-the">從「選取」下方的箭頭菜單選取「自由形狀選取」，沿物件四周畫出完整輪廓。然後選取「選取範圍 &gt; 開始網格變形」。畫圖會在邊緣和內部放置帶有藍色節點的粗網格。「網格間距」越小，節點越多。拖曳節點即可拉伸物件。紅色警告表示此移動會使網格折疊，因此會保留最後一個安全形狀。按 Escape 完成，或用「復原」復原原物件。
+
+首次準備可能需要幾秒鐘，準備期間也可移動節點。拖曳預覽採用點取樣；完成時則對目標像素面積進行積分。來源物件最多可包含一百萬像素。如果畫圖提示物件過大，請選取更小的物件，或先縮小它。</term>
+    <term name="choose-hole">選擇孔位</term>
+    <term name="choose-lift-wheel-to-move-without">選擇「提起齒輪」可移動輪子而不繪畫。琥珀色輪廓表示輪子已離開軌道。將輪子放回導軌，再選擇「運轉」。「縮放」調整整套裝置的大小。Escape 取消移動或縮放。</term>
+    <term name="choose-paper-dimensions-larger-than-twice">紙張尺寸必須大於邊界的兩倍。</term>
+    <term name="choose-path-at-the-right-of">在「常用」右側選取「路徑」。按一下放置每個轉角；下一條線段會跟隨指針，直到再次按一下。藍點表示可編輯的節點。用右鍵拖曳藍點即可移動它，所有共享該節點的分支也會一起移動。
+
+延伸一條路徑時，按一下之前的任意節點，即可連接回該節點並結束此段路徑。再次按一下可從那裡開始另一條分支。在空白畫布上按一下右鍵可結束目前路徑段，然後在其他位置按一下以開始獨立的路徑段。如果只有第一個錨點，按一下右鍵會丟棄該錨點和待定線段。新路徑與舊路徑重疊時，舊路徑仍然可見。「復原」和「取消復原」會保留可編輯幾何。按 Escape 或切換工具會完成所有路徑並釋放節點，繪圖仍保留在畫布上。
+
+「連續路徑」讓各段路徑保持開放。取消勾選可新增閉合邊。普通多邊形在按一下第一個轉角時閉合。
+
+「路徑 &gt; 替換線段」提供「貝塞爾曲線」和「圓弧」。選取其中一種，按一下藍色節點之間的活動線段，然後拖曳控制點。按一下右鍵可返回普通路徑編輯。
+
+「路徑 &gt; 手繪形狀」可讓你按住滑鼠按鈕繪製連續輪廓。放開後，輪廓會閉合，並使用目前的「邊緣」「填滿」「主色」和 Alt 材質繪製。</term>
+    <term name="choose-path-then-enable-edit-nodes">選擇路徑，然後啟用「編輯節點」，即可用滑鼠主要按鍵拖曳連接點。點選現有的曲線段可顯示其方形控制柄。淺金色醒目提示表示可拖曳的部位。點選空白處不會新增內容。每次拖曳對應一次復原操作。關閉「編輯節點」或選擇「繼續路徑」，即可繼續新增線段。</term>
+    <term name="choose-replacements-individually">逐一選擇取代項目</term>
+    <term name="choose-settings-canvas-controls-to-draw">選取「設定 &gt; 畫布控制」，不必按住指標按鈕也能繪圖。以原始影像的像素座標輸入「畫布 X」及「畫布 Y」，再選取「移動到位置」。「主色按一下」和「Alt 按一下」各執行一次點擊。「開始筆觸」、移動按鈕及「結束筆觸」可畫出連續筆跡；「步進（像素）」控制每次移動距離。「限制形狀比例」和「從中心繪製」可取代按住輔助鍵。焦點位於畫布時，方向鍵移動繪圖位置，Space 執行點擊。「復原」移除最近完成的筆跡。
+
+使用鍵盤或輔助使用操作啟動筆針大小，可將筆針放進選取的孔位，或第一個空孔。「筆針上墨」可裝入墨水。在圖案畫布上，方向鍵選取像素，Space 畫黑色，Enter 畫白色。
+
+在設定中選取「語言」，重新啟動 Plan Paint 後套用。「使用系統語言」遵循作業系統的偏好語言清單。英文內建於應用程式，翻譯檔案遺失時仍可使用。翻譯檔案位於 languages 資料夾。</term>
+    <term name="choose-stamp-at-the-right-of">在「常用」右側選取「圖章」。開啟圖章工具，從 39 種蒙版中選取一種，包括星形、箭頭、心形、標注、曲線，以及最初的圓形、膠囊形、正方形和矩形。設定寬度和高度。指針下方的輪廓表示將要採集的區域。在影像的一處按一下即可載入圖章，原圖保持不變。
+
+現在可在其他位置按一下以蓋出重複副本，也可以按住並拖曳，用樣本連續塗繪。R 將圖章順時針旋轉 15 度；Shift+R 反向旋轉。+ 放大圖章，- 縮小圖章。這些按鍵改變的是圖章，而非畫布。
+
+「透明圖章」保留透明像素，並跳過與 Alt 相同的像素。關閉它則會包含該背景色。所選蒙版外的區域始終透明。按一下右鍵或按 Escape 可清除舊樣本，並重置旋轉和縮放，即使圖章還在準備中也可以。下一次按一下畫布會採集新樣本。「圖章 &gt; 採集新圖章」作用相同；圖章功能區提供大小和角度控制。硬度為 1 時保留精確蒙版；較低值會羽化邊緣。「圖章 &gt; 新增素材」會在採集新內容時，以半透明方式保留舊圖章，然後將新細節修復融合到圖章中。新素材可填補原先透明的區域，並在採集邊界內擴展輪廓。再次按一下「圖章」可關閉已開啟的菜單。</term>
+    <term name="circle">圓形</term>
+    <term name="circuits">電路</term>
+    <term name="circular">環形</term>
+    <term name="clear-captured-stamp">清除已採集的圖章</term>
+    <term name="clear-guide">清除輔助尺</term>
+    <term name="clear-stamp">清除圖章</term>
+    <term name="click-hold-release">按一下、按住、放開</term>
+    <term name="click-move-click">按一下、移動、再按一下</term>
+    <term name="click-pencil-in-home-then-hold">按一下「常用」中的「鉛筆」，按住滑鼠按鈕，在白紙上移動。放開即可停筆。想畫更寬的筆跡，可以試試「筆刷」。按一下彩色小方塊即可換色。
+
+畫錯了？按一下頂部彎曲的「復原」箭頭，也可以按住 Ctrl 再按 Z。在 Mac 上，Command+Z 也有效。「取消復原」可復原已復原的更改。
+
+按一下目前功能區選項卡可將其折疊；再次按一下或選取其他選項卡即可展開。當視口中心到達畫布邊緣時，滾輪和觸控板停止捲動。「檔案 &gt; 設定」可儲存以螢幕像素計、隨縮放調整的捲動距離倍率，並提供苔綠、棕色、淺褐色毛氈，以及板岩、陶土和象牙色啞光塗層的畫布周圍背景。原有灰藍色表面仍為預設值。透明區域可顯示為棋盤格或自選純色，不會改變導出的像素。</term>
+    <term name="click-primary-right-click-alt-drag">按一下：主色 · 按一下右鍵：Alt
+拖曳：平移檢視</term>
+    <term name="click-the-a-tool-then-click">按一下 A 工具，再按一下畫布，然後在文字方塊中輸入文字。「文字」選項卡可選取字型、字型大小、粗體、斜體、底線、刪除線和不透明背景。拖曳「移動文字」可移動文字方塊，拖曳邊緣控點可調整大小。「自動換行」將完整單詞移到下一行；關閉後只在手動換行處斷行。顏色 1 用於文字；Alt 用於不透明背景。「放置文字」將文字印入影像。「取消文字」則丟棄它們。放置後如果改變主意，可用「復原」移除。Ctrl+Enter 放置文字；Escape 取消。
+
+DynaPuff、Bubble Sans、Anton 和 Titan One 是隨附的海報字型。「文字描邊」使用主色繪製外輪廓和字腔邊緣，以 Alt 填滿字身。描邊寬度可調。藝術字提供擠出、浮雕和主色到 Alt 的漸層。「傾斜」「透視」和「彎曲」會變換可編輯的文字預覽；「重置」復原普通幾何和效果。</term>
+    <term name="click-to-add-a-stop-drag">按一下新增色標；拖曳控點移動</term>
+    <term name="clipboard">剪貼簿</term>
+    <term name="clone-exactly">精確仿製</term>
+    <term name="close">關閉</term>
+    <term name="close-paint-help">關閉畫圖說明</term>
+    <term name="cloud-callout">雲形文字框</term>
+    <term name="cobblestones">鵝卵石</term>
+    <term name="color">色彩</term>
+    <term name="color-alpha">色彩與透明度</term>
+    <term name="color-depth">色彩深度</term>
+    <term name="color-ellipsis">顏色…</term>
+    <term name="color-fragment"> 顏色 </term>
+    <term name="color-gradient">色彩漸層</term>
+    <term name="color-match">色彩匹配</term>
+    <term name="color-picker">取色器</term>
+    <term name="color-stops">色標</term>
+    <term name="colors">顏色</term>
+    <term name="colors-preview-is-the-prepared-result"> 種顏色 — 預覽即處理後的結果</term>
+    <term name="columns">欄數</term>
+    <term name="compare">比較…</term>
+    <term name="compare-contact-sheet">比較 / 縮圖總覽</term>
+    <term name="compatibility-notes">相容性說明</term>
+    <term name="completed">已完成</term>
+    <term name="constrain-shape">限制形狀比例</term>
+    <term name="contact-sheet-preview">縮圖總覽預覽</term>
+    <term name="continue-path">繼續路徑</term>
+    <term name="continuous-path">連續路徑</term>
+    <term name="contour">輪廓</term>
+    <term name="contour-relief">輪廓浮雕</term>
+    <term name="contrast">對比度 %</term>
+    <term name="conv-area">CONV* 面積</term>
+    <term name="conv-minification">CONV* 縮小</term>
+    <term name="conv-point">CONV* 點</term>
+    <term name="convert-to-black-and-white">轉換為黑白</term>
+    <term name="convert-to-ico">轉換為 ICO</term>
+    <term name="copies">份數</term>
+    <term name="copper">銅色</term>
+    <term name="copy">複製</term>
+    <term name="copy-alpha">複製透明度</term>
+    <term name="copy-paper">影印紙</term>
+    <term name="copy-path">複製路徑</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+依 PolyForm Noncommercial License 1.0.0 授權。
+可免費用於非商業用途；條款請見 LICENSE。</term>
+    <term name="corner-radius-px">圓角半徑 (px)</term>
+    <term name="cotton-rag">棉纖維紙</term>
+    <term name="could-not-copy-the-asset-path">無法複製素材路徑。</term>
+    <term name="could-not-copy-the-image-to">無法將影像複製到剪貼簿</term>
+    <term name="could-not-load-the-selected-folder">無法載入所選資料夾或素材。</term>
+    <term name="could-not-read-files-from-the">無法從剪貼簿讀取檔案</term>
+    <term name="could-not-read-the-image-clipboard">無法讀取剪貼簿影像</term>
+    <term name="could-not-reveal-the-selected-asset">無法顯示所選素材。</term>
+    <term name="could-not-save-custom-pattern">無法儲存自訂圖案</term>
+    <term name="crayon">蠟筆</term>
+    <term name="crescent">月牙</term>
+    <term name="crisp">銳利</term>
+    <term name="crop">裁切</term>
+    <term name="cross">十字形</term>
+    <term name="crosshatch">交叉線</term>
+    <term name="crosswind">橫風</term>
+    <term name="ctrl-click-frames-to-select-a"> · 按住 Ctrl 按一下影格以選取序列；使用「上一影格 / 下一影格」逐影格查看。</term>
+    <term name="current">，目前</term>
+    <term name="current-image">目前影像</term>
+    <term name="current-settings">目前設定</term>
+    <term name="current-tool-size-choose-custom-size">目前工具大小；選取自訂大小</term>
+    <term name="cursor-hotspot">游標作用點</term>
+    <term name="cursor-sizes">游標尺寸</term>
+    <term name="cursor-sizes-ellipsis">游標尺寸…</term>
+    <term name="custom">自訂</term>
+    <term name="custom-color">自訂顏色 </term>
+    <term name="custom-colors">自訂顏色</term>
+    <term name="custom-pattern">自訂圖案</term>
+    <term name="custom-pattern-canvas-black-and-white">自訂圖案畫布 — 黑白鉛筆</term>
+    <term name="custom-pattern-pencil-only-left-black">自訂圖案 · 僅限鉛筆 · 左鍵：黑色 / 右鍵：白色 · 每邊 1–128 像素</term>
+    <term name="custom-size">自訂大小…</term>
+    <term name="cut">剪下</term>
+    <term name="dark">深色</term>
+    <term name="dashed">虛線</term>
+    <term name="default-printer">預設印表機</term>
+    <term name="delete">刪除</term>
+    <term name="deselect-peg">取消選取筆針</term>
+    <term name="destination-folder">目的地資料夾</term>
+    <term name="diagnostic-overlay-on">失效疊加層：開啟</term>
+    <term name="diagonal">斜線</term>
+    <term name="diamond">菱形</term>
+    <term name="direction">方向</term>
+    <term name="disabled">停用</term>
+    <term name="discard-custom-target">移除自訂目標</term>
+    <term name="dismiss-reference">隱藏參考圖</term>
+    <term name="display">顯示</term>
+    <term name="display-pixels-image-pixel"> 螢幕像素 / 影像像素</term>
+    <term name="dither-12-5">抖色 12.5%</term>
+    <term name="dither-25">抖色 25%</term>
+    <term name="dither-37-5">抖色 37.5%</term>
+    <term name="dither-50">抖色 50%</term>
+    <term name="dither-62-5">抖色 62.5%</term>
+    <term name="dither-75">抖色 75%</term>
+    <term name="dither-87-5">抖色 87.5%</term>
+    <term name="dither-posterize">抖色 / 色調分離</term>
+    <term name="dither-posterize-ellipsis">抖色 / 色調分離…</term>
+    <term name="dither-result-preview">抖色結果預覽</term>
+    <term name="dithering">抖色</term>
+    <term name="dithering-and-posterizing">抖色與色調分離</term>
+    <term name="dithering-brush">抖色筆刷</term>
+    <term name="dithering-pattern">抖色圖案</term>
+    <term name="dotted">點線</term>
+    <term name="double-arrow">雙向箭頭</term>
+    <term name="down-arrow">向下箭頭</term>
+    <term name="draw-from-center">從中心繪製</term>
+    <term name="drift">漂移</term>
+    <term name="duplicate-size-depth-entries">重複的尺寸與色深</term>
+    <term name="dye-color-hex">染料顏色（十六進制）</term>
+    <term name="dye-color-hex-rgb">染料顏色，十六進制 RGB</term>
+    <term name="dye-concentration">染料濃度</term>
+    <term name="edge">邊緣</term>
+    <term name="edit-colors">編輯色彩</term>
+    <term name="edit-colors-lines">編輯
+顏色</term>
+    <term name="edit-colors-title">編輯顏色</term>
+    <term name="edit-custom-pattern">編輯自訂圖案…</term>
+    <term name="edit-guide">編輯輔助尺</term>
+    <term name="edit-nodes">編輯節點</term>
+    <term name="edit-stops">編輯色標</term>
+    <term name="editable-text-box-control-or-command">可編輯文字方塊。Control 或 Command + Enter 放置文字；Escape 取消。</term>
+    <term name="editing-path-nodes-and-curves">編輯路徑節點和曲線</term>
+    <term name="effect">效果</term>
+    <term name="effects">效果</term>
+    <term name="egg-288">蛋形 288</term>
+    <term name="egg-40">蛋形 40</term>
+    <term name="eight-point-star">八角星</term>
+    <term name="electric-blue">電光藍</term>
+    <term name="emboss">浮雕</term>
+    <term name="embossed">浮雕</term>
+    <term name="emerald">祖母綠</term>
+    <term name="emerald-velvet">祖母綠天鵝絨</term>
+    <term name="enable-canvas-rotation-handle">啟用畫布旋轉控點</term>
+    <term name="end-marker">終點標記</term>
+    <term name="english-built-in">英文（內建）</term>
+    <term name="enhance-edges">增強邊緣</term>
+    <term name="enter-a-finite-rotation-angle">請輸入有限的旋轉角度。</term>
+    <term name="enter-a-hex-rgb-color-such">請輸入十六進制 RGB 顏色，例如 #1645C5。</term>
+    <term name="enter-a-matte-color-as-rrggbb">請輸入 #RRGGBB 格式的底色。</term>
+    <term name="enter-a-six-digit-hex-color">請輸入六位十六進制顏色，例如 #4F81BD。</term>
+    <term name="enter-the-transparency-color-as-hex">請輸入十六進制透明背景色，例如 #FF80C0。</term>
+    <term name="entries-select-a-file-to-preview">項。選取檔案以預覽；開啟資料夾以瀏覽。</term>
+    <term name="entries-shown-listing-limited-narrow-the">項已顯示；清單受限。請縮小搜尋範圍。</term>
+    <term name="eraser">橡皮擦</term>
+    <term name="exact-pixel">精確像素</term>
+    <term name="exact-profile-remove-unchecked-sizes">精確設定；移除未勾選的尺寸</term>
+    <term name="exactly-one">恰好一個</term>
+    <term name="existing-files">現有檔案</term>
+    <term name="existing-images">現有影像</term>
+    <term name="exit">結束</term>
+    <term name="export">匯出…</term>
+    <term name="export-palette">匯出調色盤…</term>
+    <term name="export-png-ellipsis-title">匯出 PNG…</term>
+    <term name="export-png-title">匯出 PNG</term>
+    <term name="export-representations">匯出影像表示</term>
+    <term name="export-to-a-separate-file-the">請匯出至獨立檔案；無法取代來源檔案。</term>
+    <term name="exporting">正在匯出…</term>
+    <term name="eye-60">眼形 60</term>
+    <term name="eyedropper-sampling">吸管取樣</term>
+    <term name="fabric-preset">織物預設</term>
+    <term name="failed">失敗</term>
+    <term name="failed-fragment"> 失敗。 </term>
+    <term name="fiber-crimp">纖維捲曲</term>
+    <term name="fiber-diameter-m">纖維直徑 (μm)</term>
+    <term name="file">檔案</term>
+    <term name="file-changed-outside-plan-paint">檔案已在 Plan Paint 外部變更。</term>
+    <term name="file-changed-while-reading-try-again">讀取期間檔案發生變更。請重試。</term>
+    <term name="file-missing-from-disk">磁碟上缺少檔案。</term>
+    <term name="file-open-replaces-the-picture-with">「檔案 &gt; 開啟」用磁盤上的影像替換目前影像。「儲存」寫入你的影像。「另存為」可選取新名稱或格式。PNG、TIFF 和 TGA 可保留透明度。JPEG 對照片的檔案更小，但每次重新編碼都會損失細節。BMP 和 JPEG 將透明區域處理為白色背景。
+
+可開啟 PNG、JPEG、全彩 BMP、未壓縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF、ICO 和 CUR，在 macOS 上還支援 HEIC/HEIF。WebP、AVIF 和 HEIC/HEIF 僅可導入。GIF 和調色板 BMP 的導入已禁用，因為可用的解碼路徑無法安全處理不可信檔案。SVG 中的點陣影像元素也已禁用。不支援動畫 WebP 和 APNG。儲存會導出合併後的點陣作品；ICO 和 CUR 會保留多幅影像。
+
+替換未儲存的作品前，應用程式會詢問。「取消」可留在目前狀態。列印會在可用時使用系統列印對話方塊。請為你珍視的作品儲存副本。
+
+「最近的影像」記住最近開啟或儲存的十二個檔案。「從掃描儀或相機」在 Windows 上使用 Windows Image Acquisition，在 Mac 上開啟「影像捕捉」，在 Linux 上開啟 Document Scanner 或 XSane。在這些採集應用程式中儲存影像後，將其拖入畫圖，或選取「貼上來源」。需要連接裝置並安裝驅動程式。
+
+「設為桌面背景」提供「填滿」（覆蓋螢幕）、「並排」（重複）和「置中」（保持影像大小）。這些命令將導出的副本儲存在畫圖的私有偏好設定資料夾中，供其他應用程式持續使用。</term>
+    <term name="file-settings-offers-an-interface-hue">「檔案 &gt; 設定」提供介面色相，包括藍色、粉色、紫色和綠色。預覽會改變控件外觀，不會改變影像、圖示或金色選取工具的顏色。「取消」復原之前的外觀。
+
+「儲存」以原子方式替換完成後的檔案。當機復原預設開啟，間隔為 60 秒；設定中可設為 15 到 600 秒。快照會等待目前手勢和變換結束。它們保留合併後的影像，不保留可編輯文字、輔助尺、選取範圍或復原歷史。
+
+空白啟動時會提示可復原的作品。「檔案 &gt; 復原未完成的作品」開啟同一瀏覽畫面。「是」開啟尚未儲存的復原副本，「否」保留該快照以便日後復原，「取消」停止瀏覽。請將復原副本儲存到明確指定的位置。復原操作絕不會覆蓋原檔案。現有 Rainstar Paint 偏好設定和復原記錄在 Plan Paint 中仍可使用。</term>
+    <term name="file-unavailable-on-disk">磁碟上的檔案無法使用。</term>
+    <term name="filename-prefix">檔名前綴</term>
+    <term name="fill">填滿</term>
+    <term name="fill-pegs">筆針上墨</term>
+    <term name="fill-with-color">用顏色填滿</term>
+    <term name="find-edges">尋找邊緣</term>
+    <term name="fine-glitter">細閃粉</term>
+    <term name="fine-peg">細筆針</term>
+    <term name="fine-wool-felt">細羊毛氈</term>
+    <term name="finish">完成</term>
+    <term name="finish-stroke">結束筆觸</term>
+    <term name="finish-text">完成文字</term>
+    <term name="finish-the-current-stamp-transform-first">請先完成目前圖章變換。</term>
+    <term name="fit-artwork-within-image">將圖案配合至影像內</term>
+    <term name="fit-height">適合高度</term>
+    <term name="fit-image">符合影像</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">符合大小的預覽；最近鄰取樣，不放大。</term>
+    <term name="fit-preview-use-page-setup-to">適合預覽。使用「版面設定」選取紙張和方向。</term>
+    <term name="fit-sheet">符合整頁</term>
+    <term name="fit-window">適合視窗</term>
+    <term name="five-point-star">五角星</term>
+    <term name="flip-horizontal">水平翻轉</term>
+    <term name="flip-vertical">垂直翻轉</term>
+    <term name="focus-canvas">聚焦畫布</term>
+    <term name="folder">資料夾</term>
+    <term name="font">字型</term>
+    <term name="font-family">字型家族</term>
+    <term name="font-size">字型大小</term>
+    <term name="for-i-know-the-plans-i-lines">耶和華宣告：我知道我為你們所定的計劃，是使你們興盛而非受害的計劃，是賜給你們盼望與未來的計劃。
+
+耶利米書 29:11
+
+從 1.0 版本起，本應用程式名為 Plan Paint。早期版本名為 Rainstar Paint。</term>
+    <term name="for-i-know-the-plans-i-lines-2">耶和華宣告：我知道我為你們所定的計劃，是使你們興盛而非受害的計劃，是賜給你們盼望與未來的計劃。
+耶利米書 29:11</term>
+    <term name="foreground">前景</term>
+    <term name="four-point-star">四角星</term>
+    <term name="frame">影格 </term>
+    <term name="frames"> 影格 · </term>
+    <term name="free-form-selection">自由形狀選取</term>
+    <term name="freehand-shape">手繪形狀</term>
+    <term name="from-scanner-or-camera">從掃描儀或相機…</term>
+    <term name="full-screen">全螢幕</term>
+    <term name="full-screen-is-unavailable-from-this">此視窗主機不支援全螢幕。</term>
+    <term name="gallery">圖庫…</term>
+    <term name="gamma">伽瑪</term>
+    <term name="gap">間距</term>
+    <term name="gear">齒輪</term>
+    <term name="gel-pen">中性筆</term>
+    <term name="generate">產生</term>
+    <term name="generated-carpet-texture-preview">產生的地毯紋理預覽</term>
+    <term name="generation-effects-and-strip-previews-report">產生、效果與圖帶預覽會報告放大及裁切；儲存的像素不保留這些歷史資訊。</term>
+    <term name="geometry">幾何</term>
+    <term name="glass-tile">玻璃磚</term>
+    <term name="gold">金色</term>
+    <term name="gold-edge-handles-skew-square-handles">金色邊緣控點用於傾斜；方形控點用於調整大小。
+拖曳旋轉控點進行旋轉。Shift 按 15° 吸附。Escape 取消選取。</term>
+    <term name="gradient-fills">漸層填滿</term>
+    <term name="gradient-stop-color">漸層色標顏色</term>
+    <term name="gradient-stops-click-to-add-drag">漸層色標：按一下新增，拖曳移動；使用「色標」和「位置」進行鍵盤編輯</term>
+    <term name="gradient-tools">漸層工具</term>
+    <term name="gradients">漸層</term>
+    <term name="grain">顆粒</term>
+    <term name="grain-angle">顆粒角度</term>
+    <term name="grain-scale">顆粒尺度</term>
+    <term name="grayscale">灰階</term>
+    <term name="green">綠</term>
+    <term name="gridlines">網格線</term>
+    <term name="guide">輔助尺</term>
+    <term name="guides">輔助尺</term>
+    <term name="gunmetal">槍灰色</term>
+    <term name="hard-eraser">硬橡皮擦</term>
+    <term name="hardness">硬度</term>
+    <term name="heal-continuous-clone">修復 / 連續仿製</term>
+    <term name="healing">修復</term>
+    <term name="heart">心形</term>
+    <term name="height">高度</term>
+    <term name="height-px">高度 (px)</term>
+    <term name="hello-a-picture-can-begin-with">你好！一幅畫可以從小小的一筆開始。本指南會介紹在哪裡按一下，以及如何重新嘗試。按一下左上角的 ×，或功能區右端的 ? 按鈕，即可關閉本書。F1 也可以顯示或隱藏它。</term>
+    <term name="hex">十六進制</term>
+    <term name="hexagon">六邊形</term>
+    <term name="hexagon-360">六邊形 360</term>
+    <term name="hexagon-48">六邊形 48</term>
+    <term name="hillshade-relief">地形陰影起伏</term>
+    <term name="home">常用</term>
+    <term name="horizontal">水平</term>
+    <term name="horizontal-gap">水平間距</term>
+    <term name="horizontal-margin">水平邊界</term>
+    <term name="horizontal-spacing">水平間距</term>
+    <term name="hot">醒目提示</term>
+    <term name="hotspot">作用點…</term>
+    <term name="houndstooth">千鳥格</term>
+    <term name="hue">色相</term>
+    <term name="hue-saturation">色相 / 飽和度</term>
+    <term name="icon">圖示</term>
+    <term name="icon-sizes">圖示尺寸</term>
+    <term name="icon-sizes-ellipsis">圖示尺寸…</term>
+    <term name="icon-state-variants">圖示狀態變體</term>
+    <term name="icon-tools">圖示工具</term>
+    <term name="icon-validation">圖示驗證</term>
+    <term name="image">影像</term>
+    <term name="image-changed-reopen-alpha-tools">影像已變更。請重新開啟透明度工具。</term>
+    <term name="image-changed-reopen-effects">影像已變更。請重新開啟效果。</term>
+    <term name="image-changed-reopen-palette-conversion">影像已變更。請重新開啟調色盤轉換。</term>
+    <term name="image-order-comma-separated-numbers">影像順序（以逗號分隔的編號）</term>
+    <term name="image-properties">影像屬性</term>
+    <term name="images">影像</term>
+    <term name="import-palette">匯入調色盤…</term>
+    <term name="index-paint">索引繪圖</term>
+    <term name="indexed-1-4-8-bpp-24">索引色：1/4/8 位元；2→4。Alpha &lt;128 為透明，否則使用白色底色。</term>
+    <term name="indexed-output-alpha-threshold-128-white">索引輸出：透明度閾值 128，白色底色，無遞色。</term>
+    <term name="indexed-preview">索引色預覽</term>
+    <term name="indexed-sources-dib">索引色來源 → DIB</term>
+    <term name="inner-void-lasso">內部空隙套索</term>
+    <term name="input-black">輸入黑點</term>
+    <term name="input-white">輸入白點</term>
+    <term name="inserts">內輪</term>
+    <term name="install-document-scanner-simple-scan-or">請安裝 Document Scanner (simple-scan) 或 XSane，然後重試此命令。</term>
+    <term name="interface-color">介面顏色</term>
+    <term name="interface-hue-0-to-359-degrees">介面色相，0 到 359 度；寶藍色為 220</term>
+    <term name="interface-settings-saving-and-recovery">介面設定、儲存和復原</term>
+    <term name="invalid-color">無效色彩</term>
+    <term name="invert">色彩反轉</term>
+    <term name="invert-selection">反向選取</term>
+    <term name="italic">斜體</term>
+    <term name="ivory-felt">象牙色毛氈</term>
+    <term name="jpeg-quality">JPEG 品質</term>
+    <term name="keep">保留</term>
+    <term name="keep-crash-recovery-snapshots">保留當機復原快照</term>
+    <term name="keep-fragment-label">保留: </term>
+    <term name="kraft-paper">牛皮紙</term>
+    <term name="labels">標籤</term>
+    <term name="lag-px">延遲 (px)</term>
+    <term name="laid-paper">簾紋紙</term>
+    <term name="language">語言</term>
+    <term name="language-and-accessible-drawing">語言與無障礙繪圖</term>
+    <term name="language-changes-take-effect-after-restarting">語言更改將在重新啟動 Plan Paint 後生效。</term>
+    <term name="leaf">葉片</term>
+    <term name="leave-atlas">退出圖集</term>
+    <term name="left-arrow">向左箭頭</term>
+    <term name="legacy-xor-pixels">舊式 XOR 像素</term>
+    <term name="legacy-xor-stamp-unavailable">舊式 XOR：無法用作圖章。</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">文字效果</term>
+    <term name="levels">色階</term>
+    <term name="lift-wheel">提起齒輪</term>
+    <term name="light">淺色</term>
+    <term name="light-direction">光照方向 (°)</term>
+    <term name="lightning">閃電</term>
+    <term name="line">直線</term>
+    <term name="line-and-shape-rendering">線條和形狀繪製</term>
+    <term name="linear">線性</term>
+    <term name="lines-and-shapes">線條和形狀</term>
+    <term name="load-alt">填充副色</term>
+    <term name="load-and-operate">上墨與運轉</term>
+    <term name="load-primary">填充主色</term>
+    <term name="loading-preview">正在載入預覽…</term>
+    <term name="local-8-magnifier">局部 8× 放大鏡</term>
+    <term name="long-oval-300">長橢圓 300</term>
+    <term name="long-oval-40">長橢圓 40</term>
+    <term name="long-rack-144">長齒條 144</term>
+    <term name="magic-wand-all-similar-colors">魔術棒（所有相近色彩）</term>
+    <term name="magnification">放大倍率 (×)</term>
+    <term name="magnifier">放大鏡</term>
+    <term name="maintain-aspect-ratio">維持長寬比</term>
+    <term name="many">多個</term>
+    <term name="margin">邊界</term>
+    <term name="marker">記號筆</term>
+    <term name="mask">遮罩</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">尺寸不符。請啟用遮罩縮放。</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">使用遮罩 RGB 均值，忽略其透明度。保留原圖 RGB。</term>
+    <term name="materials">材質</term>
+    <term name="materials-includes-a-custom-tile-alongside">「材質」在圖案圖庫旁提供自訂圖塊。選取「編輯自訂圖案」可開啟獨立畫布。左鍵畫黑色，右鍵畫白色。重複預覽顯示材質蒙版。寬度和高度可設為 1 到 128 像素。
+
+圖塊擁有獨立的「復原」和「取消復原」，並會儲存到下次啟動。「返回主畫布」復原原影像、檢視、選取範圍和歷史。繪圖時由主色和 Alt 提供顏色。</term>
+    <term name="matte-rgb">RGB 底色</term>
+    <term name="medium-peg">中筆針</term>
+    <term name="mesh">網格</term>
+    <term name="metallic-chrome">金屬鉻</term>
+    <term name="middle-left">左中</term>
+    <term name="middle-right">右中</term>
+    <term name="missing-profile-sizes">缺少的設定尺寸</term>
+    <term name="mix-effect">混合效果</term>
+    <term name="mix-existing-pixels">混合現有像素</term>
+    <term name="more">更多</term>
+    <term name="more-shapes">更多形狀</term>
+    <term name="mosaic-96-colors-per-hue">馬賽克（每種色相 96 色）</term>
+    <term name="moss-felt">苔綠毛氈</term>
+    <term name="move-down">向下移動</term>
+    <term name="move-left">向左移動</term>
+    <term name="move-right">向右移動</term>
+    <term name="move-text">移動文字</term>
+    <term name="move-to-position">移動到位置</term>
+    <term name="move-up">向上移動</term>
+    <term name="moving-and-resizing-the-spirograph">移動和縮放旋輪線工具</term>
+    <term name="moving-rooms">移動房間</term>
+    <term name="nap-disorder">絨毛雜亂度</term>
+    <term name="native-host-services-are-not-attached">尚未連接原生主機服務</term>
+    <term name="natural-pencil">自然鉛筆</term>
+    <term name="new">新增</term>
+    <term name="new-fibers">新纖維</term>
+    <term name="new-output-folder">新增輸出資料夾</term>
+    <term name="new-paper">更換紙張</term>
+    <term name="next">下一影格</term>
+    <term name="night-paper">夜色紙</term>
+    <term name="no-color">無顏色</term>
+    <term name="no-fill">無填滿</term>
+    <term name="no-outline">無輪廓</term>
+    <term name="none">無</term>
+    <term name="normal">正常</term>
+    <term name="normalize-sizes">統一尺寸</term>
+    <term name="not-drawn-from-the-svg"> · 未從 SVG 繪製： </term>
+    <term name="ocean">海洋</term>
+    <term name="octagon">八邊形</term>
+    <term name="of"> / </term>
+    <term name="offset-x">X 位移</term>
+    <term name="offset-y">Y 位移</term>
+    <term name="oil">油畫</term>
+    <term name="oil-brush">油畫筆刷</term>
+    <term name="ok">確定</term>
+    <term name="one-or-more">一個或多個</term>
+    <term name="opacity">不透明度</term>
+    <term name="opacity-percent">不透明度 %</term>
+    <term name="opaque">不透明</term>
+    <term name="opaque-matte-output">不透明底色輸出</term>
+    <term name="open">開啟</term>
+    <term name="open-a-sprite-sheet-and-choose">開啟精靈圖集並選取「列數」和「欄數」。檔案名含有 sprite、sheet、atlas、tileset、walk 或 idle 時會自動提供此設定；其他影像可使用「圖集 &gt; 設定網格」。邊界和間距可處理帶留白的圖集。
+
+按一下功能區中的精靈即可編輯。Alt+Left / Alt+Right 可逐影格切換，即使已返回「常用」繪圖也有效。按住 Ctrl 按一下多個精靈可保留一個序列。「展開圖庫」顯示原本的列與欄，便於選取垂直序列。「所有影格」復原完整序列。「儲存」寫入整張圖集。每個精靈都是單一平面畫布，不會建立圖層或動畫容器。
+
+ICO 和 CUR 會開啟檔案中儲存的所有尺寸。CUR 作用點可用 X/Y 像素坐標輸入，也可選取「在畫布上選取」。「儲存」保留全部條目。從普通影像「另存為」ICO 或 CUR 時可選取標準尺寸。儲存為 PNG 或其他普通影像格式時，會導出目前的圖示影像。
+
+SVG 在導入時點陣化。AVIF 和 macOS HEIC/HEIF 也會導入畫布；儲存時可選取 PNG、JPEG、BMP、TIFF、TGA、ICO 或 CUR。WebP 和 AVIF 僅可導入；不支援 GIF。動畫 WebP 和 APNG 也會被拒絕。
+
+「邊緣環繞」使筆觸跨越相對邊緣，並重複顯示相鄰副本以檢查接縫。「保留透明度」在重新繪製時保持每個透明度值。按一下右鍵其他影格可將其以 50% 透明度疊加顯示，不改變目前影格或導出影像；「隱藏參考圖」可移除它。</term>
+    <term name="open-arrow">開放箭頭</term>
+    <term name="open-as-new-image">作為新影像開啟</term>
+    <term name="open-ellipsis">開啟…</term>
+    <term name="open-image">開啟影像</term>
+    <term name="open-image-ellipsis">開啟影像…</term>
+    <term name="open-the-arrow-on-the-fill">開啟填滿桶的箭頭菜單，選取「使用漸層」。「漸層」功能區提供十二種預設，包括彩虹光譜、落日火焰、電光藍、金屬鉻、槍灰色和紫色星系。線性漸層沿指定角度變化：0 度從左到右，90 度從上到下。環形漸層從連通區域的中心向外輻射。
+
+按一下色帶新增色標，然後拖曳其控點。「色標」和「位置」可精確選取和定位。「顏色」開啟該色標的顏色和透明度編輯器，不改變主色或 Alt。「新增」「移除」和「反轉」可調整漸層過程；色標數量必須保持在 2 到 32 個之間。
+
+按一下畫布進行填滿。選取範圍、選取範圍空洞和輔助尺會約束連通區域。每次填滿可一步復原。編輯色標會影響下一次填滿；若要修改已繪製的漸層，請復原後重新填滿。設定在本次工作階段中保留。「實色 / 材質填滿」復原普通油漆桶。</term>
+    <term name="open-the-file-tab-as-a">以選單形式開啟「檔案」索引標籤</term>
+    <term name="open-the-file-tab-as-a-2">以頁面形式開啟「檔案」索引標籤</term>
+    <term name="open-the-path-arrow-and-choose">開啟「路徑」的箭頭菜單，選取「萬花尺」。功能區提供獨立的輔助尺目錄和內輪目錄。先試用圓環和圓輪，再探索異形輔助尺、齒條及其他兼容內輪。半透明裝置只是臨時參考，不會成為儲存影像的一部分。
+
+將功能區中的筆針拖入內輪的孔中。使用「填滿」為筆針上墨。按一下筆針選取它，再在「材質」或筆針畫材菜單中選取筆刷介質。筆針頂端會預覽效果。中性筆繪製實線，帶有細微變化和小閃光。拖曳內輪中心使其運轉；它沿輔助尺運動時，已上墨的筆針會繪圖。
+
+拖曳支架本體可移動裝置；紅色關閉按鈕可將其移除。移除內輪會清除其筆針。會關閉普通輔助尺的工具也會關閉萬花尺，已繪製的線條則會保留。</term>
+    <term name="operate">運轉</term>
+    <term name="operation">操作</term>
+    <term name="optical-roughness">光學粗糙度</term>
+    <term name="organic">自然感</term>
+    <term name="original">原始</term>
+    <term name="original-grey-blue">原始灰藍色</term>
+    <term name="original-size">原始大小</term>
+    <term name="other-painting-tools-return-this-image">其他繪圖工具會將此影像恢復為 RGBA 輸出。</term>
+    <term name="outline-letters">文字描邊</term>
+    <term name="outline-px">輪廓 (px)</term>
+    <term name="output">輸出</term>
+    <term name="output-black">輸出黑點</term>
+    <term name="output-format">輸出格式</term>
+    <term name="output-manifest">輸出清單</term>
+    <term name="output-white">輸出白點</term>
+    <term name="oval">橢圓</term>
+    <term name="oval-240">橢圓 240</term>
+    <term name="oval-36">橢圓 36</term>
+    <term name="oval-callout">橢圓文字框</term>
+    <term name="oxblood-velvet">暗紅天鵝絨</term>
+    <term name="padding">邊距</term>
+    <term name="page-setup">版面設定</term>
+    <term name="page-setup-ellipsis">版面設定…</term>
+    <term name="paint-help-f1">畫圖說明 (F1)</term>
+    <term name="paint-load">顏料量</term>
+    <term name="palette">調色盤</term>
+    <term name="palette-conversion">調色盤轉換</term>
+    <term name="palette-ellipsis">調色盤…</term>
+    <term name="palette-entries">調色盤項目</term>
+    <term name="paper-color">紙張色彩</term>
+    <term name="paper-size-and-margins-in-millimetres">紙張尺寸和邊界以公釐為單位。影像置中並縮放至適合大小。</term>
+    <term name="paper-texture">紙張紋理</term>
+    <term name="paper-tooth">紙張紋理</term>
+    <term name="parallelogram">平行四邊形</term>
+    <term name="parchment">羊皮紙</term>
+    <term name="partial-alpha-and-legacy-xor-depend">半透明 Alpha 與舊式 XOR 的顯示取決於目標程式。</term>
+    <term name="partial-alpha-converted">已轉換的半透明像素</term>
+    <term name="paste">貼上</term>
+    <term name="paste-alpha">貼上透明度</term>
+    <term name="pastel">粉彩</term>
+    <term name="path">路徑</term>
+    <term name="pattern">圖案</term>
+    <term name="pattern-height-in-pixels">圖案高度（像素）</term>
+    <term name="pattern-width-in-pixels">圖案寬度（像素）</term>
+    <term name="patterns">圖案</term>
+    <term name="peg">筆針 </term>
+    <term name="peg-medium">筆針畫材</term>
+    <term name="pegs-drag-into-a-hole">筆針 · 拖入孔中</term>
+    <term name="pencil">鉛筆</term>
+    <term name="pentagon">五邊形</term>
+    <term name="pentagon-300">五邊形 300</term>
+    <term name="pentagon-48">五邊形 48</term>
+    <term name="percentage">百分比</term>
+    <term name="perspective">透視</term>
+    <term name="phase">相位</term>
+    <term name="pick-on-canvas">在畫布上選取</term>
+    <term name="pile-sheet-depth-mm">絨毛 / 薄層深度 (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">粉紅色邊框表示影像邊界。外部像素將被裁切。</term>
+    <term name="pixels">像素</term>
+    <term name="pixels-fragment"> 像素</term>
+    <term name="pixels-unused-right-bottom"> 像素 · 右側/底部未使用： </term>
+    <term name="place">放置</term>
+    <term name="place-fine-peg">放置細畫筆</term>
+    <term name="place-text">放置文字</term>
+    <term name="plain">普通</term>
+    <term name="plan-paint-help">Plan Paint 說明</term>
+    <term name="plan-paint-picture">Plan Paint 影像</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint 使用原生 GUI.Forms 控件和 CPU 算繪。舊的 SDL/ImGui 前端已棄用，不再隨發行版提供。應用程式以 C++ 編寫，使用顯式類型、具名操作和回調、清晰的所有權，以及可檢查的數值循環。我選取 Windows 7/10 畫圖功能區作為視覺和行為參考。
+
+我將文檔儲存為連續的 RGBA 影像。編輯手勢建立復原檢查點，浮動選取範圍在放置前擁有自己的像素。洪水填滿在繪製前先確定區域，因此圖案填滿可以安全地復用原始顏色。
+
+縮放方面，我將網站上的 CONV* 演示移植為原生 C++，使用雙精度、預先計算的取樣方案和可復用的工作線程儲存。尺寸改變的方向會在完整的目標像素區域上對重建函數積分；尺寸不變的方向保留精確取樣值。重新取樣期間對透明度進行預乘，避免彩色邊緣。少於五個像素的線使用顯式短線插值規則，因為無法使用五點模板。
+
+自由變形方面，我將論文中的聯合 CONV 場編譯為共享的五次控製圖集，再建立粗三角網格表示幾何。緊支撐 beta-star 變體提供材質。平均前，顏色被約束在可用不透明度範圍內。最終仿射和網格變換會按源單元裁切目標像素覆蓋區域，並對各部分積分。準備工作在後台線程中運行，拖曳時復用已編譯的材質。
+
+我使用 stb 和 libtiff 進行檔案編碼與解碼，使用 libwebp 解碼。GUI.Forms 和影像庫保留各自的寬松授權條款聲明。這是獨立實現，不包含 Microsoft 的畫圖程式碼或美術素材。</term>
+    <term name="plum-velvet">梅紫天鵝絨</term>
+    <term name="png-entries-require-png-aware-icon">PNG 項目需要支援 PNG 的圖示使用程式。</term>
+    <term name="png-exported">PNG 已匯出。</term>
+    <term name="polka-dots">圓點</term>
+    <term name="polygon">多邊形</term>
+    <term name="position">位置 (%)</term>
+    <term name="position-preview-apply-to-paint-escape">放置預覽，點擊套用繪製。Escape 取消。</term>
+    <term name="posterize-no-dither">色調分離（無抖色）</term>
+    <term name="preparing-palette-and-preview">正在準備調色板和預覽…</term>
+    <term name="preparing-preview">正在準備預覽…</term>
+    <term name="preserve-transparency">保留透明度</term>
+    <term name="preset">預設</term>
+    <term name="presets">預設</term>
+    <term name="press-search-refresh-to-apply-the">按「搜尋 / 重新整理」以套用資料夾與搜尋條件。</term>
+    <term name="preview">預覽</term>
+    <term name="preview-only-open-loads-the-file">僅預覽。「開啟」載入檔案；圖章僅在套用時改變像素。</term>
+    <term name="preview-scale">預覽比例</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">預覽固定快照；來源影像維持不變。</term>
+    <term name="previous">上一影格</term>
+    <term name="primary">主色</term>
+    <term name="primary-and-alt-each-hold-one">主色和 Alt 各儲存一種材質：實色、無顏色、筆刷或圖案。先選取色槽，再選取材質；選取筆刷會清除其圖案，選取圖案會清除其筆刷。按一下右鍵顏色或材質可將其配置給 Alt。更改顏色會保留所選材質。顏色框會預覽目前配置。
+
+兩個色槽始終可用。Alt 提供主色圖案和筆刷未覆蓋區域的顏色；Alt 設為「無顏色」時，這些區域保持透明。開啟「平滑線條」旁的「Alt 用於內部」，可使主色用於形狀或路徑的邊緣，Alt 用於內部。關閉時，兩部分使用相同的組合材質。「邊緣」和「填滿」開關控制繪製哪些部分。使用滑鼠右鍵繪製時使用 Alt，即使主色為實色也一樣。
+
+「平滑線條」在抗鋸齒邊緣與清晰像素邊緣之間切換。「大小」設定筆觸寬度。「常用」中的小鉛筆始終使用單像素實色筆尖，不受筆刷材質影響。
+
+「材質」包括書法筆尖、噴罐、油畫、蠟筆、記號筆、自然鉛筆、水彩、鬃毛筆、粉彩和炭筆，以及條紋、格子、編織圖案和不同抖色密度。蠟筆有濃密蠟質筆芯和斷續邊緣；炭筆有緊實筆芯和較寬的顆粒粉末邊緣。顆粒、紙張紋理和顏料量可調整表面效果。
+
+「筆刷」箭頭可選取疊加、混合、修復、地毯或抖色筆刷。「混合」在現有像素上繪製局部扭曲；其「工具」選項卡提供效果、強度、尺度和相位。「修復」先採集源區域，再以對齊偏移進行繪製。硬度只控制邊緣。色彩匹配使用筆劃外的周圍區域；精確仿製關閉色彩校正。關閉對齊源點後，每筆從同一源點開始。保留透明度會保持目標的 Alpha。「設定源點」可選取其他起點。疊加噴繪提供「細閃粉」。「地毯」根據十二種預設產生纖維紋理。十個滑塊控制天鵝絨到毛氈的結構、纖維直徑、深度、雜亂度、捲曲、粗糙度、染料、光照、傾角和倍率。「地形陰影起伏」新增表面陰影；「新纖維」更改隨機種子。接受預覽後即可繪製。「地毯設定」重新開啟產生器。染料和光照決定紋理顏色。「檔案 &gt; 設定」也提供這些織物預設作為畫布周圍背景。鉛筆和筆刷均有可配置的筆觸穩定器，用於平滑筆觸。
+
+調色板按鈕在「基本」「自訂」和「主題」之間循環。「自訂」有 29 個儲存的顏色和一個帶紅色斜線的透明色塊。「主題」各列包含主色、Alt 和強調色。「編輯顏色」提供 RGB 或 OKHSL 取色，以及數值 RGB、十六進制和 OKLab。「馬賽克」每種色相提供 96 個帶輪廓的色格，越接近飽和色，格子越小。其自訂面板會在兩次啟動之間記住 29 個儲存的顏色。選取色槽、設定顏色，再按一下「新增到自訂顏色」。「確定」套用選取；「取消」保留原色。</term>
+    <term name="primary-click">主色按一下</term>
+    <term name="primary-color">主色</term>
+    <term name="prime-31">質數輪 31</term>
+    <term name="prime-37">質數輪 37</term>
+    <term name="print">列印</term>
+    <term name="print-ellipsis">列印…</term>
+    <term name="print-preview">列印預覽</term>
+    <term name="print-preview-ellipsis">列印預覽…</term>
+    <term name="printer">印表機</term>
+    <term name="production">製作</term>
+    <term name="properties">屬性…</term>
+    <term name="protect-body">保護內部</term>
+    <term name="purple-galaxy">紫色星系</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px 已選取</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">齒條 150</term>
+    <term name="rack-96">齒條 96</term>
+    <term name="radius-px">半徑 (px)</term>
+    <term name="rainbow-spectrum">彩虹光譜</term>
+    <term name="reading-folder">正在讀取資料夾…</term>
+    <term name="ready">就緒</term>
+    <term name="recent-pictures">最近的影像</term>
+    <term name="recover">復原 </term>
+    <term name="recover-unfinished-artwork">復原未完成的作品</term>
+    <term name="recover-unfinished-artwork-ellipsis">復原未完成的作品…</term>
+    <term name="recovery">復原</term>
+    <term name="rectangle">矩形</term>
+    <term name="rectangular-selection">矩形選取</term>
+    <term name="recycled-paper">再生紙</term>
+    <term name="red">紅</term>
+    <term name="redo">取消復原</term>
+    <term name="redo-ctrl-command-y">取消復原 (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">重新載入並捨棄本機編輯？若要保留，請先儲存副本。</term>
+    <term name="reload-from-disk">從磁碟重新載入…</term>
+    <term name="remove">移除</term>
+    <term name="remove-bookmark">移除書籤</term>
+    <term name="remove-fragment-label"> · 移除: </term>
+    <term name="remove-insert">移除內輪</term>
+    <term name="rename-outputs">重新命名輸出</term>
+    <term name="rendering"> · 算繪中…</term>
+    <term name="rendering-fibers">正在算繪纖維…</term>
+    <term name="repeat-effect">重複效果…</term>
+    <term name="repeating-preview">重複預覽</term>
+    <term name="replace">取代</term>
+    <term name="replace-chosen-sizes-keep-other-images">取代所選尺寸；保留其他影像</term>
+    <term name="replace-existing">取代現有檔案</term>
+    <term name="replace-fragment-label"> · 取代: </term>
+    <term name="replace-this-image">取代此影像</term>
+    <term name="representative-reject-flecks">代表色（排除雜點）</term>
+    <term name="requested-containing-folder-file-selection-is">已要求開啟所在資料夾；無法選取檔案。</term>
+    <term name="requested-file-selection-in-the-file">已要求檔案管理員選取檔案。</term>
+    <term name="required-sizes">必要尺寸</term>
+    <term name="reset">重設</term>
+    <term name="reset-view-upright">將檢視重設為正向</term>
+    <term name="resize">調整大小</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">「調整大小」接受百分比或像素尺寸。勾選「維持長寬比」可避免拉伸。「縮放作品」使用 CONV* 重建影像；關閉後只改變畫布邊界。縮小邊界會裁切，擴大邊界會在原圖周圍新增 Alt。
+
+選取範圍右上角外側的圓形控點可自由旋轉。圍繞物件拖曳；按住 Shift 可按 15 度步進。放開完成旋轉，想要放置選取範圍時再按 Escape。選取範圍功能區也允許輸入任意角度，正數表示順時針。CONV 對原始材質準備一次，拖曳時重複使用。較大選取範圍可能需要片刻準備。
+
+同一菜單還提供精確的四分之一圈、半圈旋轉，以及水平或垂直翻轉。有選取範圍時只改變選取內容；無選取範圍時，整張影像會旋轉到擴展後的畫布中。邊緣中點外側的四個金色小控點用於傾斜選取範圍。上、下控點左右滑動；左、右控點上下滑動。對邊保持固定。像素與選取範圍蒙版一起變換。「調整大小」也提供水平和垂直傾斜角度。拖曳選取範圍周圍的方形控點可改變像素大小，拖曳畫布邊緣的三個控點可改變紙張邊界。「屬性」顯示尺寸，並允許更改畫布大小和 JPEG 品質。
+
+「檔案 &gt; 設定 &gt; 啟用畫布旋轉控點」會在可見畫布角外側的背景上啟用控點。拖曳可自由旋轉工作檢視。按一下右鍵可復原正向並顯示原始像素。旋轉預設關閉。它不會改變儲存的像素，也不增加復原步驟；所有工具、文字和貼上內容仍使用原始畫布坐標。開始拖曳檢視會放置浮動內容並清除選取範圍；重置檢視會保持目前活動內容。若沒有可見背景來顯示控點，請縮小檢視。
+
+旋轉檢視準備完成後使用 CONV 點合成。準備期間，或超過目前一百萬像素的場限制時，顯示直接像素取樣。物件變換採用點預覽，在提交時進行像素面積積分。</term>
+    <term name="resize-mask-to-image">將遮罩縮放至影像大小</term>
+    <term name="resize-selected-content">調整所選內容大小</term>
+    <term name="resize-the-picture">調整影像大小</term>
+    <term name="resize-tile">調整圖塊大小</term>
+    <term name="return-to-main-canvas">返回主畫布</term>
+    <term name="reveal-in-file-manager">在檔案管理員中顯示</term>
+    <term name="revealing-in-file-manager">正在檔案管理員中顯示…</term>
+    <term name="reverse">反轉</term>
+    <term name="review-outputs">檢查輸出</term>
+    <term name="rgba-image">RGBA 影像 · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">依原始尺寸匯出 RGBA PNG。不包含游標熱點。</term>
+    <term name="right-arrow">向右箭頭</term>
+    <term name="right-triangle">直角三角形</term>
+    <term name="ring-120">圓環 120</term>
+    <term name="ring-144">圓環 144</term>
+    <term name="ring-144-96">圓環 144/96</term>
+    <term name="ring-150-105">圓環 150/105</term>
+    <term name="ring-180">圓環 180</term>
+    <term name="ring-210">圓環 210</term>
+    <term name="ring-240">圓環 240</term>
+    <term name="ripples">漣漪</term>
+    <term name="roll-outside">沿外側捲動</term>
+    <term name="rose-quartz">粉晶</term>
+    <term name="rotate">旋轉</term>
+    <term name="rotate-180">旋轉 180°</term>
+    <term name="rotate-left-90">向左旋轉 90°</term>
+    <term name="rotate-right-90">向右旋轉 90°</term>
+    <term name="rotation">旋轉</term>
+    <term name="rounded-callout">圓角文字框</term>
+    <term name="rounded-rectangle">圓角矩形</term>
+    <term name="rows">列數</term>
+    <term name="royal-velvet">皇家天鵝絨</term>
+    <term name="rulers">標尺</term>
+    <term name="run">執行</term>
+    <term name="running">執行中</term>
+    <term name="sampling">取樣</term>
+    <term name="saturation">飽和度 %</term>
+    <term name="saturation-and-value">飽和度和明度</term>
+    <term name="save">儲存</term>
+    <term name="save-a-snapshot-every-seconds">儲存快照的間隔（秒）</term>
+    <term name="save-as">另存為…</term>
+    <term name="save-changes">要儲存變更嗎？</term>
+    <term name="save-changes-to">將變更儲存至 </term>
+    <term name="save-fragment-label">儲存： </term>
+    <term name="save-image">儲存影像</term>
+    <term name="save-report">儲存報告…</term>
+    <term name="scale">縮放</term>
+    <term name="scale-artwork-conv">縮放作品 (CONV*)</term>
+    <term name="scale-px">尺度 (px)</term>
+    <term name="scale-x">X 縮放 %</term>
+    <term name="scale-y">Y 縮放 %</term>
+    <term name="scrambled">打散</term>
+    <term name="scroll-distance">捲動距離</term>
+    <term name="search">搜尋</term>
+    <term name="search-refresh">搜尋 / 重新整理</term>
+    <term name="select">選取</term>
+    <term name="select-a-peg-choose-medium">選取筆針 · 選取畫材</term>
+    <term name="select-all">全選</term>
+    <term name="select-an-area-open-the-selection">選取區域，開啟「選取範圍」箭頭菜單，選取「抖色 / 色調分離」。選取 2-32 種顏色，以及橫風、編織、打散、漂移或色調分離。預覽會準備精確結果。「確定」套用處理，且可一步復原；「取消」保留原圖。沒有畫布選取範圍時會處理整個畫布。透明度和選取範圍空洞保持不變。
+
+若要局部更改，開啟「筆刷」箭頭並選取「抖色筆刷」。噴點在中心附近更密。通常，取樣像素會向鄰域平均值移動一半。也可在工具功能區啟用「亮度 / 飽和度噪點」，改為產生細小顏色變化。兩種模式均基於現有作品，保留透明度，並遵守活動選取範圍。</term>
+    <term name="select-an-object-and-finish-the">請先選取物件並完成目前變換，再進行旋轉。</term>
+    <term name="select-draws-a-rectangle-around-part">「選取」在影像的一部分周圍畫出矩形。其下方的小箭頭還提供「自由形狀選取」，可用套索圈出物件。更換工具時，畫布選取範圍仍保持有效：繪圖、筆刷、填滿、圖章、擦除、路徑和文字只影響選取的像素。空洞仍受保護。Escape 取消選取並復原不受限制的繪圖。貼上的影像懸浮在畫布上方，不會限制下方繪圖。返回「選取」或「套索」可移動或變換畫布選取範圍。在選取區域內部拖曳可移動它。方向鍵平移檢視。Alt 加方向鍵將選取範圍微移一像素；Alt+Shift 移動十像素。Escape 放置選取範圍。
+
+「複製」保留原內容，「剪下」移除原內容，「貼上」建立新的可移動選取範圍。「貼上來源」將影像檔案作為選取範圍開啟。將影像從 Finder 或檔案管理器拖入視窗可立即貼上。較大的貼上影像會擴展畫布。
+
+「透明選取」跳過與 Alt 完全相同的像素。「裁切」僅保留選取的矩形。未選取任何內容時，「裁切」先切換到「選取」，以便標記區域。Delete 刪除選取內容。Ctrl+A 後按 Delete，無需拖曳即可清空整幅影像。沒有選取範圍時，Delete 將畫布清空為 Alt。
+
+「收緊套索」通過感知色差，沿套索中心附近最近的連通物件收緊邊界，並羽化邊緣，容忍 JPEG 的微小變化。「魔術棒」通過一次按一下選取整個畫布中的相似顏色，包括互不相連的區域。其容差採用同一感知色彩體系。「內部空隙套索」選取形狀內部的連通背景區域，並可擴展至繪製環線之外。無論套索模式如何，Ctrl 新增自由套索區域，Alt 減去區域。移動虛線輪廓顯示每個獨立區域和空洞。
+
+「輔助尺」是路徑旁的繪圖三角尺，用來保護作品而不進入影像。依次按一下轉角；按一下之前的轉角可連接回去，按一下第一個轉角可閉合。下一條邊會在指針下預覽。按一下右鍵取消待定邊，並移除孤立的初始錨點；「設定輔助尺」將保留的輪廓閉合。拖曳節點或本體可移動輔助尺。「保護內部」也由實心方塊控制，用於阻擋內部區域。否則只有邊線會阻擋鉛筆、筆刷、填滿和圖章。有選取範圍時選取「輔助尺」可直接保護其輪廓。再次按一下「輔助尺」，或在箭頭菜單中選取「取消輔助尺」，即可移除。箭頭菜單還提供「編輯輔助尺」和「替換線段」：選取貝塞爾曲線或圓弧，按一下線段，再拖曳控點。按一下右鍵返回普通輔助尺編輯。有輔助尺而無像素選取範圍時，「剪下」僅取消輔助尺，影像保持完整。選取、路徑、形狀、文字、剪下、貼上、裁切、調整大小、重塑和切換圖集影格都會清除輔助尺。</term>
+    <term name="select-or-lasso-an-object-before">請先使用選取工具或套索選取物件，再重塑。</term>
+    <term name="select-peg">選擇畫筆</term>
+    <term name="selected">，已選取</term>
+    <term name="selected-gradient-stop">選取的漸層色標</term>
+    <term name="selected-sequence">選取序列</term>
+    <term name="selection">選取範圍</term>
+    <term name="separate-copies-your-original-file-stays">獨立副本；原檔案保持不變。</term>
+    <term name="set-as-desktop-background">設為桌面背景</term>
+    <term name="set-guide">設定輔助尺</term>
+    <term name="set-source">設定源點</term>
+    <term name="settings">設定</term>
+    <term name="settings-ellipsis">設定…</term>
+    <term name="shadow">陰影</term>
+    <term name="shape">形狀</term>
+    <term name="shapes">形狀</term>
+    <term name="shared-palette">共用調色盤</term>
+    <term name="sharpen">銳化</term>
+    <term name="shield-300">盾形 300</term>
+    <term name="shield-42">盾形 42</term>
+    <term name="show-or-hide">顯示或隱藏</term>
+    <term name="six-point-star">六角星</term>
+    <term name="size">大小</term>
+    <term name="size-3-px">大小：3 px</term>
+    <term name="size-fragment-label">大小： </term>
+    <term name="size-in-pixels">像素大小</term>
+    <term name="size-px">大小 (px)</term>
+    <term name="skew">傾斜</term>
+    <term name="skew-angles-must-be-between-80">傾斜角度必須在 -80 到 80 度之間。</term>
+    <term name="skew-degrees">傾斜（度）</term>
+    <term name="skip-existing">略過現有檔案</term>
+    <term name="skipped">已略過</term>
+    <term name="slate-felt">板岩色毛氈</term>
+    <term name="small-average-5-5">小範圍平均 (5 × 5)</term>
+    <term name="smooth">平滑</term>
+    <term name="smooth-lines">平滑線條</term>
+    <term name="smudge">塗抹</term>
+    <term name="snapshot">？
+快照： </term>
+    <term name="soft-eraser">軟橡皮擦</term>
+    <term name="soft-pastel">軟粉彩</term>
+    <term name="solid">實色</term>
+    <term name="solid-color">純色</term>
+    <term name="solid-color-hex">純色（十六進制）</term>
+    <term name="solid-material-fill">實色 / 材質填滿</term>
+    <term name="source">來源： </term>
+    <term name="source-current-image">來源：目前影像</term>
+    <term name="source-files">來源檔案</term>
+    <term name="source-image">來源影像</term>
+    <term name="spacing-px">間距 (px)</term>
+    <term name="spirograph">萬花尺</term>
+    <term name="spirograph-guides-inserts-and-pegs">萬花尺輔助尺、內輪和筆針</term>
+    <term name="spirograph-tools">萬花尺工具</term>
+    <term name="split-a-sprite-sheet-or-create">分割精靈圖集，或建立一組不同尺寸的圖示或游標。</term>
+    <term name="split-the-whole-image-into-equal">將整張影像分割為大小相同的影格。</term>
+    <term name="spray-can">噴罐</term>
+    <term name="sprite-grid">精靈網格…</term>
+    <term name="sprite-sheet-grid">精靈圖集網格</term>
+    <term name="square-288">正方形 288</term>
+    <term name="square-48">正方形 48</term>
+    <term name="stabilizer">筆觸穩定器</term>
+    <term name="stamp">圖章</term>
+    <term name="stamp-image">印章影像…</term>
+    <term name="stamp-shape">印章形狀</term>
+    <term name="stamp-size">印章大小</term>
+    <term name="start-marker">起點標記</term>
+    <term name="start-mesh">開始網格變形</term>
+    <term name="start-stroke">開始筆觸</term>
+    <term name="states">狀態…</term>
+    <term name="status-bar">狀態列</term>
+    <term name="step-pixels">步進（像素）</term>
+    <term name="sticky-note">便利貼</term>
+    <term name="stop">色標</term>
+    <term name="stop-color">色標顏色</term>
+    <term name="stop-fragment">色標 </term>
+    <term name="straw-mat">草蓆</term>
+    <term name="strength">強度</term>
+    <term name="strength-percent">強度 %</term>
+    <term name="strikeout">刪除線</term>
+    <term name="stroke-style">描邊樣式</term>
+    <term name="sunset-fire">落日火焰</term>
+    <term name="superimpose">疊加</term>
+    <term name="support-braid">支撐域編織</term>
+    <term name="support-lens">支撐域透鏡</term>
+    <term name="swap-orientation">交換方向</term>
+    <term name="swap-segment">交換線段</term>
+    <term name="target-images">目標影像</term>
+    <term name="teardrop">淚滴</term>
+    <term name="terracotta-felt">陶土色毛氈</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">請在目標程式中測試自訂尺寸及游標熱點。</term>
+    <term name="text">文字</term>
+    <term name="text-size">文字大小</term>
+    <term name="text-tools">文字工具</term>
+    <term name="the-bucket-fills-the-connected-patch">油漆桶填滿所按一下的連通區域。閉合輪廓將顏色限制在內部；即使很小的缺口也會讓填滿流到外面。如果範圍超出預期，請復原。圖案使用同一區域，由主色和 Alt 組成圖案。
+
+按一下橡皮擦圖示，在箭頭菜單中選取「硬」或「軟」，也可選取「模糊」「銳化」或「塗抹」。橡皮擦選項卡保留效果控制。「大小」設定直徑。「自訂大小」位於 64 px 之後；底部大小按鈕也接受 1–1024 px。粉色圓形預覽顯示將觸及的區域。「硬」將觸及的每個像素清為透明。「軟」在中心擦除最強，向邊緣逐漸減弱。「模糊」「銳化」和「塗抹」處理現有像素，而非清除它們。「復原」可復原更改。手持吸管按一下左鍵設定主色，按一下右鍵設定 Alt。按住並拖曳可平移檢視。吸管預設採用「精確像素」；「小範圍平均」和「代表色」取樣 5×5 區域。「代表色」會排除孤立的明暗雜點。可選的鏡片會預覽取樣。
+
+放大鏡在指針周圍顯示圓形 8× 像素預覽。按一下可圍繞該點放大；按一下右鍵縮小。底部滑塊最高可達 1600%。鉛筆在按一下前預覽筆尖下的精確像素。懸停預覽和縮放不會改變儲存的影像。</term>
+    <term name="the-clipboard-has-no-image">剪貼簿中沒有影像。</term>
+    <term name="the-clipboard-image-has-invalid-or">剪貼簿影像的像素尺寸無效或不安全。</term>
+    <term name="the-desktop-display-size-is-unavailable">無法取得桌面顯示尺寸。</term>
+    <term name="the-file-changed-or-became-unavailable">檔案已變更或無法使用。要以本機繪圖覆寫嗎？</term>
+    <term name="the-generated-texture-follows-your-brush">產生的紋理隨筆刷繪製。
+光照和染料是紋理的一部分。</term>
+    <term name="the-hotspot-is-the-pixel-used">作用點是用作游標按一下位置的像素。</term>
+    <term name="the-image-exceeds-the-window-s">影像超出視窗的顯示資源預算</term>
+    <term name="the-margins-must-leave-room-for">邊界必須為影像留出空間。</term>
+    <term name="the-name-plan-paint">Plan Paint 名稱的由來</term>
+    <term name="the-native-dialog-service-could-not">原生對話方塊服務無法完成請求</term>
+    <term name="the-stamp-is-still-preparing-try">圖章仍在準備中。請在完成後嘗試重塑。</term>
+    <term name="the-stamp-preview-exceeds-the-display">圖章預覽超出顯示資源預算。</term>
+    <term name="the-transform-preview-exceeds-the-display">變換預覽超出顯示資源預算。</term>
+    <term name="themed">主題</term>
+    <term name="this-skew-collapses-the-picture-choose">此傾斜會使影像塌縮。請選取較小的角度。</term>
+    <term name="tightening-lasso">收緊套索</term>
+    <term name="tile">並排</term>
+    <term name="to-the-holy-one-blessed-be-lines">謹獻給一切美善之源的至聖者，願祂受頌贊。
+謹以此作感恩維繫人類生命的滋養、驅動工具的能量，以及將信息編織成實用而美麗作品的機會。</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">謹獻給一切美善之源的至聖者，願祂受頌贊。謹以此作感恩維繫人類生命的滋養、驅動工具的能量，以及將信息編織成實用而美麗作品的機會。
+
+作者：Astra
+贊助：Rainstar
+Copyright (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint 依 PolyForm Noncommercial License 1.0.0 授權：任何人都可以出於非商業目的免費使用、學習、修改和分享本程式。條款請見 LICENSE。授權條款不提供保固保證。
+
+你的畫作屬於你。繪圖流程中沒有帳戶、訂閱、廣告或上傳服務。項目隨附完整原始碼和依賴項聲明。</term>
+    <term name="tool">工具</term>
+    <term name="tool-settings">工具設定</term>
+    <term name="tool-size">工具大小</term>
+    <term name="toolbar-strip">工具列圖帶</term>
+    <term name="tools">工具</term>
+    <term name="top-center">上中</term>
+    <term name="top-left">左上</term>
+    <term name="top-right">右上</term>
+    <term name="transform">變換</term>
+    <term name="transparency">透明度</term>
+    <term name="transparency-background-color-hex-rgb">透明背景顏色，十六進制 RGB</term>
+    <term name="transparency-display">透明區域顯示</term>
+    <term name="transparent">透明</term>
+    <term name="transparent-pixels">透明像素</term>
+    <term name="transparent-second-color">透明第二色</term>
+    <term name="transparent-selection">透明選取</term>
+    <term name="transparent-stamp">透明圖章</term>
+    <term name="trapezoid">梯形</term>
+    <term name="triangle">三角形</term>
+    <term name="triangle-288">三角形 288</term>
+    <term name="triangle-42">三角形 42</term>
+    <term name="triangle-54">三角形 54</term>
+    <term name="turn-scaling-off-to-change-the">關閉縮放可更改畫布邊界。</term>
+    <term name="unable-to-allocate-the-rotated-view">無法配置旋轉檢視所需記憶體。</term>
+    <term name="underline">底線</term>
+    <term name="undo">復原</term>
+    <term name="undo-ctrl-command-z">復原 (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">可以復原未完成的作品：檔案 &gt; 復原未完成的作品…</term>
+    <term name="unset-guide">取消輔助尺</term>
+    <term name="untitled">未命名</term>
+    <term name="up">上一層</term>
+    <term name="up-arrow">向上箭頭</term>
+    <term name="upscaling">放大</term>
+    <term name="use-alt-color">使用 Alt 色彩</term>
+    <term name="use-as-stamp">用作圖章</term>
+    <term name="use-canvas-controls-to-position-the">使用畫布控制定位繪圖游標，無需拖曳即可繪圖。</term>
+    <term name="use-gradient">使用漸層</term>
+    <term name="use-system-language">使用系統語言</term>
+    <term name="validate">驗證</term>
+    <term name="variant-exported">變體已匯出。</term>
+    <term name="vary">變換</term>
+    <term name="velvet-felt">天鵝絨 → 毛氈</term>
+    <term name="vertical">垂直</term>
+    <term name="vertical-gap">垂直間距</term>
+    <term name="vertical-margin">垂直邊界</term>
+    <term name="vertical-spacing">垂直間距</term>
+    <term name="view">檢視</term>
+    <term name="view-has-zoom-in-zoom-out">「查看」提供放大、縮小、100%、標尺、網格線、狀態列、全螢幕和適合視窗。像素網格線在 400% 及以上縮放時顯示。Ctrl 或 Command 加滑鼠滾輪可改變縮放。方向鍵平移；按住 Shift 可移動更遠。Alt+方向鍵微移選取範圍或切換圖集影格。F11 切換全螢幕。
+
+Ctrl / Command 快捷鍵：
+N：新增    O：開啟    S：儲存
+Shift+S 或 F12：另存為
+Z：復原    Y 或 Shift+Z：取消復原
+X：剪下    C：複製    V：貼上
+A：全選    P：列印
+E：屬性    W：調整大小    I：反色
+G：網格線
+
+Escape 放置選取範圍或釋放路徑、清除已載入的圖章，或取消文字。F1 開啟本指南。R 和 +/- 改變已載入的圖章。</term>
+    <term name="view-tilt">檢視傾角 (°)</term>
+    <term name="wallpaper">桌布</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">桌布集成支援 GNOME、Cinnamon、Budgie 和 KDE。請在目前桌面的背景設定中使用已儲存的影像。</term>
+    <term name="warp-edges">邊緣環繞</term>
+    <term name="watercolor">水彩</term>
+    <term name="watercolor-brush">水彩筆刷</term>
+    <term name="waves">波浪</term>
+    <term name="weave">編織</term>
+    <term name="wheel">輪盤</term>
+    <term name="wheel-12">圓輪 12</term>
+    <term name="wheel-18">圓輪 18</term>
+    <term name="wheel-24">圓輪 24</term>
+    <term name="wheel-30">圓輪 30</term>
+    <term name="wheel-32">圓輪 32</term>
+    <term name="wheel-36">圓輪 36</term>
+    <term name="wheel-40">圓輪 40</term>
+    <term name="wheel-42">圓輪 42</term>
+    <term name="wheel-45">圓輪 45</term>
+    <term name="wheel-48">圓輪 48</term>
+    <term name="wheel-52">圓輪 52</term>
+    <term name="wheel-56">圓輪 56</term>
+    <term name="wheel-60">圓輪 60</term>
+    <term name="wheel-63">圓輪 63</term>
+    <term name="wheel-64">圓輪 64</term>
+    <term name="wheel-72">圓輪 72</term>
+    <term name="wheel-75">圓輪 75</term>
+    <term name="wheel-80">圓輪 80</term>
+    <term name="wheel-84">圓輪 84</term>
+    <term name="whole-sheet">整張圖集</term>
+    <term name="width">寬度</term>
+    <term name="width-px">寬度 (px)</term>
+    <term name="wigner-counterflow">Wigner 逆流</term>
+    <term name="wordart-style">藝術字樣式</term>
+    <term name="wove-paper">布紋紙</term>
+    <term name="woven-cloth">織布</term>
+    <term name="wrap">自動換行</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+「是」開啟復原副本。「否」保留此快照供以後復原。「取消」停止瀏覽。
+原檔案不會被覆蓋。</term>
+    <term name="your-own-pattern-canvas">你的自訂圖案畫布</term>
+    <term name="zero-or-more">零或多個</term>
+    <term name="zero-or-one">零或一個</term>
+    <term name="zoom">縮放</term>
+    <term name="zoom-in">放大</term>
+    <term name="zoom-out">縮小</term>
+    <term name="zoom-percentage">縮放百分比</term>
+    <term name="zoom-percentage-reset-to-100">縮放百分比；重置為 100%</term>
+  </terms>
+</locale>

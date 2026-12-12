@@ -15,37 +15,37 @@ void EditorDialog::initialize_icon_palette() {
     palette_revision_ = document.revision;
     palette_epoch_ = document.atlas_epoch;
     palette_current_ = document.atlas.active;
-    label("palette-mode-label", tr("Operation"), {20, 48, 150, 28});
+    label("palette-mode-label", tr("operation", "Operation"), {20, 48, 150, 28});
     palette_mode_ = gf::make_control<gf::ComboBox>(gf::StableId("palette-mode"));
-    (*palette_mode_).accessible_name = tr("Operation");
-    (*palette_mode_).items = {tr("Palette conversion"), tr("Palette entries"), tr("Shared palette")};
+    (*palette_mode_).accessible_name = tr("operation", "Operation");
+    (*palette_mode_).items = {tr("palette-conversion", "Palette conversion"), tr("palette-entries", "Palette entries"), tr("shared-palette", "Shared palette")};
     (*palette_mode_).selected_index = stxlib::Optional<std::size_t>::of(has_icon_palette(palette_source_) ? 1 : 0);
     put(palette_mode_, {180, 48, 580, 28});
     const std::size_t first_conversion = controls_.size();
-    label("palette-depth-label", tr("Color depth"), {20, 88, 150, 28});
+    label("palette-depth-label", tr("color-depth", "Color depth"), {20, 88, 150, 28});
     palette_depth_ = gf::make_control<gf::ComboBox>(gf::StableId("palette-depth"));
-    (*palette_depth_).accessible_name = tr("Color depth");
+    (*palette_depth_).accessible_name = tr("color-depth", "Color depth");
     (*palette_depth_).items = {"1 bpp · 2", "4 bpp · 16", "8 bpp · 256"};
     (*palette_depth_).selected_index = stxlib::Optional<std::size_t>::of(1);
     put(palette_depth_, {180, 88, 195, 28});
-    label("palette-dither-label", tr("Dithering"), {405, 88, 150, 28});
+    label("palette-dither-label", tr("dithering", "Dithering"), {405, 88, 150, 28});
     palette_dither_ = gf::make_control<gf::ComboBox>(gf::StableId("palette-dither"));
-    (*palette_dither_).accessible_name = tr("Dithering");
-    (*palette_dither_).items = {tr("None"), "Floyd–Steinberg"};
+    (*palette_dither_).accessible_name = tr("dithering", "Dithering");
+    (*palette_dither_).items = {tr("none", "None"), "Floyd–Steinberg"};
     (*palette_dither_).selected_index = stxlib::Optional<std::size_t>::of(0);
     put(palette_dither_, {565, 88, 195, 28});
-    label("palette-threshold-label", tr("Alpha threshold"), {20, 128, 150, 28});
+    label("palette-threshold-label", tr("alpha-threshold", "Alpha threshold"), {20, 128, 150, 28});
     palette_threshold_ = number("palette-threshold", {180, 128, 195, 28}, 1, 255, 128);
-    label("palette-matte-label", tr("Matte RGB"), {405, 128, 150, 28});
+    label("palette-matte-label", tr("matte-rgb", "Matte RGB"), {405, 128, 150, 28});
     palette_matte_ = gf::make_control<gf::TextBox>(gf::StableId("palette-matte"));
-    (*palette_matte_).accessible_name = tr("Matte RGB");
+    (*palette_matte_).accessible_name = tr("matte-rgb", "Matte RGB");
     (*palette_matte_).text = "#FFFFFF";
     put(palette_matte_, {565, 128, 195, 28});
     palette_conversion_controls_.assign(controls_.begin() + first_conversion, controls_.end());
     const std::size_t first_entry = controls_.size();
-    label("palette-entry-label", tr("Palette entries"), {20, 88, 150, 28});
+    label("palette-entry-label", tr("palette-entries", "Palette entries"), {20, 88, 150, 28});
     palette_entry_ = gf::make_control<gf::ComboBox>(gf::StableId("palette-entry"));
-    (*palette_entry_).accessible_name = tr("Palette entries");
+    (*palette_entry_).accessible_name = tr("palette-entries", "Palette entries");
     std::vector<std::string> entries;
     if (has_icon_palette(palette_source_)) {
         const std::vector<Color>& palette = (*palette_source_.source).palette;
@@ -64,41 +64,41 @@ void EditorDialog::initialize_icon_palette() {
     (*palette_rgb_).text = entries.empty() ? "#000000" : to_hex((*palette_source_.source).palette[0]);
     put(palette_rgb_, {565, 88, 195, 28});
     palette_primary_ =
-        button("palette-primary", tr("Primary") + " · " + tr("Index paint"), {20, 128, 355, 28});
-    palette_alt_ = button("palette-alt", tr("Alt") + " · " + tr("Index paint"), {405, 128, 355, 28});
+        button("palette-primary", tr("primary", "Primary") + " · " + tr("index-paint", "Index paint"), {20, 128, 355, 28});
+    palette_alt_ = button("palette-alt", tr("alt", "Alt") + " · " + tr("index-paint", "Index paint"), {405, 128, 355, 28});
     palette_entry_controls_.assign(controls_.begin() + first_entry, controls_.end());
     for (const std::shared_ptr<gf::Control>& control : palette_entry_controls_) {
         (*control).visible = false;
     }
-    label("palette-before-label", tr("Original"), {20, 161, 355, 24});
-    label("palette-after-label", tr("Indexed preview"), {405, 161, 355, 24});
+    label("palette-before-label", tr("original", "Original"), {20, 161, 355, 24});
+    label("palette-after-label", tr("indexed-preview", "Indexed preview"), {405, 161, 355, 24});
     palette_before_ = gf::make_control<gf::RasterCanvas>(gf::StableId("palette-before"));
     palette_after_ = gf::make_control<gf::RasterCanvas>(gf::StableId("palette-after"));
-    (*palette_before_).accessible_name = tr("Original");
-    (*palette_after_).accessible_name = tr("Indexed preview");
+    (*palette_before_).accessible_name = tr("original", "Original");
+    (*palette_after_).accessible_name = tr("indexed-preview", "Indexed preview");
     put(palette_before_, {20, 189, 355, 164});
     put(palette_after_, {405, 189, 355, 164});
     palette_status_ = gf::make_control<gf::TextBox>(gf::StableId("palette-status"));
     (*palette_status_).read_only = true;
     (*palette_status_).multiline = true;
     (*palette_status_).auto_scroll = true;
-    (*palette_status_).accessible_name = tr("Palette conversion");
+    (*palette_status_).accessible_name = tr("palette-conversion", "Palette conversion");
     put(palette_status_, {20, 363, 740, 68});
-    label("palette-contract", tr("Other painting tools return this image to RGBA output."),
+    label("palette-contract", tr("other-painting-tools-return-this-image", "Other painting tools return this image to RGBA output."),
           {20, 432, 740, 20});
     error_ = gf::make_control<gf::Label>(gf::StableId("dialog-error"));
     put(error_, {20, 453, 740, 20});
     const std::shared_ptr<gf::Button> import_button =
-        button("palette-import", tr("Import palette…"), {20, 474, 160, 28});
-    palette_export_ = button("palette-export", tr("Export palette…"), {190, 474, 160, 28});
+        button("palette-import", tr("import-palette", "Import palette…"), {20, 474, 160, 28});
+    palette_export_ = button("palette-export", tr("export-palette", "Export palette…"), {190, 474, 160, 28});
     for (const std::shared_ptr<gf::Button>& control :
          {import_button, palette_export_, palette_primary_, palette_alt_}) {
         subscriptions_.push_back((*control).clicked().subscribe(
             *this,
             gf::Delegate<gf::ButtonBase&>::bind<EditorDialog, &EditorDialog::palette_file_clicked>(*this)));
     }
-    palette_apply_ = button("palette-apply", tr("Apply"), {550, 474, 100, 28});
-    button("dialog-cancel", tr("Close"), {660, 474, 100, 28});
+    palette_apply_ = button("palette-apply", tr("apply", "Apply"), {550, 474, 100, 28});
+    button("dialog-cancel", tr("close", "Close"), {660, 474, 100, 28});
     subscriptions_.push_back(
         (*palette_apply_)
             .clicked()
@@ -175,7 +175,7 @@ void EditorDialog::render_icon_palette() {
         if (edit_entries) {
             Color color;
             if (!from_hex(std::string((*palette_rgb_).text.read()), color)) {
-                throw std::runtime_error(tr("Enter a six-digit hex color, such as #4F81BD."));
+                throw std::runtime_error(tr("enter-a-six-digit-hex-color", "Enter a six-digit hex color, such as #4F81BD."));
             }
             const unsigned entry = static_cast<unsigned>((*palette_entry_).selected_index.read().value_or(0));
             palette_result_ = edit_icon_palette_entry(palette_source_, entry, color);
@@ -186,8 +186,8 @@ void EditorDialog::render_icon_palette() {
             publish_image(render_asset_preview(palette_result_, 355, 164), *palette_after_);
             const std::vector<unsigned>& indices = (*palette_source_.source).indices;
             std::ostringstream status;
-            status << tr("Palette entries") << ": " << entry << " · RGB " << to_hex(color) << '\n'
-                   << tr("Current image") << ": " << std::count(indices.begin(), indices.end(), entry)
+            status << tr("palette-entries", "Palette entries") << ": " << entry << " · RGB " << to_hex(color) << '\n'
+                   << tr("current-image", "Current image") << ": " << std::count(indices.begin(), indices.end(), entry)
                    << " px · " << (*palette_source_.source).format.bits_per_pixel << " bpp DIB";
             (*palette_status_).text = status.str();
             (*palette_apply_)
@@ -202,7 +202,7 @@ void EditorDialog::render_icon_palette() {
                              ? IconPaletteDither::None
                              : IconPaletteDither::FloydSteinberg;
         if (!from_hex(std::string((*palette_matte_).text.read()), options.matte)) {
-            throw std::runtime_error(tr("Enter a matte color as #RRGGBB."));
+            throw std::runtime_error(tr("enter-a-matte-color-as-rrggbb", "Enter a matte color as #RRGGBB."));
         }
         if ((*palette_mode_).selected_index.read().value_or(0) == 2) {
             if (palette_file_colors_.empty()) {
@@ -213,14 +213,14 @@ void EditorDialog::render_icon_palette() {
         IconPaletteResult converted = convert_icon_palette(palette_source_, options);
         (*palette_export_).enabled = true;
         std::ostringstream text;
-        text << tr("Current image") << ": " << converted.frame.image.width << " × "
+        text << tr("current-image", "Current image") << ": " << converted.frame.image.width << " × "
              << converted.frame.image.height << " · " << options.bits_per_pixel << " bpp DIB · "
-             << tr("Palette entries") << ": " << converted.palette.size() << '/'
+             << tr("palette-entries", "Palette entries") << ": " << converted.palette.size() << '/'
              << (1u << options.bits_per_pixel) << '\n'
-             << tr("Transparent pixels") << ": " << converted.transparent_pixels << " · "
-             << tr("Partial alpha converted") << ": " << converted.partial_pixels << '\n'
+             << tr("transparent-pixels", "Transparent pixels") << ": " << converted.transparent_pixels << " · "
+             << tr("partial-alpha-converted", "Partial alpha converted") << ": " << converted.partial_pixels << '\n'
              << "Alpha < " << options.alpha_threshold << " → 0; Alpha ≥ " << options.alpha_threshold
-             << " → 255 · " << tr("Matte RGB") << ": " << to_hex(options.matte);
+             << " → 255 · " << tr("matte-rgb", "Matte RGB") << ": " << to_hex(options.matte);
         (*palette_status_).text = text.str();
         palette_result_ = std::move(converted.frame);
         publish_image(render_asset_preview(palette_result_, 355, 164), *palette_after_);
@@ -228,7 +228,7 @@ void EditorDialog::render_icon_palette() {
                                (*palette_source_.source).payload == (*palette_result_.source).payload;
         (*palette_apply_).enabled = !unchanged;
     } catch (const std::exception& exception) {
-        (*error_).text = tr(exception.what());
+        (*error_).text = tr_value(exception.what());
     }
 }
 void EditorDialog::palette_file_clicked(gf::ButtonBase& control) {
@@ -247,7 +247,7 @@ void EditorDialog::palette_file_clicked(gf::ButtonBase& control) {
             if ((*editor).document.revision != palette_revision_ ||
                 (*editor).document.atlas_epoch != palette_epoch_ ||
                 (*editor).document.atlas.active != palette_current_) {
-                throw std::runtime_error(tr("Image changed. Reopen Palette conversion."));
+                throw std::runtime_error(tr("image-changed-reopen-palette-conversion", "Image changed. Reopen Palette conversion."));
             }
             (*editor).choose_icon_index(static_cast<unsigned>((*palette_entry_).selected_index.read().value_or(0)),
                                         control.stable_id().value() == "palette-alt");
@@ -288,7 +288,7 @@ void EditorDialog::palette_clicked(gf::ButtonBase&) {
             document.image.height != palette_source_.image.height ||
             !std::equal(document.image.pixels.begin(), document.image.pixels.end(),
                         palette_source_.image.pixels.begin(), palette_source_.image.pixels.end(), equal)) {
-            throw std::runtime_error(tr("Image changed. Reopen Palette conversion."));
+            throw std::runtime_error(tr("image-changed-reopen-palette-conversion", "Image changed. Reopen Palette conversion."));
         }
         document.require_rgba_transform();
         Image prepared = palette_result_.image;

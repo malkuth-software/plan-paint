@@ -69,6 +69,7 @@ void svg_icon_targets() {
     document.new_image(12, 12);
     require(!document.svg_source, "new ordinary documents release prior SVG provenance");
 }
+void write_svg_text(const std::filesystem::path& path, const std::string& text);
 void imports() {
     std::string root = FORMAT_FIXTURES;
     paint::Image avif = paint::load_image(root + "/quadrants.avif");
@@ -93,15 +94,43 @@ void imports() {
         filters_rejected = std::string(exception.what()).find("filters") != std::string::npos;
     }
     require(filters_rejected, "unsupported SVG filters disappeared silently");
-    int text = 0;
-    for (int y = 65; y < 95; ++y) {
-        for (int x = 5; x < 65; ++x) {
-            if (svg.get(x, y).a) {
-                ++text;
-            }
-        }
+    // stx_svg draws no text, patterns or markers (Q5): the file imports
+    // without them, and the source records each kind it dropped, so nothing
+    // disappears silently. import.svg's text is dropped and its shapes
+    // still draw. Masks are drawn: the red square's mask shows its left
+    // half only.
+    const paint::ImageContainer with_text = paint::load_container(root + "/import.svg");
+    require(with_text.frames.size() == 1U && with_text.frames[0].svg_source &&
+                (*with_text.frames[0].svg_source).dropped.find("text") != std::string::npos,
+            "an SVG's dropped text is not recorded");
+    const std::filesystem::path dropped_directory =
+        std::filesystem::temp_directory_path() / "plan-paint-svg-dropped-tests";
+    std::filesystem::create_directories(dropped_directory);
+    const std::filesystem::path dropped_path = dropped_directory / "dropped.svg";
+    write_svg_text(dropped_path,
+                   "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"32\">"
+                   "<defs><pattern id=\"p\" width=\"4\" height=\"4\" patternUnits=\"userSpaceOnUse\">"
+                   "<rect width=\"2\" height=\"2\" fill=\"#000\"/></pattern>"
+                   "<marker id=\"m\" markerWidth=\"4\" markerHeight=\"4\"><circle cx=\"2\" cy=\"2\" r=\"2\"/></marker>"
+                   "<mask id=\"k\"><rect width=\"4\" height=\"8\" fill=\"#fff\"/></mask></defs>"
+                   "<rect width=\"64\" height=\"32\" fill=\"#208040\"/>"
+                   "<rect x=\"40\" width=\"8\" height=\"8\" fill=\"url(#p)\"/>"
+                   "<path d=\"M2 30 L20 30\" stroke=\"#000\" marker-end=\"url(#m)\"/>"
+                   "<rect width=\"8\" height=\"8\" fill=\"#f00\" mask=\"url(#k)\"/>"
+                   "<text x=\"4\" y=\"22\">Atlas</text></svg>");
+    const paint::ImageContainer dropped = paint::load_container(dropped_path.string());
+    require(dropped.frames.size() == 1U && dropped.frames[0].svg_source, "an SVG with dropped content is refused");
+    const std::string& record = (*dropped.frames[0].svg_source).dropped;
+    const char* dropped_kinds[] = {"text", "pattern", "marker"};
+    for (const char* kind : dropped_kinds) {
+        require(record.find(kind) != std::string::npos, "an SVG's dropped content is not recorded");
     }
-    require(text > 80, "SVG text not rasterized");
+    const paint::Image& drawn = dropped.frames[0].image;
+    require(drawn.width == 64 && drawn.height == 32 && drawn.get(30, 16).g > 100,
+            "an SVG with dropped content does not draw the rest");
+    require(record.find("mask") == std::string::npos, "a drawn mask is recorded as dropped");
+    require(drawn.get(2, 4).r > 200 && drawn.get(2, 4).g < 60, "a mask hides what its content shows");
+    require(drawn.get(6, 4).r < 100 && drawn.get(6, 4).g > 100, "a mask shows what its content hides");
     const char* animations[] = {"/animated.gif", "/animated.png"};
     for (int i = 0; i < 2; ++i) {
         bool rejected = false;
@@ -381,7 +410,7 @@ bool mentions(const std::string& message, const char* part) {
 }
 // SVG is read by stxlib::xml's lenient mode (STXC audit J8, in place of
 // TinyXML-2), inspected, and written back in its compact mixed form for
-// LunaSVG.
+// GUI.Forms' VectorDrawing (stx_svg).
 void svg_lenient_xml() {
     const std::filesystem::path directory = std::filesystem::temp_directory_path() / "plan-paint-svg-lenient-xml-tests";
     std::filesystem::remove_all(directory);
@@ -398,7 +427,7 @@ void svg_lenient_xml() {
                    "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"32\" viewBox=\"0 0 64 32\">\n"
                    "  <style><![CDATA[ .box { fill: #208040; } ]]></style>\n"
                    "  <rect class=\"box\" width=\"64\" height=\"32\"/>\n"
-                   "  <text x=\"4\" y=\"22\">Hi <tspan>SVG</tspan> &amp; &#x263A;!</text>\n"
+                   "  <desc>Hi <tspan>SVG</tspan> &amp; &#x263A;!</desc>\n"
                    "</svg>\n");
     const paint::Image rendered = paint::load_image(path.string());
     require(rendered.width == 64 && rendered.height == 32, "lenient SVG dimensions differ");

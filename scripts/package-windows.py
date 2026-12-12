@@ -8,12 +8,27 @@ from check_system_libraries import require_system_libraries, windows_system_impo
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# The Windows targets (owner, 2026-12-05), packaged separately under their platform names.
+ARCHES = ("x64", "arm64")
+
+
+def default_arch():
+    """The target CI names (HARNESS_WINDOWS_ARCH), else x64."""
+    named = os.environ.get("HARNESS_WINDOWS_ARCH", "").strip().lower()
+    return named if named in ARCHES else "x64"
+
+
+def archive_name(version, arch):
+    return f"plan-paint-{version}-windows-{arch}.zip"
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -26,6 +41,8 @@ def main():
     parser.add_argument("--strip", default="llvm-strip", help="Removes unneeded symbols from packaged copies")
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
     parser.add_argument("--version", default=project_version())
+    parser.add_argument("--arch", choices=ARCHES, default=default_arch(),
+                        help="the Windows target the build was for (default: HARNESS_WINDOWS_ARCH, else x64)")
     args = parser.parse_args()
     bundle = args.output / "PlanPaint"
     if bundle.exists(): shutil.rmtree(bundle)
@@ -63,11 +80,11 @@ def main():
     shutil.copy2(ROOT / "packaging/README.txt", bundle / "README.txt")
     shutil.copytree(ROOT / "packaging/licenses", bundle / "licenses", dirs_exist_ok=True)
     copy_toolkit_notices(args.gui_forms_sdk, bundle / "licenses/GUIForms")
-    manifest = {"version": args.version, "architecture": "x64", "frontend": "GUI.Forms",
+    manifest = {"version": args.version, "architecture": args.arch, "frontend": "GUI.Forms",
                 "files": {str(path.relative_to(bundle)): hashlib.sha256(path.read_bytes()).hexdigest()
                           for path in sorted(bundle.rglob("*")) if path.is_file()}}
     (bundle / "package-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    archive = args.output / f"plan-paint-{args.version}-windows-x64.zip"
+    archive = args.output / archive_name(args.version, args.arch)
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as output:
         for path in sorted(bundle.rglob("*")):
             if path.is_file(): output.write(path, "PlanPaint/" + path.relative_to(bundle).as_posix())

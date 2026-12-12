@@ -1,6 +1,9 @@
 #pragma once
 #include "paint_tools.hpp"
+#include "pixel_scratch.hpp"
+#include "stxlib/vector.hpp"
 #include <array>
+#include <cstdint>
 namespace paint {
 constexpr int spiro_max_holes = 35;
 constexpr int spiro_default_insert = 26; // Wheel 63 in the stable component catalog.
@@ -102,8 +105,16 @@ struct Spirograph {
 };
 // Sparse independent coats give crossings a stable peg order without a canvas per hole.
 class SpirographStroke {
+    // A pixel's mark in affected_: present means one of its layers changed.
+    struct Affected {
+        std::uint8_t marked = 1;
+    };
     Image scratch_;
-    std::array<std::unordered_map<int, Color>, spiro_max_holes> layers_;
+    std::array<PixelScratch<Color>, spiro_max_holes> layers_;
+    // The pixels a render changed, in the order first changed; emptied by
+    // each render in O(pixels changed).
+    PixelScratch<Affected> affected_;
+    stxlib::Vector<std::int32_t> affected_order_;
     std::array<MaterialStroke, spiro_max_holes> material_;
     std::array<DynamicBrushStroke, spiro_max_holes> dynamic_;
 

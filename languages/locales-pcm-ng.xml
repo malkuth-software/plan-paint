@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="pcm-ng" name="Naijá">
+  <terms>
+    <term name="1-make-your-first-picture">1. Make your first picture</term>
+    <term name="10-put-words-in-your-picture">10. Put words for your picture</term>
+    <term name="11-open-save-and-print">11. Open, save and print</term>
+    <term name="12-view-and-keyboard-guide">12. View and keyboard guide</term>
+    <term name="13-how-i-made-this-astra">13. How I take make this - Astra</term>
+    <term name="14-free-for-everyone">14. Free for everybody</term>
+    <term name="2-colors-brushes-and-patterns">2. Colours, brushes and patterns</term>
+    <term name="3-fill-erase-pick-and-magnify">3. Fill, erase, pick and magnify</term>
+    <term name="3d-extrusion">3D extrusion</term>
+    <term name="4-lines-curves-and-shapes">4. Lines, curves and shapes</term>
+    <term name="4-pixels">4× Pixels</term>
+    <term name="4-smooth">4× Smooth</term>
+    <term name="5-the-continuous-junction-path">5. Path wey junctions join together</term>
+    <term name="6-select-move-copy-and-paste">6. Select, move, copy and paste</term>
+    <term name="7-the-rubber-stamp">7. Rubber stamp</term>
+    <term name="8-resize-rotate-and-the-canvas">8. Resize, rotate and canvas</term>
+    <term name="9-reshape-an-object-like-soft">9. Reshape object like soft cloth</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">About Plan Paint</term>
+    <term name="accessibility">Accessibility</term>
+    <term name="actual-pixels">Real pixels</term>
+    <term name="add">Add</term>
+    <term name="add-custom-dimensions-or-another-depth">Add your own size or another colour depth</term>
+    <term name="add-files">Add files…</term>
+    <term name="add-fragment-label"> · Add: </term>
+    <term name="add-image">Add image</term>
+    <term name="add-material">Add material</term>
+    <term name="add-missing-sizes-keep-existing-images">Add sizes wey no dey; keep pictures wey dey</term>
+    <term name="add-to-batch">Add to batch</term>
+    <term name="add-to-custom-colors">Add to custom colours</term>
+    <term name="additive-brushes">Brushes wey add paint</term>
+    <term name="advanced">Advanced</term>
+    <term name="after">After</term>
+    <term name="airbrush">Airbrush</term>
+    <term name="aligned-source">Aligned source</term>
+    <term name="all-images">All pictures</term>
+    <term name="all-representations">All picture versions</term>
+    <term name="alpha">Alpha</term>
+    <term name="alpha-changes-on-save">Alpha changes when you save</term>
+    <term name="alpha-counts-zero-partial-opaque">Alpha counts: zero / partial / solid</term>
+    <term name="alpha-statistics">Alpha numbers</term>
+    <term name="alpha-threshold">Alpha threshold</term>
+    <term name="alpha-tools">Alpha tools</term>
+    <term name="alpha-tools-ellipsis">Alpha tools…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt carry body</term>
+    <term name="alt-click">Alt click</term>
+    <term name="an-independent-implementation-inspired-by">Independent program wey Windows 7/10 Paint inspire.
+Microsoft and Windows na trademarks of Microsoft Corporation.</term>
+    <term name="anchor">Anchor</term>
+    <term name="angle">Angle</term>
+    <term name="angle-degrees">Angle (°)</term>
+    <term name="any-depth">Any depth</term>
+    <term name="applies-inside-the-selection-alpha-is">E apply inside selection. Alpha no change.</term>
+    <term name="applies-to-the-canvas-alpha-is">E apply to canvas. Alpha no change.</term>
+    <term name="apply">Apply</term>
+    <term name="apply-rotation">Apply rotation</term>
+    <term name="apply-to">Apply to</term>
+    <term name="arc">Arc</term>
+    <term name="asset-bookmark-storage-is-unavailable">Storage for asset bookmarks no dey available.</term>
+    <term name="asset-changed-while-loading-refresh-its">Asset change as e dey load. Refresh di preview.</term>
+    <term name="asset-preview">Asset preview</term>
+    <term name="asset-type">Asset type</term>
+    <term name="assets-in-folder">Assets for folder</term>
+    <term name="atlas">Atlas</term>
+    <term name="atlas-frames">Atlas frames</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">Atlas: sprite sheets, icons and cursors</term>
+    <term name="author-astra-sponsor-rainstar">Author: Astra
+Sponsor: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">Automatic recovery no fit save: </term>
+    <term name="automatic-recovery-is-unavailable">Automatic recovery no dey available: </term>
+    <term name="background">Background</term>
+    <term name="background-and-labels-are-exported-source">Background and labels go follow export. Source pictures no go change.</term>
+    <term name="bar">Bar</term>
+    <term name="bar-40">Bar 40</term>
+    <term name="basic">Basic</term>
+    <term name="batch">Batch…</term>
+    <term name="batch-production">Batch production</term>
+    <term name="batch-production-ellipsis">Batch production…</term>
+    <term name="before">Before</term>
+    <term name="bend">Bend</term>
+    <term name="bezier">Bézier</term>
+    <term name="bible-paper">Bible paper</term>
+    <term name="billiard-green">Billiard green</term>
+    <term name="bitmap-images">Bitmap pictures</term>
+    <term name="black-and-white">Black and white</term>
+    <term name="blank-uses-the-cups-default-printer">If you leave am empty, e go use CUPS default printer.</term>
+    <term name="blue">Blue</term>
+    <term name="blur">Blur</term>
+    <term name="bold">Bold</term>
+    <term name="bold-peg">Thick peg</term>
+    <term name="book-paper">Book paper</term>
+    <term name="bookmark-folder">Bookmark folder</term>
+    <term name="bookmarks">Bookmarks</term>
+    <term name="bottom-center">Bottom middle</term>
+    <term name="bottom-left">Bottom left</term>
+    <term name="bottom-right">Bottom right</term>
+    <term name="bricks">Bricks</term>
+    <term name="brightness">Brightness</term>
+    <term name="brightness-contrast">Brightness / contrast</term>
+    <term name="brightness-percent">Brightness %</term>
+    <term name="brightness-saturation-noise">Brightness / saturation noise</term>
+    <term name="bristle">Bristle</term>
+    <term name="bristle-brush">Bristle brush</term>
+    <term name="browse-assets">Browse assets</term>
+    <term name="browse-assets-ellipsis">Browse assets…</term>
+    <term name="brush">Brush</term>
+    <term name="brush-size">Brush size</term>
+    <term name="brushed-sapphire">Brushed sapphire</term>
+    <term name="brushes">Brushes</term>
+    <term name="burst">Burst</term>
+    <term name="buttons">Buttons</term>
+    <term name="calligraphy-1">Calligraphy 1</term>
+    <term name="calligraphy-2">Calligraphy 2</term>
+    <term name="calligraphy-brush-1">Calligraphy brush 1</term>
+    <term name="calligraphy-brush-2">Calligraphy brush 2</term>
+    <term name="cancel">Cancel</term>
+    <term name="cancelled">E cancel</term>
+    <term name="cannot-create-a-desktop-service-channel">E no fit create desktop service channel.</term>
+    <term name="cannot-create-a-temporary-print-file">E no fit create temporary print file.</term>
+    <term name="cannot-read-custom-pattern">E no fit read custom pattern</term>
+    <term name="cannot-write-the-print-job">E no fit write print job.</term>
+    <term name="canvas-controls">Canvas controls</term>
+    <term name="canvas-height">Canvas height</term>
+    <term name="canvas-resource-synchronization-failed">Canvas resource synchronization no work</term>
+    <term name="canvas-surround">Around canvas</term>
+    <term name="canvas-text">Canvas text</term>
+    <term name="canvas-width">Canvas width</term>
+    <term name="canvas-x">Canvas X</term>
+    <term name="canvas-y">Canvas Y</term>
+    <term name="capture-place-stamp">Capture / place stamp</term>
+    <term name="cargo-net">Cargo net</term>
+    <term name="carpet-generator">Carpet maker</term>
+    <term name="carpet-generator-ellipsis">Carpet maker…</term>
+    <term name="carpet-settings">Carpet settings…</term>
+    <term name="cell-height">Cell height</term>
+    <term name="cell-width">Cell width</term>
+    <term name="center">Centre</term>
+    <term name="center-guide">Centre guide</term>
+    <term name="changes-to-icon-images">Changes for icon pictures</term>
+    <term name="charcoal">Charcoal</term>
+    <term name="charcoal-velvet">Charcoal velvet</term>
+    <term name="checkerboard">Checkerboard</term>
+    <term name="chevron">Chevron</term>
+    <term name="choose-a-folder-to-review-outputs">Choose folder make you check the outputs.</term>
+    <term name="choose-a-json-filename-for-this">Choose JSON filename for this report.</term>
+    <term name="choose-a-png-filename-for-this">Choose PNG file name for this export.</term>
+    <term name="choose-a-shape-in-the-little">Choose shape from small gallery. Click once anchor am, move mouse size am, then click again place am. File &gt; Settings &gt; Lines and shapes also get Click, hold, release. Materials choose treatment; Alt carry body assign Alt to inside. Edge and Fill switches turn each part off. Size set outline thickness. Hold Ctrl while drawing closed shape keep first click for centre. Circles, stars and regular polygons grow by radius; other closed shapes grow equally towards pointer. Hold Shift for constrained lines and equal-sided shapes.
+
+Choose Bézier or Arc place starting line with two clicks (or drag if drag option dey on). Bézier get draggable control handle from each endpoint; Arc get one middle handle. Keep dragging till curve correct. Undo and Redo keep controls editable. Escape or another tool release curve and keep drawing. If na only first point you place, Escape or right-click cancel am without anchor or mark. Right-click also cancel unfinished shape. Click corners make polygon; click first corner close am. Escape also finish am.</term>
+    <term name="choose-a-target-to-set-its">Choose target, source and colour depth. Tick each image wey you wan replace.</term>
+    <term name="choose-an-ico-cur-filename-matching">Choose ICO/CUR filename wey match this export.</term>
+    <term name="choose-dimensions-between-1-and-32768">Choose size between 1 and 32768 pixels.</term>
+    <term name="choose-folder">Choose folder…</term>
+    <term name="choose-free-form-selection-from-the">Choose Free-hand selection from Select arrow. Draw round the whole object. Then choose Selection &gt; Start mesh. Paint go put rough mesh of blue knobs round edge and inside. Smaller Mesh spacing go give you more knobs. Drag knob stretch object. Red warning mean that move go fold mesh, so last safe shape go remain. Press Escape finish, or Undo bring original object back.
+
+First preparation fit take some seconds. You fit move knobs while e dey prepare. Drag previews use point samples; finishing integrate destination pixel areas. Source fit get at most one million pixels. Select smaller object or resize am first if Paint talk say e too big.</term>
+    <term name="choose-hole">Choose hole</term>
+    <term name="choose-lift-wheel-to-move-without">Choose Lift wheel to move wheel without drawing. Amber outline mean say wheel no dey for track. Put wheel for guide, then choose Operate. Scale dey change the whole tool size. Escape dey cancel move or size change.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">Choose paper size wey pass margin times two.</term>
+    <term name="choose-path-at-the-right-of">Choose Path for right side of Home. Click place each corner; next segment go follow pointer till you click. Blue dots show junctions wey you fit edit. Right-drag dot move am with every branch wey share that junction.
+
+As you dey extend one run, click any earlier junction join back and end the run. Click again start another branch there. Right-click empty canvas finish current run, then click elsewhere start separate run. If only first anchor dey, right-click go remove am and pending line. Earlier runs go still show when new ones overlap. Undo and Redo keep geometry editable. Escape or changing tool finish paths and release all nodes but leave drawing for place.
+
+Continuous path keep each run open. Untick am add closing edge. Normal polygon close when you click first corner.
+
+Path &gt; Swap segment get Bézier and Arc. Choose one, click active segment between blue junctions, then drag controls. Right-click return to normal Path editing.
+
+Path &gt; Free-hand shape let you draw continuous outline as you hold mouse button. Release close and paint am with current Edge, Fill, Primary and Alt materials.</term>
+    <term name="choose-path-then-enable-edit-nodes">Choose Path, then turn on «Edit nodes» to drag junctions with the main mouse button. Click one curved segment wey dey already to show im square handles. Light-gold highlight go show wetin you fit drag. Click for empty space no go add anything. Each drag na one Undo step. Turn off «Edit nodes» or choose «Continue path» to start to add segments again.</term>
+    <term name="choose-replacements-individually">Choose replacement one by one</term>
+    <term name="choose-settings-canvas-controls-to-draw">Choose Settings &gt; Canvas controls draw without holding pointer button. Enter Canvas X and Canvas Y with original picture pixels, then choose Move to position. Primary click and Alt click do one click. Start stroke, movement buttons and Finish stroke draw continuous mark; Step (pixels) control each move. Limit shape and Draw from centre replace modifier keys wey you for hold down. When canvas get focus, arrow keys move drawing position and Space click. Undo remove last mark wey complete.
+
+Activate peg size with keyboard or accessibility action place peg for selected socket, or first empty socket. Fill pegs load ink. For pattern canvas, arrow keys choose pixel, Space paint black and Enter paint white.
+
+Choose Language for Settings and restart Plan Paint apply am. Use system language follow operating system preference list. English dey built inside app and still dey available if translation file no dey. Translation files dey inside languages folder.</term>
+    <term name="choose-stamp-at-the-right-of">Choose Stamp for right of Home. Open Stamp tools choose one of 39 masks, including stars, arrows, hearts, callouts, curves and original circle, pill, square and rectangle. Choose width and height. Outline under pointer show wetin you go lift. Click once for part of picture load stamp. Original go remain for page.
+
+Now click other places print copies, or hold and drag scrub with sample. R turn stamp 15 degrees clockwise; Shift+R turn other way. + make am bigger and - smaller. These keys change stamp, no be canvas.
+
+Transparent stamp keep transparent pixels and skip pixels wey match Alt. Turn am off include that background colour. Area outside mask always transparent. Right-click or press Escape clear old sample and reset rotation and scale, even while e dey prepare. Next canvas click pick another. Stamp &gt; Lift a new stamp do same; Stamp ribbon get size and angle controls. Hardness 1 keep exact mask; lower values soften edge. Stamp &gt; Add material keep old stamp at half opacity while you capture new content, then heal that detail into stamp. New material fit fill areas wey transparent before and extend outline inside capture bounds. Click Stamp again close open menu.</term>
+    <term name="circle">Circle</term>
+    <term name="circuits">Circuits</term>
+    <term name="circular">Circular</term>
+    <term name="clear-captured-stamp">Clear stamp wey you capture</term>
+    <term name="clear-guide">Clear guide</term>
+    <term name="clear-stamp">Clear stamp</term>
+    <term name="click-hold-release">Click, hold, release</term>
+    <term name="click-move-click">Click, move, click</term>
+    <term name="click-pencil-in-home-then-hold">Click Pencil for Home, then hold mouse button move am for white paper. Release stop. Try Brushes for wider marks. Pick small coloured square change colour.
+
+You make mistake? Click bent Undo arrow for top. You fit hold Ctrl press Z too. For Mac, Command+Z work too. Redo bring change back.
+
+Click selected ribbon tab fold am; click again or choose another tab reopen. Wheel and trackpad scrolling stop when view centre reach canvas edge. File &gt; Settings save scroll-distance multiplier for screen pixels, adjusted for zoom, and offer moss green, brown and tan felt plus slate, clay and ivory matte-painted surrounds. Original grey-blue surface still be default. Transparency display fit use checkerboard or chosen solid colour without changing exported pixels.</term>
+    <term name="click-primary-right-click-alt-drag">Click: Primary · right-click: Alt
+Drag: move view</term>
+    <term name="click-the-a-tool-then-click">Click A tool, then canvas. Type for box. Text tab let you choose font face, size, bold, italic, underline, strikeout and opaque background. Drag Move text reposition box; drag edge handles resize am. Word wrap move whole words to next line; turn am off if na only line breaks wey you enter you want. Colour 1 colour letters; Alt colour opaque background. Place text stamp words into picture. Cancel text discard them. Undo remove placed text if you change mind. Ctrl+Enter place text; Escape cancel am.
+
+DynaPuff, Bubble Sans, Anton and Titan One na poster fonts wey come with app. Outline letters draw Primary round contours and inside-hole edges, while Alt fill letter body. Adjust outline width. WordArt offer extrusion, embossing and Primary-to-Alt gradient. Skew, Perspective and Bend transform editable text preview; Reset bring plain geometry and treatment back.</term>
+    <term name="click-to-add-a-stop-drag">Click add stop; drag handle move am</term>
+    <term name="clipboard">Clipboard</term>
+    <term name="clone-exactly">Clone exactly</term>
+    <term name="close">Close</term>
+    <term name="close-paint-help">Close Paint Help</term>
+    <term name="cloud-callout">Cloud callout</term>
+    <term name="cobblestones">Paving stones</term>
+    <term name="color">Colour</term>
+    <term name="color-alpha">Colour and alpha</term>
+    <term name="color-depth">Colour depth</term>
+    <term name="color-ellipsis">Colour…</term>
+    <term name="color-fragment"> colour </term>
+    <term name="color-gradient">Colour gradient</term>
+    <term name="color-match">Match colour</term>
+    <term name="color-picker">Colour picker</term>
+    <term name="color-stops">Colour stops</term>
+    <term name="colors">Colours</term>
+    <term name="colors-preview-is-the-prepared-result"> colours — preview na the result wey don ready</term>
+    <term name="columns">Columns</term>
+    <term name="compare">Compare…</term>
+    <term name="compare-contact-sheet">Compare / picture sheet</term>
+    <term name="compatibility-notes">Compatibility notes</term>
+    <term name="completed">E don finish</term>
+    <term name="constrain-shape">Limit shape</term>
+    <term name="contact-sheet-preview">Picture sheet preview</term>
+    <term name="continue-path">Continue path</term>
+    <term name="continuous-path">Continuous path</term>
+    <term name="contour">Outline</term>
+    <term name="contour-relief">Edge relief</term>
+    <term name="contrast">Contrast %</term>
+    <term name="conv-area">CONV* area</term>
+    <term name="conv-minification">CONV* make smaller</term>
+    <term name="conv-point">CONV* point</term>
+    <term name="convert-to-black-and-white">Turn am black and white</term>
+    <term name="convert-to-ico">Change to ICO</term>
+    <term name="copies">Copies</term>
+    <term name="copper">Copper</term>
+    <term name="copy">Copy</term>
+    <term name="copy-alpha">Copy alpha</term>
+    <term name="copy-paper">Copy paper</term>
+    <term name="copy-path">Copy path</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+E get license under PolyForm Noncommercial License 1.0.0.
+Free for use wey no be business; check LICENSE for the terms.</term>
+    <term name="corner-radius-px">Corner radius (px)</term>
+    <term name="cotton-rag">Cotton rag</term>
+    <term name="could-not-copy-the-asset-path">E no fit copy di asset path.</term>
+    <term name="could-not-copy-the-image-to">E no fit copy picture enter clipboard</term>
+    <term name="could-not-load-the-selected-folder">E no fit load di folder or asset wey you choose.</term>
+    <term name="could-not-read-files-from-the">E no fit read files from clipboard</term>
+    <term name="could-not-read-the-image-clipboard">E no fit read clipboard picture</term>
+    <term name="could-not-reveal-the-selected-asset">No fit show the asset wey you choose.</term>
+    <term name="could-not-save-custom-pattern">E no fit save custom pattern</term>
+    <term name="crayon">Crayon</term>
+    <term name="crescent">Crescent</term>
+    <term name="crisp">Sharp</term>
+    <term name="crop">Crop</term>
+    <term name="cross">Cross</term>
+    <term name="crosshatch">Crossed lines</term>
+    <term name="crosswind">Side wind</term>
+    <term name="ctrl-click-frames-to-select-a"> · Hold Ctrl click frames to select sequence; use Previous / Next take move through am.</term>
+    <term name="current">, current one</term>
+    <term name="current-image">This current picture</term>
+    <term name="current-settings">Current settings</term>
+    <term name="current-tool-size-choose-custom-size">Current tool size; choose your own size</term>
+    <term name="cursor-hotspot">Cursor click point</term>
+    <term name="cursor-sizes">Cursor sizes</term>
+    <term name="cursor-sizes-ellipsis">Cursor sizes…</term>
+    <term name="custom">Custom</term>
+    <term name="custom-color">Custom colour </term>
+    <term name="custom-colors">Custom colours</term>
+    <term name="custom-pattern">Your own pattern</term>
+    <term name="custom-pattern-canvas-black-and-white">Custom pattern canvas — black and white pencil</term>
+    <term name="custom-pattern-pencil-only-left-black">Custom pattern · Pencil only · Left: black / Right: white · 1–128 pixels each side</term>
+    <term name="custom-size">Your own size…</term>
+    <term name="cut">Cut</term>
+    <term name="dark">Dark</term>
+    <term name="dashed">Dash line</term>
+    <term name="default-printer">Default printer</term>
+    <term name="delete">Delete</term>
+    <term name="deselect-peg">Unselect peg</term>
+    <term name="destination-folder">Output folder</term>
+    <term name="diagnostic-overlay-on">Invalidation overlay: e dey on</term>
+    <term name="diagonal">Diagonal</term>
+    <term name="diamond">Diamond</term>
+    <term name="direction">Direction</term>
+    <term name="disabled">Disabled</term>
+    <term name="discard-custom-target">Remove custom target</term>
+    <term name="dismiss-reference">Remove reference</term>
+    <term name="display">Display</term>
+    <term name="display-pixels-image-pixel"> screen pixels / picture pixel</term>
+    <term name="dither-12-5">Dither 12.5%</term>
+    <term name="dither-25">Dither 25%</term>
+    <term name="dither-37-5">Dither 37.5%</term>
+    <term name="dither-50">Dither 50%</term>
+    <term name="dither-62-5">Dither 62.5%</term>
+    <term name="dither-75">Dither 75%</term>
+    <term name="dither-87-5">Dither 87.5%</term>
+    <term name="dither-posterize">Dither / reduce colours</term>
+    <term name="dither-posterize-ellipsis">Dither / reduce colours…</term>
+    <term name="dither-result-preview">Dither result preview</term>
+    <term name="dithering">Dithering</term>
+    <term name="dithering-and-posterizing">Dithering and colour reduction</term>
+    <term name="dithering-brush">Dither brush</term>
+    <term name="dithering-pattern">Dither pattern</term>
+    <term name="dotted">Dot line</term>
+    <term name="double-arrow">Two-headed arrow</term>
+    <term name="down-arrow">Down arrow</term>
+    <term name="draw-from-center">Draw from centre</term>
+    <term name="drift">Drift</term>
+    <term name="duplicate-size-depth-entries">Size/depth entries wey repeat</term>
+    <term name="dye-color-hex">Dye colour (hex)</term>
+    <term name="dye-color-hex-rgb">Dye colour, hex RGB</term>
+    <term name="dye-concentration">How strong dye be</term>
+    <term name="edge">Edge</term>
+    <term name="edit-colors">Change colors</term>
+    <term name="edit-colors-lines">Edit
+colours</term>
+    <term name="edit-colors-title">Edit Colours</term>
+    <term name="edit-custom-pattern">Edit custom pattern…</term>
+    <term name="edit-guide">Edit guide</term>
+    <term name="edit-nodes">Edit nodes</term>
+    <term name="edit-stops">Change stops</term>
+    <term name="editable-text-box-control-or-command">Text box wey you fit edit. Control or Command + Enter place am; Escape cancel am.</term>
+    <term name="editing-path-nodes-and-curves">Edit path nodes and curves</term>
+    <term name="effect">Effect</term>
+    <term name="effects">Effects</term>
+    <term name="egg-288">Egg 288</term>
+    <term name="egg-40">Egg 40</term>
+    <term name="eight-point-star">Star with eight points</term>
+    <term name="electric-blue">Electric blue</term>
+    <term name="emboss">Emboss</term>
+    <term name="embossed">Raised</term>
+    <term name="emerald">Emerald</term>
+    <term name="emerald-velvet">Emerald velvet</term>
+    <term name="enable-canvas-rotation-handle">Enable handle wey rotate canvas</term>
+    <term name="end-marker">End mark</term>
+    <term name="english-built-in">English (wey dey inside)</term>
+    <term name="enhance-edges">Make edges stronger</term>
+    <term name="enter-a-finite-rotation-angle">Enter rotation angle wey get finite value.</term>
+    <term name="enter-a-hex-rgb-color-such">Enter hex RGB colour, like #1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">Enter matte colour as #RRGGBB.</term>
+    <term name="enter-a-six-digit-hex-color">Enter six-digit hex colour, like #4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">Enter transparency colour as hex, like #FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">entries. Choose file to preview; open folders to browse.</term>
+    <term name="entries-shown-listing-limited-narrow-the">entries dey show; list get limit. Make search smaller.</term>
+    <term name="eraser">Eraser</term>
+    <term name="exact-pixel">Exact pixel</term>
+    <term name="exact-profile-remove-unchecked-sizes">Exact profile; remove sizes wey you no mark</term>
+    <term name="exactly-one">Only one</term>
+    <term name="existing-files">Files wey dey already</term>
+    <term name="existing-images">Pictures wey dey</term>
+    <term name="exit">Exit</term>
+    <term name="export">Export…</term>
+    <term name="export-palette">Export palette…</term>
+    <term name="export-png-ellipsis-title">Export PNG…</term>
+    <term name="export-png-title">Export PNG</term>
+    <term name="export-representations">Export image versions</term>
+    <term name="export-to-a-separate-file-the">Export to another file; you no fit replace the original.</term>
+    <term name="exporting">E dey export…</term>
+    <term name="eye-60">Eye 60</term>
+    <term name="eyedropper-sampling">Eyedropper sampling</term>
+    <term name="fabric-preset">Fabric preset</term>
+    <term name="failed">E fail</term>
+    <term name="failed-fragment"> no work. </term>
+    <term name="fiber-crimp">Fibre curl</term>
+    <term name="fiber-diameter-m">Fibre diameter (μm)</term>
+    <term name="file">File</term>
+    <term name="file-changed-outside-plan-paint">File change outside Plan Paint.</term>
+    <term name="file-changed-while-reading-try-again">File change as we dey read am. Try again.</term>
+    <term name="file-missing-from-disk">File no dey disk.</term>
+    <term name="file-open-replaces-the-picture-with">File &gt; Open replace picture with image from disk. Save write your picture. Save as let you choose new name or format. PNG, TIFF and TGA fit keep transparency. JPEG smaller for photos but e lose detail each time you encode am again. BMP and JPEG use white background for transparent areas.
+
+You fit open PNG, JPEG, direct-colour BMP, uncompressed RGB/RGBA TIFF, TGA, WebP, SVG, AVIF, ICO and CUR, plus HEIC/HEIF for macOS. WebP, AVIF and HEIC/HEIF na import-only. GIF and paletted BMP import dey disabled because available decoders no safe for files wey you no trust. SVG raster image elements dey disabled too. Animated WebP and APNG no dey supported. Save export flat raster artwork; ICO and CUR keep their multiple images.
+
+App go ask before e replace work wey never save. Cancel keep you here. Printing use system print dialog where e dey available. Keep saved copy of pictures wey matter to you.
+
+Recent pictures remember last twelve files wey you open or save. From scanner or camera use Windows Image Acquisition for Windows. For Mac e open Image Capture; for Linux e open Document Scanner or XSane. Save picture for those capture apps, then drag am enter Paint or choose Paste from. You need connected device and driver.
+
+Use as desktop background offer Fill (cover screen), Tile (repeat) and Centre (keep picture size). These commands keep exported copies for Paint private preferences folder so other app fit continue to use them.</term>
+    <term name="file-settings-offers-an-interface-hue">File &gt; Settings offer interface hue like blue, pink, purple and green. Preview change controls without recolouring picture, icons or gold selected tools. Cancel restore old look.
+
+Save replace complete file atomically. Crash recovery dey on by default every 60 seconds; Settings accept 15 to 600 seconds. Snapshots wait for active gestures and transforms. They keep flat picture, no be editable text, guides, selections or undo history.
+
+Empty launch offer artwork wey you fit recover. File &gt; Recover artwork wey never finish open same browser. “Yes” open recovered copy wey never save, “No” keep snapshot for later, Cancel stop browsing. Save recovered copy to destination wey you choose clearly. Recovery never overwrite original file. Existing Rainstar Paint preferences and recovery records still dey available for Plan Paint.</term>
+    <term name="file-unavailable-on-disk">File no dey available for disk.</term>
+    <term name="filename-prefix">File name prefix</term>
+    <term name="fill">Fill</term>
+    <term name="fill-pegs">Fill pegs</term>
+    <term name="fill-with-color">Fill with colour</term>
+    <term name="find-edges">Find edges</term>
+    <term name="fine-glitter">Fine glitter</term>
+    <term name="fine-peg">Thin peg</term>
+    <term name="fine-wool-felt">Fine wool felt</term>
+    <term name="finish">Finish</term>
+    <term name="finish-stroke">Finish stroke</term>
+    <term name="finish-text">Finish text</term>
+    <term name="finish-the-current-stamp-transform-first">Finish this stamp transform first.</term>
+    <term name="fit-artwork-within-image">Fit artwork inside image</term>
+    <term name="fit-height">Fit height</term>
+    <term name="fit-image">Fit picture</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">Preview fit di space; nearest sampling, no enlargement.</term>
+    <term name="fit-preview-use-page-setup-to">Fit preview. Use Page setup choose paper and direction.</term>
+    <term name="fit-sheet">Fit sheet</term>
+    <term name="fit-window">Fit window</term>
+    <term name="five-point-star">Star with five points</term>
+    <term name="flip-horizontal">Flip sideways</term>
+    <term name="flip-vertical">Flip up/down</term>
+    <term name="focus-canvas">Focus canvas</term>
+    <term name="folder">Folder</term>
+    <term name="font">Font</term>
+    <term name="font-family">Font family</term>
+    <term name="font-size">Font size</term>
+    <term name="for-i-know-the-plans-i-lines">Na me know the plans wey I get for una, the LORD talk, plans to make una prosper, no be to harm una, plans to give una hope and future.
+
+Jeremiah 29:11
+
+Plan Paint na the app name from version 1.0. Earlier versions dem call Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">Na me know the plans wey I get for una, the LORD talk, plans to make una prosper, no be to harm una, plans to give una hope and future.
+Jeremiah 29:11</term>
+    <term name="foreground">Front</term>
+    <term name="four-point-star">Star with four points</term>
+    <term name="frame">Frame </term>
+    <term name="frames"> frames · </term>
+    <term name="free-form-selection">Free-hand selection</term>
+    <term name="freehand-shape">Free-hand shape</term>
+    <term name="from-scanner-or-camera">From scanner or camera…</term>
+    <term name="full-screen">Full screen</term>
+    <term name="full-screen-is-unavailable-from-this">This window host no support full screen.</term>
+    <term name="gallery">Gallery…</term>
+    <term name="gamma">Gamma</term>
+    <term name="gap">Gap</term>
+    <term name="gear">Gear</term>
+    <term name="gel-pen">Gel pen</term>
+    <term name="generate">Generate</term>
+    <term name="generated-carpet-texture-preview">Preview of carpet texture wey e generate</term>
+    <term name="generation-effects-and-strip-previews-report">Generation, effect and strip previews show enlargement and clipping; saved pixels no keep that history.</term>
+    <term name="geometry">Geometry</term>
+    <term name="glass-tile">Glass tile</term>
+    <term name="gold">Gold</term>
+    <term name="gold-edge-handles-skew-square-handles">Gold edge handles skew; square handles resize.
+Drag rotation handle turn am. Shift snap to 15°. Escape unselect.</term>
+    <term name="gradient-fills">Gradient fills</term>
+    <term name="gradient-stop-color">Gradient stop colour</term>
+    <term name="gradient-stops-click-to-add-drag">Gradient stops: click add, drag move; use Stop and Position edit with keyboard</term>
+    <term name="gradient-tools">Gradient tools</term>
+    <term name="gradients">Gradients</term>
+    <term name="grain">Grain</term>
+    <term name="grain-angle">Grain angle</term>
+    <term name="grain-scale">Grain scale</term>
+    <term name="grayscale">Gray shades</term>
+    <term name="green">Green</term>
+    <term name="gridlines">Gridlines</term>
+    <term name="guide">Guide</term>
+    <term name="guides">Guides</term>
+    <term name="gunmetal">Dark metal</term>
+    <term name="hard-eraser">Hard eraser</term>
+    <term name="hardness">Hardness</term>
+    <term name="heal-continuous-clone">Heal / continuous clone</term>
+    <term name="healing">Healing</term>
+    <term name="heart">Heart</term>
+    <term name="height">Height</term>
+    <term name="height-px">Height (px)</term>
+    <term name="hello-a-picture-can-begin-with">Hello! One small mark fit start picture. This guide go show you where to click and how to try again. Close this book with × for top-left, or click ? button for right end of ribbon. F1 fit hide or show am too.</term>
+    <term name="hex">Hex</term>
+    <term name="hexagon">Hexagon</term>
+    <term name="hexagon-360">Hexagon 360</term>
+    <term name="hexagon-48">Hexagon 48</term>
+    <term name="hillshade-relief">Shaded relief</term>
+    <term name="home">Home</term>
+    <term name="horizontal">Horizontal</term>
+    <term name="horizontal-gap">Horizontal gap</term>
+    <term name="horizontal-margin">Horizontal margin</term>
+    <term name="horizontal-spacing">Horizontal spacing</term>
+    <term name="hot">Highlight</term>
+    <term name="hotspot">Click point…</term>
+    <term name="houndstooth">Dog-tooth pattern</term>
+    <term name="hue">Hue</term>
+    <term name="hue-saturation">Hue / saturation</term>
+    <term name="icon">Icon</term>
+    <term name="icon-sizes">Icon sizes</term>
+    <term name="icon-sizes-ellipsis">Icon sizes…</term>
+    <term name="icon-state-variants">Icon state versions</term>
+    <term name="icon-tools">Icon tools</term>
+    <term name="icon-validation">Icon check</term>
+    <term name="image">Picture</term>
+    <term name="image-changed-reopen-alpha-tools">Picture don change. Open Alpha tools again.</term>
+    <term name="image-changed-reopen-effects">Image don change. Open Effects again.</term>
+    <term name="image-changed-reopen-palette-conversion">Image don change. Open Palette conversion again.</term>
+    <term name="image-order-comma-separated-numbers">Image order (use comma separate numbers)</term>
+    <term name="image-properties">Picture properties</term>
+    <term name="images">Pictures</term>
+    <term name="import-palette">Import palette…</term>
+    <term name="index-paint">Paint with index</term>
+    <term name="indexed-1-4-8-bpp-24">Indexed: 1/4/8 bpp; 2→4. Alpha &lt;128 dey transparent; otherwise use white background.</term>
+    <term name="indexed-output-alpha-threshold-128-white">Indexed output: alpha limit 128, white background, no dithering.</term>
+    <term name="indexed-preview">Indexed preview</term>
+    <term name="indexed-sources-dib">Indexed source → DIB</term>
+    <term name="inner-void-lasso">Lasso for inside empty space</term>
+    <term name="input-black">Input black</term>
+    <term name="input-white">Input white</term>
+    <term name="inserts">Inserts</term>
+    <term name="install-document-scanner-simple-scan-or">Install Document Scanner (simple-scan) or XSane, then try this command again.</term>
+    <term name="interface-color">Interface colour</term>
+    <term name="interface-hue-0-to-359-degrees">Interface hue, 0 to 359 degrees; royal blue na 220</term>
+    <term name="interface-settings-saving-and-recovery">Interface settings, saving and recovery</term>
+    <term name="invalid-color">Color no valid</term>
+    <term name="invert">Invert</term>
+    <term name="invert-selection">Invert selection</term>
+    <term name="italic">Italic</term>
+    <term name="ivory-felt">Ivory felt</term>
+    <term name="jpeg-quality">JPEG quality</term>
+    <term name="keep">Keep</term>
+    <term name="keep-crash-recovery-snapshots">Keep snapshots to recover after crash</term>
+    <term name="keep-fragment-label">Keep: </term>
+    <term name="kraft-paper">Kraft paper</term>
+    <term name="labels">Labels</term>
+    <term name="lag-px">Delay (px)</term>
+    <term name="laid-paper">Laid paper</term>
+    <term name="language">Language</term>
+    <term name="language-and-accessible-drawing">Language and drawing wey everybody fit use</term>
+    <term name="language-changes-take-effect-after-restarting">Language change go work after you restart Plan Paint.</term>
+    <term name="leaf">Leaf</term>
+    <term name="leave-atlas">Leave atlas</term>
+    <term name="left-arrow">Left arrow</term>
+    <term name="legacy-xor-pixels">Old XOR pixels</term>
+    <term name="legacy-xor-stamp-unavailable">Old XOR: stamp no dey available.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">Letter treatment</term>
+    <term name="levels">Levels</term>
+    <term name="lift-wheel">Lift wheel</term>
+    <term name="light">Light</term>
+    <term name="light-direction">Light direction (°)</term>
+    <term name="lightning">Lightning</term>
+    <term name="line">Line</term>
+    <term name="line-and-shape-rendering">How lines and shapes dey draw</term>
+    <term name="linear">Linear</term>
+    <term name="lines-and-shapes">Lines and shapes</term>
+    <term name="load-alt">Load other colour</term>
+    <term name="load-and-operate">Load and operate</term>
+    <term name="load-primary">Load main colour</term>
+    <term name="loading-preview">Dey load preview…</term>
+    <term name="local-8-magnifier">Local 8× magnifier</term>
+    <term name="long-oval-300">Long oval 300</term>
+    <term name="long-oval-40">Long oval 40</term>
+    <term name="long-rack-144">Long toothed rack 144</term>
+    <term name="magic-wand-all-similar-colors">Magic wand (all similar colours)</term>
+    <term name="magnification">Magnification (×)</term>
+    <term name="magnifier">Magnifier</term>
+    <term name="maintain-aspect-ratio">Keep width-height ratio</term>
+    <term name="many">Plenty</term>
+    <term name="margin">Margin</term>
+    <term name="marker">Marker</term>
+    <term name="mask">Mask</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">Sizes no match. Allow mask resizing to continue.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">Use mask RGB average; ignore mask alpha. Keep picture RGB.</term>
+    <term name="materials">Materials</term>
+    <term name="materials-includes-a-custom-tile-alongside">Materials get custom tile beside pattern gallery. Choose Edit custom pattern open separate canvas. Left draw black; right draw white. Repeating preview show material mask. Set width and height from 1 to 128 pixels.
+
+Tile get own Undo and Redo, and e save for next launch. Return to main canvas restore picture, view, selection and history. Primary and Alt give colours when you paint.</term>
+    <term name="matte-rgb">Matte RGB</term>
+    <term name="medium-peg">Medium peg</term>
+    <term name="mesh">Mesh</term>
+    <term name="metallic-chrome">Metallic chrome</term>
+    <term name="middle-left">Middle left</term>
+    <term name="middle-right">Middle right</term>
+    <term name="missing-profile-sizes">Profile sizes wey no dey</term>
+    <term name="mix-effect">Mix effect</term>
+    <term name="mix-existing-pixels">Mix pixels wey dey already</term>
+    <term name="more">More</term>
+    <term name="more-shapes">More shapes</term>
+    <term name="mosaic-96-colors-per-hue">Mosaic (96 colours for each hue)</term>
+    <term name="moss-felt">Moss felt</term>
+    <term name="move-down">Move down</term>
+    <term name="move-left">Move left</term>
+    <term name="move-right">Move right</term>
+    <term name="move-text">Move text</term>
+    <term name="move-to-position">Move to position</term>
+    <term name="move-up">Move up</term>
+    <term name="moving-and-resizing-the-spirograph">Move Spirograph and change im size</term>
+    <term name="moving-rooms">Rooms wey dey move</term>
+    <term name="nap-disorder">How scattered pile be</term>
+    <term name="native-host-services-are-not-attached">Native host services no connect</term>
+    <term name="natural-pencil">Natural pencil</term>
+    <term name="new">New</term>
+    <term name="new-fibers">New fibres</term>
+    <term name="new-output-folder">New output folder</term>
+    <term name="new-paper">New paper</term>
+    <term name="next">Next</term>
+    <term name="night-paper">Night paper</term>
+    <term name="no-color">No colour</term>
+    <term name="no-fill">No fill</term>
+    <term name="no-outline">No outline</term>
+    <term name="none">None</term>
+    <term name="normal">Normal</term>
+    <term name="normalize-sizes">Make sizes match</term>
+    <term name="not-drawn-from-the-svg"> · Dem no draw am from di SVG: </term>
+    <term name="ocean">Ocean</term>
+    <term name="octagon">Octagon</term>
+    <term name="of"> out of </term>
+    <term name="offset-x">X shift</term>
+    <term name="offset-y">Y shift</term>
+    <term name="oil">Oil</term>
+    <term name="oil-brush">Oil brush</term>
+    <term name="ok">OK</term>
+    <term name="one-or-more">One or more</term>
+    <term name="opacity">How solid e be</term>
+    <term name="opacity-percent">Opacity %</term>
+    <term name="opaque">Opaque</term>
+    <term name="opaque-matte-output">Output with solid background</term>
+    <term name="open">Open</term>
+    <term name="open-a-sprite-sheet-and-choose">Open sprite sheet choose Rows and Columns. Filenames wey contain sprite, sheet, atlas, tileset, walk or idle offer this setup automatically; use Atlas &gt; Set up grid for other pictures. Margins and spacing handle padded sheets.
+
+Click sprite for ribbon edit am. Alt+Left / Alt+Right move through frames, even after you return Home paint. Ctrl-click several sprites keep sequence. Expand gallery show original rows and columns so vertical sequence easy to select. All frames restore full sequence. Save write whole sheet. Each sprite na one flat canvas; e no create layers or animation container.
+
+ICO and CUR open every size wey file store. You fit enter CUR click points as X/Y pixels or choose Pick for canvas. Save keep every entry. Save As from picture to ICO or CUR offer standard sizes. Save to PNG or other normal image format export current icon image.
+
+SVG turn raster when you import am. AVIF and macOS HEIC/HEIF also import to canvas; Save choose PNG, JPEG, BMP, TIFF, TGA, ICO or CUR. WebP and AVIF na import-only; GIF no supported. Animated WebP and APNG also rejected.
+
+Wrap edges carry brush strokes across opposite edges and repeat neighbouring copies for seam inspection. Keep transparency keep every alpha value as you repaint. Right-click another frame overlay am at 50% without changing current frame or exported image; Remove reference remove am.</term>
+    <term name="open-arrow">Open arrow</term>
+    <term name="open-as-new-image">Open as new image</term>
+    <term name="open-ellipsis">Open…</term>
+    <term name="open-image">Open picture</term>
+    <term name="open-image-ellipsis">Open picture…</term>
+    <term name="open-the-arrow-on-the-fill">Open Fill bucket arrow choose Use gradient. Gradients ribbon get twelve presets like Rainbow spectrum, Sunset fire, Electric blue, Metallic chrome, Gunmetal and Purple galaxy. Linear follow chosen angle: 0 degrees go left to right; 90 go top to bottom. Circular spread from centre of connected region.
+
+Click colour strip add stop, then drag handle. Stop and Position give exact selection and position. Colour open stop colour and alpha editor without changing Primary or Alt. Add, Remove and Reverse edit progression; keep 2 to 32 stops.
+
+Click canvas fill. Selections, their holes and guides limit connected area. Each fill get one Undo. Editing stops affect next fill; Undo and fill again change gradient wey you don paint. Settings last for this session. Solid / material fill bring normal bucket back.</term>
+    <term name="open-the-file-tab-as-a">Open di File tab as menu</term>
+    <term name="open-the-file-tab-as-a-2">Open di File tab as page</term>
+    <term name="open-the-path-arrow-and-choose">Open Path arrow choose Spirograph. Ribbon get separate guide and insert catalogues. Start with ring and wheel, then try shaped guides, racks and other inserts wey match. Transparent apparatus na temporary guide; e no enter saved picture.
+
+Drag peg from ribbon into insert hole. Use Fill load ink for peg. Click peg select am, then choose brush material for Materials or peg material menu. Top show effect preview. Gel pen give solid line with small variation and glints. Drag insert centre operate am; pegs wey get ink draw as e follow guide.
+
+Move support by dragging body; red close button remove am. Remove insert clear pegs. Tools wey dismiss normal guide also dismiss spirograph but keep lines wey e draw.</term>
+    <term name="operate">Operate</term>
+    <term name="operation">Operation</term>
+    <term name="optical-roughness">Optical roughness</term>
+    <term name="organic">Organic</term>
+    <term name="original">Original</term>
+    <term name="original-grey-blue">Original grey-blue</term>
+    <term name="original-size">Original size</term>
+    <term name="other-painting-tools-return-this-image">Other painting tools go return this image to RGBA output.</term>
+    <term name="outline-letters">Outline letters</term>
+    <term name="outline-px">Outline (px)</term>
+    <term name="output">Output</term>
+    <term name="output-black">Output black</term>
+    <term name="output-format">Output format</term>
+    <term name="output-manifest">Output list</term>
+    <term name="output-white">Output white</term>
+    <term name="oval">Oval</term>
+    <term name="oval-240">Oval 240</term>
+    <term name="oval-36">Oval 36</term>
+    <term name="oval-callout">Oval callout</term>
+    <term name="oxblood-velvet">Dark red velvet</term>
+    <term name="padding">Edge space</term>
+    <term name="page-setup">Page setup</term>
+    <term name="page-setup-ellipsis">Page setup…</term>
+    <term name="paint-help-f1">Paint Help (F1)</term>
+    <term name="paint-load">Paint amount</term>
+    <term name="palette">Palette</term>
+    <term name="palette-conversion">Palette conversion</term>
+    <term name="palette-ellipsis">Palette…</term>
+    <term name="palette-entries">Palette entries</term>
+    <term name="paper-color">Paper colour</term>
+    <term name="paper-size-and-margins-in-millimetres">Paper size and margins na millimetres. Picture go centre and fit.</term>
+    <term name="paper-texture">Paper texture</term>
+    <term name="paper-tooth">Paper roughness</term>
+    <term name="parallelogram">Parallelogram</term>
+    <term name="parchment">Parchment</term>
+    <term name="partial-alpha-and-legacy-xor-depend">Partial alpha and old XOR depend on the app wey go use am.</term>
+    <term name="partial-alpha-converted">Partial alpha wey convert</term>
+    <term name="paste">Paste</term>
+    <term name="paste-alpha">Paste alpha</term>
+    <term name="pastel">Pastel</term>
+    <term name="path">Path</term>
+    <term name="pattern">Pattern</term>
+    <term name="pattern-height-in-pixels">Pattern height for pixels</term>
+    <term name="pattern-width-in-pixels">Pattern width for pixels</term>
+    <term name="patterns">Patterns</term>
+    <term name="peg">Peg </term>
+    <term name="peg-medium">Peg material</term>
+    <term name="pegs-drag-into-a-hole">Pegs · drag enter hole</term>
+    <term name="pencil">Pencil</term>
+    <term name="pentagon">Pentagon</term>
+    <term name="pentagon-300">Pentagon 300</term>
+    <term name="pentagon-48">Pentagon 48</term>
+    <term name="percentage">Percentage</term>
+    <term name="perspective">Perspective</term>
+    <term name="phase">Phase</term>
+    <term name="pick-on-canvas">Pick for canvas</term>
+    <term name="pile-sheet-depth-mm">Pile / sheet depth (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">Pink border na image boundary. Pixels outside go cut off.</term>
+    <term name="pixels">Pixels</term>
+    <term name="pixels-fragment"> pixels</term>
+    <term name="pixels-unused-right-bottom"> pixels · right/bottom wey no dey use: </term>
+    <term name="place">Place</term>
+    <term name="place-fine-peg">Put fine peg</term>
+    <term name="place-text">Place text</term>
+    <term name="plain">Plain</term>
+    <term name="plan-paint-help">Plan Paint Help</term>
+    <term name="plan-paint-picture">Plan Paint picture</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint use native GUI.Forms controls and CPU rendering. Old SDL/ImGui frontend don retire and no dey inside releases. App dey written for C++, with explicit types, named operations and callbacks, clear ownership and numerical loops wey you fit inspect. I choose Windows 7/10 Paint ribbon as visual and behaviour reference.
+
+I keep document as contiguous RGBA image. Editing gestures create undo checkpoints, and floating selection own pixels till you place am. Flood fill find region before painting, so patterned fills fit safely reuse original colours.
+
+For scaling, I port website CONV* demonstrator to native C++ with double precision, sampling plans wey calculate ahead and worker storage wey fit reuse. Changed dimensions integrate reconstruction over full destination-pixel basins. Dimensions wey no change keep exact samples. Alpha dey premultiplied during resampling avoid coloured fringes. Lines shorter than five pixels use explicit short-line interpolation rule because five-point stencil no dey there.
+
+For free deformation, I compile paper joint CONV field into shared quintic control atlas, then build coarse triangle mesh for geometry. Compact beta-star variant supply material. Colour dey limited to opacity wey available before averaging. Final affine and mesh transforms clip target pixel footprints at source cells and integrate each part. Preparation run for background worker, and dragging reuse compiled material.
+
+I use stb and libtiff encode and decode files, and libwebp decode. GUI.Forms and image libraries keep their own permissive license notices. This na independent implementation; e no contain Microsoft Paint code or artwork.</term>
+    <term name="plum-velvet">Plum velvet</term>
+    <term name="png-entries-require-png-aware-icon">PNG entries need icon apps wey sabi PNG.</term>
+    <term name="png-exported">PNG don export.</term>
+    <term name="polka-dots">Round dots</term>
+    <term name="polygon">Polygon</term>
+    <term name="position">Position (%)</term>
+    <term name="position-preview-apply-to-paint-escape">Place preview; Apply go paint am. Escape go cancel.</term>
+    <term name="posterize-no-dither">Reduce colours (no dither)</term>
+    <term name="preparing-palette-and-preview">E dey prepare palette and preview…</term>
+    <term name="preparing-preview">Dey prepare preview…</term>
+    <term name="preserve-transparency">Keep transparency</term>
+    <term name="preset">Preset</term>
+    <term name="presets">Presets</term>
+    <term name="press-search-refresh-to-apply-the">Press Search / refresh to apply di folder and search.</term>
+    <term name="preview">Preview</term>
+    <term name="preview-only-open-loads-the-file">Na preview only. Open go load di file; stamp go change pixels only when you apply am.</term>
+    <term name="preview-scale">Preview scale</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">Preview na fixed copy; original pictures no go change.</term>
+    <term name="previous">Previous</term>
+    <term name="primary">Primary</term>
+    <term name="primary-and-alt-each-hold-one">Primary and Alt each hold one material: Solid, No colour, brush or pattern. Choose slot then material; choosing brush clear pattern, choosing pattern clear brush. Right-click colour or material assign am to Alt. Colour changes keep chosen material. Colour boxes preview wetin you assign.
+
+Both slots still dey available. Alt supply uncovered areas for Primary patterns and brushes; Alt No colour leave them transparent. Turn on Alt carry body beside Smooth lines use Primary for shape or path edge and Alt for body. If switch dey off, both parts use same combined material. Edge and Fill switches control parts wey draw. Right mouse button use Alt, even when Primary na Solid.
+
+Smooth lines switch between antialiased and sharp pixel edges. Size set stroke width. Small Home Pencil always use solid one-pixel tip, no matter brush material.
+
+Materials get calligraphy nibs, spray can, oil, crayon, marker, natural pencil, watercolour, bristles, pastel and charcoal, plus stripes, checks, woven patterns and dither densities. Crayon get thick waxy core and broken rim; charcoal get compact core and wider grainy powder edge. Grain, paper roughness and paint amount adjust surface.
+
+Brushes arrow choose Additive, Mix, Heal, Carpet or Dither brush. Mix paint local distortions on existing pixels; Tool tab offer effects, strength, scale and phase. Heal first capture source, then paint from am with aligned offset. Hardness only control edge. Colour matching use surroundings outside the stroke; Clone exactly turn correction off. Turn Aligned source off to start from the same source point again. Keep transparency preserve destination alpha. Set source choose new origin. Additive spray offer Fine glitter. Carpet generate fibre texture from twelve presets. Ten sliders control velvet-to-felt structure, fibre diameter, depth, disorder, crimp, roughness, dye, light, tilt and magnification. Shaded relief add surface shading; New fibres change seed. Accept preview then paint. Carpet settings reopen generator. Dye and lighting determine texture colour. File &gt; Settings offer same fabric presets around canvas. Pencil and Brushes get configurable Stabilizer smooth stroke.
+
+Palette button cycle Basic, Custom and Themed. Custom get 29 saved colours and Transparency swatch with red slash. Themed columns contain Primary, Alt and accent. Edit colours offer RGB or OKHSL picking, numeric RGB, hex and OKLab. Mosaic offer 96 outlined colour cells for each hue, with smaller cells towards saturation. Custom pane remember 29 saved colours between launches. Choose slot, set colour, click Add to custom colours. OK apply choice; Cancel keep original.</term>
+    <term name="primary-click">Primary click</term>
+    <term name="primary-color">Main colour</term>
+    <term name="prime-31">Prime 31</term>
+    <term name="prime-37">Prime 37</term>
+    <term name="print">Print</term>
+    <term name="print-ellipsis">Print…</term>
+    <term name="print-preview">Print preview</term>
+    <term name="print-preview-ellipsis">Print preview…</term>
+    <term name="printer">Printer</term>
+    <term name="production">Production</term>
+    <term name="properties">Properties…</term>
+    <term name="protect-body">Protect body</term>
+    <term name="purple-galaxy">Purple galaxy</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px wey you select</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">Toothed rack 150</term>
+    <term name="rack-96">Toothed rack 96</term>
+    <term name="radius-px">Radius (px)</term>
+    <term name="rainbow-spectrum">Rainbow spectrum</term>
+    <term name="reading-folder">Dey read folder…</term>
+    <term name="ready">Ready</term>
+    <term name="recent-pictures">Recent pictures</term>
+    <term name="recover">Recover </term>
+    <term name="recover-unfinished-artwork">Recover artwork wey never finish</term>
+    <term name="recover-unfinished-artwork-ellipsis">Recover artwork wey never finish…</term>
+    <term name="recovery">Recovery</term>
+    <term name="rectangle">Rectangle</term>
+    <term name="rectangular-selection">Rectangle selection</term>
+    <term name="recycled-paper">Recycled paper</term>
+    <term name="red">Red</term>
+    <term name="redo">Redo</term>
+    <term name="redo-ctrl-command-y">Redo (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">Load again and remove local changes? Save copy first if you wan keep dem.</term>
+    <term name="reload-from-disk">Load again from disk…</term>
+    <term name="remove">Remove</term>
+    <term name="remove-bookmark">Remove bookmark</term>
+    <term name="remove-fragment-label"> · Remove: </term>
+    <term name="remove-insert">Remove insert</term>
+    <term name="rename-outputs">Rename outputs</term>
+    <term name="rendering"> · E dey render…</term>
+    <term name="rendering-fibers">E dey render fibres…</term>
+    <term name="repeat-effect">Repeat effect…</term>
+    <term name="repeating-preview">Repeat preview</term>
+    <term name="replace">Replace</term>
+    <term name="replace-chosen-sizes-keep-other-images">Replace sizes wey you choose; keep other pictures</term>
+    <term name="replace-existing">Replace existing files</term>
+    <term name="replace-fragment-label"> · Replace: </term>
+    <term name="replace-this-image">Replace this image</term>
+    <term name="representative-reject-flecks">Representative (ignore small spots)</term>
+    <term name="requested-containing-folder-file-selection-is">We request the folder; file selection no dey available.</term>
+    <term name="requested-file-selection-in-the-file">We request file selection for file manager.</term>
+    <term name="required-sizes">Sizes we need</term>
+    <term name="reset">Reset</term>
+    <term name="reset-view-upright">Reset view make e stand straight</term>
+    <term name="resize">Resize</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">Resize accept percentages or pixel dimensions. Keep width-height ratio ticked avoid stretching. Scale artwork use CONV* reconstruct image; turn am off change only canvas boundary. Smaller boundaries crop. Bigger ones add Alt around existing picture.
+
+Round handle just outside selection top-right corner rotate am freely. Drag round object; hold Shift for 15-degree steps. Release finish rotation, then press Escape when you want place selection. Selection ribbon also let you enter any angle, positive numbers turn clockwise. CONV prepare original material once and reuse am as you drag. Big selections fit take time prepare.
+
+Same menu get exact quarter-turns, half-turn, horizontal and vertical flips. With selection, only that content change. Without am, whole picture rotate into bigger canvas. Four small gold handles outside middle of edges skew selection. Top and bottom slide left/right; left and right slide up/down. Opposite edge stay fixed. Pixels and selection mask transform together. Resize also get horizontal and vertical Skew angles. Drag square handles around selection resize pixels, or three handles on canvas edge change paper boundary. Properties show dimensions and let you change canvas size and JPEG quality.
+
+File &gt; Settings &gt; Enable handle wey rotate canvas put grip for background outside visible canvas corner. Drag am turn working view freely. Right-click return upright and see original pixels. Rotation dey off by default. E never change saved pixels or add undo step; every tool, text and pasted content still use original canvas coordinates. Start view drag place floating content and clear selection; reset view leave active content intact. Zoom out if background no remain visible for grip.
+
+Rotated view use CONV point synthesis after preparation. During preparation, or beyond current one-million-pixel field limit, e show direct pixel samples. Object transforms use point previews and pixel-area integration when you commit.</term>
+    <term name="resize-mask-to-image">Make mask size match picture</term>
+    <term name="resize-selected-content">Resize content wey you select</term>
+    <term name="resize-the-picture">Resize picture</term>
+    <term name="resize-tile">Resize tile</term>
+    <term name="return-to-main-canvas">Return to main canvas</term>
+    <term name="reveal-in-file-manager">Show for file manager</term>
+    <term name="revealing-in-file-manager">Dey show for file manager…</term>
+    <term name="reverse">Reverse</term>
+    <term name="review-outputs">Check outputs</term>
+    <term name="rgba-image">RGBA picture · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">RGBA PNG for original size. Cursor hotspots no dey included.</term>
+    <term name="right-arrow">Right arrow</term>
+    <term name="right-triangle">Right-angle triangle</term>
+    <term name="ring-120">Ring 120</term>
+    <term name="ring-144">Ring 144</term>
+    <term name="ring-144-96">Ring 144/96</term>
+    <term name="ring-150-105">Ring 150/105</term>
+    <term name="ring-180">Ring 180</term>
+    <term name="ring-210">Ring 210</term>
+    <term name="ring-240">Ring 240</term>
+    <term name="ripples">Small waves</term>
+    <term name="roll-outside">Roll outside</term>
+    <term name="rose-quartz">Rose quartz</term>
+    <term name="rotate">Turn am</term>
+    <term name="rotate-180">Rotate 180°</term>
+    <term name="rotate-left-90">Rotate left 90°</term>
+    <term name="rotate-right-90">Rotate right 90°</term>
+    <term name="rotation">Rotation</term>
+    <term name="rounded-callout">Callout with round corners</term>
+    <term name="rounded-rectangle">Rectangle with round corners</term>
+    <term name="rows">Rows</term>
+    <term name="royal-velvet">Royal velvet</term>
+    <term name="rulers">Rulers</term>
+    <term name="run">Run</term>
+    <term name="running">E dey run</term>
+    <term name="sampling">Sampling</term>
+    <term name="saturation">Colour strength %</term>
+    <term name="saturation-and-value">Saturation and value</term>
+    <term name="save">Save</term>
+    <term name="save-a-snapshot-every-seconds">Save snapshot every (seconds)</term>
+    <term name="save-as">Save as…</term>
+    <term name="save-changes">Make e save changes?</term>
+    <term name="save-changes-to">Save changes to </term>
+    <term name="save-fragment-label">Save: </term>
+    <term name="save-image">Save picture</term>
+    <term name="save-report">Save report…</term>
+    <term name="scale">Scale</term>
+    <term name="scale-artwork-conv">Scale artwork (CONV*)</term>
+    <term name="scale-px">Scale (px)</term>
+    <term name="scale-x">X scale %</term>
+    <term name="scale-y">Y scale %</term>
+    <term name="scrambled">Scattered</term>
+    <term name="scroll-distance">Scroll distance</term>
+    <term name="search">Search</term>
+    <term name="search-refresh">Search / refresh</term>
+    <term name="select">Select</term>
+    <term name="select-a-peg-choose-medium">Select peg · choose material</term>
+    <term name="select-all">Select all</term>
+    <term name="select-an-area-open-the-selection">Select area, open Selection arrow choose Dither / reduce colours. Choose 2-32 colours and Side wind, Weave, Scattered, Drift or Reduce colours. Preview prepare exact result. OK apply am as one Undo step; Cancel keep original. If no canvas selection, e process whole canvas. Alpha and selection holes remain.
+
+For local changes, open Brushes arrow choose Dither brush. Spray thicker near centre. Normally, sampled pixels move halfway towards average of neighbours. Enable Brightness / saturation noise for Tool ribbon if you want small colour variations instead. Both modes use existing artwork, keep alpha and respect active selection.</term>
+    <term name="select-an-object-and-finish-the">Select object and finish this transform before you rotate.</term>
+    <term name="select-draws-a-rectangle-around-part">Select draw rectangle round part of picture. Small arrow under Select also offer Free-hand selection: draw lasso round object. Canvas selection stay active when you change tools: drawing, brushes, fill, stamps, erasing, paths and text only affect selected pixels. Holes stay protected. Escape unselect and allow full painting again. Pasted images float above canvas and no restrict paint under them. Return to Select or Lasso move or transform canvas selection. Drag inside selected area move am. Arrow keys move view. Alt plus arrow nudge selection one pixel; Alt+Shift move ten. Escape place am.
+
+Copy keep original. Cut remove am. Paste make new movable selection. Paste from open image file as selection. Drag image file from Finder or file manager into window paste am immediately. Bigger pasted picture expand canvas.
+
+Transparent selection skip pixels wey exactly match Alt. Crop keep only selected rectangle. If nothing selected, Crop first switch to Select so you fit mark area. Delete remove selected content. Ctrl+A then Delete clear whole picture without drag. Without selection, Delete clear canvas to Alt.
+
+Lasso wey tighten follow nearest connected object around lasso centre using perceptual colour differences, soft edges and tolerance for small JPEG variations. Magic wand select similar colours everywhere for canvas from one click, even separate islands. Its tolerance use same perceptual colour family. Lasso for inside empty space select connected background region inside shape, expanding beyond loop wey you draw. Ctrl add freeform lasso region; Alt subtract one, no matter lasso mode. Moving contours show every island and hole.
+
+Guide, drafting triangle beside Path, protect artwork without entering picture. Click corners; click earlier corner connect back, or first corner close am. Next edge preview under pointer. Right-click cancel pending edge and remove lone first anchor; Set guide close retained outline. Drag nodes or body move am. Protect body, wey filled square also control, block inside. Otherwise only lines block Pencil, Brush, Fill and Stamp. Choose Guide with selection protect outline directly. Click Guide again or choose Remove guide for arrow menu remove am. Menu also get Edit guide and Swap segment: choose Bezier or Arc, click segment, drag handles. Right-click return normal guide editing. Cut with guide and no pixel selection only remove guide; picture stay intact. Selection, Path, shapes, text, cut, paste, crop, resize, reshape and changing atlas frames clear guide.</term>
+    <term name="select-or-lasso-an-object-before">Select object or use lasso round am before you reshape am.</term>
+    <term name="select-peg">Choose peg</term>
+    <term name="selected">, selected</term>
+    <term name="selected-gradient-stop">Gradient stop wey you select</term>
+    <term name="selected-sequence">Sequence wey you select</term>
+    <term name="selection">Selection</term>
+    <term name="separate-copies-your-original-file-stays">Separate copies; your original file no go change.</term>
+    <term name="set-as-desktop-background">Use as desktop background</term>
+    <term name="set-guide">Set guide</term>
+    <term name="set-source">Set source</term>
+    <term name="settings">Settings</term>
+    <term name="settings-ellipsis">Settings…</term>
+    <term name="shadow">Shadow</term>
+    <term name="shape">Shape</term>
+    <term name="shapes">Shapes</term>
+    <term name="shared-palette">Palette wey all go use</term>
+    <term name="sharpen">Sharpen</term>
+    <term name="shield-300">Shield 300</term>
+    <term name="shield-42">Shield 42</term>
+    <term name="show-or-hide">Show or hide</term>
+    <term name="six-point-star">Star with six points</term>
+    <term name="size">Size</term>
+    <term name="size-3-px">Size: 3 px</term>
+    <term name="size-fragment-label">Size: </term>
+    <term name="size-in-pixels">Size for pixels</term>
+    <term name="size-px">Size (px)</term>
+    <term name="skew">Skew</term>
+    <term name="skew-angles-must-be-between-80">Skew angles must dey between -80 and 80 degrees.</term>
+    <term name="skew-degrees">Skew (degrees)</term>
+    <term name="skip-existing">Skip existing files</term>
+    <term name="skipped">E skip am</term>
+    <term name="slate-felt">Slate felt</term>
+    <term name="small-average-5-5">Small average (5 × 5)</term>
+    <term name="smooth">Smooth</term>
+    <term name="smooth-lines">Smooth lines</term>
+    <term name="smudge">Smudge</term>
+    <term name="snapshot">?
+Snapshot: </term>
+    <term name="soft-eraser">Soft eraser</term>
+    <term name="soft-pastel">Soft pastel</term>
+    <term name="solid">Solid</term>
+    <term name="solid-color">Solid colour</term>
+    <term name="solid-color-hex">Solid colour (hex)</term>
+    <term name="solid-material-fill">Solid / material fill</term>
+    <term name="source">Source: </term>
+    <term name="source-current-image">Source: this current picture</term>
+    <term name="source-files">Source files</term>
+    <term name="source-image">Source image</term>
+    <term name="spacing-px">Spacing (px)</term>
+    <term name="spirograph">Spirograph</term>
+    <term name="spirograph-guides-inserts-and-pegs">Spirograph guides, inserts and pegs</term>
+    <term name="spirograph-tools">Spirograph tools</term>
+    <term name="split-a-sprite-sheet-or-create">Split sprite sheet or make set of icon or cursor sizes.</term>
+    <term name="split-the-whole-image-into-equal">Split whole picture into frames wey get same size.</term>
+    <term name="spray-can">Spray can</term>
+    <term name="sprite-grid">Sprite grid…</term>
+    <term name="sprite-sheet-grid">Sprite sheet grid</term>
+    <term name="square-288">Square 288</term>
+    <term name="square-48">Square 48</term>
+    <term name="stabilizer">Stabilizer</term>
+    <term name="stamp">Stamp</term>
+    <term name="stamp-image">Stamp picture…</term>
+    <term name="stamp-shape">Stamp shape</term>
+    <term name="stamp-size">Stamp size</term>
+    <term name="start-marker">Start mark</term>
+    <term name="start-mesh">Start mesh</term>
+    <term name="start-stroke">Start stroke</term>
+    <term name="states">States…</term>
+    <term name="status-bar">Status bar</term>
+    <term name="step-pixels">Step (pixels)</term>
+    <term name="sticky-note">Sticky note</term>
+    <term name="stop">Stop</term>
+    <term name="stop-color">Stop colour</term>
+    <term name="stop-fragment">Stop </term>
+    <term name="straw-mat">Straw mat</term>
+    <term name="strength">Strength</term>
+    <term name="strength-percent">Strength %</term>
+    <term name="strikeout">Strikeout</term>
+    <term name="stroke-style">Stroke style</term>
+    <term name="sunset-fire">Sunset fire</term>
+    <term name="superimpose">Put am on top</term>
+    <term name="support-braid">Support braid</term>
+    <term name="support-lens">Support lens</term>
+    <term name="swap-orientation">Swap direction</term>
+    <term name="swap-segment">Swap segment</term>
+    <term name="target-images">Target images</term>
+    <term name="teardrop">Teardrop</term>
+    <term name="terracotta-felt">Terracotta felt</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">Test custom sizes and cursor hotspots inside the app wey go use am.</term>
+    <term name="text">Text</term>
+    <term name="text-size">Text size</term>
+    <term name="text-tools">Text tools</term>
+    <term name="the-bucket-fills-the-connected-patch">Bucket fill connected patch wey you click. Closed outline keep colour inside; even tiny gap let am reach outside. Undo if e go farther than you want. Patterns use same region, with Primary and Alt making design.
+
+Click eraser icon choose Hard or Soft from arrow menu, or select Blur, Sharpen or Smudge. Eraser tab keep effect controls. Use Size set diameter. Custom size come after 64 px; bottom size button also accept 1–1024 px. Round pink preview show area wey e go touch. Hard clear every touched pixel to transparency. Soft erase strongest under centre and reduce near edge. Blur, Sharpen and Smudge work on existing pixels instead of clearing. Undo restore changes. Hand-held eyedropper set Primary with left-click and Alt with right-click. Hold drag am move view. Eyedropper default na Exact pixel; Small average and Representative sample 5×5 region. Representative reject isolated light and dark spots. Optional lens preview sample.
+
+Magnifying glass show round 8× pixel preview centred on pointer. Click zoom in around point; right-click zoom out. Bottom slider reach 1600%. Pencil preview exact pixel under tip before you click. Hover previews and zoom no change saved picture.</term>
+    <term name="the-clipboard-has-no-image">Clipboard no get picture.</term>
+    <term name="the-clipboard-image-has-invalid-or">Clipboard picture pixel shape no valid or e no safe.</term>
+    <term name="the-desktop-display-size-is-unavailable">Desktop display size no dey available.</term>
+    <term name="the-file-changed-or-became-unavailable">File don change or no dey available for disk. Replace am with local drawing?</term>
+    <term name="the-generated-texture-follows-your-brush">Texture wey e generate go follow your brush.
+Lighting and dye na part of the texture.</term>
+    <term name="the-hotspot-is-the-pixel-used">Click point na pixel wey cursor use when e click.</term>
+    <term name="the-image-exceeds-the-window-s">Picture pass resources wey window get to display am</term>
+    <term name="the-margins-must-leave-room-for">Margins must leave space for picture.</term>
+    <term name="the-name-plan-paint">The name Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">Native dialog service no fit complete request</term>
+    <term name="the-stamp-is-still-preparing-try">Stamp still dey prepare. Try reshape after e finish.</term>
+    <term name="the-stamp-preview-exceeds-the-display">Stamp preview pass display resource limit.</term>
+    <term name="the-transform-preview-exceeds-the-display">Transform preview pass display resource limit.</term>
+    <term name="themed">Themed</term>
+    <term name="this-skew-collapses-the-picture-choose">This skew go collapse picture. Choose smaller angles.</term>
+    <term name="tightening-lasso">Lasso wey tighten</term>
+    <term name="tile">Tile</term>
+    <term name="to-the-holy-one-blessed-be-lines">To the Holy One, make e name dey blessed, na from am all good things come.
+I dedicate this work with thanks for food wey keep human life, energy wey power our tools, and chance to weave information into work wey useful and fine.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">To the Holy One, make e name dey blessed, na from am all good things come. I dedicate this work with thanks for food wey keep human life, energy wey power our tools, and chance to weave information into work wey useful and fine.
+
+Author: Astra
+Sponsor: Rainstar
+Copyright (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint get license under PolyForm Noncommercial License 1.0.0: anybody fit use am, study am, change am and share am free, as long as e no be for business. Check LICENSE for the terms. The license no promise warranty.
+
+Your pictures na your own. No account, subscription, advertisement or upload service dey inside drawing workflow. Complete source and dependency notices dey with the project.</term>
+    <term name="tool">Tool</term>
+    <term name="tool-settings">Tool settings</term>
+    <term name="tool-size">Tool size</term>
+    <term name="toolbar-strip">Toolbar strip</term>
+    <term name="tools">Tools</term>
+    <term name="top-center">Top middle</term>
+    <term name="top-left">Top left</term>
+    <term name="top-right">Top right</term>
+    <term name="transform">Transform</term>
+    <term name="transparency">Transparency</term>
+    <term name="transparency-background-color-hex-rgb">Transparency background colour, hex RGB</term>
+    <term name="transparency-display">Transparency display</term>
+    <term name="transparent">Transparent</term>
+    <term name="transparent-pixels">Transparent pixels</term>
+    <term name="transparent-second-color">Transparent second colour</term>
+    <term name="transparent-selection">Transparent selection</term>
+    <term name="transparent-stamp">Transparent stamp</term>
+    <term name="trapezoid">Trapezoid</term>
+    <term name="triangle">Triangle</term>
+    <term name="triangle-288">Triangle 288</term>
+    <term name="triangle-42">Triangle 42</term>
+    <term name="triangle-54">Triangle 54</term>
+    <term name="turn-scaling-off-to-change-the">Turn scaling off to change canvas boundary.</term>
+    <term name="unable-to-allocate-the-rotated-view">E no fit allocate rotated view.</term>
+    <term name="underline">Underline</term>
+    <term name="undo">Undo</term>
+    <term name="undo-ctrl-command-z">Undo (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">Artwork wey never finish fit recover: File &gt; Recover artwork wey never finish…</term>
+    <term name="unset-guide">Remove guide</term>
+    <term name="untitled">No title</term>
+    <term name="up">Up</term>
+    <term name="up-arrow">Up arrow</term>
+    <term name="upscaling">Make bigger</term>
+    <term name="use-alt-color">Use Alt colour</term>
+    <term name="use-as-stamp">Use as stamp</term>
+    <term name="use-canvas-controls-to-position-the">Use canvas controls position drawing cursor and draw without dragging.</term>
+    <term name="use-gradient">Use gradient</term>
+    <term name="use-system-language">Use system language</term>
+    <term name="validate">Check</term>
+    <term name="variant-exported">Version don export.</term>
+    <term name="vary">Change am</term>
+    <term name="velvet-felt">Velvet → felt</term>
+    <term name="vertical">Vertical</term>
+    <term name="vertical-gap">Vertical gap</term>
+    <term name="vertical-margin">Vertical margin</term>
+    <term name="vertical-spacing">Vertical spacing</term>
+    <term name="view">View</term>
+    <term name="view-has-zoom-in-zoom-out">View get Zoom in, Zoom out, 100%, rulers, gridlines, status bar, Full screen and Fit window. Pixel gridlines show for 400% zoom and above. Ctrl or Command plus mouse wheel change zoom. Arrow keys move view; Shift move farther. Alt+arrows nudge selections or move through atlas frames. F11 switch full screen.
+
+Ctrl / Command shortcuts:
+N: New    O: Open    S: Save
+Shift+S or F12: Save as
+Z: Undo    Y or Shift+Z: Redo
+X: Cut    C: Copy    V: Paste
+A: Select all    P: Print
+E: Properties    W: Resize    I: Invert colours
+G: Gridlines
+
+Escape place selection or release path, clear loaded stamp or cancel text. F1 open this guide. R and +/- change loaded stamp.</term>
+    <term name="view-tilt">View tilt (°)</term>
+    <term name="wallpaper">Wallpaper</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">Wallpaper integration support GNOME, Cinnamon, Budgie and KDE. Use this desktop background settings with picture wey you save.</term>
+    <term name="warp-edges">Wrap edges</term>
+    <term name="watercolor">Watercolour</term>
+    <term name="watercolor-brush">Watercolour brush</term>
+    <term name="waves">Waves</term>
+    <term name="weave">Weave</term>
+    <term name="wheel">Wheel</term>
+    <term name="wheel-12">Wheel 12</term>
+    <term name="wheel-18">Wheel 18</term>
+    <term name="wheel-24">Wheel 24</term>
+    <term name="wheel-30">Wheel 30</term>
+    <term name="wheel-32">Wheel 32</term>
+    <term name="wheel-36">Wheel 36</term>
+    <term name="wheel-40">Wheel 40</term>
+    <term name="wheel-42">Wheel 42</term>
+    <term name="wheel-45">Wheel 45</term>
+    <term name="wheel-48">Wheel 48</term>
+    <term name="wheel-52">Wheel 52</term>
+    <term name="wheel-56">Wheel 56</term>
+    <term name="wheel-60">Wheel 60</term>
+    <term name="wheel-63">Wheel 63</term>
+    <term name="wheel-64">Wheel 64</term>
+    <term name="wheel-72">Wheel 72</term>
+    <term name="wheel-75">Wheel 75</term>
+    <term name="wheel-80">Wheel 80</term>
+    <term name="wheel-84">Wheel 84</term>
+    <term name="whole-sheet">Whole sheet</term>
+    <term name="width">Width</term>
+    <term name="width-px">Width (px)</term>
+    <term name="wigner-counterflow">Wigner opposite flow</term>
+    <term name="wordart-style">WordArt style</term>
+    <term name="wove-paper">Wove paper</term>
+    <term name="woven-cloth">Cloth wey dem weave</term>
+    <term name="wrap">Wrap</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+“Yes” go open copy wey recovery bring back. “No” go keep this snapshot for later. “Cancel” go stop browsing.
+E no go overwrite the original file.</term>
+    <term name="your-own-pattern-canvas">Your own pattern canvas</term>
+    <term name="zero-or-more">Zero or more</term>
+    <term name="zero-or-one">Zero or one</term>
+    <term name="zoom">Zoom</term>
+    <term name="zoom-in">Zoom in</term>
+    <term name="zoom-out">Zoom out</term>
+    <term name="zoom-percentage">Zoom percentage</term>
+    <term name="zoom-percentage-reset-to-100">Zoom percentage; reset to 100%</term>
+  </terms>
+</locale>

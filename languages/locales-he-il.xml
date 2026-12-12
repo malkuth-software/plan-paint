@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locale xml:lang="he-il" name="עברית" direction="rtl">
+  <terms>
+    <term name="1-make-your-first-picture">1. צרו את התמונה הראשונה שלכם</term>
+    <term name="10-put-words-in-your-picture">10. הוסיפו מילים לתמונה</term>
+    <term name="11-open-save-and-print">11. פתיחה, שמירה והדפסה</term>
+    <term name="12-view-and-keyboard-guide">12. מדריך תצוגה ומקלדת</term>
+    <term name="13-how-i-made-this-astra">13. איך יצרתי את זה - Astra</term>
+    <term name="14-free-for-everyone">14. חופשי לכולם</term>
+    <term name="2-colors-brushes-and-patterns">2. צבעים, מברשות ודוגמאות</term>
+    <term name="3-fill-erase-pick-and-magnify">3. מילוי, מחיקה, דגימה והגדלה</term>
+    <term name="3d-extrusion">בליטה 3D</term>
+    <term name="4-lines-curves-and-shapes">4. קווים, עקומות וצורות</term>
+    <term name="4-pixels">4× פיקסלים</term>
+    <term name="4-smooth">חלק 4×</term>
+    <term name="5-the-continuous-junction-path">5. מסלול צמתים רציף</term>
+    <term name="6-select-move-copy-and-paste">6. בחירה, הזזה, העתקה והדבקה</term>
+    <term name="7-the-rubber-stamp">7. חותמת הגומי</term>
+    <term name="8-resize-rotate-and-the-canvas">8. שינוי גודל, סיבוב ומשטח הציור</term>
+    <term name="9-reshape-an-object-like-soft">9. עצבו עצם מחדש כמו בד רך</term>
+    <term name="a4">A4</term>
+    <term name="about-plan-paint">אודות Plan Paint</term>
+    <term name="accessibility">נגישות</term>
+    <term name="actual-pixels">פיקסלים בפועל</term>
+    <term name="add">הוספה</term>
+    <term name="add-custom-dimensions-or-another-depth">הוספת מידות מותאמות או עומק צבע נוסף</term>
+    <term name="add-files">הוספת קבצים…</term>
+    <term name="add-fragment-label"> · הוספה: </term>
+    <term name="add-image">הוספת תמונה</term>
+    <term name="add-material">הוספת חומר</term>
+    <term name="add-missing-sizes-keep-existing-images">הוספת גדלים חסרים; שמירת תמונות קיימות</term>
+    <term name="add-to-batch">הוספה לאצווה</term>
+    <term name="add-to-custom-colors">הוספה לצבעים מותאמים</term>
+    <term name="additive-brushes">מברשות מוסיפות</term>
+    <term name="advanced">מתקדם</term>
+    <term name="after">אחרי</term>
+    <term name="airbrush">מברשת אוויר</term>
+    <term name="aligned-source">מקור מיושר</term>
+    <term name="all-images">כל התמונות</term>
+    <term name="all-representations">כל הייצוגים</term>
+    <term name="alpha">אלפא</term>
+    <term name="alpha-changes-on-save">שינויי אלפא בשמירה</term>
+    <term name="alpha-counts-zero-partial-opaque">ספירת אלפא: אפס / חלקית / אטומה</term>
+    <term name="alpha-statistics">נתוני אלפא</term>
+    <term name="alpha-threshold">סף אלפא</term>
+    <term name="alpha-tools">כלי אלפא</term>
+    <term name="alpha-tools-ellipsis">כלי אלפא…</term>
+    <term name="alt">Alt</term>
+    <term name="alt-carries-body">Alt ממלא את הגוף</term>
+    <term name="alt-click">לחיצת Alt</term>
+    <term name="an-independent-implementation-inspired-by">מימוש עצמאי בהשראת Paint של Windows 7/10.
+Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporation.</term>
+    <term name="anchor">עוגן</term>
+    <term name="angle">זווית</term>
+    <term name="angle-degrees">זווית (°)</term>
+    <term name="any-depth">כל עומק</term>
+    <term name="applies-inside-the-selection-alpha-is">חל בתוך הבחירה. האלפא נשמרת.</term>
+    <term name="applies-to-the-canvas-alpha-is">חל על משטח הציור. האלפא נשמרת.</term>
+    <term name="apply">החל</term>
+    <term name="apply-rotation">החלת סיבוב</term>
+    <term name="apply-to">החלה על</term>
+    <term name="arc">קשת</term>
+    <term name="asset-bookmark-storage-is-unavailable">אחסון סימניות המשאבים אינו זמין.</term>
+    <term name="asset-changed-while-loading-refresh-its">המשאב השתנה בזמן הטעינה. רעננו את התצוגה המקדימה.</term>
+    <term name="asset-preview">תצוגת משאב</term>
+    <term name="asset-type">סוג משאב</term>
+    <term name="assets-in-folder">משאבים בתיקייה</term>
+    <term name="atlas">אטלס</term>
+    <term name="atlas-frames">מסגרות אטלס</term>
+    <term name="atlas-sprite-sheets-icons-and-cursors">אטלס: גיליונות דמויות, סמלים וסמנים</term>
+    <term name="author-astra-sponsor-rainstar">מחבר: Astra
+נותן חסות: Rainstar</term>
+    <term name="automatic-recovery-could-not-save">השמירה לשחזור אוטומטי נכשלה: </term>
+    <term name="automatic-recovery-is-unavailable">שחזור אוטומטי אינו זמין: </term>
+    <term name="background">רקע</term>
+    <term name="background-and-labels-are-exported-source">הרקע והתוויות נכללים בייצוא. תמונות המקור אינן משתנות.</term>
+    <term name="bar">פס</term>
+    <term name="bar-40">מוט 40</term>
+    <term name="basic">בסיסי</term>
+    <term name="batch">אצווה…</term>
+    <term name="batch-production">עיבוד באצווה</term>
+    <term name="batch-production-ellipsis">עיבוד באצווה…</term>
+    <term name="before">לפני</term>
+    <term name="bend">כיפוף</term>
+    <term name="bezier">בזייה</term>
+    <term name="bible-paper">נייר תנ״ך</term>
+    <term name="billiard-green">ירוק ביליארד</term>
+    <term name="bitmap-images">תמונות מפת סיביות</term>
+    <term name="black-and-white">שחור ולבן</term>
+    <term name="blank-uses-the-cups-default-printer">שדה ריק משתמש במדפסת ברירת המחדל של CUPS.</term>
+    <term name="blue">כחול</term>
+    <term name="blur">טשטוש</term>
+    <term name="bold">מודגש</term>
+    <term name="bold-peg">יתד עבה</term>
+    <term name="book-paper">נייר ספר</term>
+    <term name="bookmark-folder">הוספת תיקייה לסימניות</term>
+    <term name="bookmarks">סימניות</term>
+    <term name="bottom-center">מרכז למטה</term>
+    <term name="bottom-left">שמאל למטה</term>
+    <term name="bottom-right">ימין למטה</term>
+    <term name="bricks">לבנים</term>
+    <term name="brightness">בהירות</term>
+    <term name="brightness-contrast">בהירות / ניגודיות</term>
+    <term name="brightness-percent">בהירות %</term>
+    <term name="brightness-saturation-noise">רעש בהירות / רוויה</term>
+    <term name="bristle">זיפים</term>
+    <term name="bristle-brush">מברשת זיפים</term>
+    <term name="browse-assets">עיון במשאבים</term>
+    <term name="browse-assets-ellipsis">עיון במשאבים…</term>
+    <term name="brush">מברשת</term>
+    <term name="brush-size">גודל מברשת</term>
+    <term name="brushed-sapphire">ספיר מוברש</term>
+    <term name="brushes">מברשות</term>
+    <term name="burst">התפרצות</term>
+    <term name="buttons">כפתורים</term>
+    <term name="calligraphy-1">קליגרפיה 1</term>
+    <term name="calligraphy-2">קליגרפיה 2</term>
+    <term name="calligraphy-brush-1">מברשת קליגרפיה 1</term>
+    <term name="calligraphy-brush-2">מברשת קליגרפיה 2</term>
+    <term name="cancel">ביטול</term>
+    <term name="cancelled">בוטל</term>
+    <term name="cannot-create-a-desktop-service-channel">לא ניתן ליצור ערוץ לשירות שולחן העבודה.</term>
+    <term name="cannot-create-a-temporary-print-file">לא ניתן ליצור קובץ הדפסה זמני.</term>
+    <term name="cannot-read-custom-pattern">לא ניתן לקרוא את הדוגמה המותאמת</term>
+    <term name="cannot-write-the-print-job">לא ניתן לכתוב את משימת ההדפסה.</term>
+    <term name="canvas-controls">פקדי משטח הציור</term>
+    <term name="canvas-height">גובה משטח הציור</term>
+    <term name="canvas-resource-synchronization-failed">סנכרון משאבי משטח הציור נכשל</term>
+    <term name="canvas-surround">סביבת משטח הציור</term>
+    <term name="canvas-text">טקסט במשטח הציור</term>
+    <term name="canvas-width">רוחב משטח הציור</term>
+    <term name="canvas-x">X במשטח הציור</term>
+    <term name="canvas-y">Y במשטח הציור</term>
+    <term name="capture-place-stamp">לכידה / הנחת חותמת</term>
+    <term name="cargo-net">רשת מטען</term>
+    <term name="carpet-generator">מחולל שטיחים</term>
+    <term name="carpet-generator-ellipsis">מחולל שטיחים…</term>
+    <term name="carpet-settings">הגדרות שטיח…</term>
+    <term name="cell-height">גובה תא</term>
+    <term name="cell-width">רוחב תא</term>
+    <term name="center">מרכוז</term>
+    <term name="center-guide">מרכוז מדריך</term>
+    <term name="changes-to-icon-images">שינויים בתמונות הסמל</term>
+    <term name="charcoal">פחם</term>
+    <term name="charcoal-velvet">קטיפה פחמית</term>
+    <term name="checkerboard">לוח משבצות</term>
+    <term name="chevron">שברון</term>
+    <term name="choose-a-folder-to-review-outputs">יש לבחור תיקייה לבדיקת הפלטים.</term>
+    <term name="choose-a-json-filename-for-this">יש לבחור שם קובץ JSON לדוח זה.</term>
+    <term name="choose-a-png-filename-for-this">יש לבחור שם קובץ PNG לייצוא זה.</term>
+    <term name="choose-a-shape-in-the-little">בחרו צורה בגלריה הקטנה. לחצו פעם אחת לעיגון, הזיזו את העכבר לקביעת הגודל, ואז לחצו שוב להנחה. קובץ &gt; הגדרות &gt; קווים וצורות מציע גם לחיצה, החזקה, שחרור. חומרים בוחר את העיצוב; Alt ממלא את הגוף מקצה את Alt לפנים. מתגי קצה ומילוי מכבים כל אחד מהחלקים. גודל קובע את עובי המתאר. החזיקו Ctrl בציור צורה סגורה כדי להשאיר את הלחיצה הראשונה במרכזה. עיגולים, כוכבים ומצולעים משוכללים גדלים לפי רדיוס; צורות סגורות אחרות גדלות באופן סימטרי לעבר הסמן. החזיקו Shift לקווים מוגבלים ולצורות שוות־צלעות.
+
+בחרו בזייה או קשת והניחו את קו ההתחלה בשתי לחיצות (או בגרירה כשהאפשרות מופעלת). לבזייה ידית בקרה נגררת מכל קצה; לקשת ידית אמצע אחת. המשיכו לגרור עד שהעקומה מתאימה. ביטול פעולה וביצוע מחדש משאירים את הפקדים ניתנים לעריכה. Escape או כלי אחר משחררים את העקומה ושומרים על הציור. אם הנחתם רק נקודה ראשונה, Escape או לחיצה ימנית מבטלים אותה בלי להשאיר עוגן או סימן. לחיצה ימנית מבטלת גם צורה לא גמורה. מצולע נוצר בלחיצה על פינות; לחיצה על הפינה הראשונה סוגרת אותו. גם Escape מסיים אותו.</term>
+    <term name="choose-a-target-to-set-its">בחרו יעד, מקור ועומק צבע. סמנו כל החלפה בנפרד.</term>
+    <term name="choose-an-ico-cur-filename-matching">יש לבחור שם קובץ ICO/CUR המתאים לייצוא זה.</term>
+    <term name="choose-dimensions-between-1-and-32768">בחרו ממדים בין 1 ל־32768 פיקסלים.</term>
+    <term name="choose-folder">בחירת תיקייה…</term>
+    <term name="choose-free-form-selection-from-the">בחרו בחירה חופשית מהחץ של בחירה. ציירו סביב העצם כולו. לאחר מכן בחרו בחירה &gt; התחלת רשת עיוות. Paint מניח רשת גסה של ידיות כחולות סביב הקצה ובפנים. ריווח רשת קטן יותר מספק יותר ידיות. גררו ידית כדי למתוח את העצם. אזהרה אדומה מציינת שהתנועה תקפל את הרשת, ולכן נשמרת הצורה הבטוחה האחרונה. לחצו Escape לסיום, או ביטול פעולה לשחזור העצם המקורי.
+
+ההכנה הראשונה עשויה לארוך כמה שניות. אפשר להזיז ידיות בזמן ההכנה. תצוגת הגרירה משתמשת בדגימות נקודתיות; בסיום מתבצעת אינטגרציה על שטחי פיקסלי היעד. המקור יכול להכיל לכל היותר מיליון פיקסלים. בחרו עצם קטן יותר או שנו תחילה את גודלו אם Paint מסביר שהוא גדול מדי.</term>
+    <term name="choose-hole">בחירת חור</term>
+    <term name="choose-lift-wheel-to-move-without">בחרו „הרמת גלגל” כדי להזיז ללא ציור. קו מתאר בצבע ענבר מציין שהגלגל מחוץ למסילה. הניחו את הגלגל על המוביל ואז בחרו „הפעלה”. „קנה מידה” משנה את גודל המתקן. Escape מבטל הזזה או שינוי גודל.</term>
+    <term name="choose-paper-dimensions-larger-than-twice">בחרו ממדי נייר גדולים מפעמיים השוליים.</term>
+    <term name="choose-path-at-the-right-of">בחרו מסלול מימין לבית. לחצו להנחת כל פינה; המקטע הבא עוקב אחר הסמן עד הלחיצה. נקודות כחולות מסמנות צמתים ניתנים לעריכה. גררו נקודה בלחצן הימני להזזתה, יחד עם כל הענפים החולקים את הצומת.
+
+בעת הארכת רצף, לחצו על צומת קודם כדי להתחבר אליו ולסיים את הרצף. לחצו שוב כדי להתחיל בו ענף נוסף. לחצו לחיצה ימנית במשטח ריק כדי לסיים את הרצף הנוכחי, ואז במקום אחר להתחלת רצף נפרד. אם קיימת רק נקודת העיגון הראשונה, לחיצה ימנית מבטלת אותה ואת הקו הממתין. רצפים קודמים נשארים גלויים כאשר חדשים חופפים להם. ביטול פעולה וביצוע מחדש שומרים על הגאומטריה הניתנת לעריכה. Escape או החלפת כלי מסיימים את המסלולים ומשחררים את כל הצמתים, תוך השארת הציור.
+
+מסלול רציף משאיר כל רצף פתוח. בטלו את הסימון כדי להוסיף צלע סוגרת. מצולע רגיל נסגר בלחיצה על פינת הפתיחה.
+
+מסלול &gt; החלפת מקטע מציע בזייה וקשת. בחרו אחד, לחצו על מקטע פעיל בין צמתים כחולים וגררו את הפקדים שלו. לחיצה ימנית חוזרת לעריכת מסלול רגילה.
+
+מסלול &gt; צורה ביד חופשית מאפשר לצייר מתאר רציף תוך החזקת לחצן העכבר. שחררו כדי לסגור ולצבוע אותו בחומרי קצה, מילוי, ראשי ו־Alt הנוכחיים.</term>
+    <term name="choose-path-then-enable-edit-nodes">בחרו «מסלול» והפעילו את «עריכת צמתים» כדי לגרור צמתים בלחצן העכבר הראשי. לחצו על קטע מעוקל קיים כדי להציג את הידיות המרובעות שלו. הדגשה זהובה בהירה מראה מה ניתן לגרור. לחיצה בשטח ריק אינה מוסיפה דבר. כל גרירה היא שלב ביטול אחד. כבו את «עריכת צמתים» או בחרו «המשך מסלול» כדי להוסיף שוב קטעים.</term>
+    <term name="choose-replacements-individually">בחירת החלפות בנפרד</term>
+    <term name="choose-settings-canvas-controls-to-draw">בחרו הגדרות &gt; פקדי משטח הציור כדי לצייר בלי להחזיק לחצן של התקן הצבעה. הזינו X במשטח הציור ו־Y במשטח הציור בפיקסלים של התמונה המקורית, ואז בחרו מעבר למיקום. לחיצה ראשית ולחיצת Alt מבצעות לחיצה אחת. התחלת משיכה, כפתורי התנועה וסיום משיכה מציירים סימן רציף; צעד (פיקסלים) קובע כל תנועה. הגבלת צורה וציור מהמרכז מחליפים מקשי שינוי מוחזקים. כשמשטח הציור ממוקד, מקשי החצים מזיזים את מיקום הציור ו־Space לוחץ. ביטול פעולה מסיר את הסימן האחרון שהושלם.
+
+הפעילו גודל יתד באמצעות המקלדת או פעולת נגישות כדי להניח יתד בשקע הנבחר או בשקע הריק הראשון. מילוי יתדות טוען דיו. במשטח הדוגמה, מקשי החצים בוחרים פיקסל, Space צובע בשחור ו־Enter בלבן.
+
+בחרו שפה בהגדרות והפעילו מחדש את Plan Paint כדי להחיל אותה. שימוש בשפת המערכת עוקב אחר רשימת ההעדפות של מערכת ההפעלה. אנגלית מובנית ביישום ונשארת זמינה כשקובץ תרגום חסר. קובצי התרגום נמצאים בתיקיית languages.</term>
+    <term name="choose-stamp-at-the-right-of">בחרו חותמת מימין לבית. פתחו את כלי החותמת ובחרו אחת מ־39 מסכות, ובהן כוכבים, חצים, לבבות, בועות הסבר, עקומות והעיגול, הקפסולה, הריבוע והמלבן המקוריים. בחרו רוחב וגובה. המתאר שמתחת לסמן מראה מה יילכד. לחצו פעם אחת על חלק מהתמונה לטעינת החותמת. המקור נשאר בדף.
+
+כעת לחצו במקומות אחרים להדפסת עותקים חוזרים, או החזיקו וגררו לצביעה בדגימה. R מסובב את החותמת 15 מעלות עם כיוון השעון; Shift+R מסובב לכיוון השני. + מגדיל ו־- מקטין. מקשים אלה משנים את החותמת, לא את משטח הציור.
+
+חותמת שקופה שומרת פיקסלים שקופים ומדלגת על פיקסלים התואמים ל־Alt. כבו אותה כדי לכלול צבע רקע זה. השטח שמחוץ למסכה שנבחרה תמיד שקוף. לחיצה ימנית או Escape מנקים את הדגימה הישנה ומאפסים את סיבובה וקנה המידה שלה, גם בזמן ההכנה. הלחיצה הבאה במשטח בוחרת דגימה חדשה. חותמת &gt; לכידת חותמת חדשה עושה זאת גם כן; רצועת החותמת מכילה פקדי גודל וזווית. קשיות 1 שומרת את המסכה המדויקת; ערכים נמוכים מרככים את קצהּ. חותמת &gt; הוספת חומר משאירה את החותמת הישנה בחצי אטימות בזמן לכידת תוכן חדש, ואז ממזגת את פרטיו בחותמת בתהליך ריפוי. חומר חדש יכול למלא אזורים שקופים ולהרחיב את הצללית בתוך גבולות הלכידה. לחיצה נוספת על חותמת סוגרת את התפריט הפתוח.</term>
+    <term name="circle">עיגול</term>
+    <term name="circuits">מעגלים חשמליים</term>
+    <term name="circular">מעגלי</term>
+    <term name="clear-captured-stamp">ניקוי החותמת שנלכדה</term>
+    <term name="clear-guide">ניקוי מדריך</term>
+    <term name="clear-stamp">ניקוי חותמת</term>
+    <term name="click-hold-release">לחיצה, החזקה, שחרור</term>
+    <term name="click-move-click">לחיצה, הזזה, לחיצה</term>
+    <term name="click-pencil-in-home-then-hold">לחצו על עיפרון בבית, ואז החזיקו את לחצן העכבר והזיזו אותו על הנייר הלבן. שחררו כדי לעצור. נסו מברשות לסימנים רחבים יותר. בחרו ריבוע צבעוני קטן לשינוי הצבע.
+
+טעיתם? לחצו על חץ ביטול הפעולה המעוגל למעלה. אפשר גם להחזיק Ctrl וללחוץ Z. ב־Mac גם Command+Z עובד. ביצוע מחדש מחזיר שינוי.
+
+לחצו על לשונית רצועת הכלים הנבחרת כדי לכווץ אותה; לחצו שוב או בחרו לשונית אחרת לפתיחה. גלילת גלגל ומשטח מגע נעצרת כשמרכז אזור התצוגה מגיע לקצה משטח הציור. קובץ &gt; הגדרות שומר מכפיל מרחק גלילה בפיקסלי מסך, מותאם לזום, ומציע סביבת לבד בירוק טחב, חום ובז', וכן משטחים בצבע מט בגוני צפחה, חמר ושנהב. המשטח האפור־כחול המקורי נשאר ברירת המחדל. תצוגת שקיפות יכולה להשתמש במשבצות או בצבע אחיד לבחירה, בלי לשנות פיקסלים מיוצאים.</term>
+    <term name="click-primary-right-click-alt-drag">לחיצה: ראשי · לחיצה ימנית: Alt
+גרירה: הזזת התצוגה</term>
+    <term name="click-the-a-tool-then-click">לחצו על כלי A ואז על משטח הציור. הקלידו בתיבה. לשונית הטקסט מאפשרת לבחור גופן, גודל, הדגשה, נטייה, קו תחתון, קו חוצה ורקע אטום. גררו הזזת טקסט למיקום התיבה וגררו את ידיות הקצה לשינוי גודלה. גלישת מילים מעבירה מילים שלמות לשורה הבאה; כבו אותה לשימוש בשבירות שורה מפורשות בלבד. צבע 1 צובע את האותיות; Alt צובע רקע אטום. הנחת טקסט מטביעה את המילים בתמונה. ביטול טקסט מוחק אותן. ביטול פעולה מסיר טקסט שהונח אם שיניתם את דעתכם. Ctrl+Enter מניח טקסט; Escape מבטל אותו.
+
+DynaPuff, Bubble Sans, Anton ו־Titan One הם גופני כרזות המצורפים לתוכנה. קווי מתאר לאותיות מצייר את ראשי סביב המתארים והחללים הפנימיים, ו־Alt ממלא את גוף האות. כוונו את רוחב המתאר. WordArt מציע בליטה, הבלטה ומעבר מראשי ל־Alt. הטיה, פרספקטיבה וכיפוף משנים את תצוגת הטקסט הניתנת לעריכה; איפוס מחזיר גאומטריה ועיצוב פשוטים.</term>
+    <term name="click-to-add-a-stop-drag">לחצו להוספת נקודת מעבר; גררו את הידית להזזה</term>
+    <term name="clipboard">לוח העריכה</term>
+    <term name="clone-exactly">שכפול מדויק</term>
+    <term name="close">סגירה</term>
+    <term name="close-paint-help">סגירת העזרה של Paint</term>
+    <term name="cloud-callout">בועת הסבר בענן</term>
+    <term name="cobblestones">אבני ריצוף</term>
+    <term name="color">צבע</term>
+    <term name="color-alpha">צבע ואלפא</term>
+    <term name="color-depth">עומק צבע</term>
+    <term name="color-ellipsis">צבע…</term>
+    <term name="color-fragment"> צבע </term>
+    <term name="color-gradient">מעבר צבע</term>
+    <term name="color-match">התאמת צבע</term>
+    <term name="color-picker">בוחר צבעים</term>
+    <term name="color-stops">נקודות צבע</term>
+    <term name="colors">צבעים</term>
+    <term name="colors-preview-is-the-prepared-result"> צבעים — התצוגה המקדימה היא התוצאה המוכנה</term>
+    <term name="columns">עמודות</term>
+    <term name="compare">השוואה…</term>
+    <term name="compare-contact-sheet">השוואה / גיליון תמונות</term>
+    <term name="compatibility-notes">הערות תאימות</term>
+    <term name="completed">הושלם</term>
+    <term name="constrain-shape">הגבלת צורה</term>
+    <term name="contact-sheet-preview">תצוגת גיליון תמונות</term>
+    <term name="continue-path">המשך מסלול</term>
+    <term name="continuous-path">מסלול רציף</term>
+    <term name="contour">קווי מתאר</term>
+    <term name="contour-relief">תבליט קווי מתאר</term>
+    <term name="contrast">ניגודיות %</term>
+    <term name="conv-area">CONV* שטח</term>
+    <term name="conv-minification">CONV* הקטנה</term>
+    <term name="conv-point">CONV* נקודה</term>
+    <term name="convert-to-black-and-white">המרה לשחור ולבן</term>
+    <term name="convert-to-ico">המרה ל־ICO</term>
+    <term name="copies">עותקים</term>
+    <term name="copper">נחושת</term>
+    <term name="copy">העתקה</term>
+    <term name="copy-alpha">העתק אלפא</term>
+    <term name="copy-paper">נייר צילום</term>
+    <term name="copy-path">העתקת נתיב</term>
+    <term name="copyright-c-2026-joshuah-rainstar-gmail">Copyright (c) 2026 joshuah.rainstar@gmail.com
+מופץ ברישיון PolyForm Noncommercial License 1.0.0.
+חינם לשימוש לא מסחרי; התנאים מפורטים בקובץ LICENSE.</term>
+    <term name="corner-radius-px">רדיוס פינה (פיקסלים)</term>
+    <term name="cotton-rag">נייר כותנה</term>
+    <term name="could-not-copy-the-asset-path">לא ניתן להעתיק את נתיב המשאב.</term>
+    <term name="could-not-copy-the-image-to">לא ניתן להעתיק את התמונה ללוח</term>
+    <term name="could-not-load-the-selected-folder">לא ניתן לטעון את התיקייה או המשאב שנבחרו.</term>
+    <term name="could-not-read-files-from-the">לא ניתן לקרוא קבצים מהלוח</term>
+    <term name="could-not-read-the-image-clipboard">לא ניתן לקרוא את תמונת הלוח</term>
+    <term name="could-not-reveal-the-selected-asset">לא ניתן להציג את המשאב שנבחר.</term>
+    <term name="could-not-save-custom-pattern">לא ניתן לשמור את הדוגמה המותאמת</term>
+    <term name="crayon">צבע שעווה</term>
+    <term name="crescent">סהר</term>
+    <term name="crisp">חד</term>
+    <term name="crop">חיתוך</term>
+    <term name="cross">צלב</term>
+    <term name="crosshatch">קווים מצטלבים</term>
+    <term name="crosswind">רוח צד</term>
+    <term name="ctrl-click-frames-to-select-a"> · לחצו על מסגרות עם Ctrl לבחירת רצף; השתמשו בקודם / הבא כדי לעבור בו.</term>
+    <term name="current">, נוכחי</term>
+    <term name="current-image">התמונה הנוכחית</term>
+    <term name="current-settings">הגדרות נוכחיות</term>
+    <term name="current-tool-size-choose-custom-size">גודל הכלי הנוכחי; בחרו גודל מותאם</term>
+    <term name="cursor-hotspot">נקודה פעילה בסמן</term>
+    <term name="cursor-sizes">גדלי סמן</term>
+    <term name="cursor-sizes-ellipsis">גדלי סמן…</term>
+    <term name="custom">מותאם</term>
+    <term name="custom-color">צבע מותאם </term>
+    <term name="custom-colors">צבעים מותאמים</term>
+    <term name="custom-pattern">דוגמה מותאמת</term>
+    <term name="custom-pattern-canvas-black-and-white">משטח לדוגמה מותאמת — עיפרון שחור ולבן</term>
+    <term name="custom-pattern-pencil-only-left-black">דוגמה מותאמת · עיפרון בלבד · שמאל: שחור / ימין: לבן · 1–128 פיקסלים בכל צלע</term>
+    <term name="custom-size">גודל מותאם…</term>
+    <term name="cut">גזירה</term>
+    <term name="dark">כהה</term>
+    <term name="dashed">מקווקו</term>
+    <term name="default-printer">מדפסת ברירת מחדל</term>
+    <term name="delete">מחיקה</term>
+    <term name="deselect-peg">ביטול בחירת יתד</term>
+    <term name="destination-folder">תיקיית יעד</term>
+    <term name="diagnostic-overlay-on">שכבת סימון פסילה: פעילה</term>
+    <term name="diagonal">אלכסוני</term>
+    <term name="diamond">מעוין</term>
+    <term name="direction">כיוון</term>
+    <term name="disabled">מושבת</term>
+    <term name="discard-custom-target">הסרת יעד מותאם</term>
+    <term name="dismiss-reference">הסרת תמונת ייחוס</term>
+    <term name="display">תצוגה</term>
+    <term name="display-pixels-image-pixel"> פיקסלי מסך / פיקסל תמונה</term>
+    <term name="dither-12-5">רישות 12.5%</term>
+    <term name="dither-25">רישות 25%</term>
+    <term name="dither-37-5">רישות 37.5%</term>
+    <term name="dither-50">רישות 50%</term>
+    <term name="dither-62-5">רישות 62.5%</term>
+    <term name="dither-75">רישות 75%</term>
+    <term name="dither-87-5">רישות 87.5%</term>
+    <term name="dither-posterize">רישות / צמצום גוונים</term>
+    <term name="dither-posterize-ellipsis">רישות / צמצום גוונים…</term>
+    <term name="dither-result-preview">תצוגה מקדימה של תוצאת הרישות</term>
+    <term name="dithering">רישות</term>
+    <term name="dithering-and-posterizing">רישות וצמצום גוונים</term>
+    <term name="dithering-brush">מברשת רישות</term>
+    <term name="dithering-pattern">דוגמת רישות</term>
+    <term name="dotted">מנוקד</term>
+    <term name="double-arrow">חץ כפול</term>
+    <term name="down-arrow">חץ למטה</term>
+    <term name="draw-from-center">ציור מהמרכז</term>
+    <term name="drift">סחיפה</term>
+    <term name="duplicate-size-depth-entries">רשומות גודל ועומק כפולות</term>
+    <term name="dye-color-hex">צבע צבען (הקסדצימלי)</term>
+    <term name="dye-color-hex-rgb">צבע צבען, RGB הקסדצימלי</term>
+    <term name="dye-concentration">ריכוז צבען</term>
+    <term name="edge">קצה</term>
+    <term name="edit-colors">עריכת צבעים</term>
+    <term name="edit-colors-lines">עריכת
+צבעים</term>
+    <term name="edit-colors-title">עריכת צבעים</term>
+    <term name="edit-custom-pattern">עריכת דוגמה מותאמת…</term>
+    <term name="edit-guide">עריכת מדריך</term>
+    <term name="edit-nodes">עריכת צמתים</term>
+    <term name="edit-stops">עריכת נקודות עצירה</term>
+    <term name="editable-text-box-control-or-command">תיבת טקסט לעריכה. Control או Command + Enter מניחים אותה; Escape מבטל.</term>
+    <term name="editing-path-nodes-and-curves">עריכת צומתי נתיב ועקומות</term>
+    <term name="effect">אפקט</term>
+    <term name="effects">אפקטים</term>
+    <term name="egg-288">ביצה 288</term>
+    <term name="egg-40">ביצה 40</term>
+    <term name="eight-point-star">כוכב שמונה קודקודים</term>
+    <term name="electric-blue">כחול חשמלי</term>
+    <term name="emboss">תבליט</term>
+    <term name="embossed">מובלט</term>
+    <term name="emerald">אזמרגד</term>
+    <term name="emerald-velvet">קטיפת אזמרגד</term>
+    <term name="enable-canvas-rotation-handle">הפעלת ידית סיבוב למשטח הציור</term>
+    <term name="end-marker">סמן סיום</term>
+    <term name="english-built-in">אנגלית (מובנית)</term>
+    <term name="enhance-edges">חיזוק קצוות</term>
+    <term name="enter-a-finite-rotation-angle">הזינו זווית סיבוב סופית.</term>
+    <term name="enter-a-hex-rgb-color-such">הזינו צבע RGB הקסדצימלי, כגון ‎#1645C5.</term>
+    <term name="enter-a-matte-color-as-rrggbb">הזן צבע רקע בתבנית #RRGGBB.</term>
+    <term name="enter-a-six-digit-hex-color">הזינו צבע הקסדצימלי בן שש ספרות, כגון ‎#4F81BD.</term>
+    <term name="enter-the-transparency-color-as-hex">הזינו צבע שקיפות הקסדצימלי, כגון ‎#FF80C0.</term>
+    <term name="entries-select-a-file-to-preview">פריטים. בחרו קובץ לתצוגה מקדימה; פתחו תיקיות לניווט.</term>
+    <term name="entries-shown-listing-limited-narrow-the">פריטים מוצגים; הרשימה מוגבלת. יש לצמצם את החיפוש.</term>
+    <term name="eraser">מחק</term>
+    <term name="exact-pixel">פיקסל מדויק</term>
+    <term name="exact-profile-remove-unchecked-sizes">פרופיל מדויק; הסרת גדלים שלא סומנו</term>
+    <term name="exactly-one">אחד בדיוק</term>
+    <term name="existing-files">קבצים קיימים</term>
+    <term name="existing-images">תמונות קיימות</term>
+    <term name="exit">יציאה</term>
+    <term name="export">ייצוא…</term>
+    <term name="export-palette">ייצוא לוח צבעים…</term>
+    <term name="export-png-ellipsis-title">ייצוא PNG…</term>
+    <term name="export-png-title">ייצוא PNG</term>
+    <term name="export-representations">ייצוא ייצוגים</term>
+    <term name="export-to-a-separate-file-the">יש לייצא לקובץ נפרד; אי אפשר להחליף את המקור.</term>
+    <term name="exporting">מתבצע ייצוא…</term>
+    <term name="eye-60">עין 60</term>
+    <term name="eyedropper-sampling">דגימת טפטפת</term>
+    <term name="fabric-preset">בד מוגדר מראש</term>
+    <term name="failed">נכשל</term>
+    <term name="failed-fragment"> נכשל. </term>
+    <term name="fiber-crimp">סלסול סיבים</term>
+    <term name="fiber-diameter-m">קוטר סיב (μm)</term>
+    <term name="file">קובץ</term>
+    <term name="file-changed-outside-plan-paint">הקובץ השתנה מחוץ ל־Plan Paint.</term>
+    <term name="file-changed-while-reading-try-again">הקובץ השתנה במהלך הקריאה. נסו שוב.</term>
+    <term name="file-missing-from-disk">הקובץ חסר בדיסק.</term>
+    <term name="file-open-replaces-the-picture-with">קובץ &gt; פתיחה מחליף את התמונה בתמונה מהדיסק. שמירה כותבת את התמונה. שמירה בשם מאפשרת לבחור שם או פורמט חדש. PNG, TIFF ו־TGA יכולים לשמור שקיפות. JPEG קטן יותר לתצלומים אך מאבד פרטים בכל קידוד מחדש. BMP ו־JPEG משתמשים ברקע לבן באזורים שקופים.
+
+אפשר לפתוח PNG, JPEG, BMP בצבע ישיר, TIFF לא דחוס מסוג RGB/RGBA, TGA, WebP, SVG, AVIF, ICO ו־CUR, וגם HEIC/HEIF ב־macOS. WebP, AVIF ו־HEIC/HEIF מיועדים לייבוא בלבד. ייבוא GIF ו־BMP מבוסס לוח צבעים מושבת כי מסלולי הפענוח הזמינים אינם בטוחים לקבצים לא מהימנים. גם רכיבי תמונה רסטרית ב־SVG מושבתים. WebP מונפש ו־APNG אינם נתמכים. שמירה מייצאת יצירה רסטרית שטוחה; ICO ו־CUR שומרים את התמונות המרובות שלהם.
+
+היישום שואל לפני החלפת עבודה שלא נשמרה. ביטול משאיר אתכם כאן. הדפסה משתמשת בתיבת ההדפסה של המערכת, אם זמינה. שמרו עותק של תמונות החשובות לכם.
+
+תמונות אחרונות זוכר את שנים־עשר הקבצים האחרונים שנפתחו או נשמרו. מסורק או ממצלמה משתמש ב־Windows Image Acquisition ב־Windows. ב־Mac הוא פותח את Image Capture; ב־Linux את Document Scanner או XSane. בתוכנות הלכידה שמרו את התמונה ואז גררו אותה ל־Paint או בחרו הדבקה מתוך. נדרשים התקן מחובר ומנהל ההתקן שלו.
+
+הגדרה כרקע שולחן העבודה מציע מילוי (כיסוי המסך), ריצוף (חזרה) ומרכוז (שמירת גודל התמונה). פקודות אלה שומרות את העותקים המיוצאים בתיקיית ההעדפות הפרטית של Paint כדי שהיישום האחר יוכל להמשיך להשתמש בהם.</term>
+    <term name="file-settings-offers-an-interface-hue">קובץ &gt; הגדרות מציע גוון ממשק, כולל כחול, ורוד, סגול וירוק. התצוגה המקדימה משנה את הפקדים בלי לצבוע מחדש את התמונה, הסמלים או הכלים הנבחרים הזהובים. ביטול משחזר את המראה הקודם.
+
+שמירה מחליפה קובץ שהושלם באופן אטומי. שחזור מקריסה פועל כברירת מחדל במרווח של 60 שניות; ההגדרות מקבלות 15 עד 600 שניות. תמונות מצב ממתינות לסיום מחוות ושינויי צורה פעילים. הן שומרות תמונה שטוחה, ולא טקסט ניתן לעריכה, מדריכים, בחירות או היסטוריית ביטול.
+
+הפעלה ריקה מציעה יצירות לשחזור. קובץ &gt; שחזור יצירה שלא הושלמה פותח את אותו דפדפן. ״כן״ פותח עותק משוחזר שלא נשמר, ״לא״ שומר את תמונת המצב להמשך, ו״ביטול״ מפסיק את העיון. שמרו את העותק המשוחזר ביעד מפורש. שחזור לעולם אינו דורס את הקובץ המקורי. ההעדפות ורשומות השחזור הקיימות של Rainstar Paint נשארות זמינות ב־Plan Paint.</term>
+    <term name="file-unavailable-on-disk">הקובץ אינו זמין בדיסק.</term>
+    <term name="filename-prefix">קידומת שם קובץ</term>
+    <term name="fill">מילוי</term>
+    <term name="fill-pegs">מילוי יתדות</term>
+    <term name="fill-with-color">מילוי בצבע</term>
+    <term name="find-edges">זיהוי קצוות</term>
+    <term name="fine-glitter">נצנוץ עדין</term>
+    <term name="fine-peg">יתד דקה</term>
+    <term name="fine-wool-felt">לבד צמר עדין</term>
+    <term name="finish">סיום</term>
+    <term name="finish-stroke">סיום משיכה</term>
+    <term name="finish-text">סיום טקסט</term>
+    <term name="finish-the-current-stamp-transform-first">סיימו תחילה את שינוי החותמת הנוכחי.</term>
+    <term name="fit-artwork-within-image">התאמת הציור בתוך התמונה</term>
+    <term name="fit-height">התאמה לגובה</term>
+    <term name="fit-image">התאמה לתמונה</term>
+    <term name="fit-preview-nearest-sampling-no-enlargement">תצוגה מותאמת; דגימת השכן הקרוב, ללא הגדלה.</term>
+    <term name="fit-preview-use-page-setup-to">תצוגה מקדימה מותאמת. השתמשו בהגדרת עמוד לבחירת נייר וכיוון.</term>
+    <term name="fit-sheet">התאם גיליון</term>
+    <term name="fit-window">התאמה לחלון</term>
+    <term name="five-point-star">כוכב חמישה קודקודים</term>
+    <term name="flip-horizontal">היפוך אופקי</term>
+    <term name="flip-vertical">היפוך אנכי</term>
+    <term name="focus-canvas">מיקוד משטח הציור</term>
+    <term name="folder">תיקייה</term>
+    <term name="font">גופן</term>
+    <term name="font-family">משפחת גופנים</term>
+    <term name="font-size">גודל גופן</term>
+    <term name="for-i-know-the-plans-i-lines">כי אנכי ידעתי את המחשבות אשר אנכי חשב עליכם נאם יהוה מחשבות שלום ולא לרעה לתת לכם אחרית ותקוה.
+
+ירמיהו 29:11
+
+Plan Paint הוא שם היישום החל מגרסה 1.0. גרסאות קודמות נקראו Rainstar Paint.</term>
+    <term name="for-i-know-the-plans-i-lines-2">כי אנכי ידעתי את המחשבות אשר אנכי חשב עליכם נאם יהוה מחשבות שלום ולא לרעה לתת לכם אחרית ותקוה.
+ירמיהו 29:11</term>
+    <term name="foreground">קדמה</term>
+    <term name="four-point-star">כוכב ארבעה קודקודים</term>
+    <term name="frame">מסגרת </term>
+    <term name="frames"> מסגרות · </term>
+    <term name="free-form-selection">בחירה חופשית</term>
+    <term name="freehand-shape">צורה ביד חופשית</term>
+    <term name="from-scanner-or-camera">מסורק או ממצלמה…</term>
+    <term name="full-screen">מסך מלא</term>
+    <term name="full-screen-is-unavailable-from-this">מסך מלא אינו זמין במארח חלון זה.</term>
+    <term name="gallery">גלריה…</term>
+    <term name="gamma">גאמה</term>
+    <term name="gap">מרווח</term>
+    <term name="gear">גלגל שיניים</term>
+    <term name="gel-pen">עט ג'ל</term>
+    <term name="generate">יצירה</term>
+    <term name="generated-carpet-texture-preview">תצוגה מקדימה של מרקם השטיח שנוצר</term>
+    <term name="generation-effects-and-strip-previews-report">תצוגות מקדימות של יצירה, אפקטים ורצועות מציגות הגדלה וחיתוך; הפיקסלים השמורים אינם שומרים היסטוריה זו.</term>
+    <term name="geometry">גאומטריה</term>
+    <term name="glass-tile">אריח זכוכית</term>
+    <term name="gold">זהב</term>
+    <term name="gold-edge-handles-skew-square-handles">ידיות הקצה הזהובות מטות; הידיות המרובעות משנות גודל.
+גררו את ידית הסיבוב לסיבוב. Shift מצמיד למרווחי 15°. Escape מבטל בחירה.</term>
+    <term name="gradient-fills">מילויי מעבר צבע</term>
+    <term name="gradient-stop-color">צבע נקודת מעבר</term>
+    <term name="gradient-stops-click-to-add-drag">נקודות מעבר: לחצו להוספה, גררו להזזה; השתמשו בנקודה ובמיקום לעריכה במקלדת</term>
+    <term name="gradient-tools">כלי מעבר צבע</term>
+    <term name="gradients">מעברי צבע</term>
+    <term name="grain">גרעיניות</term>
+    <term name="grain-angle">זווית גרעיניות</term>
+    <term name="grain-scale">קנה מידה לגרעיניות</term>
+    <term name="grayscale">גווני אפור</term>
+    <term name="green">ירוק</term>
+    <term name="gridlines">קווי רשת</term>
+    <term name="guide">מדריך</term>
+    <term name="guides">מדריכים</term>
+    <term name="gunmetal">מתכת כהה</term>
+    <term name="hard-eraser">מחק קשה</term>
+    <term name="hardness">קשיות</term>
+    <term name="heal-continuous-clone">ריפוי / שכפול רציף</term>
+    <term name="healing">ריפוי</term>
+    <term name="heart">לב</term>
+    <term name="height">גובה</term>
+    <term name="height-px">גובה (px)</term>
+    <term name="hello-a-picture-can-begin-with">שלום! תמונה יכולה להתחיל בסימן קטן אחד. מדריך זה מראה היכן ללחוץ וכיצד לנסות שוב. סגרו את הספר ב־× שבפינתו השמאלית העליונה, או לחצו על כפתור ? בקצה הימני של רצועת הכלים. גם F1 מסתיר או מציג אותו.</term>
+    <term name="hex">הקסדצימלי</term>
+    <term name="hexagon">משושה</term>
+    <term name="hexagon-360">משושה 360</term>
+    <term name="hexagon-48">משושה 48</term>
+    <term name="hillshade-relief">תבליט מוצל</term>
+    <term name="home">בית</term>
+    <term name="horizontal">אופקי</term>
+    <term name="horizontal-gap">רווח אופקי</term>
+    <term name="horizontal-margin">שוליים אופקיים</term>
+    <term name="horizontal-spacing">ריווח אופקי</term>
+    <term name="hot">מודגש</term>
+    <term name="hotspot">נקודה פעילה…</term>
+    <term name="houndstooth">דוגמת שיני כלב</term>
+    <term name="hue">גוון</term>
+    <term name="hue-saturation">גוון / רוויה</term>
+    <term name="icon">סמל</term>
+    <term name="icon-sizes">גדלי סמלים</term>
+    <term name="icon-sizes-ellipsis">גדלי סמלים…</term>
+    <term name="icon-state-variants">גרסאות מצב של סמלים</term>
+    <term name="icon-tools">כלי סמלים</term>
+    <term name="icon-validation">אימות סמלים</term>
+    <term name="image">תמונה</term>
+    <term name="image-changed-reopen-alpha-tools">התמונה השתנתה. פתח מחדש את כלי האלפא.</term>
+    <term name="image-changed-reopen-effects">התמונה השתנתה. פתחו מחדש את האפקטים.</term>
+    <term name="image-changed-reopen-palette-conversion">התמונה השתנתה. פתח מחדש את המרת לוח הצבעים.</term>
+    <term name="image-order-comma-separated-numbers">סדר תמונות (מספרים מופרדים בפסיקים)</term>
+    <term name="image-properties">מאפייני תמונה</term>
+    <term name="images">תמונות</term>
+    <term name="import-palette">ייבוא לוח צבעים…</term>
+    <term name="index-paint">ציור לפי אינדקס</term>
+    <term name="indexed-1-4-8-bpp-24">מאונדקס: 1/4/8 סיביות; 2→4. אלפא &lt;128 שקוף; אחרת רקע לבן.</term>
+    <term name="indexed-output-alpha-threshold-128-white">פלט מאונדקס: סף אלפא 128, רקע לבן, ללא רישות.</term>
+    <term name="indexed-preview">תצוגה ממופתחת</term>
+    <term name="indexed-sources-dib">מקורות מאונדקסים → DIB</term>
+    <term name="inner-void-lasso">לאסו חלל פנימי</term>
+    <term name="input-black">שחור בקלט</term>
+    <term name="input-white">לבן בקלט</term>
+    <term name="inserts">התקנים</term>
+    <term name="install-document-scanner-simple-scan-or">התקינו את Document Scanner ‏(simple-scan) או XSane, ואז נסו שוב פקודה זו.</term>
+    <term name="interface-color">צבע ממשק</term>
+    <term name="interface-hue-0-to-359-degrees">גוון הממשק, 0 עד 359 מעלות; כחול מלכותי הוא 220</term>
+    <term name="interface-settings-saving-and-recovery">הגדרות ממשק, שמירה ושחזור</term>
+    <term name="invalid-color">צבע לא תקין</term>
+    <term name="invert">היפוך</term>
+    <term name="invert-selection">היפוך בחירה</term>
+    <term name="italic">נטוי</term>
+    <term name="ivory-felt">לבד שנהב</term>
+    <term name="jpeg-quality">איכות JPEG</term>
+    <term name="keep">שמירה</term>
+    <term name="keep-crash-recovery-snapshots">שמירת תמונות מצב לשחזור מקריסה</term>
+    <term name="keep-fragment-label">שמירה: </term>
+    <term name="kraft-paper">נייר קראפט</term>
+    <term name="labels">תוויות</term>
+    <term name="lag-px">השהיה (px)</term>
+    <term name="laid-paper">נייר פסים</term>
+    <term name="language">שפה</term>
+    <term name="language-and-accessible-drawing">שפה וציור נגיש</term>
+    <term name="language-changes-take-effect-after-restarting">שינוי השפה ייכנס לתוקף לאחר הפעלה מחדש של Plan Paint.</term>
+    <term name="leaf">עלה</term>
+    <term name="leave-atlas">יציאה מהאטלס</term>
+    <term name="left-arrow">חץ שמאלה</term>
+    <term name="legacy-xor-pixels">פיקסלי XOR ישנים</term>
+    <term name="legacy-xor-stamp-unavailable">XOR ישן: חותמת אינה זמינה.</term>
+    <term name="letter">Letter</term>
+    <term name="letter-treatment">עיצוב אותיות</term>
+    <term name="levels">רמות</term>
+    <term name="lift-wheel">הרמת גלגל</term>
+    <term name="light">בהיר</term>
+    <term name="light-direction">כיוון אור (°)</term>
+    <term name="lightning">ברק</term>
+    <term name="line">קו</term>
+    <term name="line-and-shape-rendering">ציור קווים וצורות</term>
+    <term name="linear">קווי</term>
+    <term name="lines-and-shapes">קווים וצורות</term>
+    <term name="load-alt">טעינת צבע חלופי</term>
+    <term name="load-and-operate">מילוי והפעלה</term>
+    <term name="load-primary">טעינת צבע ראשי</term>
+    <term name="loading-preview">טוען תצוגה מקדימה…</term>
+    <term name="local-8-magnifier">מגדלת מקומית 8×</term>
+    <term name="long-oval-300">אליפסה ארוכה 300</term>
+    <term name="long-oval-40">אליפסה ארוכה 40</term>
+    <term name="long-rack-144">מסילת שיניים ארוכה 144</term>
+    <term name="magic-wand-all-similar-colors">שרביט קסמים (כל הצבעים הדומים)</term>
+    <term name="magnification">הגדלה (×)</term>
+    <term name="magnifier">מגדלת</term>
+    <term name="maintain-aspect-ratio">שמירה על יחס ממדים</term>
+    <term name="many">רבים</term>
+    <term name="margin">שוליים</term>
+    <term name="marker">טוש</term>
+    <term name="mask">מסכה</term>
+    <term name="mask-dimensions-differ-enable-mask-resizing">המידות שונות. אפשר שינוי גודל של המסכה.</term>
+    <term name="mask-rgb-mean-mask-alpha-ignored">ממוצע RGB של המסכה; האלפא שלה לא נחשבת. RGB נשמר.</term>
+    <term name="materials">חומרים</term>
+    <term name="materials-includes-a-custom-tile-alongside">חומרים כולל אריח מותאם לצד גלריית הדוגמאות. בחרו עריכת דוגמה מותאמת לפתיחת המשטח הנפרד שלו. שמאל מצייר שחור; ימין מצייר לבן. התצוגה החוזרת מראה את מסכת החומר. הגדירו רוחב וגובה בין 1 ל־128 פיקסלים.
+
+לאריח ביטול פעולה וביצוע מחדש עצמאיים, והוא נשמר להפעלה הבאה. חזרה למשטח הציור הראשי משחזרת את התמונה, התצוגה, הבחירה וההיסטוריה. ראשי ו־Alt מספקים את הצבעים בעת הצביעה.</term>
+    <term name="matte-rgb">רקע RGB</term>
+    <term name="medium-peg">יתד בינונית</term>
+    <term name="mesh">רשת עיוות</term>
+    <term name="metallic-chrome">כרום מתכתי</term>
+    <term name="middle-left">שמאל באמצע</term>
+    <term name="middle-right">ימין באמצע</term>
+    <term name="missing-profile-sizes">גדלים חסרים בפרופיל</term>
+    <term name="mix-effect">אפקט ערבוב</term>
+    <term name="mix-existing-pixels">ערבוב פיקסלים קיימים</term>
+    <term name="more">עוד</term>
+    <term name="more-shapes">צורות נוספות</term>
+    <term name="mosaic-96-colors-per-hue">פסיפס (96 צבעים לכל גוון)</term>
+    <term name="moss-felt">לבד טחב</term>
+    <term name="move-down">הזזה למטה</term>
+    <term name="move-left">הזזה שמאלה</term>
+    <term name="move-right">הזזה ימינה</term>
+    <term name="move-text">הזזת טקסט</term>
+    <term name="move-to-position">מעבר למיקום</term>
+    <term name="move-up">הזזה למעלה</term>
+    <term name="moving-and-resizing-the-spirograph">הזזה ושינוי גודל של הספירוגרף</term>
+    <term name="moving-rooms">חדרים נעים</term>
+    <term name="nap-disorder">אי־סדר בסיבים</term>
+    <term name="native-host-services-are-not-attached">שירותי המארח המקוריים אינם מחוברים</term>
+    <term name="natural-pencil">עיפרון טבעי</term>
+    <term name="new">חדש</term>
+    <term name="new-fibers">סיבים חדשים</term>
+    <term name="new-output-folder">תיקיית פלט חדשה</term>
+    <term name="new-paper">נייר חדש</term>
+    <term name="next">הבא</term>
+    <term name="night-paper">נייר לילה</term>
+    <term name="no-color">ללא צבע</term>
+    <term name="no-fill">ללא מילוי</term>
+    <term name="no-outline">ללא קו מתאר</term>
+    <term name="none">ללא</term>
+    <term name="normal">רגיל</term>
+    <term name="normalize-sizes">אחידות גדלים</term>
+    <term name="not-drawn-from-the-svg"> · לא צויר מקובץ ה-SVG: </term>
+    <term name="ocean">אוקיינוס</term>
+    <term name="octagon">מתומן</term>
+    <term name="of"> מתוך </term>
+    <term name="offset-x">היסט X</term>
+    <term name="offset-y">היסט Y</term>
+    <term name="oil">שמן</term>
+    <term name="oil-brush">מברשת שמן</term>
+    <term name="ok">אישור</term>
+    <term name="one-or-more">אחד או יותר</term>
+    <term name="opacity">אטימות</term>
+    <term name="opacity-percent">אטימות %</term>
+    <term name="opaque">אטום</term>
+    <term name="opaque-matte-output">פלט עם רקע אטום</term>
+    <term name="open">פתיחה</term>
+    <term name="open-a-sprite-sheet-and-choose">פתחו גיליון דמויות ובחרו שורות ועמודות. שמות קבצים המכילים sprite, sheet, atlas, tileset, walk או idle מציעים הגדרה זו אוטומטית; השתמשו באטלס &gt; הגדרת רשת לכל תמונה אחרת. שוליים וריווח מטפלים בגיליונות עם ריפוד.
+
+לחצו על דמות ברצועה לעריכתה. Alt+Left / Alt+Right עוברים בין המסגרות, גם לאחר חזרה לבית לצביעה. לחצו עם Ctrl על כמה דמויות לשמירת רצף. הרחבת גלריה מציגה את השורות והעמודות המקוריות כדי להקל על בחירת רצף אנכי. כל המסגרות מחזיר את הרצף המלא. שמירה כותבת את הגיליון כולו. כל דמות היא משטח שטוח אחד; לא נוצרות שכבות או מכולת הנפשה.
+
+ICO ו־CUR פותחים כל גודל מאוחסן. נקודות פעילות של CUR ניתנות להזנה כפיקסלי X/Y או לבחירה באמצעות בחירה במשטח הציור. שמירה שומרת את כל הרשומות. שמירה בשם מתמונה ל־ICO או CUR מציעה גדלים תקניים. שמירה ל־PNG או לפורמט תמונה רגיל אחר מייצאת את תמונת הסמל הנוכחית.
+
+SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיובאים למשטח; שמירה בוחרת PNG, JPEG, BMP, TIFF, TGA, ICO או CUR. WebP ו־AVIF לייבוא בלבד; GIF אינו נתמך. גם WebP מונפש ו־APNG נדחים.
+
+גלישת קצוות מעבירה משיכות מברשת לקצוות הנגדיים וחוזרת על עותקים שכנים לבדיקת תפרים. שמירה על שקיפות משאירה כל ערך אלפא בזמן צביעה מחדש. לחיצה ימנית על מסגרת אחרת מציגה אותה מעל הנוכחית ב־50% בלי לשנות את המסגרת הנוכחית או את התמונה המיוצאת; הסרת תמונת ייחוס מסירה אותה.</term>
+    <term name="open-arrow">חץ פתוח</term>
+    <term name="open-as-new-image">פתיחה כתמונה חדשה</term>
+    <term name="open-ellipsis">פתיחה…</term>
+    <term name="open-image">פתיחת תמונה</term>
+    <term name="open-image-ellipsis">פתיחת תמונה…</term>
+    <term name="open-the-arrow-on-the-fill">פתחו את החץ של דלי המילוי ובחרו שימוש במעבר צבע. רצועת מעברי הצבע מציעה שתים־עשרה הגדרות קבועות, כולל ספקטרום קשת, אש שקיעה, כחול חשמלי, כרום מתכתי, מתכת כהה וגלקסיה סגולה. קווי עוקב אחר הזווית שנבחרה: 0 מעלות משמאל לימין; 90 מלמעלה למטה. מעגלי מקרין ממרכז האזור המחובר.
+
+לחצו על רצועת הצבע להוספת נקודת מעבר ואז גררו את הידית שלה. נקודה ומיקום מאפשרים בחירה ומיקום מדויקים. צבע פותח את עורך הצבע והאלפא של הנקודה בלי לשנות ראשי או Alt. הוספה, הסרה והיפוך סדר עורכים את הרצף; שמרו על 2 עד 32 נקודות.
+
+לחצו על משטח הציור למילוי. בחירות, החורים שלהן ומדריכים מגבילים את האזור המחובר. כל מילוי מתבטל בפעולה אחת. עריכת נקודות משפיעה על המילוי הבא; בטלו ומלאו שוב כדי לתקן מעבר שכבר נצבע. ההגדרות נשמרות להפעלה הנוכחית. מילוי אחיד / בחומר מחזיר את הדלי הרגיל.</term>
+    <term name="open-the-file-tab-as-a">פתיחת לשונית הקובץ כתפריט</term>
+    <term name="open-the-file-tab-as-a-2">פתיחת לשונית הקובץ כדף</term>
+    <term name="open-the-path-arrow-and-choose">פתחו את חץ המסלול ובחרו ספירוגרף. ברצועה שלו קטלוגים נפרדים למדריכים ולהתקנים. התחילו בטבעת ובגלגל, ואז נסו מדריכים מעוצבים, מסילות שיניים והתקנים תואמים נוספים. המנגנון השקוף למחצה הוא מדריך זמני; הוא אינו חלק מהתמונה הנשמרת.
+
+גררו יתד מהרצועה לחור בהתקן. השתמשו במילוי לטעינת היתד בדיו. לחצו על יתד לבחירתה ואז בחרו את חומר המברשת בחומרים או בתפריט חומר היתד. ראשה מציג את האפקט. עט ג'ל נותן קו אחיד עם שינוי עדין והבזקים קטנים. גררו את מרכז ההתקן להפעלתו; יתדות טעונות מציירות כשהוא עוקב אחר המדריך.
+
+הזיזו את התומך בגרירת גופו; כפתור הסגירה האדום מסיר אותו. הסרת התקן מנקה את יתדותיו. כלים המסירים מדריך רגיל מסירים גם את הספירוגרף, תוך שמירת הקווים שצוירו.</term>
+    <term name="operate">הפעלה</term>
+    <term name="operation">פעולה</term>
+    <term name="optical-roughness">חספוס אופטי</term>
+    <term name="organic">אורגני</term>
+    <term name="original">מקור</term>
+    <term name="original-grey-blue">אפור־כחול מקורי</term>
+    <term name="original-size">גודל מקורי</term>
+    <term name="other-painting-tools-return-this-image">כלי ציור אחרים מחזירים תמונה זו לפלט RGBA.</term>
+    <term name="outline-letters">קווי מתאר לאותיות</term>
+    <term name="outline-px">קו מתאר (px)</term>
+    <term name="output">פלט</term>
+    <term name="output-black">שחור בפלט</term>
+    <term name="output-format">תבנית פלט</term>
+    <term name="output-manifest">רשימת פלטים</term>
+    <term name="output-white">לבן בפלט</term>
+    <term name="oval">אליפסה</term>
+    <term name="oval-240">אליפסה 240</term>
+    <term name="oval-36">אליפסה 36</term>
+    <term name="oval-callout">בועת הסבר אליפטית</term>
+    <term name="oxblood-velvet">קטיפה אדומה כהה</term>
+    <term name="padding">שוליים</term>
+    <term name="page-setup">הגדרת עמוד</term>
+    <term name="page-setup-ellipsis">הגדרת עמוד…</term>
+    <term name="paint-help-f1">עזרת Paint ‏(F1)</term>
+    <term name="paint-load">כמות צבע</term>
+    <term name="palette">לוח צבעים</term>
+    <term name="palette-conversion">המרת לוח צבעים</term>
+    <term name="palette-ellipsis">לוח צבעים…</term>
+    <term name="palette-entries">ערכי לוח הצבעים</term>
+    <term name="paper-color">צבע נייר</term>
+    <term name="paper-size-and-margins-in-millimetres">גודל נייר ושוליים במילימטרים. התמונה ממורכזת ומותאמת לעמוד.</term>
+    <term name="paper-texture">מרקם נייר</term>
+    <term name="paper-tooth">חספוס נייר</term>
+    <term name="parallelogram">מקבילית</term>
+    <term name="parchment">קלף</term>
+    <term name="partial-alpha-and-legacy-xor-depend">אלפא חלקית ו-XOR ישן תלויים ביישום היעד.</term>
+    <term name="partial-alpha-converted">אלפא חלקי שהומר</term>
+    <term name="paste">הדבקה</term>
+    <term name="paste-alpha">הדבק אלפא</term>
+    <term name="pastel">פסטל</term>
+    <term name="path">מסלול</term>
+    <term name="pattern">דוגמה</term>
+    <term name="pattern-height-in-pixels">גובה דוגמה בפיקסלים</term>
+    <term name="pattern-width-in-pixels">רוחב דוגמה בפיקסלים</term>
+    <term name="patterns">דוגמאות</term>
+    <term name="peg">יתד </term>
+    <term name="peg-medium">חומר יתד</term>
+    <term name="pegs-drag-into-a-hole">יתדות · גררו לחור</term>
+    <term name="pencil">עיפרון</term>
+    <term name="pentagon">מחומש</term>
+    <term name="pentagon-300">מחומש 300</term>
+    <term name="pentagon-48">מחומש 48</term>
+    <term name="percentage">אחוזים</term>
+    <term name="perspective">פרספקטיבה</term>
+    <term name="phase">מופע</term>
+    <term name="pick-on-canvas">בחירה במשטח הציור</term>
+    <term name="pile-sheet-depth-mm">עומק סיבים / יריעה (mm)</term>
+    <term name="pink-border-image-bounds-pixels-outside">מסגרת ורודה: גבולות התמונה. פיקסלים מחוץ לה ייחתכו.</term>
+    <term name="pixels">פיקסלים</term>
+    <term name="pixels-fragment"> פיקסלים</term>
+    <term name="pixels-unused-right-bottom"> פיקסלים · שטח לא מנוצל מימין/מלמטה: </term>
+    <term name="place">הנחה</term>
+    <term name="place-fine-peg">הצבת עט דק</term>
+    <term name="place-text">הנחת טקסט</term>
+    <term name="plain">רגיל</term>
+    <term name="plan-paint-help">עזרה של Plan Paint</term>
+    <term name="plan-paint-picture">תמונת Plan Paint</term>
+    <term name="plan-paint-uses-native-gui-forms">Plan Paint משתמש בפקדי GUI.Forms מקוריים וברינדור CPU. ממשק SDL/ImGui הישן הוצא משימוש ואינו נכלל במהדורות. היישום כתוב ב־C++, עם טיפוסים מפורשים, פעולות ופונקציות תגובה בעלות שם, בעלות ברורה ולולאות מספריות הניתנות לבדיקה. בחרתי ברצועת Paint של Windows 7/10 כנקודת ייחוס חזותית והתנהגותית.
+
+אני שומר את המסמך כתמונת RGBA רציפה בזיכרון. מחוות עריכה יוצרות נקודות שחזור לביטול פעולה, ובחירה צפה מחזיקה בפיקסלים שלה עד להנחתה. מילוי מוצא את האזור לפני צביעתו, כדי שמילוי בדוגמה יוכל להשתמש בבטחה בצבעים המקוריים.
+
+לשינוי קנה מידה הסבתי את מדגים CONV* מהאתר ל־C++ מקורי, עם דיוק כפול, תוכניות דגימה מחושבות מראש ואחסון עבודה לשימוש חוזר. בממדים שהשתנו מתבצעת אינטגרציה של השחזור על מלוא שטח פיקסלי היעד. ממדים שלא השתנו שומרים את הדגימות המדויקות. האלפא מוכפלת מראש במהלך דגימה מחדש למניעת שוליים צבעוניים. קווים קצרים מחמישה פיקסלים משתמשים בכלל אינטרפולציה מפורש לקווים קצרים, משום שתבנית חמש הנקודות אינה קיימת בהם.
+
+לעיוות חופשי הידרתי את שדה CONV המשותף מהמאמר לאטלס בקרה משותף ממעלה חמישית, ואז בניתי רשת משולשים גסה לגאומטריה. גרסת בטא־כוכב הקומפקטית מספקת את החומר. הצבע מוגבל לאטימות הזמינה לפני חישוב ממוצע. שינויי צורה אפיניים ורשתיים סופיים חותכים את טביעות פיקסלי היעד בגבולות תאי המקור ומבצעים אינטגרציה של כל חלק. ההכנה רצה בעובד רקע, והגרירה משתמשת שוב בחומר שהודר.
+
+אני משתמש ב־stb וב־libtiff לקידוד ולפענוח קבצים, וב־libwebp לפענוח. GUI.Forms וספריות התמונות שומרות על הודעות הרישיון המתירניות שלהן. זהו מימוש עצמאי; הוא אינו מכיל קוד או יצירות של Paint מבית Microsoft.</term>
+    <term name="plum-velvet">קטיפת שזיף</term>
+    <term name="png-entries-require-png-aware-icon">רשומות PNG דורשות יישומי סמלים התומכים ב-PNG.</term>
+    <term name="png-exported">PNG יוצא.</term>
+    <term name="polka-dots">נקודות פולקה</term>
+    <term name="polygon">מצולע</term>
+    <term name="position">מיקום (%)</term>
+    <term name="position-preview-apply-to-paint-escape">מקם את התצוגה המקדימה; החל לציור. Escape מבטל.</term>
+    <term name="posterize-no-dither">צמצום גוונים (ללא רישות)</term>
+    <term name="preparing-palette-and-preview">מכין לוח צבעים ותצוגה מקדימה…</term>
+    <term name="preparing-preview">מכין תצוגה מקדימה…</term>
+    <term name="preserve-transparency">שמירת שקיפות</term>
+    <term name="preset">ערכה מוכנה</term>
+    <term name="presets">הגדרות קבועות מראש</term>
+    <term name="press-search-refresh-to-apply-the">לחצו חיפוש / רענון להחלת התיקייה והחיפוש.</term>
+    <term name="preview">תצוגה מקדימה</term>
+    <term name="preview-only-open-loads-the-file">תצוגה מקדימה בלבד. פתיחה טוענת את הקובץ; חותמת משנה פיקסלים רק בעת החלה.</term>
+    <term name="preview-scale">קנה מידה לתצוגה</term>
+    <term name="preview-snapshot-source-images-stay-unchanged">תצוגה מקדימה של צילום קבוע; תמונות המקור אינן משתנות.</term>
+    <term name="previous">הקודם</term>
+    <term name="primary">ראשי</term>
+    <term name="primary-and-alt-each-hold-one">ראשי ו־Alt מחזיקים כל אחד חומר אחד: אחיד, ללא צבע, מברשת או דוגמה. בחרו משבצת ואז חומר; בחירת מברשת מנקה את הדוגמה ובחירת דוגמה מנקה את המברשת. לחצו לחיצה ימנית על צבע או חומר להקצאתו ל־Alt. שינויי צבע שומרים את החומר שנבחר. תיבות הצבע מציגות את ההקצאות שלהן.
+
+שתי המשבצות נשארות זמינות. Alt מספק אזורים לא מכוסים בדוגמאות ובמברשות של ראשי; Alt ללא צבע משאיר אותם שקופים. הפעילו Alt ממלא את הגוף ליד קווים חלקים כדי להשתמש בראשי לקצה הצורה או המסלול וב־Alt לגוף. כשהמתג כבוי, שני החלקים משתמשים באותו חומר משולב. מתגי קצה ומילוי קובעים אילו חלקים יצוירו. ציור בלחצן הימני משתמש ב־Alt, גם כשראשי הוא אחיד.
+
+קווים חלקים מחליף בין קצוות מוחלקים לקצוות פיקסלים חדים. גודל קובע את רוחב המשיכה. העיפרון הקטן בבית משתמש תמיד בחוד אחיד של פיקסל אחד, בלי תלות בחומר המברשת.
+
+חומרים כולל ציפורני קליגרפיה, תרסיס, שמן, שעווה, טוש, עיפרון טבעי, צבעי מים, זיפים, פסטל ופחם, וגם פסים, משבצות, דוגמאות ארוגות וצפיפויות רישות. לשעווה ליבה שעוותית צפופה ושפה שבורה; לפחם ליבה קומפקטית וקצה אבקתי גרגירי רחב יותר. גרעיניות, חספוס נייר וכמות צבע מכוונים את המשטח.
+
+חץ המברשות בוחר מברשת מוסיפה, ערבוב, ריפוי, שטיח או רישות. ערבוב מצייר עיוותים מקומיים על פיקסלים קיימים; לשונית הכלי מציעה אפקטים, עוצמה, קנה מידה ומופע. ריפוי לוכד תחילה מקור ואז מצייר ממנו בהיסט מתואם. הקשיות קובעת רק את הקצה. התאמת הצבע משתמשת בסביבה מחוץ למשיכה; שכפול מדויק מבטל אותה. כבו מקור מיושר כדי לחזור לאותה נקודת מקור. שמירת שקיפות משמרת את אלפא היעד. קביעת מקור בוחרת מוצא אחר. התרסיס המוסיף מציע נצנוץ עדין. שטיח יוצר מרקם סיבים מתוך שתים־עשרה הגדרות קבועות. עשרת המחוונים שלו שולטים במבנה מקטיפה ללבד, בקוטר סיבים, בעומק, באי־סדר, בסלסול, בחספוס, בצבען, באור, בהטיה ובהגדלה. תבליט מוצל מוסיף הצללת משטח; סיבים חדשים משנה את הזרע. אשרו את התצוגה ואז ציירו. הגדרות שטיח פותח שוב את המחולל. הצבען והתאורה קובעים את צבע המרקם. קובץ &gt; הגדרות מציע את אותם סוגי בד סביב המשטח. לעיפרון ולמברשות מייצב ניתן להגדרה להחלקת המשיכה.
+
+כפתור לוח הצבעים מחליף בין בסיסי, מותאם ולפי ערכת נושא. מותאם כולל 29 צבעים שמורים ודוגמית שקיפות עם קו אדום אלכסוני. עמודות ערכת הנושא כוללות ראשי, Alt וצבע הדגשה. עריכת צבעים מציע בחירה ב־RGB או OKHSL, ערכי RGB מספריים, הקסדצימלי ו־OKLab. פסיפס מציע 96 תאי צבע ממוסגרים לכל גוון, עם תאים קטנים יותר לעבר הרוויה. החלונית המותאמת זוכרת 29 צבעים בין הפעלות. בחרו משבצת, הגדירו צבע ולחצו הוספה לצבעים מותאמים. אישור מחיל את הבחירה; ביטול שומר את המקור.</term>
+    <term name="primary-click">לחיצה ראשית</term>
+    <term name="primary-color">צבע ראשי</term>
+    <term name="prime-31">ראשוני 31</term>
+    <term name="prime-37">ראשוני 37</term>
+    <term name="print">הדפסה</term>
+    <term name="print-ellipsis">הדפסה…</term>
+    <term name="print-preview">תצוגה לפני הדפסה</term>
+    <term name="print-preview-ellipsis">תצוגה לפני הדפסה…</term>
+    <term name="printer">מדפסת</term>
+    <term name="production">הפקה</term>
+    <term name="properties">מאפיינים…</term>
+    <term name="protect-body">הגנת גוף</term>
+    <term name="purple-galaxy">גלקסיה סגולה</term>
+    <term name="px"> px</term>
+    <term name="px-selected"> px נבחרו</term>
+    <term name="quad-60">Quad 60</term>
+    <term name="rack-150">מסילת שיניים 150</term>
+    <term name="rack-96">מסילת שיניים 96</term>
+    <term name="radius-px">רדיוס (פיקסלים)</term>
+    <term name="rainbow-spectrum">ספקטרום קשת</term>
+    <term name="reading-folder">קורא תיקייה…</term>
+    <term name="ready">מוכן</term>
+    <term name="recent-pictures">תמונות אחרונות</term>
+    <term name="recover">שחזור </term>
+    <term name="recover-unfinished-artwork">שחזור יצירה שלא הושלמה</term>
+    <term name="recover-unfinished-artwork-ellipsis">שחזור יצירה שלא הושלמה…</term>
+    <term name="recovery">שחזור</term>
+    <term name="rectangle">מלבן</term>
+    <term name="rectangular-selection">בחירה מלבנית</term>
+    <term name="recycled-paper">נייר ממוחזר</term>
+    <term name="red">אדום</term>
+    <term name="redo">ביצוע מחדש</term>
+    <term name="redo-ctrl-command-y">ביצוע מחדש (Ctrl/Command+Y)</term>
+    <term name="reload-and-discard-local-edits-save">לטעון מחדש ולבטל עריכות מקומיות? יש לשמור עותק תחילה כדי לשמור אותן.</term>
+    <term name="reload-from-disk">טעינה מחדש מהדיסק…</term>
+    <term name="remove">הסרה</term>
+    <term name="remove-bookmark">הסרת סימנייה</term>
+    <term name="remove-fragment-label"> · הסרה: </term>
+    <term name="remove-insert">הסרת התקן</term>
+    <term name="rename-outputs">שינוי שמות הפלטים</term>
+    <term name="rendering"> · מתבצע רינדור…</term>
+    <term name="rendering-fibers">מרנדר סיבים…</term>
+    <term name="repeat-effect">חזרה על אפקט…</term>
+    <term name="repeating-preview">תצוגה מקדימה חוזרת</term>
+    <term name="replace">החלפה</term>
+    <term name="replace-chosen-sizes-keep-other-images">החלפת הגדלים שנבחרו; שמירת תמונות אחרות</term>
+    <term name="replace-existing">החלפת קיימים</term>
+    <term name="replace-fragment-label"> · החלפה: </term>
+    <term name="replace-this-image">החלפת תמונה זו</term>
+    <term name="representative-reject-flecks">דגימה מייצגת (דחיית כתמים)</term>
+    <term name="requested-containing-folder-file-selection-is">התבקשה תיקיית האב; בחירת קובץ אינה זמינה.</term>
+    <term name="requested-file-selection-in-the-file">התבקשה בחירת הקובץ במנהל הקבצים.</term>
+    <term name="required-sizes">גדלים נדרשים</term>
+    <term name="reset">איפוס</term>
+    <term name="reset-view-upright">איפוס התצוגה למצב ישר</term>
+    <term name="resize">שינוי גודל</term>
+    <term name="resize-accepts-percentages-or-pixel-dimensions">שינוי גודל מקבל אחוזים או ממדי פיקסלים. השאירו שמירה על יחס ממדים מסומנת למניעת מתיחה. שינוי קנה מידה של היצירה משתמש ב־CONV* לשחזור התמונה; כבו אותו לשינוי גבולות המשטח בלבד. גבולות קטנים חותכים. גדולים מוסיפים Alt סביב התמונה הקיימת.
+
+הידית העגולה שמחוץ לפינה הימנית העליונה של הבחירה מסובבת אותה בחופשיות. גררו אותה סביב העצם; החזיקו Shift לצעדים של 15 מעלות. שחררו לסיום הסיבוב ואז לחצו Escape כשתרצו להניח את הבחירה. רצועת הבחירה מאפשרת גם להזין כל זווית, ומספרים חיוביים מסובבים עם כיוון השעון. CONV מכין את החומר המקורי פעם אחת ומשתמש בו שוב בזמן גרירה. הכנת בחירות גדולות עשויה להימשך רגע.
+
+אותו תפריט כולל רבעי סיבוב מדויקים, חצי סיבוב והיפוכים אופקיים או אנכיים. כשיש בחירה, רק תוכנה משתנה. בלעדיה, התמונה כולה מסתובבת לתוך משטח מורחב. ארבע הידיות הזהובות הקטנות מחוץ לאמצעי הקצוות מטות את הבחירה. העליונה והתחתונה נעות ימינה/שמאלה; השמאלית והימנית למעלה/למטה. הקצה הנגדי נשאר קבוע. הפיקסלים ומסכת הבחירה משתנים יחד. שינוי גודל כולל גם זוויות הטיה אופקית ואנכית. גררו ידיות מרובעות סביב הבחירה לשינוי גודל הפיקסלים שלה, או את שלוש הידיות בקצה המשטח לשינוי גבולות הנייר. מאפיינים מציג ממדים ומאפשר לשנות גודל משטח ואיכות JPEG.
+
+קובץ &gt; הגדרות &gt; הפעלת ידית סיבוב למשטח הציור מפעיל אחיזה ברקע מחוץ לפינה גלויה של המשטח. גררו לסיבוב חופשי של תצוגת העבודה. לחיצה ימנית מחזירה למצב ישר ומציגה את הפיקסלים המקוריים. הסיבוב כבוי כברירת מחדל. הוא לעולם אינו משנה פיקסלים שמורים או מוסיף שלב ביטול; כל הכלים, הטקסט והתוכן המודבק משתמשים בקואורדינטות המקוריות. תחילת גרירת תצוגה מניחה תוכן צף ומנקה בחירה; איפוס תצוגה משאיר תוכן פעיל ללא שינוי. התרחקו אם לא נותר רקע גלוי עבור הידית.
+
+התצוגה המסובבת משתמשת בסינתזה נקודתית של CONV לאחר ההכנה. בזמן ההכנה, או מעבר למגבלת השדה הנוכחית של מיליון פיקסלים, היא מציגה דגימות פיקסלים ישירות. שינויי עצמים משתמשים בתצוגה נקודתית ובאינטגרציה על שטחי פיקסלים בעת האישור.</term>
+    <term name="resize-mask-to-image">התאם מסכה לגודל התמונה</term>
+    <term name="resize-selected-content">שינוי גודל התוכן הנבחר</term>
+    <term name="resize-the-picture">שינוי גודל התמונה</term>
+    <term name="resize-tile">שינוי גודל אריח</term>
+    <term name="return-to-main-canvas">חזרה למשטח הציור הראשי</term>
+    <term name="reveal-in-file-manager">הצגה במנהל הקבצים</term>
+    <term name="revealing-in-file-manager">הצגה במנהל הקבצים…</term>
+    <term name="reverse">היפוך סדר</term>
+    <term name="review-outputs">בדיקת פלטים</term>
+    <term name="rgba-image">תמונת RGBA · </term>
+    <term name="rgba-png-at-original-dimensions-cursor">PNG RGBA במידות המקוריות. נקודות פעילות של סמנים אינן נכללות.</term>
+    <term name="right-arrow">חץ ימינה</term>
+    <term name="right-triangle">משולש ישר זווית</term>
+    <term name="ring-120">טבעת 120</term>
+    <term name="ring-144">טבעת 144</term>
+    <term name="ring-144-96">טבעת 144/96</term>
+    <term name="ring-150-105">טבעת 150/105</term>
+    <term name="ring-180">טבעת 180</term>
+    <term name="ring-210">טבעת 210</term>
+    <term name="ring-240">טבעת 240</term>
+    <term name="ripples">אדוות</term>
+    <term name="roll-outside">גלגול מבחוץ</term>
+    <term name="rose-quartz">קוורץ ורוד</term>
+    <term name="rotate">סיבוב</term>
+    <term name="rotate-180">סיבוב 180°</term>
+    <term name="rotate-left-90">סיבוב שמאלה 90°</term>
+    <term name="rotate-right-90">סיבוב ימינה 90°</term>
+    <term name="rotation">סיבוב</term>
+    <term name="rounded-callout">בועת הסבר מעוגלת</term>
+    <term name="rounded-rectangle">מלבן מעוגל</term>
+    <term name="rows">שורות</term>
+    <term name="royal-velvet">קטיפה מלכותית</term>
+    <term name="rulers">סרגלים</term>
+    <term name="run">הפעלה</term>
+    <term name="running">פועל</term>
+    <term name="sampling">דגימה</term>
+    <term name="saturation">רוויה %</term>
+    <term name="saturation-and-value">רוויה וערך</term>
+    <term name="save">שמירה</term>
+    <term name="save-a-snapshot-every-seconds">שמירת תמונת מצב כל (שניות)</term>
+    <term name="save-as">שמירה בשם…</term>
+    <term name="save-changes">לשמור שינויים?</term>
+    <term name="save-changes-to">שמירת שינויים ב־ </term>
+    <term name="save-fragment-label">שמירה: </term>
+    <term name="save-image">שמירת תמונה</term>
+    <term name="save-report">שמירת דוח…</term>
+    <term name="scale">קנה מידה</term>
+    <term name="scale-artwork-conv">שינוי קנה מידה של היצירה (CONV*)</term>
+    <term name="scale-px">קנה מידה (px)</term>
+    <term name="scale-x">קנה מידה X %</term>
+    <term name="scale-y">קנה מידה Y %</term>
+    <term name="scrambled">מעורבל</term>
+    <term name="scroll-distance">מרחק גלילה</term>
+    <term name="search">חיפוש</term>
+    <term name="search-refresh">חיפוש / רענון</term>
+    <term name="select">בחירה</term>
+    <term name="select-a-peg-choose-medium">בחרו יתד · בחרו חומר</term>
+    <term name="select-all">בחירת הכל</term>
+    <term name="select-an-area-open-the-selection">בחרו אזור, פתחו את חץ הבחירה ובחרו רישות / צמצום גוונים. בחרו 2-32 צבעים ורוח צד, אריגה, מעורבל, סחיפה או צמצום גוונים. התצוגה המקדימה מכינה את התוצאה המדויקת. אישור מחיל אותה בשלב ביטול אחד; ביטול שומר את המקור. ללא בחירה במשטח, המשטח כולו מעובד. האלפא וחורי הבחירה נשמרים.
+
+לשינויים מקומיים פתחו את חץ המברשות ובחרו מברשת רישות. הרסס צפוף יותר ליד המרכז. בדרך כלל הפיקסלים שנדגמו נעים חצי הדרך לממוצע השכונה שלהם. הפעילו רעש בהירות / רוויה ברצועת הכלי לשינויי צבע קטנים במקום זאת. שני המצבים משתמשים ביצירה הקיימת, שומרים אלפא ומכבדים את הבחירה הפעילה.</term>
+    <term name="select-an-object-and-finish-the">בחרו עצם וסיימו את השינוי הנוכחי לפני הסיבוב.</term>
+    <term name="select-draws-a-rectangle-around-part">בחירה מציירת מלבן סביב חלק מהתמונה. החץ הקטן שמתחתיה מציע גם בחירה חופשית: ציירו לאסו סביב עצם. בחירה במשטח נשארת פעילה בהחלפת כלים: ציור, מברשות, מילוי, חותמות, מחיקה, מסלולים וטקסט משפיעים רק על הפיקסלים שנבחרו. חורים נשארים מוגנים. Escape מבטל בחירה ומחזיר ציור ללא הגבלה. תמונות מודבקות צפות מעל המשטח ואינן מגבילות צביעה מתחתיהן. חזרו לבחירה או ללאסו להזזה או שינוי של בחירה במשטח. גררו בתוך האזור הנבחר להזזתו. מקשי חצים מזיזים את התצוגה. Alt עם חץ מזיז בחירה פיקסל אחד; Alt+Shift מזיז עשרה פיקסלים. Escape מניח אותה.
+
+העתקה שומרת את המקור. גזירה מסירה אותו. הדבקה יוצרת בחירה חדשה ניתנת להזזה. הדבקה מתוך פותחת קובץ תמונה כבחירה. גררו קובץ תמונה מ־Finder או ממנהל הקבצים לחלון להדבקה מיידית. תמונה מודבקת גדולה יותר מרחיבה את המשטח.
+
+בחירה שקופה מדלגת על פיקסלים הזהים בדיוק ל־Alt. חיתוך שומר רק את המלבן הנבחר. כשאין בחירה, חיתוך עובר תחילה לבחירה לסימון האזור. Delete מסיר תוכן נבחר. Ctrl+A ואז Delete מנקה את כל התמונה בלי גרירה. ללא בחירה, Delete מנקה את המשטח לצבע Alt.
+
+לאסו מתהדק עוקב אחר העצם המחובר הקרוב ביותר סביב מרכז הלאסו בעזרת הבדלי צבע תפיסתיים, עם קצוות מרוככים וסבילות לשינויי JPEG קטנים. שרביט קסמים בוחר צבעים דומים בכל המשטח בלחיצה אחת, כולל איים נפרדים. הסבילות משתמשת באותה משפחת צבעים תפיסתית. לאסו חלל פנימי בוחר אזור רקע מחובר בתוך צורה ומתרחב מעבר ללולאה המצוירת. Ctrl מוסיף אזור לאסו חופשי; Alt מחסיר אזור, בלי תלות במצב הלאסו. קווי מתאר נעים מציגים כל אי וחור.
+
+מדריך, משולש השרטוט ליד מסלול, מגן על היצירה בלי להיכנס לתמונה. לחצו על פינותיו; על פינה קודמת להתחברות בחזרה, או על הראשונה לסגירה. הקצה הבא מוצג מתחת לסמן. לחיצה ימנית מבטלת את הקצה הממתין ומסירה עוגן ראשון בודד; קביעת מדריך סוגרת את המתאר שנותר. גררו את הצמתים או הגוף להזזה. הגנת גוף, הנשלטת גם באמצעות הריבוע המלא, חוסמת את הפנים. אחרת רק הקווים חוסמים עיפרון, מברשת, מילוי וחותמת. בחרו מדריך כשיש בחירה כדי להגן ישירות על צלליתה. לחצו שוב על מדריך, או בחרו ביטול מדריך בתפריט החץ להסרה. התפריט מציע גם עריכת מדריך והחלפת מקטע: בחרו בזייה או קשת, לחצו על מקטע וגררו את ידיותיו. לחיצה ימנית מחזירה לעריכה רגילה. גזירה עם מדריך ובלי בחירת פיקסלים רק מבטלת את המדריך; התמונה נשארת שלמה. בחירה, מסלול, צורות, טקסט, גזירה, הדבקה, חיתוך, שינוי גודל, עיצוב מחדש והחלפת מסגרות אטלס מנקים את המדריך.</term>
+    <term name="select-or-lasso-an-object-before">בחרו עצם או הקיפו אותו בלאסו לפני עיצובו מחדש.</term>
+    <term name="select-peg">בחירת עט</term>
+    <term name="selected">, נבחר</term>
+    <term name="selected-gradient-stop">נקודת המעבר הנבחרת</term>
+    <term name="selected-sequence">הרצף שנבחר</term>
+    <term name="selection">בחירה</term>
+    <term name="separate-copies-your-original-file-stays">עותקים נפרדים; הקובץ המקורי נשאר ללא שינוי.</term>
+    <term name="set-as-desktop-background">הגדרה כרקע שולחן העבודה</term>
+    <term name="set-guide">קביעת מדריך</term>
+    <term name="set-source">קביעת מקור</term>
+    <term name="settings">הגדרות</term>
+    <term name="settings-ellipsis">הגדרות…</term>
+    <term name="shadow">צל</term>
+    <term name="shape">צורה</term>
+    <term name="shapes">צורות</term>
+    <term name="shared-palette">לוח צבעים משותף</term>
+    <term name="sharpen">חידוד</term>
+    <term name="shield-300">מגן 300</term>
+    <term name="shield-42">מגן 42</term>
+    <term name="show-or-hide">הצגה או הסתרה</term>
+    <term name="six-point-star">כוכב שישה קודקודים</term>
+    <term name="size">גודל</term>
+    <term name="size-3-px">גודל: 3 px</term>
+    <term name="size-fragment-label">גודל: </term>
+    <term name="size-in-pixels">גודל בפיקסלים</term>
+    <term name="size-px">גודל (px)</term>
+    <term name="skew">הטיה</term>
+    <term name="skew-angles-must-be-between-80">זוויות ההטיה חייבות להיות בין ‎-80 ל־80 מעלות.</term>
+    <term name="skew-degrees">הטיה (מעלות)</term>
+    <term name="skip-existing">דילוג על קיימים</term>
+    <term name="skipped">דולג</term>
+    <term name="slate-felt">לבד צפחה</term>
+    <term name="small-average-5-5">ממוצע קטן (5 × 5)</term>
+    <term name="smooth">חלק</term>
+    <term name="smooth-lines">קווים חלקים</term>
+    <term name="smudge">מריחה</term>
+    <term name="snapshot">?
+תמונת מצב: </term>
+    <term name="soft-eraser">מחק רך</term>
+    <term name="soft-pastel">פסטל רך</term>
+    <term name="solid">אחיד</term>
+    <term name="solid-color">צבע אחיד</term>
+    <term name="solid-color-hex">צבע אחיד (הקסדצימלי)</term>
+    <term name="solid-material-fill">מילוי אחיד / בחומר</term>
+    <term name="source">מקור: </term>
+    <term name="source-current-image">מקור: התמונה הנוכחית</term>
+    <term name="source-files">קובצי מקור</term>
+    <term name="source-image">תמונת מקור</term>
+    <term name="spacing-px">ריווח (px)</term>
+    <term name="spirograph">ספירוגרף</term>
+    <term name="spirograph-guides-inserts-and-pegs">מדריכים, התקנים ויתדות לספירוגרף</term>
+    <term name="spirograph-tools">כלי ספירוגרף</term>
+    <term name="split-a-sprite-sheet-or-create">פצלו גיליון דמויות או צרו סדרת גדלים של סמלים או סמנים.</term>
+    <term name="split-the-whole-image-into-equal">פצלו את התמונה כולה למסגרות שוות בגודלן.</term>
+    <term name="spray-can">תרסיס צבע</term>
+    <term name="sprite-grid">רשת דמויות…</term>
+    <term name="sprite-sheet-grid">רשת גיליון דמויות</term>
+    <term name="square-288">ריבוע 288</term>
+    <term name="square-48">ריבוע 48</term>
+    <term name="stabilizer">מייצב</term>
+    <term name="stamp">חותמת</term>
+    <term name="stamp-image">תמונת חותמת…</term>
+    <term name="stamp-shape">צורת חותמת</term>
+    <term name="stamp-size">גודל חותמת</term>
+    <term name="start-marker">סמן התחלה</term>
+    <term name="start-mesh">התחלת רשת עיוות</term>
+    <term name="start-stroke">התחלת משיכה</term>
+    <term name="states">מצבים…</term>
+    <term name="status-bar">שורת מצב</term>
+    <term name="step-pixels">צעד (פיקסלים)</term>
+    <term name="sticky-note">פתק דביק</term>
+    <term name="stop">נקודת עצירה</term>
+    <term name="stop-color">צבע נקודה</term>
+    <term name="stop-fragment">נקודה </term>
+    <term name="straw-mat">מחצלת קש</term>
+    <term name="strength">עוצמה</term>
+    <term name="strength-percent">עוצמה %</term>
+    <term name="strikeout">קו חוצה</term>
+    <term name="stroke-style">סגנון קו</term>
+    <term name="sunset-fire">אש שקיעה</term>
+    <term name="superimpose">שכבת־על</term>
+    <term name="support-braid">צמת תמיכה</term>
+    <term name="support-lens">עדשת תמיכה</term>
+    <term name="swap-orientation">החלפת כיוון</term>
+    <term name="swap-segment">החלפת מקטע</term>
+    <term name="target-images">תמונות יעד</term>
+    <term name="teardrop">טיפה</term>
+    <term name="terracotta-felt">לבד טרקוטה</term>
+    <term name="test-custom-dimensions-and-cursor-hotspots">יש לבדוק ממדים מותאמים ונקודות פעילות של הסמן ביישום היעד.</term>
+    <term name="text">טקסט</term>
+    <term name="text-size">גודל טקסט</term>
+    <term name="text-tools">כלי טקסט</term>
+    <term name="the-bucket-fills-the-connected-patch">הדלי ממלא את האזור המחובר שעליו לוחצים. מתאר סגור שומר את הצבע בפנים; אפילו רווח קטן מאפשר לו לצאת החוצה. בטלו אם הגיע רחוק מהמתוכנן. דוגמאות משתמשות באותו אזור, וראשי ו־Alt יוצרים את העיצוב.
+
+לחצו על סמל המחק ובחרו קשה או רך מתפריט החץ, או בחרו טשטוש, חידוד או מריחה. לשונית המחק מכילה פקדי אפקט. השתמשו בגודל לקביעת הקוטר. גודל מותאם מופיע אחרי 64 px; גם כפתור הגודל התחתון מקבל 1–1024 px. התצוגה הוורודה העגולה מראה את האזור שבו ייגע. קשה הופך כל פיקסל שנגע בו לשקוף. רך מוחק בעוצמה רבה במרכז ופוחת לעבר הקצה. טשטוש, חידוד ומריחה פועלים על פיקסלים קיימים במקום למחוק אותם. ביטול פעולה משחזר שינויים. הטפטפת הידנית קובעת ראשי בלחיצה שמאלית ו־Alt בימנית. החזיקו וגררו להזזת התצוגה. ברירת המחדל של הטפטפת היא פיקסל מדויק; ממוצע קטן ודגימה מייצגת דוגמים אזור 5×5. דגימה מייצגת דוחה כתמים בהירים וכהים מבודדים. העדשה האופציונלית מציגה את הדגימה.
+
+המגדלת מציגה תצוגת פיקסלים עגולה 8× שמרכזה בסמן. לחצו להתקרבות סביב הנקודה; לחיצה ימנית מרחיקה. המחוון התחתון מגיע עד 1600%. העיפרון מציג את הפיקסל המדויק שמתחת לחוד לפני הלחיצה. תצוגות ריחוף וזום אינן משנות את התמונה השמורה.</term>
+    <term name="the-clipboard-has-no-image">אין תמונה בלוח.</term>
+    <term name="the-clipboard-image-has-invalid-or">גאומטריית הפיקסלים בתמונת הלוח אינה תקינה או בטוחה.</term>
+    <term name="the-desktop-display-size-is-unavailable">גודל תצוגת שולחן העבודה אינו זמין.</term>
+    <term name="the-file-changed-or-became-unavailable">הקובץ השתנה או אינו זמין בדיסק. להחליף אותו בציור המקומי?</term>
+    <term name="the-generated-texture-follows-your-brush">המרקם שנוצר עוקב אחר המברשת.
+התאורה והצבען הם חלק מהמרקם.</term>
+    <term name="the-hotspot-is-the-pixel-used">הנקודה הפעילה היא הפיקסל המשמש כנקודת הלחיצה של הסמן.</term>
+    <term name="the-image-exceeds-the-window-s">התמונה חורגת מתקציב משאבי התצוגה של החלון</term>
+    <term name="the-margins-must-leave-room-for">השוליים חייבים להשאיר מקום לתמונה.</term>
+    <term name="the-name-plan-paint">השם Plan Paint</term>
+    <term name="the-native-dialog-service-could-not">שירות תיבות הדו־שיח המקורי לא הצליח להשלים את הבקשה</term>
+    <term name="the-stamp-is-still-preparing-try">החותמת עדיין בהכנה. נסו לעצב מחדש לאחר סיום ההכנה.</term>
+    <term name="the-stamp-preview-exceeds-the-display">תצוגת החותמת חורגת מתקציב משאבי התצוגה.</term>
+    <term name="the-transform-preview-exceeds-the-display">תצוגת השינוי חורגת מתקציב משאבי התצוגה.</term>
+    <term name="themed">לפי ערכת נושא</term>
+    <term name="this-skew-collapses-the-picture-choose">הטיה זו ממוטטת את התמונה. בחרו זוויות קטנות יותר.</term>
+    <term name="tightening-lasso">לאסו מתהדק</term>
+    <term name="tile">ריצוף</term>
+    <term name="to-the-holy-one-blessed-be-lines">לקדוש ברוך הוא, שממנו בא כל טוב.
+עבודה זו מוקדשת בהכרת תודה על המזון המקיים את חיי האדם, על האנרגיה המפעילה את כלינו ועל ההזדמנות לשזור מידע ביצירות של תועלת ויופי.</term>
+    <term name="to-the-holy-one-blessed-be-lines-2">לקדוש ברוך הוא, שממנו בא כל טוב. עבודה זו מוקדשת בהכרת תודה על המזון המקיים את חיי האדם, על האנרגיה המפעילה את כלינו ועל ההזדמנות לשזור מידע ביצירות של תועלת ויופי.
+
+מחבר: Astra
+נותן חסות: Rainstar
+זכויות יוצרים (c) 2026 joshuah.rainstar@gmail.com
+
+Plan Paint מופץ ברישיון PolyForm Noncommercial License 1.0.0: מותר להשתמש בו, ללמוד ממנו, לשנותו ולשתפו בחינם למטרות לא מסחריות. התנאים מפורטים בקובץ LICENSE. הרישיון אינו מבטיח אחריות.
+
+התמונות שלכם שייכות לכם. תהליך הציור אינו כולל חשבון, מינוי, פרסום או שירות העלאה. קוד המקור המלא והודעות הרישוי של התלויות מסופקים עם הפרויקט.</term>
+    <term name="tool">כלי</term>
+    <term name="tool-settings">הגדרות כלי</term>
+    <term name="tool-size">גודל כלי</term>
+    <term name="toolbar-strip">רצועת כלים</term>
+    <term name="tools">כלים</term>
+    <term name="top-center">מרכז למעלה</term>
+    <term name="top-left">שמאל למעלה</term>
+    <term name="top-right">ימין למעלה</term>
+    <term name="transform">שינוי צורה</term>
+    <term name="transparency">שקיפות</term>
+    <term name="transparency-background-color-hex-rgb">צבע רקע השקיפות, RGB הקסדצימלי</term>
+    <term name="transparency-display">תצוגת שקיפות</term>
+    <term name="transparent">שקוף</term>
+    <term name="transparent-pixels">פיקסלים שקופים</term>
+    <term name="transparent-second-color">צבע שני שקוף</term>
+    <term name="transparent-selection">בחירה שקופה</term>
+    <term name="transparent-stamp">חותמת שקופה</term>
+    <term name="trapezoid">טרפז</term>
+    <term name="triangle">משולש</term>
+    <term name="triangle-288">משולש 288</term>
+    <term name="triangle-42">משולש 42</term>
+    <term name="triangle-54">משולש 54</term>
+    <term name="turn-scaling-off-to-change-the">כבו שינוי קנה מידה כדי לשנות את גבולות משטח הציור.</term>
+    <term name="unable-to-allocate-the-rotated-view">לא ניתן להקצות זיכרון לתצוגה המסובבת.</term>
+    <term name="underline">קו תחתון</term>
+    <term name="undo">ביטול פעולה</term>
+    <term name="undo-ctrl-command-z">ביטול פעולה (Ctrl/Command+Z)</term>
+    <term name="unfinished-artwork-can-be-recovered-file">ניתן לשחזר יצירה שלא הושלמה: קובץ &gt; שחזור יצירה שלא הושלמה…</term>
+    <term name="unset-guide">ביטול מדריך</term>
+    <term name="untitled">ללא שם</term>
+    <term name="up">למעלה</term>
+    <term name="up-arrow">חץ למעלה</term>
+    <term name="upscaling">הגדלה</term>
+    <term name="use-alt-color">שימוש בצבע Alt</term>
+    <term name="use-as-stamp">שימוש כחותמת</term>
+    <term name="use-canvas-controls-to-position-the">השתמשו בפקדי משטח הציור כדי למקם את סמן הציור ולצייר ללא גרירה.</term>
+    <term name="use-gradient">שימוש במעבר צבע</term>
+    <term name="use-system-language">שימוש בשפת המערכת</term>
+    <term name="validate">אימות</term>
+    <term name="variant-exported">הגרסה יוצאה.</term>
+    <term name="vary">גיוון</term>
+    <term name="velvet-felt">קטיפה → לבד</term>
+    <term name="vertical">אנכי</term>
+    <term name="vertical-gap">רווח אנכי</term>
+    <term name="vertical-margin">שוליים אנכיים</term>
+    <term name="vertical-spacing">ריווח אנכי</term>
+    <term name="view">תצוגה</term>
+    <term name="view-has-zoom-in-zoom-out">תצוגה כוללת התקרבות, התרחקות, 100%, סרגלים, קווי רשת, שורת מצב, מסך מלא והתאמה לחלון. קווי רשת פיקסלים מופיעים בזום של 400% ומעלה. Ctrl או Command עם גלגל העכבר משנה זום. חצים מזיזים את התצוגה; Shift מזיז רחוק יותר. Alt+חצים מזיזים בחירות או מנווטים בין מסגרות אטלס. F11 מחליף מצב מסך מלא.
+
+קיצורי Ctrl / Command:
+N: חדש    O: פתיחה    S: שמירה
+Shift+S או F12: שמירה בשם
+Z: ביטול פעולה    Y או Shift+Z: ביצוע מחדש
+X: גזירה    C: העתקה    V: הדבקה
+A: בחירת הכל    P: הדפסה
+E: מאפיינים    W: שינוי גודל    I: היפוך צבעים
+G: קווי רשת
+
+Escape מניח בחירה או משחרר מסלול, מנקה חותמת טעונה או מבטל טקסט. F1 פותח מדריך זה. R ו־+/- משנים חותמת טעונה.</term>
+    <term name="view-tilt">הטיית תצוגה (°)</term>
+    <term name="wallpaper">רקע שולחן העבודה</term>
+    <term name="wallpaper-integration-supports-gnome-cinnamon">שילוב רקע שולחן העבודה תומך ב־GNOME, Cinnamon, Budgie ו־KDE. השתמשו בהגדרות הרקע של שולחן עבודה זה עם תמונה שמורה.</term>
+    <term name="warp-edges">גלישת קצוות</term>
+    <term name="watercolor">צבעי מים</term>
+    <term name="watercolor-brush">מברשת צבעי מים</term>
+    <term name="waves">גלים</term>
+    <term name="weave">אריגה</term>
+    <term name="wheel">גלגל</term>
+    <term name="wheel-12">גלגל 12</term>
+    <term name="wheel-18">גלגל 18</term>
+    <term name="wheel-24">גלגל 24</term>
+    <term name="wheel-30">גלגל 30</term>
+    <term name="wheel-32">גלגל 32</term>
+    <term name="wheel-36">גלגל 36</term>
+    <term name="wheel-40">גלגל 40</term>
+    <term name="wheel-42">גלגל 42</term>
+    <term name="wheel-45">גלגל 45</term>
+    <term name="wheel-48">גלגל 48</term>
+    <term name="wheel-52">גלגל 52</term>
+    <term name="wheel-56">גלגל 56</term>
+    <term name="wheel-60">גלגל 60</term>
+    <term name="wheel-63">גלגל 63</term>
+    <term name="wheel-64">גלגל 64</term>
+    <term name="wheel-72">גלגל 72</term>
+    <term name="wheel-75">גלגל 75</term>
+    <term name="wheel-80">גלגל 80</term>
+    <term name="wheel-84">גלגל 84</term>
+    <term name="whole-sheet">הגיליון כולו</term>
+    <term name="width">רוחב</term>
+    <term name="width-px">רוחב (px)</term>
+    <term name="wigner-counterflow">זרימה נגדית של ויגנר</term>
+    <term name="wordart-style">סגנון WordArt</term>
+    <term name="wove-paper">נייר ארוג</term>
+    <term name="woven-cloth">בד ארוג</term>
+    <term name="wrap">גלישה</term>
+    <term name="x">X: </term>
+    <term name="x-y">X: —   Y: —</term>
+    <term name="y">   Y: </term>
+    <term name="yes-opens-a-recovered-copy-no">
+״כן״ פותח עותק משוחזר. ״לא״ שומר את תמונת המצב למועד מאוחר יותר. ״ביטול״ מפסיק את העיון.
+הקובץ המקורי לא יידרס.</term>
+    <term name="your-own-pattern-canvas">משטח לדוגמה משלכם</term>
+    <term name="zero-or-more">אפס או יותר</term>
+    <term name="zero-or-one">אפס או אחד</term>
+    <term name="zoom">זום</term>
+    <term name="zoom-in">התקרבות</term>
+    <term name="zoom-out">התרחקות</term>
+    <term name="zoom-percentage">אחוז זום</term>
+    <term name="zoom-percentage-reset-to-100">אחוז זום; איפוס ל־100%</term>
+  </terms>
+</locale>

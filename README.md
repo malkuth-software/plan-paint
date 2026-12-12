@@ -164,7 +164,7 @@ Print and page setup use native system dialogs on Mac and Windows. Linux provide
 | --- | --- |
 | PNG, JPEG, direct-color BMP, uncompressed RGB/RGBA TIFF, TGA, WebP, AVIF, SVG, ICO, CUR; HEIC/HEIF on macOS | PNG, JPEG, BMP, TIFF, TGA, multi-size ICO and CUR |
 
-PNG, TIFF and TGA preserve transparency. JPEG and BMP flatten onto white. GIF is not accepted because the available decoder is unsafe for untrusted files. WebP, AVIF and HEIC/HEIF are import-only and save to another supported raster format; HEIC/HEIF uses the codecs available through macOS ImageIO. Paletted BMP and compressed, tiled, grayscale or multi-page TIFF imports are also rejected; convert them to PNG first. SVG is rasterized on import with LunaSVG, including text, clipping, masks and gradients. Filters and raster `<image>` elements are rejected so SVG cannot read local files or reach LunaSVG's older embedded image decoder. Animated WebP and APNG are rejected.
+PNG, TIFF and TGA preserve transparency. JPEG and BMP flatten onto white. GIF is not accepted because the available decoder is unsafe for untrusted files. WebP, AVIF and HEIC/HEIF are import-only and save to another supported raster format; HEIC/HEIF uses the codecs available through macOS ImageIO. Paletted BMP and compressed, tiled, grayscale or multi-page TIFF imports are also rejected; convert them to PNG first. SVG is rasterized on import by GUI.Forms' in-house SVG reader (stx_svg), including clipping, gradients, opacity and `<style>` rules. Filters and raster `<image>` elements are rejected so SVG cannot read local files; an SVG holding text, masks, patterns or markers is refused, naming them, since the reader does not draw them (export such a file as PNG). Animated WebP and APNG are rejected.
 
 ICO and CUR open every stored size and select a contextual **Icon** ribbon with image, color/alpha and production commands. The representation strip shows dimensions and source/save formats; Home retains the painting tools and Atlas retains sprite-grid editing. CUR retains per-image hotspots, editable numerically or by clicking the canvas. Save As from a picture offers standard icon sizes. Legacy AND/XOR cursor pixels are retained; these background-dependent pixels cannot be combined with partial-alpha pixels in one legacy bitmap. Erase or paint over XOR pixels before lifting selections or resampling; exact flips and quarter-turns retain them. Exporting an ICO/CUR entry to a regular raster format exports the current image; saving the container retains every entry.
 
@@ -194,7 +194,7 @@ Reshape uses a triangle mesh and rejects folds. Final antialiasing uses bounded 
 
 ## Build
 
-Development builds use **C++20**, **LLVM 22.1.8**, **CMake 3.25+**, Ninja and
+Development builds use **C++20**, **LLVM 23.1.7**, **CMake 3.25+**, Ninja and
 Python 3.11+. The standalone GUI.Forms source and its published compiler caches
 are pinned in `third_party/gui-forms.lock.json`. Paint consumes the standard
 `GUIForms::Application` and shared `Threading` targets. The image codecs

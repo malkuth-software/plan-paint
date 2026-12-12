@@ -184,14 +184,27 @@ std::shared_ptr<gf::Command> ribbon_command(gf::Window& window, const std::strin
     }
     return (*ribbon).command_for(id);
 }
+// A fresh directory of its own under the temporary directory. The name
+// carries the time in milliseconds and an attempt number: two probes started
+// in the same millisecond (ctest -j runs the native probes side by side, and
+// one probe can make two directories of one category at once) or a directory
+// a killed run left behind take the next number, since create_directory
+// makes the directory or reports that it exists, atomically.
 struct NativeRecoveryDirectory {
     std::filesystem::path path;
-    explicit NativeRecoveryDirectory(const std::string& category = "recovery")
-        : path(std::filesystem::temp_directory_path() /
-               ("plan-paint-native-" + category + "-" + std::to_string(paint::recovery_time_ms()))) {
-        if (!std::filesystem::create_directory(path)) {
-            throw std::runtime_error("Could not create an isolated native recovery directory");
+    explicit NativeRecoveryDirectory(const std::string& category = "recovery") {
+        const std::filesystem::path base = std::filesystem::temp_directory_path();
+        const std::string stem =
+            "plan-paint-native-" + category + "-" + std::to_string(paint::recovery_time_ms()) + "-";
+        constexpr unsigned attempts = 1000;
+        for (unsigned attempt = 0; attempt < attempts; ++attempt) {
+            const std::filesystem::path candidate = base / (stem + std::to_string(attempt));
+            if (std::filesystem::create_directory(candidate)) {
+                path = candidate;
+                return;
+            }
         }
+        throw std::runtime_error("Could not create an isolated native recovery directory under " + base.string());
     }
     ~NativeRecoveryDirectory() {
         std::error_code error;

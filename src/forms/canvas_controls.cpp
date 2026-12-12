@@ -5,9 +5,9 @@ namespace paint::forms {
 namespace gf = gui_forms;
 void Editor::initialize_canvas_controls() {
     canvas_controls_ = gf::make_control<gf::Panel>(gf::StableId("canvas-controls"));
-    (*canvas_controls_).accessible_name = tr("Canvas controls");
+    (*canvas_controls_).accessible_name = tr("canvas-controls", "Canvas controls");
     add_child(canvas_controls_);
-    const std::string names[] = {tr("Canvas X"), tr("Canvas Y"), tr("Step (pixels)")};
+    const std::string names[] = {tr("canvas-x", "Canvas X"), tr("canvas-y", "Canvas Y"), tr("step-pixels", "Step (pixels)")};
     for (int i = 0; i < 3; ++i) {
         std::shared_ptr<gf::Label> label = gf::make_control<gf::Label>(
             gf::StableId("canvas-position-label-" + std::to_string(i)), names[i]);
@@ -22,9 +22,9 @@ void Editor::initialize_canvas_controls() {
         field.set_requested_bounds({10 + i * 165.0, 26, 150, 28});
         (*canvas_controls_).add_child(canvas_positions_[i]);
     }
-    const std::string names2[] = {tr("Move to position"), tr("Primary click"), tr("Alt click"),
-        tr("Start stroke"), tr("Finish stroke"), tr("Undo"), tr("Move left"), tr("Move right"),
-        tr("Move up"), tr("Move down"), tr("Focus canvas"), tr("Reset view upright")};
+    const std::string names2[] = {tr("move-to-position", "Move to position"), tr("primary-click", "Primary click"), tr("alt-click", "Alt click"),
+        tr("start-stroke", "Start stroke"), tr("finish-stroke", "Finish stroke"), tr("undo", "Undo"), tr("move-left", "Move left"), tr("move-right", "Move right"),
+        tr("move-up", "Move up"), tr("move-down", "Move down"), tr("focus-canvas", "Focus canvas"), tr("reset-view-upright", "Reset view upright")};
     for (int i = 0; i < 12; ++i) {
         std::shared_ptr<gf::Button> button = gf::make_control<gf::Button>(
             gf::StableId("canvas-action-" + std::to_string(i)), names2[i]);
@@ -35,9 +35,9 @@ void Editor::initialize_canvas_controls() {
         canvas_actions_.push_back(button);
         (*canvas_controls_).add_child(button);
     }
-    canvas_alt_ = gf::make_control<gf::CheckBox>(gf::StableId("canvas-alternate"), tr("Use Alt color"));
-    canvas_shift_ = gf::make_control<gf::CheckBox>(gf::StableId("canvas-constrain"), tr("Constrain shape"));
-    canvas_center_ = gf::make_control<gf::CheckBox>(gf::StableId("canvas-center"), tr("Draw from center"));
+    canvas_alt_ = gf::make_control<gf::CheckBox>(gf::StableId("canvas-alternate"), tr("use-alt-color", "Use Alt color"));
+    canvas_shift_ = gf::make_control<gf::CheckBox>(gf::StableId("canvas-constrain"), tr("constrain-shape", "Constrain shape"));
+    canvas_center_ = gf::make_control<gf::CheckBox>(gf::StableId("canvas-center"), tr("draw-from-center", "Draw from center"));
     int index = 0;
     for (const std::shared_ptr<gf::CheckBox>& field : {canvas_alt_, canvas_shift_, canvas_center_}) {
         (*field).set_requested_bounds({515, 3 + index++ * 19.0, 250, 22});
