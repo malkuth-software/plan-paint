@@ -7,7 +7,7 @@
 #include <span>
 #include <thread>
 #include <gui_forms/timer.hpp>
-#include <gui_forms/animation/frame_update/frame_publication.hpp>
+#include <gui_forms/animation/frame_publication/frame_publication.hpp>
 #include <gui_forms/controls/settings.hpp>
 #include "forms/interface_theme.hpp"
 #include "forms/pattern_canvas.hpp"
@@ -738,6 +738,11 @@ class Editor final : public gui_forms::Control {
     void move(Point point);
     void render_move(Point point, bool shift, bool control);
     void pointer_move(Point point);
+    // A shape tool's floating endpoint follows the pointer through GUI.Forms
+    // preview availability (FramePublication, retained): the newest endpoint
+    // waits for the canvas's window to grant a frame, and the canvas's paint
+    // releases it. Any shape whose drag only moves its endpoint.
+    [[nodiscard]] bool floating_shape_drag() const;
     friend class PaintCanvas;
     struct Endpoint final {
         Point position;

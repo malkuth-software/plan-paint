@@ -61,6 +61,9 @@ inline PreviewPath preview_path() {
 // A nonactivating, owned window. The DIB and DC live for one gesture,
 // including its changes of direction. The OS copies the image synchronously.
 // Never borrow the desktop framebuffer or route input through the popup.
+// The popup goes out opaque (ULW_OPAQUE): it carries the composed sheet
+// under its clip, never a per-pixel-alpha buffer for the compositor to
+// blend (owner, 2026-12-04: our buffers go out opaque).
 class RectanglePlane final {
   public:
     RectanglePlane() = default;
@@ -102,7 +105,7 @@ class RectanglePlane final {
         return write.publish({0, 0, static_cast<double>(width), static_cast<double>(height)}) != 0;
     }
 
-    bool show(PaintCanvas& canvas, const Image& image, const Image& base, double scale) {
+    bool show(PaintCanvas& canvas, const Image& image, double scale) {
         if (!popup_) {
             owner_ = GetActiveWindow();
             if (!owner_ || GetWindowThreadProcessId(owner_, nullptr) != GetCurrentThreadId()) { return false; }
@@ -131,8 +134,9 @@ class RectanglePlane final {
         const double dx = image.width / (sheet.width * scale), dy = image.height / (sheet.height * scale);
         const double sx = left + 0.5 - (origin.x + sheet.x) * scale;
         const double sy = top + 0.5 - (origin.y + sheet.y) * scale;
-        // Compare the actual composited shape to the base. Even an
-        // antialiased edge carries its final colour, not a second blend.
+        // Every pixel is the composed sheet's final, opaque colour (an
+        // antialiased edge included), so the compositor copies rather than
+        // blends. A translucent sheet falls back to the retained path.
         for (int y = 0; y < height; ++y) {
             const int iy = std::clamp(static_cast<int>((sy + y) * dy), 0, image.height - 1);
             const std::size_t row = static_cast<std::size_t>(iy) * image.width;
@@ -140,16 +144,13 @@ class RectanglePlane final {
                 const int ix = std::clamp(static_cast<int>((sx + x) * dx), 0, image.width - 1);
                 const Color c = image.pixels[row + ix];
                 if (c.a != 255) { return false; }
-                const Color b = base.pixels[row + ix];
-                pixels_[y * width + x] = (b.r == c.r && b.g == c.g && b.b == c.b) ? 0U :
-                    (0xff000000U | (static_cast<unsigned>(c.r) << 16U) |
-                     (static_cast<unsigned>(c.g) << 8U) | c.b);
+                pixels_[y * width + x] = 0xff000000U | (static_cast<unsigned>(c.r) << 16U) |
+                                         (static_cast<unsigned>(c.g) << 8U) | c.b;
             }
         }
         POINT source{};
         SIZE size{width, height};
-        BLENDFUNCTION blend{AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
-        if (!UpdateLayeredWindow(popup_, nullptr, &destination, &size, dc_, &source, 0, &blend, ULW_ALPHA)) {
+        if (!UpdateLayeredWindow(popup_, nullptr, &destination, &size, dc_, &source, 0, nullptr, ULW_OPAQUE)) {
             return false;
         }
         if (!shown_) {

@@ -349,7 +349,7 @@ void PaintCanvas::on_paint(gf::Painter& painter, gf::Rect damage) {
     PAINT_SCOPE(trace_scope, "canvas paint");
     gf::Rect bounds = client_rectangle();
     const std::shared_ptr<Editor> editor = editor_.lock();
-    const std::uint64_t ticket = editor ? (*editor).endpoint_.outstanding() : 0;
+    const gf::PublicationTicket ticket = editor ? (*editor).endpoint_.outstanding() : gf::PublicationTicket{};
     // Everything below moves with the view, so a pan copies the painted
     // canvas (RasterCanvas::set_view). A turned view draws its last frame
     // moved by the pan until the next frame (paint_rotated); only its

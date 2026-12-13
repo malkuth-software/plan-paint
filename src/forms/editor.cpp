@@ -1148,12 +1148,11 @@ void Editor::pointer(const gf::PointerEvent& event) {
             canvas().cursor = stxlib::Optional<gf::CursorKind>::of(gf::CursorKind::crosshair);
         }
         // The coordinate label participates in layout. For an endpoint
-        // sample it must change in the same frame as the preview. Updating
-        // it here schedules a second paint even when geometry is deferred.
+        // sample it changes in the grant that renders the endpoint (the
+        // same frame as the preview); updating it here would schedule a
+        // second paint even while the geometry waits.
         if (event.action == gf::PointerAction::move && !panning_ &&
-            (!placing_shape_ || event.button != gf::PointerButton::middle) &&
-            dragging_ && document.tool == Tool::Shape && document.shape == Shape::Rectangle &&
-            !document.curve.base && !moving_selection_ && !indexed_gesture_ && !stamp_placement_ &&
+            (!placing_shape_ || event.button != gf::PointerButton::middle) && floating_shape_drag() &&
             !canvas_control_dispatch_ && window()) {
             pointer_move(point);
             return;
@@ -1589,10 +1588,15 @@ bool Editor::draw_game_canvas(gf::Painter& painter) {
     return true;
 }
 #endif
+bool Editor::floating_shape_drag() const {
+    const bool result = dragging_ && document.tool == Tool::Shape && !document.curve.base && curve_handle_ < 0 &&
+                        path_node_ < 0 && !moving_selection_ && !indexed_gesture_ && !stamp_placement_;
+    return result;
+}
 void Editor::preview_endpoint(Publication::Grant grant, gf::FrameTime presentation) {
     Endpoint endpoint = grant.value;
     static_cast<void>(presentation);
-    if (!dragging_ || document.tool != Tool::Shape || document.shape != Shape::Rectangle) {
+    if (!floating_shape_drag()) {
         endpoint_.release(grant.ticket);
         return;
     }
@@ -1609,9 +1613,12 @@ void Editor::preview_endpoint(Publication::Grant grant, gf::FrameTime presentati
         const std::uint64_t generation = previous ? (*previous).snapshot().published_generation : 0;
 #if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
         ++measurement.grants;
-        offer_plane_ = !fallback_ && preview_path() != PreviewPath::retained;
+        offer_plane_ = !fallback_ && preview_path() != PreviewPath::retained && document.shape == Shape::Rectangle;
 #endif
         render_move(endpoint.position, endpoint.shift, endpoint.control);
+        // The X/Y readout follows the endpoint this grant renders: the
+        // pointer handler deferred it with the geometry.
+        update_cursor_status();
 #if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
         offer_plane_ = false;
         if (plane_) {
@@ -1772,9 +1779,9 @@ void Editor::render_move(Point point, bool shift, bool control) {
                       *canvas_, atlas_painting() && atlas_wrap ? Rect{} : damage);
         last_ = point;
         update_status();
-    } else if (dragging_ && document.tool == Tool::Shape && document.shape == Shape::Rectangle && preview_active_ &&
+    } else if (floating_shape_drag() && preview_active_ &&
                !document.selection.active && !document.superimposed.active && !text.active &&
-               !stamp_placement_ && !atlas_painting() && warp_mode_ == WarpMode::none) {
+               !atlas_painting() && warp_mode_ == WarpMode::none) {
         // The floating endpoint changes only the preview and status. The
         // publisher includes erased pixels and invalidates their union with
         // the new outline. Placement, cancellation and tool changes refresh.
@@ -1785,7 +1792,7 @@ void Editor::render_move(Point point, bool shift, bool control) {
             if (!plane_) { plane_ = std::make_shared<RectanglePlane>(); }
             const bool game = preview_path() == PreviewPath::canvas;
             const bool sent = game ? (*plane_).draw_canvas(preview_) :
-                (*plane_).show(canvas(), preview_, document.image, (*window()).scale());
+                (*plane_).show(canvas(), preview_, (*window()).scale());
             if (sent) {
                 preview_active_ = false;
                 if (game) { ++measurement.canvas_frames; }
