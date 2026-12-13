@@ -56,7 +56,9 @@ std::filesystem::path application_language_directory() {
     const std::filesystem::path directory("/paint/languages");
     return directory;
 #else
-    std::filesystem::path executable;
+    // Empty until a host branch below finds the executable; every branch builds
+    // its path as paths.hpp does.
+    auto executable = path_from_utf8({});
 #if defined(__APPLE__)
     std::uint32_t size = 0;
     static_cast<void>(_NSGetExecutablePath(nullptr, &size));
@@ -67,7 +69,7 @@ std::filesystem::path application_language_directory() {
 #elif defined(_WIN32)
     std::vector<wchar_t> path(32768);
     const DWORD size = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
-    if (size > 0 && size < path.size()) { executable = std::filesystem::path(std::wstring(path.data(), size)); }
+    if (size > 0 && size < path.size()) { executable = std::wstring(path.data(), size); }
 #else
     std::vector<char> path(65536);
     const ssize_t size = readlink("/proc/self/exe", path.data(), path.size());

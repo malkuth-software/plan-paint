@@ -1,6 +1,6 @@
 #pragma once
+#include "paths.hpp" // std::filesystem::path, and the UTF-8 conversions
 #include <cstddef>
-#include <filesystem>
 #include <map>
 #include <memory>
 #include <string>
