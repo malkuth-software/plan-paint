@@ -130,7 +130,7 @@ jobs:
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     env:
-      EMSDK_PYTHON: python3
+      EMSDK_PYTHON: /usr/bin/python3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
