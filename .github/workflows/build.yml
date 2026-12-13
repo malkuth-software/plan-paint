@@ -26,9 +26,13 @@ permissions:
 concurrency:
   group: native-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+# Runners: a Linux x64 job runs on the self-hosted NUC (the label in the org
+# variable LINUX_X64_RUNNER) for a same-repository event, and on GitHub's
+# ubuntu-24.04 for a fork's pull request or while the variable is unset.
+# The CI freeze (org variable CI_FREEZE=1) skips the jobs that never run on the NUC.
 jobs:
   prepare:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
@@ -61,20 +65,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: windows-2022
-            platform: windows-x64
-            shell: bash
-          - runner: macos-15
-            platform: macos-arm64
-            shell: bash
-          - runner: ubuntu-24.04
-            platform: linux-x64
-            shell: bash
-          - runner: ubuntu-24.04-arm
-            platform: linux-arm64
-            shell: bash
-    runs-on: ${{ matrix.runner }}
+        # The CI freeze (org variable CI_FREEZE=1) keeps the Linux x64 entry only,
+        # the one that runs on the self-hosted NUC (runs-on below); a run that
+        # publishes keeps every entry, so a release is never partial.
+        include: >-
+          ${{ fromJSON(vars.CI_FREEZE == '1' && needs.prepare.outputs.publish != 'true'
+          && '[{"runner": "ubuntu-24.04", "platform": "linux-x64", "shell": "bash"}]'
+          || '[{"runner": "windows-2022", "platform": "windows-x64", "shell": "bash"},
+          {"runner": "macos-15", "platform": "macos-arm64", "shell": "bash"},
+          {"runner": "ubuntu-24.04", "platform": "linux-x64", "shell": "bash"},
+          {"runner": "ubuntu-24.04-arm", "platform": "linux-arm64", "shell": "bash"}]') }}
+    runs-on: ${{ matrix.runner == 'ubuntu-24.04' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || matrix.runner }}
     timeout-minutes: 90
     defaults:
       run:
@@ -379,6 +380,7 @@ jobs:
   release:
     if: needs.prepare.outputs.publish == 'true'
     needs: [prepare, house-style, application]
+    # The publication stays on GitHub's runner (release jobs are not routed).
     runs-on: ubuntu-24.04
     concurrency:
       group: paint-publication
@@ -404,7 +406,7 @@ jobs:
     name: Plan Paint CI summary
     if: always()
     needs: [prepare, house-style, application, release]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     steps:
       - name: Require every job to have passed
         env:
