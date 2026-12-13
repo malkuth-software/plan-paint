@@ -1,7 +1,7 @@
 {
   "pin_note": "The one place the GUI.Forms pin is written. The pin is a GUI.Forms commit on GitHub: the checkpoint under test, then its merged main commit. The cache release is build-<commit>; add a platform's digest under caches to restore its published compiler cache (a platform without one compiles from source).",
   "repository": "malkuth-software/gui_forms",
-  "commit": "570d46024d6199433020d8b4d7ffe0ef41fff423",
+  "commit": "cb7ee0b80d66eb6b1d77baa05a10b8d0dd35aeb2",
   "compiler": "23.1.7",
   "caches": {}
 }
