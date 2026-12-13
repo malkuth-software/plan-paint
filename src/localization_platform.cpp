@@ -56,9 +56,9 @@ std::filesystem::path application_language_directory() {
     const std::filesystem::path directory("/paint/languages");
     return directory;
 #else
-    // Empty until a host branch below finds the executable; every branch builds
-    // its path as paths.hpp does.
-    auto executable = path_from_utf8({});
+    // The executable's path, of the type this function returns: empty until a host
+    // branch below finds it (each builds it as paths.hpp does).
+    decltype(application_language_directory()) executable;
 #if defined(__APPLE__)
     std::uint32_t size = 0;
     static_cast<void>(_NSGetExecutablePath(nullptr, &size));
