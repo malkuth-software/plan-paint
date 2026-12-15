@@ -1,7 +1,8 @@
 {
-  "pin_note": "The one place the GUI.Forms pin is written. The pin is a GUI.Forms commit on GitHub: the checkpoint under test, then its merged main commit. The cache release is build-<commit>; add a platform's digest under caches to restore its published compiler cache (a platform without one compiles from source).",
+  "pin_note": "The one place the GUI.Forms pin is written. The pin is a GUI.Forms commit on GitHub: the checkpoint under test, then its merged main commit. The cache release is build-<commit>; add a platform's digest under caches to restore its published compiler cache (a platform without one compiles from source). The same release's installed SDK, recorded under sdks by scripts/restore-gui-forms-sdk.py record <platform>..., is linked instead of compiling GUI.Forms at all.",
   "repository": "malkuth-software/gui_forms",
   "commit": "df09d23b1d6bc2e538f45cc3e7eb5d349da813e3",
   "compiler": "23.1.7",
-  "caches": {}
+  "caches": {},
+  "sdks": {}
 }
