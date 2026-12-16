@@ -1143,7 +1143,7 @@ void Ribbon::on_attached_to_window() {
         }
         if (control.stable_id().value() == "undo" || control.stable_id().value() == "redo" ||
             control.stable_id().value() == "save") {
-            std::string key = control.image_key();
+            const std::string key(control.image_key());
             if (!(*medium_icons_).contains_key(key)) {
                 static_cast<void>((*medium_icons_).add_png(key, ribbon_icon_png(std::stoi(key), 24), 2));
             }
@@ -1151,7 +1151,7 @@ void Ribbon::on_attached_to_window() {
             continue;
         }
         if (!control.image_key().empty()) {
-            bind_icon(control, std::stoi(control.image_key()),
+            bind_icon(control, std::stoi(std::string(control.image_key())),
                       control.requested_bounds().height > 45 && control.requested_bounds().width > 25);
         }
     }
@@ -1232,7 +1232,7 @@ void Ribbon::arrange(gf::Rect bounds) {
         }
         if (!control.image_key().empty() && !id.starts_with("material-brush-") &&
             !id.starts_with("r-pattern-")) {
-            const int icon = std::stoi(control.image_key());
+            const int icon = std::stoi(std::string(control.image_key()));
             const bool tall = control.requested_bounds().height > 45 && control.requested_bounds().width > 25;
             const int size = tall ? (rectangle.width >= 38 ? 32 : 24) : (rectangle.width < 23 ? 12 : 16);
             const std::shared_ptr<gf::ImageList> images = size == 32   ? large_icons_
@@ -1241,7 +1241,7 @@ void Ribbon::arrange(gf::Rect bounds) {
                                                                        : tiny_icons_;
             if (images && !(*images).contains_key(control.image_key())) {
                 static_cast<void>(
-                    (*images).add_png(control.image_key(), ribbon_icon_png(icon, size == 12 ? 16 : size), 2));
+                    (*images).add_png(std::string(control.image_key()), ribbon_icon_png(icon, size == 12 ? 16 : size), 2));
             }
             control.set_image_list(images);
             if (tall) {
