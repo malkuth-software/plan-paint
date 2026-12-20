@@ -599,7 +599,7 @@ void mark_command(gf::Command& command, std::string_view id) {
     if (bare.starts_with(row_prefix)) bare.remove_prefix(row_prefix.size());
     for (const std::string_view listed : destructive_commands) {
         if (listed == bare) {
-            command.set_destructive(true);
+            command.set_declared_destructive(true);
             return;
         }
     }
