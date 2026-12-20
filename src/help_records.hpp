@@ -11,8 +11,8 @@ namespace paint {
 inline constexpr gui_forms::HelpTopicRecord help_records[] = {
     {gui_forms::StableIdLiteral("help.welcome"), "Welcome",
      "Hello! A picture can begin with one little mark. This guide shows you where to click and how "
-     "to try again. Close this book with the × at its upper left, or click the ? button at the right "
-     "edge of the ribbon. F1 also hides or shows it.",
+     "to try again. Close this book with its close box (×), or click the ? button at the right edge "
+     "of the ribbon. F1 also hides or shows it.",
      gui_forms::HelpTopicPlace::top(), "Where Plan Paint's help starts.", "help; start; welcome"},
     {gui_forms::StableIdLiteral("help.first-picture"), "Make your first picture",
      "Click [Pencil](tool-2 \"show\") in Home, then hold the mouse button and move it on the white "

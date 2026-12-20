@@ -153,7 +153,7 @@
 {"gridlines", "Gridlines"},
 {"gunmetal", "Gunmetal"},
 {"heart", "Heart"},
-{"hello-a-picture-can-begin-with", "Hello! A picture can begin with one little mark. This guide shows you where to click and how to try again. Close this book with the × at its upper left, or click the ? button at the right edge of the ribbon. F1 also hides or shows it."},
+{"hello-a-picture-can-begin-with", "Hello! A picture can begin with one little mark. This guide shows you where to click and how to try again. Close this book with its close box (×), or click the ? button at the right edge of the ribbon. F1 also hides or shows it."},
 {"hex", "Hex"},
 {"hexagon", "Hexagon"},
 {"hexagon-360", "Hexagon 360"},
