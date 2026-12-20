@@ -1130,8 +1130,6 @@ void business_card_and_hidden_overlay_switch() {
                 gf::program_identity().product == "Plan Paint",
             "the identity names Malkuthsoft, its website and Plan Paint");
     if (card == nullptr) { return; }
-    gf::Control::Ptr book = find_control(window, "help-book");
-    (*std::static_pointer_cast<gf::ScrollableControl>(book)).scroll_control_into_view(card);
     window.perform_layout();
     const gf::Rect band = window_rect(*card, (*card).vendor_name_band());
     // GUI.Forms' card handles a secondary press on the name only with D held
@@ -4179,6 +4177,43 @@ void zoom_out_clamps_each_axis() {
                     1e-9,
             "explicit Fit uses balanced margins on both axes");
 }
+// The help book's pages reach the controls they name: every page compiles,
+// F1 over a command opens the page that names it, and Show me rings the
+// command without running it (help plan stage 7).
+void help_book_reaches_its_controls() {
+    Fixture fixture;
+    gf::Window& window = *fixture.window;
+    paint::forms::Editor& editor = *fixture.editor;
+    gf::HelpBookSystem& help = editor.help_system();
+    const gf::HelpBookCompileResult& compiled = help.compile();
+    require(compiled.succeeded(), "every help page compiles, every link inside the book");
+    const std::shared_ptr<const gf::HelpBookSection> section = help.section();
+    std::size_t show_links = 0;
+    for (const gf::HelpLinkEntry& link : (*section).links) {
+        if (link.kind == gf::HelpLinkKind::show) {
+            ++show_links;
+            require((*section).find(link.target).present(), "every Show me link names a command record");
+        }
+    }
+    require(show_links > 0, "the pages carry Show me links");
+    routed_button(window, "tool-0");
+    window.perform_layout();
+    const std::optional<RibbonTarget> pencil = ribbon_target(window, "tool-2");
+    require(pencil.has_value(), "Pencil is on the ribbon");
+    static_cast<void>(window.dispatch_pointer({gf::PointerAction::move, gf::PointerButton::none, (*pencil).press}));
+    window.perform_layout();
+    static_cast<void>(window.dispatch_key({gf::KeyAction::down, gf::PhysicalKey::f1}));
+    window.perform_layout();
+    const std::shared_ptr<gf::HelpBookViewer> viewer =
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help"));
+    require(editor.show_help && viewer != nullptr && (*viewer).current_page() == "help.first-picture",
+            "F1 over Pencil opens Make your first picture");
+    const gf::HelpShowResult result = help.show_control("tool-2");
+    window.perform_layout();
+    require(result.found && result.title == "Pencil", "Show me finds Pencil");
+    require(window.pointing_out() == find_ribbon_bar(window), "Show me rings Pencil on the ribbon");
+    require(selected(window, "tool-0") && !selected(window, "tool-2"), "Show me never selects Pencil");
+}
 void restored_help_and_selection_workflows() {
     Fixture fixture;
     paint::forms::Editor& editor = *fixture.editor;
@@ -4209,12 +4244,10 @@ void restored_help_and_selection_workflows() {
     static_cast<void>(window.dispatch_key(help));
     window.perform_layout();
     require(editor.show_help && editor.canvas().client_rectangle().width == width - 370,
-            "F1 opens the original docked book and reduces canvas viewport");
-    require(shown(window, "help-body-1") && !shown(window, "help-body-2"),
-            "first chapter is open and remaining topics are folded");
-    routed_button(window, "help-topic-1");
-    routed_button(window, "help-topic-2");
-    require(shown(window, "help-body-2"), "help chapters expand through normal routed buttons");
+            "F1 opens the docked book and reduces canvas viewport");
+    const std::shared_ptr<gf::HelpBookViewer> viewer =
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help"));
+    require(viewer != nullptr && (*viewer).current_page() == "help.welcome", "the book opens at the welcome");
     static_cast<void>(window.dispatch_key(help));
     window.perform_layout();
     require(!editor.show_help && editor.canvas().client_rectangle().width == width, "F1 closes book");
@@ -5548,12 +5581,12 @@ void crop_and_help_actions() {
     gf::KeyEvent help{gf::KeyAction::down, gf::PhysicalKey::f1};
     static_cast<void>(window.dispatch_key(help));
     require(selected(window, "help"), "F1 highlights the Help button");
-    // The book's sticky-note look comes from the theme package's .help-book
-    // rules, not from a per-control theme override.
-    require((*find_control(window, "help-book")).has_class("help-book") &&
+    // The book's top bar takes the toolkit's theme: no package class and no
+    // per-control override on the pane.
+    require(!(*find_control(window, "help-book")).has_class("help-book") &&
                 !(*find_control(window, "help-book")).theme_override(),
-            "the help book carries the package class and no override");
-    routed_button(window, "help-close");
+            "the help pane carries no package look");
+    routed_button(window, "help.close");
     require(!editor.show_help && !selected(window, "help"),
             "visible Close Help button closes the book and clears the highlight");
     routed_button(window, "help");
@@ -7651,6 +7684,7 @@ int main(int argc, char** argv) {
         zoom_out_clamps_each_axis();
         pencil_and_eraser_hover_are_display_only();
         restored_help_and_selection_workflows();
+        help_book_reaches_its_controls();
         stamp_scrubs_one_undo_gesture();
         path_hover_snap_and_controls();
         path_node_drag_and_overlap();

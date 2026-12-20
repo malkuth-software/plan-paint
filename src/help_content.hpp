@@ -1,11 +1,13 @@
 #pragma once
 #include <string_view>
 namespace paint {
-// A topic of the help book. `id` is its stable ID as a GUI.Forms help
-// topic (EditorModelTools declares one per topic, so each becomes a task
-// file of Plan Paint's MCP skill); `refs` names the commands and controls
-// the prose talks about, as markdown links whose destination is a stable
-// ID. The book shows only the title and body.
+// A topic of the help book, the source of help_records.hpp
+// (scripts/help-records.py): `id` is its stable ID as a GUI.Forms help
+// record, so each becomes a page and a task file of Plan Paint's MCP
+// skill; `refs` names the commands and controls the prose talks about, as
+// markdown links whose destination is a stable ID, which the script makes
+// inline Show me links where the prose says their word. The English title
+// and body are also the keys of their translations in the language packs.
 struct HelpTopic {
     std::string_view title, body;
     bool open = false;

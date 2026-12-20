@@ -784,6 +784,21 @@ void Ribbon::synchronize() {
     update_panels();
 }
 
+std::string Ribbon::hot_command() const {
+    const std::string prefix = std::string((*bar_).stable_id().value()) + ".command.";
+    const std::size_t count = (*bar_).realized_item_count();
+    for (std::size_t item = 0; item < count; ++item) {
+        const gf::AnatomyStateSet states = (*bar_).realized_item_anatomy_states(item);
+        if (!states.contains(gf::AnatomyState::hot) && !states.contains(gf::AnatomyState::focus_visible)) {
+            continue;
+        }
+        const std::string id = (*bar_).realized_item_stable_id(item);
+        if (id.size() > prefix.size() && id.compare(0, prefix.size(), prefix) == 0) {
+            return id.substr(prefix.size());
+        }
+    }
+    return {};
+}
 std::shared_ptr<gf::Command> Ribbon::command_for(const std::string& id) const {
     const std::map<std::string, CommandEntry>::const_iterator found = commands_.find(id);
     if (found == commands_.end()) {

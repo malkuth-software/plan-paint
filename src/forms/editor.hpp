@@ -377,6 +377,8 @@ class Editor final : public gui_forms::Control {
         void operator()(gui_forms::FrameTime) const { ((*editor).*tick)(); }
     };
     bool show_help = false, eraser_soft = false;
+    // The help book's system: its pages, Show me and the help tools.
+    [[nodiscard]] gui_forms::HelpBookSystem& help_system() { return *help_system_; }
     SampleMode picker_mode = SampleMode::Exact;
     bool picker_magnifier = false;
     bool show_rulers = false, show_grid = false, show_status = true, full_screen = false;
@@ -512,7 +514,13 @@ class Editor final : public gui_forms::Control {
     std::shared_ptr<PatternCanvas> pattern_canvas_;
     std::string pattern_storage_path_;
     bool help_shortcut();
-    void close_help(gui_forms::ButtonBase& button);
+    // The system's docked book: its close box, a page sent to it, and a
+    // move to the help window or back.
+    void help_close_requested();
+    void help_docked_shown();
+    void help_presentation_changed();
+    // Shows the welcome when the pane opens before any page was shown.
+    void show_first_help_page();
     int hit_path_node(Point point) const;
     Point snap_path_point(Point point) const;
     bool path_preview_point(Point& point) const;
@@ -574,6 +582,12 @@ class Editor final : public gui_forms::Control {
     bool synchronizing_zoom_ = false;
     std::shared_ptr<Ribbon> ribbon_;
     std::shared_ptr<HelpBook> help_;
+    // Plan Paint's help (forms/help.hpp make_help_system), shown in the
+    // pane's docked viewer; made with the pane, attached with the window.
+    std::unique_ptr<gui_forms::HelpBookSystem> help_system_;
+    // Whether the pane has shown a page yet (the first opening shows the
+    // welcome).
+    bool help_page_shown_ = false;
     std::shared_ptr<EditorDialog> editor_dialog_;
     // The dialog's own window while it is open as one (a running
     // application); inactive for an overlay dialog (tests, hosts without

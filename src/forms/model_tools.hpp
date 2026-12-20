@@ -29,7 +29,6 @@
 
 namespace gui_forms {
 class Command;
-class HelpTopic;
 }
 
 namespace paint::forms {
@@ -100,8 +99,6 @@ class EditorModelTools final {
     Editor& editor_;
     // The draw tool's schema names every shape it draws, so it is built.
     std::string draw_schema_;
-    // The help book's topics as GUI.Forms help topics, in the book's order.
-    std::vector<std::unique_ptr<gui_forms::HelpTopic>> help_topics_;
 };
 
 } // namespace paint::forms

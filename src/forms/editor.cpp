@@ -192,8 +192,15 @@ void Editor::initialize_control_tree() {
     help_ = gf::make_control<HelpBook>(gf::StableId("help-book"));
     (*help_).visible = false;
     add_child(help_);
-    subscriptions_.push_back((*help_).close_clicked().subscribe(
-        *this, gf::Delegate<gf::ButtonBase&>::bind<Editor, &Editor::close_help>(*this)));
+    help_system_ = make_help_system();
+    (*help_system_).offer_docked_viewer((*help_).viewer());
+    static_cast<void>((*help_system_).set_presentation(gf::HelpViewerPresentation::docked));
+    subscriptions_.push_back((*help_system_).docked_close_requested().subscribe(
+        *this, gf::Delegate<>::bind<Editor, &Editor::help_close_requested>(*this)));
+    subscriptions_.push_back((*help_system_).docked_shown().subscribe(
+        *this, gf::Delegate<>::bind<Editor, &Editor::help_docked_shown>(*this)));
+    subscriptions_.push_back((*help_system_).presentation_changed().subscribe(
+        *this, gf::Delegate<>::bind<Editor, &Editor::help_presentation_changed>(*this)));
     // The File tab of the ribbon holds the file commands (its application
     // menu and recent pictures).
     rebuild_file_menu();
@@ -593,6 +600,15 @@ bool Editor::help_shortcut() {
     if ((*ribbon_).file_menu_open() || editor_dialog_) {
         return false;
     }
+    // F1 on a ribbon command opens the page that names it, at its line
+    // (Pencil: "Make your first picture"); elsewhere F1 opens and closes
+    // the book.
+    const std::string command = (*ribbon_).hot_command();
+    if (!command.empty() && help_system_ &&
+        ((*help_system_).show(command) || (*help_system_).show_naming_page(command))) {
+        help_page_shown_ = true;
+        return true;
+    }
     execute("help");
     return true;
 }
@@ -604,6 +620,11 @@ void Editor::on_attached_to_window() {
     help_accelerator_ = (*attached_window())
                             .register_accelerator(*this, {gf::PhysicalKey::f1, gf::Modifier::none},
                                                   std::bind(&Editor::help_shortcut, this));
+    // The window's structure for Show me and the contents; F1 stays the
+    // editor's (make_help_system leaves the keys).
+    if (help_system_) {
+        (*help_system_).attach(*attached_window(), handle_, "editor");
+    }
 }
 void Editor::on_detaching_from_window(gf::SurfaceRoot& former_window) noexcept {
     file_subscription_.disconnect();
@@ -614,6 +635,12 @@ void Editor::on_detaching_from_window(gf::SurfaceRoot& former_window) noexcept {
     recovery_timer.reset();
     clear_transform_preview();
     help_accelerator_.disconnect();
+    if (help_system_) {
+        gf::Window* const window = dynamic_cast<gf::Window*>(&former_window);
+        if (window != nullptr) {
+            (*help_system_).detach(*window);
+        }
+    }
     selection_frame_.disconnect();
     text_caret_frame_.disconnect();
     Control::on_detaching_from_window(former_window);
@@ -652,8 +679,13 @@ void Editor::fit_tick() {
     // About 3 s, or until someone zooms.
     if (++fit_checks_ >= 30 || !view_kept) { (*fit_timer_).stop(); }
 }
-void Editor::ready(gf::Window&, gf::ApplicationWindowHandle handle, const std::string& initial_path) {
+void Editor::ready(gf::Window& window, gf::ApplicationWindowHandle handle, const std::string& initial_path) {
     handle_ = handle;
+    // Again with the window's handle, which the help window needs.
+    if (help_system_) {
+        (*help_system_).detach(window);
+        (*help_system_).attach(window, handle, "editor");
+    }
     if (served_launch) {
         static_cast<void>(begin_invoke(FirstShowFit{std::static_pointer_cast<Editor>(shared_from_this())}));
     }
@@ -690,10 +722,32 @@ void Editor::closing(gf::HostCloseRequest& request) {
 PaintCanvas& Editor::canvas() {
     return *canvas_;
 }
-void Editor::close_help(gf::ButtonBase&) {
+void Editor::help_close_requested() {
     if (show_help) {
         execute("help");
     }
+}
+void Editor::help_docked_shown() {
+    help_page_shown_ = true;
+    if (!show_help) {
+        show_help = true;
+        invalidate(gf::Dirty::layout | gf::Dirty::paint);
+    }
+}
+void Editor::help_presentation_changed() {
+    // In the help window the pane gives its room back to the canvas.
+    const bool docked = (*help_system_).presentation() == gf::HelpViewerPresentation::docked;
+    if (show_help != docked) {
+        show_help = docked;
+        invalidate(gf::Dirty::layout | gf::Dirty::paint);
+    }
+}
+void Editor::show_first_help_page() {
+    if (help_page_shown_ || !help_system_) {
+        return;
+    }
+    help_page_shown_ = true;
+    static_cast<void>((*help_system_).show("help.welcome"));
 }
 int Editor::hit_path_node(Point point) const {
     double nearest = 12;
@@ -1740,7 +1794,7 @@ void Editor::on_key_preview(gf::KeyEvent& event) {
         return;
     }
     if (event.physical_key == gf::PhysicalKey::f1) {
-        execute("help");
+        static_cast<void>(help_shortcut());
         event.handled = true;
         return;
     }
@@ -2968,6 +3022,9 @@ void Editor::execute(const std::string& command) {
             open_editor_dialog(EditorDialogKind::english_help);
         } else if (command == "help") {
             show_help = !show_help;
+            if (show_help) {
+                show_first_help_page();
+            }
             invalidate(gf::Dirty::layout | gf::Dirty::paint);
         } else if (command == "about") {
             open_editor_dialog(EditorDialogKind::about);

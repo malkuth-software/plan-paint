@@ -98,6 +98,9 @@ class Ribbon final : public gui_forms::Control {
     void set_file_menu(std::vector<gui_forms::MenuItemSpec> items, std::vector<gui_forms::RibbonRecentItem> recent,
                        bool as_menu);
     bool file_menu_open() const;
+    // The ribbon command under the pointer or at the keyboard's focus
+    // ring ("tool-2"), or empty: what F1 asks help for.
+    std::string hot_command() const;
     // Inspection: the Command behind the ribbon command `id` (its text,
     // description, enabled and checked state), or null for an unknown ID.
     std::shared_ptr<gui_forms::Command> command_for(const std::string& id) const;

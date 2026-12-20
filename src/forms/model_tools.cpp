@@ -2,7 +2,6 @@
 
 #include "forms/editor.hpp"
 #include "codecs.hpp"
-#include "help_content.hpp"
 #include "gradient.hpp"
 #include "paths.hpp"
 #include "raster.hpp"
@@ -772,22 +771,9 @@ EditorModelTools::EditorModelTools(Editor& editor) : editor_(editor) {
 
     static_cast<void>(automation::set_model_app_note(app_note));
 
-    // The help book as GUI.Forms help topics (one task file each in the MCP
-    // skill): the book's own prose, then a line linking the stable IDs it
-    // talks about. The book itself shows only the prose.
-    std::string previous{};
-    for (const paint::HelpTopic& topic : paint::help_topics) {
-        std::string body(topic.body);
-        if (!topic.refs.empty()) {
-            body += "\n\nSee also: ";
-            body += topic.refs;
-            body += ".";
-        }
-        const gf::HelpPlace place = previous.empty() ? gf::HelpPlace::top() : gf::HelpPlace::parse("after:" + previous);
-        help_topics_.push_back(std::make_unique<gf::HelpTopic>(gf::StableId(std::string(topic.id)),
-                                                               std::string(topic.title), std::move(body), place));
-        previous = std::string(topic.id);
-    }
+    // The skill's task files are the help book's pages: the editor's
+    // HelpBookSystem compiles them from help_records.hpp in the built-in
+    // language (forms/help.hpp), so nothing is declared here.
 }
 
 EditorModelTools::~EditorModelTools() {

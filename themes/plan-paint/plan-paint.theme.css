@@ -187,23 +187,6 @@ ribbon::part(tab-label):state(selected) {
   border-radius: 2px;
 }
 
-/* The help book: flat sticky-note yellow buttons without borders, black
-   text throughout. */
-.help-book button {
-  background: #eeeaa8;
-  border: none;
-  border-radius: 0;
-  keylines: none;
-  box-shadow: none;
-  color: role(ink-on-paper);
-}
-.help-book button:hover {
-  background: #e6e196;
-}
-.help-book label {
-  color: role(ink-on-paper);
-}
-
 /* Dialog text: slate labels, and an error line that turns to the signal
    colour while it reports a problem. */
 .dialog-text {
