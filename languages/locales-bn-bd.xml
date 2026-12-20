@@ -87,7 +87,6 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
     <term name="billiard-green">বিলিয়ার্ড সবুজ</term>
     <term name="bitmap-images">বিটম্যাপ ছবি</term>
     <term name="black-and-white">কালো ও সাদা</term>
-    <term name="blank-uses-the-cups-default-printer">খালি রাখলে CUPS-এর পূর্বনির্ধারিত প্রিন্টার ব্যবহৃত হবে।</term>
     <term name="blue">নীল</term>
     <term name="blur">ঝাপসা</term>
     <term name="bold">গাঢ়</term>
@@ -120,9 +119,7 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
     <term name="cancel">বাতিল</term>
     <term name="cancelled">বাতিল</term>
     <term name="cannot-create-a-desktop-service-channel">ডেস্কটপ সেবার চ্যানেল তৈরি করা যাচ্ছে না।</term>
-    <term name="cannot-create-a-temporary-print-file">অস্থায়ী মুদ্রণ ফাইল তৈরি করা যাচ্ছে না।</term>
     <term name="cannot-read-custom-pattern">নিজস্ব নকশা পড়া যাচ্ছে না</term>
-    <term name="cannot-write-the-print-job">মুদ্রণ কাজ লেখা যাচ্ছে না।</term>
     <term name="canvas-controls">ক্যানভাস নিয়ন্ত্রণ</term>
     <term name="canvas-height">ক্যানভাসের উচ্চতা</term>
     <term name="canvas-resource-synchronization-failed">ক্যানভাসের সম্পদ সমন্বয় ব্যর্থ হয়েছে</term>
@@ -160,7 +157,6 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
 প্রথম প্রস্তুতিতে কয়েক সেকেন্ড লাগতে পারে। প্রস্তুতির সময়ও বিন্দু সরানো যায়। টানার পূর্বরূপে বিন্দু নমুনা নেওয়া হয়; শেষ করার সময় গন্তব্য পিক্সেলের ক্ষেত্রফলে সমাকলন করা হয়। উৎসে সর্বোচ্চ দশ লাখ পিক্সেল থাকতে পারে। Paint খুব বড় বললে ছোট বস্তু বাছুন বা আগে মাপ কমান।</term>
     <term name="choose-hole">ছিদ্র বেছে নিন</term>
     <term name="choose-lift-wheel-to-move-without">না এঁকে সরাতে চাকা তুলুন বেছে নিন। অ্যাম্বার রঙের সীমানা বোঝায় চাকা পথের বাইরে আছে। চাকাটি গাইডে রাখুন, তারপর চালান বেছে নিন। স্কেল পুরো যন্ত্রের আকার বদলায়। Escape সরানো বা আকার বদলানো বাতিল করে।</term>
-    <term name="choose-paper-dimensions-larger-than-twice">কাগজের মাপ মার্জিনের দ্বিগুণের চেয়ে বড় রাখুন।</term>
     <term name="choose-path-at-the-right-of">হোমের ডানে পথ বাছুন। প্রতিটি কোণ বসাতে ক্লিক করুন; পরের ক্লিক পর্যন্ত পরের খণ্ড পয়েন্টারকে অনুসরণ করে। নীল বিন্দু সম্পাদনযোগ্য সংযোগ চিহ্নিত করে। ডান বোতাম দিয়ে বিন্দু টানলে ওই সংযোগের সব শাখা একসঙ্গে সরে।
 
 পথ বাড়ানোর সময় আগের কোনো সংযোগে ক্লিক করলে সেখানে ফিরে যুক্ত হয়ে বর্তমান অংশ শেষ হয়। সেখানে নতুন শাখা শুরু করতে আবার ক্লিক করুন। ফাঁকা ক্যানভাসে ডান-ক্লিক বর্তমান অংশ শেষ করে; অন্য জায়গায় ক্লিক করে আলাদা অংশ শুরু করুন। শুধু প্রথম নোঙর থাকলে ডান-ক্লিক সেটি ও অসমাপ্ত রেখা বাদ দেয়। নতুন অংশ পুরোনোর ওপর পড়লেও পুরোনো অংশ দেখা যায়। পূর্বাবস্থায় ফেরান ও আবার করুন সম্পাদনযোগ্য জ্যামিতি রাখে। Escape বা সরঞ্জাম বদলালে পথ শেষ হয়, সব নোড মুক্ত হয় এবং আঁকা অংশ থাকে।

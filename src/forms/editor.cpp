@@ -1,4 +1,5 @@
 #include "forms/model_tools.hpp"
+#include "forms/picture_print.hpp"
 #include "forms/editor.hpp"
 #include "forms/stored_settings.hpp"
 #include "alpha_tools.hpp"
@@ -977,6 +978,57 @@ void Editor::status_clicked(gf::ButtonBase& button) {
 }
 void Editor::command_invoked(const gf::CommandInvocation& invocation) {
     execute(invocation.command_id);
+}
+gf::PrintDialog& Editor::print_dialog() {
+    if (!print_dialog_) {
+        print_dialog_ = std::make_shared<gf::PrintDialog>(gf::StableId("print"));
+        gf::PrintDialogLabels labels;
+        labels.print_caption = tr("print", "Print");
+        labels.page_setup_caption = tr("page-setup", "Page setup");
+        labels.paper_hint = tr("paper-size-and-margins-in-millimetres",
+                               "Paper size and margins in millimetres. The image is centered to fit.");
+        labels.width = tr("width", "Width");
+        labels.height = tr("height", "Height");
+        labels.margin = tr("margin", "Margin");
+        labels.a4 = tr("a4", "A4");
+        labels.letter = tr("letter", "Letter");
+        labels.swap_orientation = tr("swap-orientation", "Swap orientation");
+        labels.printer = tr("printer", "Printer");
+        labels.default_printer = tr("default-printer", "Default printer");
+        labels.copies = tr("copies", "Copies");
+        labels.ok = tr("ok", "OK");
+        labels.print = tr("print", "Print");
+        labels.cancel = tr("cancel", "Cancel");
+        labels.margins_too_large =
+            tr("the-margins-must-leave-room-for", "The margins must leave room for the picture.");
+        (*print_dialog_).set_labels(std::move(labels));
+        gf::on((*print_dialog_).closed(), *this, &Editor::on_print_closed);
+    }
+    return *print_dialog_;
+}
+// The picture goes to the host's print facility as one sheet; where the
+// host has no print facility the command says so.
+void Editor::print_picture() {
+    if (!gf::PrintDialog::available(*this)) {
+        throw std::runtime_error(tr("printing-is-not-available", "This computer has no printing service."));
+    }
+    const std::shared_ptr<PictureSheets> sheets = std::make_shared<PictureSheets>(document.output_image());
+    if ((*sheets).sheet_count() == 0U) {
+        return;
+    }
+    static_cast<void>(print_dialog().print(shared_from_this(), tr("plan-paint-picture", "Plan Paint picture"),
+                                           (*sheets).sheet(), sheets));
+}
+void Editor::page_setup_picture() {
+    if (!gf::PrintDialog::available(*this)) {
+        throw std::runtime_error(tr("printing-is-not-available", "This computer has no printing service."));
+    }
+    static_cast<void>(print_dialog().page_setup(shared_from_this()));
+}
+void Editor::on_print_closed(const gf::PrintDialogResult& result) {
+    if (result.outcome == gf::PrintDialogOutcome::failed) {
+        error(tr("the-picture-could-not-be-printed", "The picture could not be printed."));
+    }
 }
 void Editor::report_floating_cancelled() {
     // A model's act (Escape, a right-click, another tool, a drawing tool)
@@ -2828,17 +2880,9 @@ void Editor::execute(const std::string& command) {
 #if RAINSTAR_FORMS_NATIVE_PRINT
         else if (command == "print") {
             finish_controls();
-#if defined(__linux__)
-            open_editor_dialog(EditorDialogKind::linux_print);
-#else
-            static_cast<void>(print_image(document.output_image()));
-#endif
+            print_picture();
         } else if (command == "page-setup") {
-#if defined(__linux__)
-            open_editor_dialog(EditorDialogKind::linux_page_setup);
-#else
-            page_setup();
-#endif
+            page_setup_picture();
         } else if (command == "acquire") {
             if (can_replace()) {
                 std::string path;

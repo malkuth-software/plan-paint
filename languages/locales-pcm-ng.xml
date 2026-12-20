@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Billiard green</term>
     <term name="bitmap-images">Bitmap pictures</term>
     <term name="black-and-white">Black and white</term>
-    <term name="blank-uses-the-cups-default-printer">If you leave am empty, e go use CUPS default printer.</term>
     <term name="blue">Blue</term>
     <term name="blur">Blur</term>
     <term name="bold">Bold</term>
@@ -120,9 +119,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Cancel</term>
     <term name="cancelled">E cancel</term>
     <term name="cannot-create-a-desktop-service-channel">E no fit create desktop service channel.</term>
-    <term name="cannot-create-a-temporary-print-file">E no fit create temporary print file.</term>
     <term name="cannot-read-custom-pattern">E no fit read custom pattern</term>
-    <term name="cannot-write-the-print-job">E no fit write print job.</term>
     <term name="canvas-controls">Canvas controls</term>
     <term name="canvas-height">Canvas height</term>
     <term name="canvas-resource-synchronization-failed">Canvas resource synchronization no work</term>
@@ -160,7 +157,6 @@ Choose Bézier or Arc place starting line with two clicks (or drag if drag optio
 First preparation fit take some seconds. You fit move knobs while e dey prepare. Drag previews use point samples; finishing integrate destination pixel areas. Source fit get at most one million pixels. Select smaller object or resize am first if Paint talk say e too big.</term>
     <term name="choose-hole">Choose hole</term>
     <term name="choose-lift-wheel-to-move-without">Choose Lift wheel to move wheel without drawing. Amber outline mean say wheel no dey for track. Put wheel for guide, then choose Operate. Scale dey change the whole tool size. Escape dey cancel move or size change.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Choose paper size wey pass margin times two.</term>
     <term name="choose-path-at-the-right-of">Choose Path for right side of Home. Click place each corner; next segment go follow pointer till you click. Blue dots show junctions wey you fit edit. Right-drag dot move am with every branch wey share that junction.
 
 As you dey extend one run, click any earlier junction join back and end the run. Click again start another branch there. Right-click empty canvas finish current run, then click elsewhere start separate run. If only first anchor dey, right-click go remove am and pending line. Earlier runs go still show when new ones overlap. Undo and Redo keep geometry editable. Escape or changing tool finish paths and release all nodes but leave drawing for place.

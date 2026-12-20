@@ -87,7 +87,6 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
     <term name="billiard-green">أخضر البلياردو</term>
     <term name="bitmap-images">صور نقطية</term>
     <term name="black-and-white">أبيض وأسود</term>
-    <term name="blank-uses-the-cups-default-printer">تركه فارغًا يستخدم طابعة CUPS الافتراضية.</term>
     <term name="blue">أزرق</term>
     <term name="blur">تمويه</term>
     <term name="bold">عريض</term>
@@ -120,9 +119,7 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
     <term name="cancel">إلغاء</term>
     <term name="cancelled">ملغى</term>
     <term name="cannot-create-a-desktop-service-channel">تعذّر إنشاء قناة لخدمة سطح المكتب.</term>
-    <term name="cannot-create-a-temporary-print-file">تعذّر إنشاء ملف طباعة مؤقت.</term>
     <term name="cannot-read-custom-pattern">تعذّرت قراءة النمط المخصص</term>
-    <term name="cannot-write-the-print-job">تعذّرت كتابة مهمة الطباعة.</term>
     <term name="canvas-controls">عناصر تحكم لوحة الرسم</term>
     <term name="canvas-height">ارتفاع لوحة الرسم</term>
     <term name="canvas-resource-synchronization-failed">فشلت مزامنة موارد لوحة الرسم</term>
@@ -160,7 +157,6 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
 قد يستغرق الإعداد الأول بضع ثوانٍ، ويمكنك تحريك المقابض أثناءه. تستخدم معاينات السحب عينات نقطية؛ وعند الإنهاء تُكامل مساحات بكسلات الوجهة. يمكن أن يحتوي المصدر على مليون بكسل كحد أقصى. حدّد جسمًا أصغر أو غيّر حجمه أولًا إذا أوضح Paint أنه كبير جدًا.</term>
     <term name="choose-hole">اختر فتحة</term>
     <term name="choose-lift-wheel-to-move-without">اختر «رفع العجلة» للتحريك دون رسم. يشير الإطار الكهرماني إلى أن العجلة خارج المسار. ضع العجلة على الدليل ثم اختر «تشغيل». يغيّر «المقياس» حجم الجهاز. يلغي Escape التحريك أو تغيير الحجم.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">اختر أبعاد ورق أكبر من ضعفي الهامش.</term>
     <term name="choose-path-at-the-right-of">اختر «مسار» يمين «الرئيسية». انقر لوضع كل زاوية؛ يتبع المقطع التالي المؤشر حتى تنقر. تشير النقاط الزرقاء إلى وصلات قابلة للتحرير. اسحب نقطة بزر الفأرة الأيمن لتحريكها مع كل الفروع المشتركة في تلك الوصلة.
 
 أثناء تمديد مسار، انقر أي وصلة سابقة للاتصال بها وإنهاء الامتداد. انقر مجددًا لبدء فرع آخر منها. انقر باليمين على مساحة فارغة لإنهاء الامتداد الحالي، ثم انقر مكانًا آخر لبدء امتداد مستقل. إذا لم يوجد سوى مرساته الأولى، فالنقر باليمين يلغيها والخط المعلّق. تظل الامتدادات السابقة ظاهرة عند تداخل الجديدة معها. يحفظ التراجع والإعادة هندستها القابلة للتحرير. يُنهي Escape أو تغيير الأداة المسارات ويحرّر كل العقد مع إبقاء الرسم.

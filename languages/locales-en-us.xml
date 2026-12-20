@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Billiard green</term>
     <term name="bitmap-images">Bitmap images</term>
     <term name="black-and-white">Black and white</term>
-    <term name="blank-uses-the-cups-default-printer">Blank uses the CUPS default printer.</term>
     <term name="blue">Blue</term>
     <term name="blur">Blur</term>
     <term name="bold">Bold</term>
@@ -120,9 +119,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Cancel</term>
     <term name="cancelled">Cancelled</term>
     <term name="cannot-create-a-desktop-service-channel">Cannot create a desktop service channel.</term>
-    <term name="cannot-create-a-temporary-print-file">Cannot create a temporary print file.</term>
     <term name="cannot-read-custom-pattern">Cannot read custom pattern</term>
-    <term name="cannot-write-the-print-job">Cannot write the print job.</term>
     <term name="canvas-controls">Canvas controls</term>
     <term name="canvas-height">Canvas height</term>
     <term name="canvas-resource-synchronization-failed">Canvas resource synchronization failed</term>
@@ -160,7 +157,6 @@ Choose Bézier or Arc and place its starting line with two clicks (or drag it wh
 The first preparation can take a few seconds. You may move knobs while it prepares. Drag previews use point samples; finishing integrates destination pixel areas. A source can contain at most one million pixels. Select a smaller object or resize it first if Paint explains that it is too large.</term>
     <term name="choose-hole">Choose hole</term>
     <term name="choose-lift-wheel-to-move-without">Choose Lift wheel to move without drawing. An amber outline means off track. Place the wheel on the guide, then choose Operate. Scale resizes the apparatus. Escape cancels a move or resize.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Choose paper dimensions larger than twice the margin.</term>
     <term name="choose-path-at-the-right-of">Choose Path at the right of Home. Click to place each corner; the next segment follows the pointer until you click. Blue dots mark editable junctions. Right-drag a dot to move it, including every branch sharing that junction.
 
 While extending a run, click any earlier junction to connect back and end the run. Click again to start another branch there. Right-click empty canvas to finish the current run, then click elsewhere to start a separate run. If only its first anchor exists, right-click discards that anchor and the pending line. Earlier runs remain visible when new ones overlap them. Undo and Redo preserve the editable geometry. Escape or changing tools finishes the paths and releases every node while leaving the drawing in place.
@@ -753,6 +749,7 @@ The palette button cycles Basic, Custom and Themed. Custom has 29 saved colors a
     <term name="print-preview">Print preview</term>
     <term name="print-preview-ellipsis">Print preview…</term>
     <term name="printer">Printer</term>
+    <term name="printing-is-not-available">This computer has no printing service.</term>
     <term name="production">Production</term>
     <term name="properties">Properties…</term>
     <term name="protect-body">Protect body</term>
@@ -988,6 +985,7 @@ Lighting and dye are part of the texture.</term>
     <term name="the-margins-must-leave-room-for">The margins must leave room for the picture.</term>
     <term name="the-name-plan-paint">The name Plan Paint</term>
     <term name="the-native-dialog-service-could-not">The native dialog service could not complete the request</term>
+    <term name="the-picture-could-not-be-printed">The picture could not be printed.</term>
     <term name="the-stamp-is-still-preparing-try">The stamp is still preparing. Try reshape after it finishes.</term>
     <term name="the-stamp-preview-exceeds-the-display">The stamp preview exceeds the display resource budget.</term>
     <term name="the-transform-preview-exceeds-the-display">The transform preview exceeds the display resource budget.</term>

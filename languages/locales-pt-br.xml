@@ -87,7 +87,6 @@ Patrocinador: Rainstar</term>
     <term name="billiard-green">Verde de bilhar</term>
     <term name="bitmap-images">Imagens bitmap</term>
     <term name="black-and-white">Preto e branco</term>
-    <term name="blank-uses-the-cups-default-printer">Em branco, usa a impressora padrão do CUPS.</term>
     <term name="blue">Azul</term>
     <term name="blur">Desfocar</term>
     <term name="bold">Negrito</term>
@@ -120,9 +119,7 @@ Patrocinador: Rainstar</term>
     <term name="cancel">Cancelar</term>
     <term name="cancelled">Cancelado</term>
     <term name="cannot-create-a-desktop-service-channel">Não foi possível criar um canal de serviço da área de trabalho.</term>
-    <term name="cannot-create-a-temporary-print-file">Não foi possível criar um arquivo temporário de impressão.</term>
     <term name="cannot-read-custom-pattern">Não foi possível ler o padrão personalizado</term>
-    <term name="cannot-write-the-print-job">Não foi possível gravar o trabalho de impressão.</term>
     <term name="canvas-controls">Controles da tela</term>
     <term name="canvas-height">Altura da tela</term>
     <term name="canvas-resource-synchronization-failed">Falha ao sincronizar os recursos da tela</term>
@@ -160,7 +157,6 @@ Escolha Bézier ou Arco e coloque a linha inicial com dois cliques (ou arraste s
 A primeira preparação pode levar alguns segundos. Você pode mover as alças enquanto ela ocorre. Prévias ao arrastar usam amostras pontuais; ao concluir, as áreas dos pixels de destino são integradas. A origem pode conter no máximo um milhão de pixels. Se o Paint informar que é grande demais, selecione um objeto menor ou redimensione-o primeiro.</term>
     <term name="choose-hole">Escolher furo</term>
     <term name="choose-lift-wheel-to-move-without">Escolha Erguer roda para mover sem desenhar. Um contorno âmbar indica que a roda está fora da guia. Coloque-a na guia e escolha Operar. Escala redimensiona o conjunto. Escape cancela um movimento ou redimensionamento.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Escolha dimensões de papel maiores que o dobro da margem.</term>
     <term name="choose-path-at-the-right-of">Escolha Caminho à direita de Início. Clique para colocar cada canto; o segmento seguinte acompanha o ponteiro até você clicar. Pontos azuis marcam junções editáveis. Arraste um ponto com o botão direito para movê-lo junto com todos os ramos que compartilham a junção.
 
 Ao estender um trecho, clique em uma junção anterior para reconectar e encerrar o trecho. Clique novamente para iniciar outro ramo ali. Clique com o botão direito na tela vazia para concluir o trecho atual e em outro lugar para iniciar um separado. Se só houver a primeira âncora, o clique direito descarta essa âncora e a linha pendente. Trechos anteriores continuam visíveis quando novos se sobrepõem. Desfazer e Refazer preservam a geometria editável. Escape ou mudar de ferramenta conclui os caminhos e libera todos os nós, mantendo o desenho.

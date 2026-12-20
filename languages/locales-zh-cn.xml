@@ -87,7 +87,6 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商标。</term>
     <term name="billiard-green">台球绿</term>
     <term name="bitmap-images">位图图像</term>
     <term name="black-and-white">黑白</term>
-    <term name="blank-uses-the-cups-default-printer">留空使用 CUPS 默认打印机。</term>
     <term name="blue">蓝</term>
     <term name="blur">模糊</term>
     <term name="bold">粗体</term>
@@ -120,9 +119,7 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商标。</term>
     <term name="cancel">取消</term>
     <term name="cancelled">已取消</term>
     <term name="cannot-create-a-desktop-service-channel">无法创建桌面服务通道。</term>
-    <term name="cannot-create-a-temporary-print-file">无法创建临时打印文件。</term>
     <term name="cannot-read-custom-pattern">无法读取自定义图案</term>
-    <term name="cannot-write-the-print-job">无法写入打印任务。</term>
     <term name="canvas-controls">画布控制</term>
     <term name="canvas-height">画布高度</term>
     <term name="canvas-resource-synchronization-failed">画布资源同步失败</term>
@@ -160,7 +157,6 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商标。</term>
 首次准备可能需要几秒钟，准备期间也可移动节点。拖动预览采用点采样；完成时则对目标像素面积进行积分。源对象最多可包含一百万像素。如果画图提示对象过大，请选择更小的对象，或先缩小它。</term>
     <term name="choose-hole">选择孔位</term>
     <term name="choose-lift-wheel-to-move-without">选择“提起齿轮”可移动轮子而不绘画。琥珀色轮廓表示轮子已离开轨道。将轮子放回导轨，再选择“运转”。“缩放”调整整套装置的大小。Escape 取消移动或缩放。</term>
-    <term name="choose-paper-dimensions-larger-than-twice">纸张尺寸必须大于页边距的两倍。</term>
     <term name="choose-path-at-the-right-of">在“主页”右侧选择“路径”。单击放置每个转角；下一条线段会跟随指针，直到再次单击。蓝点表示可编辑的节点。用右键拖动蓝点即可移动它，所有共享该节点的分支也会一起移动。
 
 延伸一条路径时，单击之前的任意节点，即可连接回该节点并结束此段路径。再次单击可从那里开始另一条分支。在空白画布上右键单击可结束当前路径段，然后在其他位置单击以开始独立的路径段。如果只有第一个锚点，右键单击会丢弃该锚点和待定线段。新路径与旧路径重叠时，旧路径仍然可见。“撤销”和“重做”会保留可编辑几何。按 Escape 或切换工具会完成所有路径并释放节点，绘图仍保留在画布上。

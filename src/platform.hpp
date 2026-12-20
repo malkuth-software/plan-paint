@@ -37,8 +37,12 @@ class MouseCursorState {
 };
 void copy_to_clipboard(const Image& image);
 bool paste_from_clipboard(Image& image);
+#if !RAINSTAR_FORMS_NATIVE_PRINT
+// The legacy SDL interface's own print path; the GUI.Forms interface
+// prints through GUI.Forms' print service (forms/picture_print.hpp).
 bool print_image(const Image& image);
 void page_setup();
+#endif
 std::vector<std::string> installed_fonts();
 std::string default_font_path(bool mono = false, bool bold = false, bool italic = false);
 } // namespace paint

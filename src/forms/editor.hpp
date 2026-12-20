@@ -32,6 +32,7 @@
 #include <gui_forms/controls/track_bar.hpp>
 #include <gui_forms/delegate.hpp>
 #include <gui_forms/host.hpp>
+#include <gui_forms/components/print_dialog/print_dialog.hpp>
 namespace paint::forms {
 class Editor;
 struct BackingRenderJob;
@@ -497,6 +498,7 @@ class Editor final : public gui_forms::Control {
     double fitted_zoom_ = 0;
     int fit_checks_ = 0;
     void fit_tick();
+    std::shared_ptr<gui_forms::PrintDialog> print_dialog_;
     std::shared_ptr<gui_forms::Label> file_notice_label_;
     std::shared_ptr<gui_forms::Button> file_reload_;
     void initialize_canvas_controls();
@@ -760,6 +762,12 @@ class Editor final : public gui_forms::Control {
     bool can_replace();
     gui_forms::HostServices& services();
     void error(const std::string& message);
+    // Print and page setup through GUI.Forms' print service (PrintDialog
+    // over the host's print facility).
+    gui_forms::PrintDialog& print_dialog();
+    void print_picture();
+    void page_setup_picture();
+    void on_print_closed(const gui_forms::PrintDialogResult& result);
     gui_forms::HostDialogResult dialog(gui_forms::HostDialogRequestPayload payload);
     gui_forms::Point screen(Point point) const;
 };

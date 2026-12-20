@@ -87,7 +87,6 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
     <term name="billiard-green">ירוק ביליארד</term>
     <term name="bitmap-images">תמונות מפת סיביות</term>
     <term name="black-and-white">שחור ולבן</term>
-    <term name="blank-uses-the-cups-default-printer">שדה ריק משתמש במדפסת ברירת המחדל של CUPS.</term>
     <term name="blue">כחול</term>
     <term name="blur">טשטוש</term>
     <term name="bold">מודגש</term>
@@ -120,9 +119,7 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
     <term name="cancel">ביטול</term>
     <term name="cancelled">בוטל</term>
     <term name="cannot-create-a-desktop-service-channel">לא ניתן ליצור ערוץ לשירות שולחן העבודה.</term>
-    <term name="cannot-create-a-temporary-print-file">לא ניתן ליצור קובץ הדפסה זמני.</term>
     <term name="cannot-read-custom-pattern">לא ניתן לקרוא את הדוגמה המותאמת</term>
-    <term name="cannot-write-the-print-job">לא ניתן לכתוב את משימת ההדפסה.</term>
     <term name="canvas-controls">פקדי משטח הציור</term>
     <term name="canvas-height">גובה משטח הציור</term>
     <term name="canvas-resource-synchronization-failed">סנכרון משאבי משטח הציור נכשל</term>
@@ -160,7 +157,6 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
 ההכנה הראשונה עשויה לארוך כמה שניות. אפשר להזיז ידיות בזמן ההכנה. תצוגת הגרירה משתמשת בדגימות נקודתיות; בסיום מתבצעת אינטגרציה על שטחי פיקסלי היעד. המקור יכול להכיל לכל היותר מיליון פיקסלים. בחרו עצם קטן יותר או שנו תחילה את גודלו אם Paint מסביר שהוא גדול מדי.</term>
     <term name="choose-hole">בחירת חור</term>
     <term name="choose-lift-wheel-to-move-without">בחרו „הרמת גלגל” כדי להזיז ללא ציור. קו מתאר בצבע ענבר מציין שהגלגל מחוץ למסילה. הניחו את הגלגל על המוביל ואז בחרו „הפעלה”. „קנה מידה” משנה את גודל המתקן. Escape מבטל הזזה או שינוי גודל.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">בחרו ממדי נייר גדולים מפעמיים השוליים.</term>
     <term name="choose-path-at-the-right-of">בחרו מסלול מימין לבית. לחצו להנחת כל פינה; המקטע הבא עוקב אחר הסמן עד הלחיצה. נקודות כחולות מסמנות צמתים ניתנים לעריכה. גררו נקודה בלחצן הימני להזזתה, יחד עם כל הענפים החולקים את הצומת.
 
 בעת הארכת רצף, לחצו על צומת קודם כדי להתחבר אליו ולסיים את הרצף. לחצו שוב כדי להתחיל בו ענף נוסף. לחצו לחיצה ימנית במשטח ריק כדי לסיים את הרצף הנוכחי, ואז במקום אחר להתחלת רצף נפרד. אם קיימת רק נקודת העיגון הראשונה, לחיצה ימנית מבטלת אותה ואת הקו הממתין. רצפים קודמים נשארים גלויים כאשר חדשים חופפים להם. ביטול פעולה וביצוע מחדש שומרים על הגאומטריה הניתנת לעריכה. Escape או החלפת כלי מסיימים את המסלולים ומשחררים את כל הצמתים, תוך השארת הציור.

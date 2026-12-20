@@ -87,7 +87,6 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
     <term name="billiard-green">बिलियर्ड हरा</term>
     <term name="bitmap-images">बिटमैप छवियाँ</term>
     <term name="black-and-white">काला और सफ़ेद</term>
-    <term name="blank-uses-the-cups-default-printer">खाली छोड़ने पर CUPS का डिफ़ॉल्ट प्रिंटर इस्तेमाल होगा।</term>
     <term name="blue">नीला</term>
     <term name="blur">धुँधला करें</term>
     <term name="bold">मोटा</term>
@@ -120,9 +119,7 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
     <term name="cancel">रद्द करें</term>
     <term name="cancelled">रद्द</term>
     <term name="cannot-create-a-desktop-service-channel">डेस्कटॉप सेवा चैनल नहीं बनाया जा सकता।</term>
-    <term name="cannot-create-a-temporary-print-file">अस्थायी प्रिंट फ़ाइल नहीं बनाई जा सकती।</term>
     <term name="cannot-read-custom-pattern">कस्टम पैटर्न नहीं पढ़ा जा सकता</term>
-    <term name="cannot-write-the-print-job">प्रिंट कार्य नहीं लिखा जा सकता।</term>
     <term name="canvas-controls">कैनवास नियंत्रण</term>
     <term name="canvas-height">कैनवास की ऊँचाई</term>
     <term name="canvas-resource-synchronization-failed">कैनवास संसाधनों का समन्वयन विफल हुआ</term>
@@ -160,7 +157,6 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
 पहली तैयारी में कुछ सेकंड लग सकते हैं। तैयारी के दौरान भी बिंदु खिसका सकते हैं। खींचते समय पूर्वावलोकन बिंदु नमूने लेता है; पूरा करते समय गंतव्य पिक्सेल के क्षेत्रफल पर समाकलन होता है। स्रोत में अधिकतम दस लाख पिक्सेल हो सकते हैं। यदि Paint आकार बहुत बड़ा बताए तो छोटी वस्तु चुनें या पहले उसका आकार घटाएँ।</term>
     <term name="choose-hole">छेद चुनें</term>
     <term name="choose-lift-wheel-to-move-without">बिना चित्र बनाए खिसकाने के लिए पहिया उठाएँ चुनें। अंबर रंग की सीमा बताती है कि पहिया पटरी से बाहर है। पहिए को गाइड पर रखें, फिर चलाएँ चुनें। पैमाना पूरे उपकरण का आकार बदलता है। Escape खिसकाना या आकार बदलना रद्द करता है।</term>
-    <term name="choose-paper-dimensions-larger-than-twice">कागज़ का आकार हाशिये के दोगुने से बड़ा चुनें।</term>
     <term name="choose-path-at-the-right-of">होम के दाईं ओर पथ चुनें। हर कोना रखने के लिए क्लिक करें; अगला खंड अगले क्लिक तक पॉइंटर के साथ चलता है। नीले बिंदु संपादन योग्य जोड़ हैं। बिंदु को दाएँ बटन से खींचने पर उससे जुड़ी सभी शाखाएँ साथ चलती हैं।
 
 पथ बढ़ाते समय किसी पिछले जोड़ पर क्लिक करने से वापस जुड़कर वर्तमान क्रम समाप्त होता है। वहीं दूसरी शाखा शुरू करने के लिए फिर क्लिक करें। खाली कैनवास पर दायाँ क्लिक वर्तमान क्रम समाप्त करता है; फिर कहीं और क्लिक करके अलग क्रम शुरू करें। केवल पहला एंकर मौजूद हो तो दायाँ क्लिक उसे और अधूरी रेखा को हटा देता है। नए क्रम पुराने क्रमों पर चढ़ें तब भी पुराने दिखाई देते हैं। पूर्ववत करें और फिर करें संपादन योग्य ज्यामिति बनाए रखते हैं। Escape या औज़ार बदलने से पथ पूरे होते हैं और सभी नोड मुक्त होते हैं, लेकिन चित्र बना रहता है।

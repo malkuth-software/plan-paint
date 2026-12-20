@@ -87,7 +87,6 @@ Microsoft و Windows علائم تجاری Microsoft Corporation هستند.</te
     <term name="billiard-green">سبز بیلیارد</term>
     <term name="bitmap-images">تصاویر بیت‌مپ</term>
     <term name="black-and-white">سیاه‌وسفید</term>
-    <term name="blank-uses-the-cups-default-printer">اگر خالی بماند، چاپگر پیش‌فرض CUPS استفاده می‌شود.</term>
     <term name="blue">آبی</term>
     <term name="blur">تار کردن</term>
     <term name="bold">پررنگ</term>
@@ -120,9 +119,7 @@ Microsoft و Windows علائم تجاری Microsoft Corporation هستند.</te
     <term name="cancel">لغو</term>
     <term name="cancelled">لغو شد</term>
     <term name="cannot-create-a-desktop-service-channel">ایجاد کانال سرویس میزکار ممکن نیست.</term>
-    <term name="cannot-create-a-temporary-print-file">ایجاد فایل موقت چاپ ممکن نیست.</term>
     <term name="cannot-read-custom-pattern">خواندن الگوی سفارشی ممکن نیست</term>
-    <term name="cannot-write-the-print-job">نوشتن کار چاپ ممکن نیست.</term>
     <term name="canvas-controls">کنترل‌های بوم</term>
     <term name="canvas-height">ارتفاع بوم</term>
     <term name="canvas-resource-synchronization-failed">همگام‌سازی منابع بوم ناموفق بود</term>
@@ -160,7 +157,6 @@ Microsoft و Windows علائم تجاری Microsoft Corporation هستند.</te
 آماده‌سازی نخست ممکن است چند ثانیه طول بکشد. در این مدت می‌توانید دستگیره‌ها را حرکت دهید. پیش‌نمایش کشیدن از نمونه‌های نقطه‌ای استفاده می‌کند؛ هنگام پایان، مساحت پیکسل‌های مقصد انتگرال‌گیری می‌شود. منبع می‌تواند حداکثر یک میلیون پیکسل داشته باشد. اگر Paint اعلام کرد که خیلی بزرگ است، شیء کوچک‌تری انتخاب کنید یا ابتدا اندازه‌اش را تغییر دهید.</term>
     <term name="choose-hole">انتخاب سوراخ</term>
     <term name="choose-lift-wheel-to-move-without">برای جابه‌جایی بدون رسم، «بلند کردن چرخ» را انتخاب کنید. حاشیهٔ کهربایی یعنی چرخ خارج از مسیر است. چرخ را روی راهنما بگذارید و سپس «به‌کارگیری» را انتخاب کنید. «مقیاس» اندازهٔ ابزار را تغییر می‌دهد. Escape جابه‌جایی یا تغییر اندازه را لغو می‌کند.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">ابعاد کاغذ باید بیش از دو برابر حاشیه باشد.</term>
     <term name="choose-path-at-the-right-of">«مسیر» را در سمت راست خانه انتخاب کنید. برای قرار دادن هر گوشه کلیک کنید؛ قطعهٔ بعدی تا زمان کلیک، نشانگر را دنبال می‌کند. نقطه‌های آبی اتصال‌های قابل‌ویرایش‌اند. با دکمهٔ راست نقطه‌ای را بکشید تا همراه همهٔ شاخه‌های مشترک در آن اتصال جابه‌جا شود.
 
 هنگام ادامه دادن یک بخش، روی هر اتصال پیشین کلیک کنید تا به آن وصل شود و بخش پایان یابد. دوباره کلیک کنید تا شاخهٔ دیگری از همان‌جا آغاز شود. روی بوم خالی راست‌کلیک کنید تا بخش فعلی پایان یابد، سپس جای دیگری کلیک کنید تا بخشی جدا آغاز شود. اگر فقط تکیه‌گاه نخست وجود دارد، راست‌کلیک آن و خط در انتظار را حذف می‌کند. بخش‌های پیشین هنگام هم‌پوشانی بخش‌های جدید نمایان می‌مانند. واگرد و ازنو هندسهٔ قابل‌ویرایش را حفظ می‌کنند. Escape یا تغییر ابزار، مسیرها را پایان می‌دهد و همهٔ گره‌ها را آزاد می‌کند، در حالی که نقاشی باقی می‌ماند.

@@ -87,7 +87,6 @@ Mécène : Rainstar</term>
     <term name="billiard-green">Vert billard</term>
     <term name="bitmap-images">Images matricielles</term>
     <term name="black-and-white">Noir et blanc</term>
-    <term name="blank-uses-the-cups-default-printer">Vide : utilise l’imprimante CUPS par défaut.</term>
     <term name="blue">Bleu</term>
     <term name="blur">Flou</term>
     <term name="bold">Gras</term>
@@ -120,9 +119,7 @@ Mécène : Rainstar</term>
     <term name="cancel">Annuler</term>
     <term name="cancelled">Annulé</term>
     <term name="cannot-create-a-desktop-service-channel">Impossible de créer un canal de service du bureau.</term>
-    <term name="cannot-create-a-temporary-print-file">Impossible de créer un fichier d’impression temporaire.</term>
     <term name="cannot-read-custom-pattern">Impossible de lire le motif personnalisé</term>
-    <term name="cannot-write-the-print-job">Impossible d’écrire la tâche d’impression.</term>
     <term name="canvas-controls">Commandes de la toile</term>
     <term name="canvas-height">Hauteur de la toile</term>
     <term name="canvas-resource-synchronization-failed">Échec de synchronisation des ressources de la toile</term>
@@ -160,7 +157,6 @@ Choisissez Bézier ou Arc et placez sa ligne de départ en deux clics, ou par gl
 La première préparation peut prendre quelques secondes. Vous pouvez déplacer les poignées pendant ce temps. Les aperçus pendant le glissement utilisent des échantillons ponctuels ; la finalisation intègre les surfaces des pixels de destination. La source peut contenir au maximum un million de pixels. Si Paint indique qu’elle est trop grande, sélectionnez un objet plus petit ou redimensionnez-le d’abord.</term>
     <term name="choose-hole">Choisir un trou</term>
     <term name="choose-lift-wheel-to-move-without">Choisissez Lever roue pour déplacer la roue sans dessiner. Un contour ambré indique que la roue est hors du guide. Placez-la sur le guide, puis choisissez Actionner. Échelle redimensionne le dispositif. Échap annule un déplacement ou un redimensionnement.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Les dimensions du papier doivent dépasser le double de la marge.</term>
     <term name="choose-path-at-the-right-of">Choisissez Tracé à droite d’Accueil. Cliquez pour placer chaque sommet ; le segment suivant suit le pointeur jusqu’au clic. Les points bleus indiquent les jonctions modifiables. Faites glisser un point avec le bouton droit pour le déplacer, ainsi que toutes les branches qui partagent cette jonction.
 
 Pendant le prolongement d’une branche, cliquez sur une jonction précédente pour vous y raccorder et terminer la branche. Cliquez de nouveau pour y démarrer une autre branche. Un clic droit sur une zone vide de la toile termine la branche actuelle ; cliquez ailleurs pour en commencer une séparée. Si seul le premier ancrage existe, un clic droit supprime cet ancrage et la ligne en attente. Les branches précédentes restent visibles lorsque de nouvelles les recouvrent. Annuler et Rétablir conservent la géométrie modifiable. Escape ou un changement d’outil termine les tracés et libère tous les nœuds en laissant le dessin en place.

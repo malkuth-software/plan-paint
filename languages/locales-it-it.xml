@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Verde biliardo</term>
     <term name="bitmap-images">Immagini bitmap</term>
     <term name="black-and-white">Bianco e nero</term>
-    <term name="blank-uses-the-cups-default-printer">Se vuoto, usa la stampante predefinita di CUPS.</term>
     <term name="blue">Blu</term>
     <term name="blur">Sfoca</term>
     <term name="bold">Grassetto</term>
@@ -120,9 +119,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Annulla</term>
     <term name="cancelled">Annullato</term>
     <term name="cannot-create-a-desktop-service-channel">Impossibile creare un canale di servizio del desktop.</term>
-    <term name="cannot-create-a-temporary-print-file">Impossibile creare un file di stampa temporaneo.</term>
     <term name="cannot-read-custom-pattern">Impossibile leggere il motivo personalizzato</term>
-    <term name="cannot-write-the-print-job">Impossibile scrivere il processo di stampa.</term>
     <term name="canvas-controls">Controlli tela</term>
     <term name="canvas-height">Altezza tela</term>
     <term name="canvas-resource-synchronization-failed">Sincronizzazione delle risorse della tela non riuscita</term>
@@ -160,7 +157,6 @@ Scegli Bézier o Arco e posiziona la linea iniziale con due clic, oppure trascin
 La prima preparazione può richiedere alcuni secondi. Puoi spostare le maniglie durante la preparazione. Le anteprime durante il trascinamento usano campioni puntuali; il completamento integra le aree dei pixel di destinazione. Una sorgente può contenere al massimo un milione di pixel. Se Paint indica che è troppo grande, seleziona un oggetto più piccolo o ridimensionalo prima.</term>
     <term name="choose-hole">Scegli foro</term>
     <term name="choose-lift-wheel-to-move-without">Scegli Alza ruota per spostare senza disegnare. Un contorno ambrato indica che la ruota è fuori dalla guida. Posizionala sulla guida, poi scegli Aziona. Scala ridimensiona il dispositivo. Esc annulla uno spostamento o un ridimensionamento.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Scegli dimensioni della carta maggiori del doppio del margine.</term>
     <term name="choose-path-at-the-right-of">Scegli Tracciato a destra di Home. Fai clic per posizionare ogni vertice; il segmento successivo segue il puntatore fino al clic. I punti blu indicano giunzioni modificabili. Trascina un punto con il pulsante destro per spostarlo insieme a tutti i rami che condividono quella giunzione.
 
 Mentre estendi una linea, fai clic su una giunzione precedente per collegarti ad essa e terminare la linea. Fai di nuovo clic per iniziare lì un altro ramo. Un clic destro sulla tela vuota termina la linea attuale; poi fai clic altrove per iniziarne una separata. Se esiste solo il primo ancoraggio, il clic destro elimina quello e la linea in attesa. Le linee precedenti restano visibili quando nuove linee le sovrappongono. Annulla e Ripeti mantengono la geometria modificabile. Escape o il cambio di strumento termina i tracciati e rilascia tutti i nodi, lasciando il disegno intatto.

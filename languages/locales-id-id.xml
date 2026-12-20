@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Hijau biliar</term>
     <term name="bitmap-images">Gambar bitmap</term>
     <term name="black-and-white">Hitam putih</term>
-    <term name="blank-uses-the-cups-default-printer">Jika kosong, gunakan pencetak bawaan CUPS.</term>
     <term name="blue">Biru</term>
     <term name="blur">Kaburkan</term>
     <term name="bold">Tebal</term>
@@ -120,9 +119,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Batal</term>
     <term name="cancelled">Dibatalkan</term>
     <term name="cannot-create-a-desktop-service-channel">Tidak dapat membuat saluran layanan desktop.</term>
-    <term name="cannot-create-a-temporary-print-file">Tidak dapat membuat berkas cetak sementara.</term>
     <term name="cannot-read-custom-pattern">Tidak dapat membaca pola khusus</term>
-    <term name="cannot-write-the-print-job">Tidak dapat menulis tugas cetak.</term>
     <term name="canvas-controls">Kontrol kanvas</term>
     <term name="canvas-height">Tinggi kanvas</term>
     <term name="canvas-resource-synchronization-failed">Sinkronisasi sumber daya kanvas gagal</term>
@@ -160,7 +157,6 @@ Pilih Bézier atau Busur dan letakkan garis awal dengan dua klik (atau seret jik
 Persiapan pertama dapat memakan beberapa detik. Kenop bisa dipindahkan selama persiapan. Pratinjau seretan memakai sampel titik; penyelesaian mengintegrasikan area piksel tujuan. Sumber boleh berisi paling banyak satu juta piksel. Pilih objek lebih kecil atau ubah ukurannya dahulu jika Paint menjelaskan bahwa objek terlalu besar.</term>
     <term name="choose-hole">Pilih lubang</term>
     <term name="choose-lift-wheel-to-move-without">Pilih Angkat roda untuk memindahkan tanpa menggambar. Garis tepi kuning jingga menandakan roda berada di luar lintasan. Letakkan roda pada pemandu, lalu pilih Jalankan. Skala mengubah ukuran perangkat. Escape membatalkan pemindahan atau perubahan ukuran.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Pilih dimensi kertas lebih besar dari dua kali margin.</term>
     <term name="choose-path-at-the-right-of">Pilih Jalur di kanan Beranda. Klik untuk menaruh setiap sudut; segmen berikutnya mengikuti penunjuk sampai Anda mengeklik. Titik biru menandai sambungan yang dapat diedit. Seret titik dengan tombol kanan untuk memindahkannya beserta semua cabang pada sambungan itu.
 
 Saat memperpanjang satu rangkaian, klik sambungan sebelumnya untuk menyambung kembali dan mengakhiri rangkaian. Klik lagi untuk memulai cabang lain di sana. Klik kanan kanvas kosong untuk menyelesaikan rangkaian saat ini, lalu klik tempat lain untuk memulai rangkaian terpisah. Jika baru ada jangkar pertama, klik kanan membuang jangkar dan garis tertunda. Rangkaian lama tetap terlihat saat bertumpang tindih dengan yang baru. Urungkan dan Ulangi mempertahankan geometri yang dapat diedit. Escape atau mengganti alat menyelesaikan jalur dan melepaskan semua simpul sambil mempertahankan gambar.

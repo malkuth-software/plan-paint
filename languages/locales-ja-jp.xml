@@ -87,7 +87,6 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
     <term name="billiard-green">ビリヤードグリーン</term>
     <term name="bitmap-images">ビットマップ画像</term>
     <term name="black-and-white">白黒</term>
-    <term name="blank-uses-the-cups-default-printer">空欄の場合は CUPS の既定プリンターを使用します。</term>
     <term name="blue">青</term>
     <term name="blur">ぼかし</term>
     <term name="bold">太字</term>
@@ -120,9 +119,7 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
     <term name="cancel">キャンセル</term>
     <term name="cancelled">キャンセル済み</term>
     <term name="cannot-create-a-desktop-service-channel">デスクトップサービスの通信経路を作成できません。</term>
-    <term name="cannot-create-a-temporary-print-file">印刷用の一時ファイルを作成できません。</term>
     <term name="cannot-read-custom-pattern">カスタムパターンを読み込めません</term>
-    <term name="cannot-write-the-print-job">印刷ジョブを書き込めません。</term>
     <term name="canvas-controls">キャンバス操作</term>
     <term name="canvas-height">キャンバスの高さ</term>
     <term name="canvas-resource-synchronization-failed">キャンバスのリソース同期に失敗しました</term>
@@ -160,7 +157,6 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
 初回の準備には数秒かかる場合があります。準備中でも点を動かせます。ドラッグ中は点サンプリングでプレビューし、確定時は出力先ピクセルの面積で積分します。元の対象は最大 100 万ピクセルです。大きすぎると表示されたら、より小さな対象を選ぶか、先にサイズを縮小してください。</term>
     <term name="choose-hole">穴を選択</term>
     <term name="choose-lift-wheel-to-move-without">「持ち上げ」を選ぶと、描画せずに歯車を移動できます。琥珀色の輪郭はガイドから外れていることを示します。歯車をガイドに戻してから「操作」を選びます。「倍率」で装置のサイズを変更します。Escape で移動やサイズ変更を取り消します。</term>
-    <term name="choose-paper-dimensions-larger-than-twice">用紙サイズは余白の 2 倍より大きくしてください。</term>
     <term name="choose-path-at-the-right-of">「ホーム」の右側で「パス」を選びます。クリックするたびに角を配置でき、次の区間はクリックするまでポインターに追従します。青い点は編集可能な接点です。点を右ドラッグすると、その接点を共有するすべての枝も一緒に移動します。
 
 パスを延ばしている途中で以前の接点をクリックすると、そこにつないで現在のひと続きのパスを終了します。もう一度クリックすると、その場所から別の枝を始められます。キャンバスの空白部分を右クリックすると現在のパスが終了し、別の場所をクリックして独立したパスを始められます。最初のアンカーだけがある状態では、右クリックでアンカーと未確定の線を破棄します。新しいパスが重なっても以前のパスは表示されたままです。「元に戻す」と「やり直し」でも形状の編集を続けられます。Escape またはツールの変更でパスを確定してすべてのノードを解除し、描いた内容を残します。

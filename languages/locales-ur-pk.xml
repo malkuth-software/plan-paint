@@ -87,7 +87,6 @@ Microsoft اور Windows، Microsoft Corporation کے تجارتی نشان ہی
     <term name="billiard-green">بلیئرڈ سبز</term>
     <term name="bitmap-images">بٹ میپ تصاویر</term>
     <term name="black-and-white">سیاہ و سفید</term>
-    <term name="blank-uses-the-cups-default-printer">خالی چھوڑنے پر CUPS کا طے شدہ پرنٹر استعمال ہوگا۔</term>
     <term name="blue">نیلا</term>
     <term name="blur">دھندلا کریں</term>
     <term name="bold">موٹا</term>
@@ -120,9 +119,7 @@ Microsoft اور Windows، Microsoft Corporation کے تجارتی نشان ہی
     <term name="cancel">منسوخ</term>
     <term name="cancelled">منسوخ</term>
     <term name="cannot-create-a-desktop-service-channel">ڈیسک ٹاپ سروس کا چینل نہیں بنایا جا سکتا۔</term>
-    <term name="cannot-create-a-temporary-print-file">عارضی پرنٹ فائل نہیں بنائی جا سکتی۔</term>
     <term name="cannot-read-custom-pattern">اپنی مرضی کا نمونہ نہیں پڑھا جا سکتا</term>
-    <term name="cannot-write-the-print-job">پرنٹ کام نہیں لکھا جا سکتا۔</term>
     <term name="canvas-controls">کینوس کنٹرول</term>
     <term name="canvas-height">کینوس کی اونچائی</term>
     <term name="canvas-resource-synchronization-failed">کینوس کے وسائل کی ہم آہنگی ناکام ہوئی</term>
@@ -160,7 +157,6 @@ Microsoft اور Windows، Microsoft Corporation کے تجارتی نشان ہی
 پہلی تیاری میں چند سیکنڈ لگ سکتے ہیں۔ تیاری کے دوران بھی نقطے منتقل ہو سکتے ہیں۔ کھینچنے کا پیش منظر نقطہ نمونے لیتا ہے؛ مکمل کرنے پر منزل کے پکسل رقبوں پر تکمل ہوتا ہے۔ ماخذ میں زیادہ سے زیادہ دس لاکھ پکسل ہو سکتے ہیں۔ Paint بہت بڑا بتائے تو چھوٹی شے چنیں یا پہلے سائز گھٹائیں۔</term>
     <term name="choose-hole">سوراخ منتخب کریں</term>
     <term name="choose-lift-wheel-to-move-without">بغیر نقش بنائے حرکت دینے کے لیے پہیہ اٹھائیں منتخب کریں۔ عنبری خاکہ بتاتا ہے کہ پہیہ راستے سے باہر ہے۔ پہیے کو گائیڈ پر رکھیں، پھر چلائیں منتخب کریں۔ پیمانہ پورے آلے کا سائز بدلتا ہے۔ Escape حرکت یا سائز کی تبدیلی منسوخ کرتا ہے۔</term>
-    <term name="choose-paper-dimensions-larger-than-twice">کاغذ کا سائز حاشیے کے دو گنے سے بڑا رکھیں۔</term>
     <term name="choose-path-at-the-right-of">ہوم کے دائیں راستہ چنیں۔ ہر کونا رکھنے کے لیے کلک کریں؛ اگلا حصہ اگلے کلک تک اشارے کے ساتھ چلتا ہے۔ نیلے نقطے قابلِ ترمیم جوڑ ہیں۔ دائیں بٹن سے نقطہ کھینچنے پر اس جوڑ کی تمام شاخیں ساتھ چلتی ہیں۔
 
 راستہ بڑھاتے ہوئے کسی پچھلے جوڑ پر کلک کرنے سے واپس جڑ کر موجودہ سلسلہ ختم ہوتا ہے۔ وہاں دوسری شاخ کے لیے پھر کلک کریں۔ خالی کینوس پر دایاں کلک موجودہ سلسلہ ختم کرتا ہے؛ پھر دوسری جگہ سے الگ سلسلہ شروع کریں۔ صرف پہلا لنگر موجود ہو تو دایاں کلک اسے اور زیرِ تکمیل لکیر کو ہٹا دیتا ہے۔ نئے سلسلے پرانے پر آئیں تب بھی پرانے دکھائی دیتے ہیں۔ کالعدم کریں اور دوبارہ کریں قابلِ ترمیم جیومیٹری رکھتے ہیں۔ Escape یا اوزار بدلنا راستے مکمل کرکے سب نوڈ آزاد کرتا ہے، مگر تصویر برقرار رہتی ہے۔

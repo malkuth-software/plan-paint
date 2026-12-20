@@ -87,7 +87,6 @@ Microsoft تے Windows، Microsoft Corporation دے تجارتی نشان نیں
     <term name="billiard-green">بلیئرڈ ہرا</term>
     <term name="bitmap-images">بٹ میپ تصویراں</term>
     <term name="black-and-white">کالا تے چِٹا</term>
-    <term name="blank-uses-the-cups-default-printer">خالی چھڈن نال CUPS دا طے شدہ پرنٹر ورتیا جاندا اے۔</term>
     <term name="blue">نیلا</term>
     <term name="blur">دھندلا کرو</term>
     <term name="bold">موٹا</term>
@@ -120,9 +119,7 @@ Microsoft تے Windows، Microsoft Corporation دے تجارتی نشان نیں
     <term name="cancel">ردّ کرو</term>
     <term name="cancelled">منسوخ</term>
     <term name="cannot-create-a-desktop-service-channel">ڈیسک ٹاپ سروس دا چینل نئیں بن سکدا۔</term>
-    <term name="cannot-create-a-temporary-print-file">عارضی چھپائی فائل نئیں بن سکدی۔</term>
     <term name="cannot-read-custom-pattern">اپنا نمونہ پڑھیا نئیں جا سکدا</term>
-    <term name="cannot-write-the-print-job">چھپائی دا کم لکھیا نئیں جا سکدا۔</term>
     <term name="canvas-controls">کینوس کنٹرول</term>
     <term name="canvas-height">کینوس دی اُچائی</term>
     <term name="canvas-resource-synchronization-failed">کینوس دے وسائل دا تال میل ناکام رہیا</term>
@@ -160,7 +157,6 @@ Microsoft تے Windows، Microsoft Corporation دے تجارتی نشان نیں
 پہلی تیاری کجھ سیکنڈ لے سکدی اے۔ تیاری ویلے وی نقطے ہلاؤ۔ کھچن دی جھلک نقطہ نمونے لیندی اے؛ پورا کرن ویلے منزل پکسل رقباں دا تکمل ہوندا اے۔ ماخذ وچ ودھ توں ودھ دس لکھ پکسل ہو سکدے نیں۔ Paint وڈا دسے تاں چھوٹی شے چُنو یا پہلاں سائز گھٹاؤ۔</term>
     <term name="choose-hole">سوراخ چُنو</term>
     <term name="choose-lift-wheel-to-move-without">بناں نقش بنائے ہلان لئی پہیہ چُکو چنو۔ عنبری خاکہ دسدا اے کہ پہیہ پٹڑی توں باہر اے۔ پہیے نوں گائیڈ اُتے رکھو، فیر چلاؤ چنو۔ پیمانہ پورے اوزار دا سائز بدلدا اے۔ Escape ہلانا یا سائز بدلنا منسوخ کردا اے۔</term>
-    <term name="choose-paper-dimensions-larger-than-twice">کاغذ دا ماپ حاشیے دے دُگنے توں وڈا رکھو۔</term>
     <term name="choose-path-at-the-right-of">ہوم دے سجے پاتھ چُنو۔ ہر کونا رکھن لئی کلک کرو؛ اگلا حصہ اگلے کلک تک پوائنٹر نال چلدا اے۔ نیلے نقطے بدلن جوگ جوڑ نیں۔ سجے بٹن نال نقطہ کھچن نال اوس جوڑ دیاں ساریاں ٹہنیاں ہلدیاں نیں۔
 
 لڑی ودھاؤندیاں پچھلے جوڑ اُتے کلک نال واپس جُڑ کے لڑی مُکدی اے۔ اُتھے ہور ٹہنی شروع کرن لئی فیر کلک کرو۔ خالی کینوس اُتے سجا کلک موجودہ لڑی مُکاؤندا اے؛ ہور تھاں توں وکھ لڑی بناؤ۔ صرف پہلا اینکر ہووے تاں سجا کلک اوہ تے ادھوری لکیر ہٹاؤندا اے۔ نویاں لڑیاں اُتے آون تے وی پرانیاں دسدیاں نیں۔ واپس کرو تے فیر کرو بدلن جوگ جیومیٹری رکھدے نیں۔ Escape یا اوزار بدلنا پاتھ پورے کرکے نوڈ چھڈ دیندا اے، تصویر رہندی اے۔

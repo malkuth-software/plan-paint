@@ -87,7 +87,6 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
     <term name="billiard-green">ਬਿਲੀਅਰਡ ਹਰਾ</term>
     <term name="bitmap-images">ਬਿੱਟਮੈਪ ਤਸਵੀਰਾਂ</term>
     <term name="black-and-white">ਕਾਲਾ ਤੇ ਚਿੱਟਾ</term>
-    <term name="blank-uses-the-cups-default-printer">ਖਾਲੀ ਛੱਡਣ ਨਾਲ CUPS ਦਾ ਮੂਲ ਪ੍ਰਿੰਟਰ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</term>
     <term name="blue">ਨੀਲਾ</term>
     <term name="blur">ਧੁੰਦਲਾ ਕਰੋ</term>
     <term name="bold">ਮੋਟਾ</term>
@@ -120,9 +119,7 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
     <term name="cancel">ਰੱਦ ਕਰੋ</term>
     <term name="cancelled">ਰੱਦ</term>
     <term name="cannot-create-a-desktop-service-channel">ਡੈਸਕਟਾਪ ਸੇਵਾ ਦਾ ਚੈਨਲ ਨਹੀਂ ਬਣ ਸਕਦਾ।</term>
-    <term name="cannot-create-a-temporary-print-file">ਆਰਜ਼ੀ ਛਪਾਈ ਫ਼ਾਈਲ ਨਹੀਂ ਬਣ ਸਕਦੀ।</term>
     <term name="cannot-read-custom-pattern">ਆਪਣਾ ਨਮੂਨਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ</term>
-    <term name="cannot-write-the-print-job">ਛਪਾਈ ਦਾ ਕੰਮ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।</term>
     <term name="canvas-controls">ਕੈਨਵਸ ਕੰਟਰੋਲ</term>
     <term name="canvas-height">ਕੈਨਵਸ ਦੀ ਉਚਾਈ</term>
     <term name="canvas-resource-synchronization-failed">ਕੈਨਵਸ ਦੇ ਸਰੋਤਾਂ ਦਾ ਤਾਲਮੇਲ ਅਸਫਲ ਰਿਹਾ</term>
@@ -160,7 +157,6 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
 ਪਹਿਲੀ ਤਿਆਰੀ ਕੁਝ ਸਕਿੰਟ ਲੈ ਸਕਦੀ ਹੈ। ਤਿਆਰੀ ਵੇਲੇ ਵੀ ਬਿੰਦੂ ਹਿਲਾਓ। ਖਿੱਚਣ ਦੀ ਝਲਕ ਬਿੰਦੂ ਨਮੂਨੇ ਲੈਂਦੀ ਹੈ; ਪੂਰਾ ਕਰਨ ਵੇਲੇ ਮੰਜ਼ਿਲ ਪਿਕਸਲ ਖੇਤਰਾਂ ਦਾ ਸਮਾਕਲਨ ਹੁੰਦਾ ਹੈ। ਸਰੋਤ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਦਸ ਲੱਖ ਪਿਕਸਲ ਹੋ ਸਕਦੇ ਹਨ। Paint ਵੱਡਾ ਦੱਸੇ ਤਾਂ ਛੋਟੀ ਚੀਜ਼ ਚੁਣੋ ਜਾਂ ਪਹਿਲਾਂ ਆਕਾਰ ਘਟਾਓ।</term>
     <term name="choose-hole">ਛੇਕ ਚੁਣੋ</term>
     <term name="choose-lift-wheel-to-move-without">ਬਿਨਾਂ ਚਿੱਤਰ ਬਣਾਏ ਹਿਲਾਉਣ ਲਈ ਪਹੀਆ ਚੁੱਕੋ ਚੁਣੋ। ਅੰਬਰ ਰੰਗ ਦੀ ਹੱਦ ਦੱਸਦੀ ਹੈ ਕਿ ਪਹੀਆ ਪਟੜੀ ਤੋਂ ਬਾਹਰ ਹੈ। ਪਹੀਏ ਨੂੰ ਗਾਈਡ ਉੱਤੇ ਰੱਖੋ, ਫਿਰ ਚਲਾਓ ਚੁਣੋ। ਪੈਮਾਨਾ ਪੂਰੇ ਸੰਦ ਦਾ ਆਕਾਰ ਬਦਲਦਾ ਹੈ। Escape ਹਿਲਾਉਣਾ ਜਾਂ ਆਕਾਰ ਬਦਲਣਾ ਰੱਦ ਕਰਦਾ ਹੈ।</term>
-    <term name="choose-paper-dimensions-larger-than-twice">ਕਾਗਜ਼ ਦਾ ਮਾਪ ਹਾਸ਼ੀਏ ਦੇ ਦੁੱਗਣੇ ਤੋਂ ਵੱਡਾ ਰੱਖੋ।</term>
     <term name="choose-path-at-the-right-of">ਹੋਮ ਦੇ ਸੱਜੇ ਪਾਥ ਚੁਣੋ। ਹਰ ਕੋਨਾ ਰੱਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ; ਅਗਲਾ ਹਿੱਸਾ ਅਗਲੇ ਕਲਿੱਕ ਤੱਕ ਪੁਆਇੰਟਰ ਨਾਲ ਚੱਲਦਾ ਹੈ। ਨੀਲੇ ਬਿੰਦੂ ਬਦਲਣਯੋਗ ਜੋੜ ਹਨ। ਸੱਜੇ ਬਟਨ ਨਾਲ ਬਿੰਦੂ ਖਿੱਚਣ ਨਾਲ ਉਸ ਜੋੜ ਦੀਆਂ ਸਾਰੀਆਂ ਟਾਹਣੀਆਂ ਹਿਲਦੀਆਂ ਹਨ।
 
 ਲੜੀ ਵਧਾਉਂਦਿਆਂ ਪਿਛਲੇ ਜੋੜ ਉੱਤੇ ਕਲਿੱਕ ਕਰਨ ਨਾਲ ਵਾਪਸ ਜੁੜ ਕੇ ਲੜੀ ਮੁੱਕਦੀ ਹੈ। ਉੱਥੇ ਹੋਰ ਟਾਹਣੀ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਫਿਰ ਕਲਿੱਕ ਕਰੋ। ਖਾਲੀ ਕੈਨਵਸ ਉੱਤੇ ਸੱਜਾ ਕਲਿੱਕ ਮੌਜੂਦਾ ਲੜੀ ਮੁਕਾਉਂਦਾ ਹੈ; ਹੋਰ ਥਾਂ ਕਲਿੱਕ ਕਰਕੇ ਵੱਖ ਲੜੀ ਬਣਾਓ। ਸਿਰਫ਼ ਪਹਿਲਾ ਐਂਕਰ ਹੋਵੇ ਤਾਂ ਸੱਜਾ ਕਲਿੱਕ ਉਹ ਤੇ ਅਧੂਰੀ ਲਕੀਰ ਹਟਾਉਂਦਾ ਹੈ। ਨਵੀਆਂ ਲੜੀਆਂ ਉੱਪਰ ਆਉਣ ਤੇ ਵੀ ਪੁਰਾਣੀਆਂ ਦਿਸਦੀਆਂ ਹਨ। ਵਾਪਸ ਕਰੋ ਤੇ ਫੇਰ ਕਰੋ ਬਦਲਣਯੋਗ ਜਿਓਮੈਟਰੀ ਰੱਖਦੇ ਹਨ। Escape ਜਾਂ ਔਜ਼ਾਰ ਬਦਲਣਾ ਪਾਥ ਪੂਰੇ ਕਰਕੇ ਨੋਡ ਛੱਡ ਦਿੰਦਾ ਹੈ, ਚਿੱਤਰ ਰਹਿੰਦਾ ਹੈ।

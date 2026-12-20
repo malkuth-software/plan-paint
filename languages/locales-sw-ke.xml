@@ -87,7 +87,6 @@ Mdhamini: Rainstar</term>
     <term name="billiard-green">Kijani cha biliadi</term>
     <term name="bitmap-images">Picha za bitmap</term>
     <term name="black-and-white">Nyeusi na nyeupe</term>
-    <term name="blank-uses-the-cups-default-printer">Sehemu tupu hutumia printa chaguomsingi ya CUPS.</term>
     <term name="blue">Bluu</term>
     <term name="blur">Fifisha</term>
     <term name="bold">Nzito</term>
@@ -120,9 +119,7 @@ Mdhamini: Rainstar</term>
     <term name="cancel">Ghairi</term>
     <term name="cancelled">Imeghairiwa</term>
     <term name="cannot-create-a-desktop-service-channel">Haiwezi kuunda njia ya huduma ya eneo-kazi.</term>
-    <term name="cannot-create-a-temporary-print-file">Haiwezi kuunda faili ya muda ya kuchapisha.</term>
     <term name="cannot-read-custom-pattern">Haiwezi kusoma ruwaza maalumu</term>
-    <term name="cannot-write-the-print-job">Haiwezi kuandika kazi ya uchapishaji.</term>
     <term name="canvas-controls">Vidhibiti vya turubai</term>
     <term name="canvas-height">Urefu wa turubai</term>
     <term name="canvas-resource-synchronization-failed">Usawazishaji wa rasilimali za turubai umeshindwa</term>
@@ -160,7 +157,6 @@ Chagua Bézier au Tao na uweke mstari wake wa mwanzo kwa mibofyo miwili (au ubur
 Matayarisho ya kwanza yanaweza kuchukua sekunde chache. Unaweza kusogeza vifundo wakati huo. Hakikisho la kuburuta hutumia sampuli za nukta; kumalizia huunganisha kwa integrali maeneo ya pikseli za lengwa. Chanzo kinaweza kuwa na pikseli milioni moja tu kwa kiwango cha juu. Chagua kitu kidogo au badili ukubwa wake kwanza ikiwa Paint inaeleza kuwa ni kikubwa mno.</term>
     <term name="choose-hole">Chagua tundu</term>
     <term name="choose-lift-wheel-to-move-without">Chagua Inua gurudumu ili kusogeza bila kuchora. Mpaka wa rangi ya kaharabu unaonyesha kuwa gurudumu liko nje ya njia. Weka gurudumu kwenye mwongozo, kisha chagua Endesha. Kipimo hubadili ukubwa wa kifaa. Escape hughairi kusogeza au kubadili ukubwa.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Chagua vipimo vya karatasi vikubwa kuliko pambizo mara mbili.</term>
     <term name="choose-path-at-the-right-of">Chagua Njia upande wa kulia wa Mwanzo. Bofya kuweka kila kona; sehemu inayofuata hufuata kishale hadi ubofye. Nukta za bluu huonyesha viunganishi vinavyoharirika. Buruta nukta kwa kitufe cha kulia kuisogeza pamoja na matawi yote yanayotumia kiunganishi hicho.
 
 Unapoendeleza mfululizo, bofya kiunganishi chochote cha awali kuunganisha nyuma na kumaliza mfululizo. Bofya tena kuanzisha tawi jingine hapo. Bofya kulia kwenye turubai tupu kumaliza mfululizo wa sasa, kisha bofya kwingine kuanzisha tofauti. Ikiwa kuna nanga ya kwanza pekee, mbofyo wa kulia huiondoa pamoja na mstari unaosubiri. Mifululizo ya awali hubaki kuonekana mipya inapoifunika. Tengua na Rudia huhifadhi jiometri inayoharirika. Escape au kubadili zana humaliza njia na kuachia nodi zote huku mchoro ukibaki.

@@ -87,7 +87,6 @@ Förderer: Rainstar</term>
     <term name="billiard-green">Billardgrün</term>
     <term name="bitmap-images">Rasterbilder</term>
     <term name="black-and-white">Schwarzweiß</term>
-    <term name="blank-uses-the-cups-default-printer">Leer: CUPS-Standarddrucker verwenden.</term>
     <term name="blue">Blau</term>
     <term name="blur">Weichzeichnen</term>
     <term name="bold">Fett</term>
@@ -120,9 +119,7 @@ Förderer: Rainstar</term>
     <term name="cancel">Abbrechen</term>
     <term name="cancelled">Abgebrochen</term>
     <term name="cannot-create-a-desktop-service-channel">Ein Kanal zum Desktopdienst konnte nicht erstellt werden.</term>
-    <term name="cannot-create-a-temporary-print-file">Eine temporäre Druckdatei konnte nicht erstellt werden.</term>
     <term name="cannot-read-custom-pattern">Eigenes Muster konnte nicht gelesen werden</term>
-    <term name="cannot-write-the-print-job">Der Druckauftrag konnte nicht geschrieben werden.</term>
     <term name="canvas-controls">Zeichenflächensteuerung</term>
     <term name="canvas-height">Höhe der Zeichenfläche</term>
     <term name="canvas-resource-synchronization-failed">Synchronisierung der Zeichenflächenressourcen fehlgeschlagen</term>
@@ -160,7 +157,6 @@ Wählen Sie Bézier oder Bogen und setzen Sie die Ausgangslinie mit zwei Klicks,
 Die erste Vorbereitung kann einige Sekunden dauern. Sie können die Griffe währenddessen bewegen. Ziehvorschauen verwenden Punktabtastungen; beim Abschluss werden die Flächen der Zielpixel integriert. Eine Quelle darf höchstens eine Million Pixel enthalten. Wählen Sie ein kleineres Objekt oder skalieren Sie es zuerst, wenn Paint meldet, dass es zu groß ist.</term>
     <term name="choose-hole">Loch wählen</term>
     <term name="choose-lift-wheel-to-move-without">Wählen Sie Rad heben, um das Rad ohne Zeichnen zu bewegen. Ein bernsteinfarbener Umriss bedeutet, dass es nicht auf der Führung sitzt. Setzen Sie das Rad auf die Führung und wählen Sie Bedienen. Skalierung ändert die Größe der Vorrichtung. Escape bricht das Verschieben oder Skalieren ab.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Die Papierabmessungen müssen größer als der doppelte Rand sein.</term>
     <term name="choose-path-at-the-right-of">Wählen Sie Pfad rechts unter Start. Klicken Sie für jede Ecke; das nächste Segment folgt bis zum Klick dem Zeiger. Blaue Punkte markieren bearbeitbare Knoten. Ziehen Sie einen Punkt mit der rechten Maustaste, um ihn samt allen dort verbundenen Zweigen zu verschieben.
 
 Klicken Sie beim Verlängern eines Zuges auf einen früheren Knoten, um ihn dort anzuschließen und zu beenden. Klicken Sie erneut, um dort einen weiteren Zweig zu beginnen. Ein Rechtsklick auf die leere Zeichenfläche beendet den aktuellen Zug; klicken Sie dann anderswo für einen getrennten Zug. Besteht nur der erste Anker, verwirft ein Rechtsklick diesen und die ausstehende Linie. Frühere Züge bleiben sichtbar, wenn neue sie überlagern. Rückgängig und Wiederholen erhalten die bearbeitbare Geometrie. Escape oder ein Werkzeugwechsel schließt die Pfade ab und gibt alle Knoten frei; die Zeichnung bleibt bestehen.

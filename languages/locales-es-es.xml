@@ -87,7 +87,6 @@ Patrocinador: Rainstar</term>
     <term name="billiard-green">Verde billar</term>
     <term name="bitmap-images">Imágenes de mapa de bits</term>
     <term name="black-and-white">Blanco y negro</term>
-    <term name="blank-uses-the-cups-default-printer">En blanco usa la impresora predeterminada de CUPS.</term>
     <term name="blue">Azul</term>
     <term name="blur">Desenfocar</term>
     <term name="bold">Negrita</term>
@@ -120,9 +119,7 @@ Patrocinador: Rainstar</term>
     <term name="cancel">Cancelar</term>
     <term name="cancelled">Cancelado</term>
     <term name="cannot-create-a-desktop-service-channel">No se puede crear un canal de servicio del escritorio.</term>
-    <term name="cannot-create-a-temporary-print-file">No se puede crear un archivo temporal de impresión.</term>
     <term name="cannot-read-custom-pattern">No se puede leer el patrón personalizado</term>
-    <term name="cannot-write-the-print-job">No se puede escribir el trabajo de impresión.</term>
     <term name="canvas-controls">Controles del lienzo</term>
     <term name="canvas-height">Altura del lienzo</term>
     <term name="canvas-resource-synchronization-failed">Error al sincronizar los recursos del lienzo</term>
@@ -160,7 +157,6 @@ Elige Bézier o Arco y coloca su línea inicial con dos clics, o arrástrala si 
 La primera preparación puede tardar unos segundos. Puedes mover tiradores mientras se prepara. Las vistas previas al arrastrar usan muestras puntuales; al terminar se integran las áreas de los píxeles de destino. La fuente puede contener como máximo un millón de píxeles. Selecciona un objeto menor o cambia su tamaño primero si Paint indica que es demasiado grande.</term>
     <term name="choose-hole">Elegir orificio</term>
     <term name="choose-lift-wheel-to-move-without">Elija Alzar rueda para mover sin dibujar. Un contorno ámbar indica que la rueda está fuera de la guía. Colóquela en la guía y elija Accionar. Escala cambia el tamaño del conjunto. Escape cancela el movimiento o el cambio de tamaño.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Elige dimensiones de papel mayores que el doble del margen.</term>
     <term name="choose-path-at-the-right-of">Elige Trazado a la derecha de Inicio. Haz clic para colocar cada vértice; el siguiente segmento sigue al puntero hasta el clic. Los puntos azules marcan uniones editables. Arrastra un punto con el botón derecho para moverlo junto con todas las ramas que comparten esa unión.
 
 Al extender una línea, haz clic en una unión anterior para volver a conectarte y terminarla. Haz clic otra vez para iniciar allí otra rama. Un clic derecho en el lienzo vacío termina la línea actual; después haz clic en otro lugar para iniciar una separada. Si solo existe el primer anclaje, el clic derecho descarta ese anclaje y la línea pendiente. Las líneas anteriores permanecen visibles cuando otras nuevas las solapan. Deshacer y Rehacer conservan la geometría editable. Escape o cambiar de herramienta termina los trazados y libera todos los nodos, dejando el dibujo en su sitio.

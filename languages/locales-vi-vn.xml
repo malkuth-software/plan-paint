@@ -87,7 +87,6 @@ Nhà tài trợ: Rainstar</term>
     <term name="billiard-green">Lục bàn bi-a</term>
     <term name="bitmap-images">Ảnh bitmap</term>
     <term name="black-and-white">Đen và trắng</term>
-    <term name="blank-uses-the-cups-default-printer">Để trống sẽ dùng máy in mặc định của CUPS.</term>
     <term name="blue">Lam</term>
     <term name="blur">Làm mờ</term>
     <term name="bold">Đậm</term>
@@ -120,9 +119,7 @@ Nhà tài trợ: Rainstar</term>
     <term name="cancel">Hủy</term>
     <term name="cancelled">Đã hủy</term>
     <term name="cannot-create-a-desktop-service-channel">Không thể tạo kênh dịch vụ màn hình nền.</term>
-    <term name="cannot-create-a-temporary-print-file">Không thể tạo tệp in tạm thời.</term>
     <term name="cannot-read-custom-pattern">Không thể đọc họa tiết tùy chỉnh</term>
-    <term name="cannot-write-the-print-job">Không thể ghi tác vụ in.</term>
     <term name="canvas-controls">Điều khiển khung vẽ</term>
     <term name="canvas-height">Chiều cao khung vẽ</term>
     <term name="canvas-resource-synchronization-failed">Đồng bộ tài nguyên khung vẽ thất bại</term>
@@ -160,7 +157,6 @@ Chọn Bézier hoặc Cung tròn, đặt đường khởi đầu bằng hai lầ
 Lần chuẩn bị đầu tiên có thể mất vài giây. Bạn vẫn có thể di chuyển nút trong lúc chuẩn bị. Khi kéo, bản xem trước dùng mẫu điểm; khi hoàn tất, kết quả được tích phân trên diện tích pixel đích. Nguồn được chứa tối đa một triệu pixel. Nếu Paint báo quá lớn, hãy chọn đối tượng nhỏ hơn hoặc giảm kích thước trước.</term>
     <term name="choose-hole">Chọn lỗ</term>
     <term name="choose-lift-wheel-to-move-without">Chọn Nhấc bánh để di chuyển mà không vẽ. Viền màu hổ phách cho biết bánh xe đã rời đường dẫn. Đặt bánh xe lên đường dẫn rồi chọn Vận hành. Tỷ lệ đổi kích thước cả bộ dụng cụ. Escape hủy di chuyển hoặc đổi kích thước.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Chọn kích thước giấy lớn hơn hai lần lề.</term>
     <term name="choose-path-at-the-right-of">Chọn Đường dẫn ở bên phải Trang đầu. Nhấp để đặt từng góc; đoạn tiếp theo đi theo con trỏ cho đến khi bạn nhấp. Các chấm xanh là nút nối có thể chỉnh sửa. Kéo chấm bằng nút phải để di chuyển nó cùng mọi nhánh dùng chung nút đó.
 
 Trong khi nối dài một lượt đường, nhấp vào nút cũ để nối về đó và kết thúc lượt. Nhấp lần nữa để bắt đầu nhánh khác tại đó. Nhấp phải vào vùng trống để kết thúc lượt hiện tại, rồi nhấp nơi khác để bắt đầu lượt riêng. Nếu mới có điểm neo đầu tiên, nhấp phải sẽ bỏ điểm neo và đường đang chờ. Lượt cũ vẫn hiện khi lượt mới chồng lên. Hoàn tác và Làm lại giữ hình học ở trạng thái chỉnh sửa được. Escape hoặc đổi công cụ sẽ hoàn tất các đường, giải phóng mọi nút nhưng giữ nguyên nét vẽ.
