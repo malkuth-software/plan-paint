@@ -14,14 +14,22 @@
 // - Tools draw in picture pixels (draw, path, stroke, fill, gradient, text,
 //   set_colour), read colours back (sample), convert picture points to
 //   window points (to_window), and image_info names what floats.
+// - The help book's topics are declared as GUI.Forms help topics, each
+//   with the stable IDs of the commands and controls it talks about, so
+//   GUI.Forms makes each a task file of Plan Paint's MCP skill
+//   (skill://<identity>/plan-paint/tasks/<topic>.md) beside its note,
+//   commands and tools.
 
 #include <gui_forms/automation/tools/model_tools.hpp>
 
+#include <memory>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace gui_forms {
 class Command;
+class HelpTopic;
 }
 
 namespace paint::forms {
@@ -92,6 +100,8 @@ class EditorModelTools final {
     Editor& editor_;
     // The draw tool's schema names every shape it draws, so it is built.
     std::string draw_schema_;
+    // The help book's topics as GUI.Forms help topics, in the book's order.
+    std::vector<std::unique_ptr<gui_forms::HelpTopic>> help_topics_;
 };
 
 } // namespace paint::forms

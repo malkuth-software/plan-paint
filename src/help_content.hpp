@@ -1,9 +1,16 @@
 #pragma once
 #include <string_view>
 namespace paint {
+// A topic of the help book. `id` is its stable ID as a GUI.Forms help
+// topic (EditorModelTools declares one per topic, so each becomes a task
+// file of Plan Paint's MCP skill); `refs` names the commands and controls
+// the prose talks about, as markdown links whose destination is a stable
+// ID. The book shows only the title and body.
 struct HelpTopic {
     std::string_view title, body;
     bool open = false;
+    std::string_view id{};
+    std::string_view refs{};
 };
 inline constexpr std::string_view help_welcome =
     "Hello! A picture can begin with one little mark. This guide shows you where to "
@@ -27,7 +34,9 @@ inline constexpr HelpTopic help_topics[] = {
      "supported. Animated WebP and APNG are also rejected.\n\nWarp edges wraps brush strokes across "
      "opposite edges and repeats neighboring copies for seam inspection. Preserve transparency keeps "
      "every alpha value while repainting. Right-click another frame to overlay it at 50% without "
-     "changing the current frame or exported image; Dismiss reference removes it."},
+     "changing the current frame or exported image; Dismiss reference removes it.", false,
+     "help.atlas",
+     "[Atlas](atlas-tab), [Save](save), [Pick on canvas](hotspot-pick)"},
     {"1. Make your first picture",
      "Click Pencil in Home, then hold the mouse button and move it on the white paper. Let go to "
      "stop. Try Brushes for wider marks. Pick a little colored square to change your "
@@ -38,8 +47,10 @@ inline constexpr HelpTopic help_topics[] = {
      "File > Settings saves a scroll-distance multiplier in screen pixels, adjusted for zoom, and "
      "offers moss green, brown and tan felt plus slate, clay and ivory matte-painted surrounds. "
      "The original grey-blue surface remains the default. Transparency display can use a "
-     "checkerboard or a chosen solid color without changing exported pixels.",
-     true},
+     "checkerboard or a chosen solid color without changing exported pixels.", true,
+     "help.first-picture",
+     "[Pencil](tool-2), [Brushes](brushes-gallery), [Palette](palette-gallery), [Undo](undo), "
+     "[Redo](redo)"},
     {"2. Colors, brushes and patterns",
      "Primary and Alt each hold one material: Solid, No color, a brush, or a pattern. Choose a slot "
      "and then a material; selecting a brush clears its pattern and selecting a pattern clears its "
@@ -76,7 +87,15 @@ inline constexpr HelpTopic help_topics[] = {
      "Mosaic offers 96 outlined color cells per hue, with smaller cells toward saturation. Its custom pane "
      "remembers 29 saved colors "
      "between launches. Choose a slot, set its color and click Add to custom colors. OK applies the "
-     "choice; Cancel keeps the original."},
+     "choice; Cancel keeps the original.", false,
+     "help.colors-brushes-patterns",
+     "[Primary](primary), [Alt](secondary), [Patterns](patterns-gallery), "
+     "[Smooth lines](smooth-lines), [Alt carries body](alt-carries-body), [Edge](edge-switch), "
+     "[Fill](fill-switch), [Size](size-menu), [Brushes](brush-menu), [Set source](heal-source), "
+     "[Aligned source](heal-aligned), [Clone exactly](heal-clone), "
+     "[Preserve transparency](heal-alpha), [Fine glitter](spray-glitter), [New fibers](carpet-seed), "
+     "[Carpet settings](carpet-settings), [Stabilizer](stroke-stabilize), [Edit colors](edit-colors), "
+     "[Add to custom colors](dialog-add-custom)"},
     {"3. Fill, erase, pick and magnify",
      "The bucket fills the connected patch you click. A closed outline keeps the color inside; even a "
      "tiny gap lets it reach the outside. Undo if it went farther than you wanted. Patterns use the same "
@@ -97,7 +116,11 @@ inline constexpr HelpTopic help_topics[] = {
      "out. "
      "The bottom slider goes up to 1600%. The pencil previews the exact pixel under its tip before you "
      "click. "
-     "Hover previews and zoom do not change your saved picture."},
+     "Hover previews and zoom do not change your saved picture.", false,
+     "help.fill-erase-pick-magnify",
+     "[Fill with color](tool-3), [Eraser](tool-4), [Size](size-menu), [Color picker](tool-5), "
+     "[Sample](picker-mode), [Lens](picker-magnifier), [Magnifier](tool-6), [Zoom](zoom-slider), "
+     "[Undo](undo)"},
     {"4. Lines, curves and shapes",
      "Choose a shape in the little gallery. Click once to anchor it, move the mouse to size it, then "
      "click again to place it. File > Settings > Lines and shapes also offers Click, hold, release. "
@@ -112,7 +135,10 @@ inline constexpr HelpTopic help_topics[] = {
      "Escape or choosing another tool releases the curve and keeps the drawing. If you only placed "
      "the first point, Escape or right-click cancels it without leaving an anchor or a mark. Right-click "
      "also cancels an unfinished shape. A polygon is made "
-     "by clicking corners; clicking the first corner closes it. Escape also finishes it."},
+     "by clicking corners; clicking the first corner closes it. Escape also finishes it.", false,
+     "help.lines-curves-shapes",
+     "[Shapes](shapes-gallery), [Edge](edge-switch), [Fill](fill-switch), "
+     "[Alt carries body](alt-carries-body), [Size](size-menu), [Undo](undo), [Redo](redo)"},
     {"5. The continuous junction path",
      "Choose Path at the right of Home. Click to place each corner; the next segment follows the "
      "pointer until you click. Blue dots mark editable junctions. Right-drag a dot to move it, "
@@ -127,12 +153,16 @@ inline constexpr HelpTopic help_topics[] = {
      "closes when you click its first corner.\n\nPath > Swap segment offers Bézier and Arc. Choose one, "
      "click an active segment between blue junctions, and drag its controls. Right-click to return to "
      "ordinary Path editing.\n\nPath > Freehand shape lets you draw a continuous outline while holding the "
-     "mouse button. Release to close and paint it with the current Edge, Fill, Primary and Alt materials."},
+     "mouse button. Release to close and paint it with the current Edge, Fill, Primary and Alt materials.", false,
+     "help.junction-path",
+     "[Path](tool-9), [Continuous path](continuous-path), [Undo](undo), [Redo](redo)"},
     {"Editing path nodes and curves",
      "Choose Path, then enable Edit nodes to drag junctions with the primary mouse button. "
      "Click an existing curved segment to reveal its square handles. A pale-gold highlight shows "
      "what you can drag. Blank clicks add nothing. Each drag is one Undo step. Turn off Edit nodes "
-     "or choose Continue path to add segments again."},
+     "or choose Continue path to add segments again.", false,
+     "help.path-nodes",
+     "[Path](tool-9), [Edit nodes](edit-path-nodes), [Undo](undo)"},
     {"6. Select, move, copy and paste",
      "Select draws a rectangle around part of the picture. The little arrow beneath Select also offers "
      "Free-form selection: draw a lasso around an object. A canvas selection stays active when you change "
@@ -167,7 +197,12 @@ inline constexpr HelpTopic help_topics[] = {
      "click a segment, then drag its handles. Right-click returns to ordinary guide editing. "
      "Cut with a guide and no pixel selection only unsets the guide; the picture stays intact. "
      "Selection, Path, shapes, text, "
-     "cut, paste, crop, resize, reshape and changing atlas frames clear the guide."},
+     "cut, paste, crop, resize, reshape and changing atlas frames clear the guide.", false,
+     "help.select-move-copy-paste",
+     "[Select](tool-0), [Copy](copy), [Cut](cut), [Paste](paste), "
+     "[Transparent selection](transparent-selection), [Crop](crop), [Delete](context-delete), "
+     "[Select all](context-select-all), [Guide](tool-11), [Set guide](guide-set), "
+     "[Protect body](guide-fill), [Unset guide](guide-clear)"},
     {"7. The rubber stamp",
      "Choose Stamp at the right of Home. Open Stamp tools and pick one of 39 masks, including stars, arrows, "
      "hearts, callouts, curves and the original circle, pill, square and rectangle. "
@@ -183,7 +218,10 @@ inline constexpr HelpTopic help_topics[] = {
      "the Stamp ribbon holds its size and angle controls. Hardness 1 keeps the exact mask; lower values "
      "feather its edge. Stamp > Add material retains the old stamp at half opacity while you capture "
      "new content, then heals that detail into the stamp. New material can fill previously transparent areas "
-     "and extend its silhouette within the capture bounds. Clicking Stamp again closes its open menu."},
+     "and extend its silhouette within the capture bounds. Clicking Stamp again closes its open menu.", false,
+     "help.rubber-stamp",
+     "[Stamp](tool-10), [Stamp shape](stamp-shape-gallery), [Transparent stamp](stamp-transparent), "
+     "[Add material](context-stamp-add), [Clear stamp](context-stamp-clear)"},
     {"8. Resize, rotate and the canvas",
      "Resize accepts percentages or pixel dimensions. Keep Maintain aspect ratio checked to avoid "
      "stretching. Scale artwork uses CONV* to reconstruct the image; turn it off to change only "
@@ -212,7 +250,11 @@ inline constexpr HelpTopic help_topics[] = {
      "remains visible for the grip.\n\nThe rotated view uses CONV point synthesis after preparation. "
      "While preparing, or beyond the current one-million-pixel field limit, it displays direct pixel "
      "samples. "
-     "Object transforms use point previews and pixel-area integration when committed."},
+     "Object transforms use point previews and pixel-area integration when committed.", false,
+     "help.resize-rotate-canvas",
+     "[Resize](resize), [Percentage](resize-percent), [Pixels](resize-pixels), "
+     "[Maintain aspect ratio](resize-lock), [Scale artwork](resize-scale), [Rotate](rotate-menu), "
+     "[Apply rotation](rotate-custom), [Enable canvas rotation handle](settings-rotate-view)"},
     {"9. Reshape an object like soft cloth",
      "Choose Free-form selection from the Select arrow. Draw all the way around your object. "
      "Then choose Selection > Start mesh. Paint puts a coarse mesh of blue "
@@ -223,7 +265,9 @@ inline constexpr HelpTopic help_topics[] = {
      "while it prepares. Drag previews use point samples; finishing integrates destination pixel areas. A "
      "source can contain at most one million pixels. Select "
      "a smaller "
-     "object or resize it first if Paint explains that it is too large."},
+     "object or resize it first if Paint explains that it is too large.", false,
+     "help.reshape",
+     "[Start mesh](context-reshape), [Undo](undo)"},
     {"10. Put words in your picture",
      "Click the A tool, then click the canvas. Type into the box. The Text tab lets you choose a "
      "font face, size, bold, italic, underline, "
@@ -236,7 +280,13 @@ inline constexpr HelpTopic help_topics[] = {
      "Titan One are bundled poster fonts. Outline letters draws Primary around the contours and "
      "counter edges, with Alt filling the letter body. Adjust the outline width. WordArt offers "
      "extrusion, embossing and a Primary-to-Alt gradient. Skew, Perspective and Bend transform the "
-     "editable text preview; Reset restores plain geometry and treatment."},
+     "editable text preview; Reset restores plain geometry and treatment.", false,
+     "help.text",
+     "[Text](text), [Font](text-font), [Bold](text-bold), [Italic](text-italic), "
+     "[Underline](text-underline), [Strikeout](text-strikeout), [Opaque](text-opaque), "
+     "[Word wrap](text-wrap), [Fit height](text-fit), [Place text](text-place), "
+     "[Cancel text](text-cancel), [Outline letters](text-contour), [WordArt](text-word-art), "
+     "[Reset](text-reset-effects), [Undo](undo)"},
     {"11. Open, save and print",
      "File > Open replaces the picture with an image from disk. Save writes your picture. Save as lets "
      "you choose a new name or format. PNG, TIFF and TGA can preserve transparency. JPEG is smaller for "
@@ -257,7 +307,9 @@ inline constexpr HelpTopic help_topics[] = {
      "are needed.\n\nSet as desktop background offers Fill "
      "(cover the screen), Tile (repeat), and Center (keep the picture's size). These commands keep "
      "their exported copies in Paint's private preferences folder so the other application can "
-     "continue using them."},
+     "continue using them.", false,
+     "help.open-save-print",
+     "[Save](save)"},
     {"12. View and keyboard guide",
      "View has Zoom in, Zoom out, 100%, rulers, gridlines, the status bar, Full screen and Fit window. "
      "Pixel gridlines appear at 400% zoom and above. Ctrl or Command plus the mouse wheel changes zoom. "
@@ -266,7 +318,11 @@ inline constexpr HelpTopic help_topics[] = {
      "F12: Save as\nZ: Undo    Y or Shift+Z: Redo\nX: Cut    C: Copy    V: Paste\nA: Select all    P: "
      "Print\nE: Properties    W: Resize    I: Invert colors\nG: Gridlines\n\nEscape places a selection or "
      "releases a path, clears a loaded stamp, or cancels text. F1 opens this guide. R and +/- change "
-     "a loaded stamp."},
+     "a loaded stamp.", false,
+     "help.view-keyboard",
+     "[Zoom in](zoom-in), [Zoom out](zoom-out), [100%](actual-size), [Rulers](show-rulers), "
+     "[Gridlines](show-grid), [Status bar](show-status), [Full screen](full-screen), "
+     "[Fit window](fit), [Undo](undo), [Redo](redo), [Cut](cut), [Copy](copy), [Paste](paste)"},
     {"13. How I made this - Astra",
      "Plan Paint uses native GUI.Forms controls and CPU rendering. The older SDL/ImGui frontend is "
      "deprecated and is not included in releases. The application is written in C++, using "
@@ -290,7 +346,8 @@ inline constexpr HelpTopic help_topics[] = {
      "runs on a background worker, and dragging reuses the compiled material.\n\nI use stb and libtiff "
      "for file encoding and decoding, and libwebp for decoding. GUI.Forms and the image libraries retain "
      "their own permissive license notices. This is "
-     "an independent implementation; it does not contain Microsoft's Paint code or artwork."},
+     "an independent implementation; it does not contain Microsoft's Paint code or artwork.", false,
+     "help.how-made"},
     {"14. Free for everyone",
      "To the Holy One, blessed be He, from whom all good things come. This work is dedicated in "
      "gratitude for the nourishment that sustains human life, the energy that powers our tools, "
@@ -300,7 +357,8 @@ inline constexpr HelpTopic help_topics[] = {
      "1.0.0: it is free to use, study, change and share for non-commercial purposes. See LICENSE for "
      "the terms. The license does not promise a warranty.\n\nYour pictures "
      "are yours. There is no account, subscription, advertising, or upload service in the drawing "
-     "workflow. The complete source and dependency notices are supplied with the project."},
+     "workflow. The complete source and dependency notices are supplied with the project.", false,
+     "help.free-for-everyone"},
     {"Gradient fills",
      "Open the arrow on the Fill bucket and choose Use gradient. The Gradients ribbon offers twelve "
      "presets, including Rainbow spectrum, Sunset fire, Electric blue, Metallic chrome, Gunmetal and "
@@ -311,7 +369,11 @@ inline constexpr HelpTopic help_topics[] = {
      "or Alt. Add, Remove and Reverse edit the progression; keep between 2 and 32 stops.\n\n"
      "Click the canvas to fill. Selections, their holes and guides constrain the connected area. Each "
      "fill undoes once. Editing stops affects the next fill; Undo and fill again to revise a painted "
-     "gradient. Settings last for this session. Solid / material fill restores the ordinary bucket."},
+     "gradient. Settings last for this session. Solid / material fill restores the ordinary bucket.", false,
+     "help.gradient-fills",
+     "[Fill with color](tool-3), [Presets](gradient-presets-gallery), [Linear](gradient-linear), "
+     "[Circular](gradient-radial), [Stop](gradient-stop), [Color](gradient-edit-color), "
+     "[Add](gradient-add), [Remove](gradient-remove), [Reverse](gradient-reverse), [Undo](undo)"},
     {"Spirograph guides, inserts and pegs",
      "Open the Path arrow and choose Spirograph. Its ribbon has separate guide and insert catalogs. "
      "Start with the ring and wheel, then explore shaped guides, racks and other compatible inserts. "
@@ -321,16 +383,25 @@ inline constexpr HelpTopic help_topics[] = {
      "the effect. Gel pen gives a solid line with subtle variation and small glints. Drag the insert's "
      "center to operate it; loaded pegs draw as it follows the guide.\n\n"
      "Move the support by dragging its body; the red close button removes it. Removing an insert clears "
-     "its pegs. Tools that dismiss an ordinary guide also dismiss the spirograph, keeping its drawn lines."},
+     "its pegs. Tools that dismiss an ordinary guide also dismiss the spirograph, keeping its drawn lines.", false,
+     "help.spirograph",
+     "[Path](tool-9), [Guides](spiro-guides-menu), [Inserts](spiro-inserts-menu), "
+     "[Fine peg](spiro-peg-1), [Medium peg](spiro-peg-2), [Bold peg](spiro-peg-4), "
+     "[Fill pegs](spiro-fill), [Operate](spiro-operate), [Remove insert](spiro-remove)"},
     {"Moving and resizing the Spirograph",
      "Choose Lift wheel to move without drawing. An amber outline means off track. Place the wheel "
-     "on the guide, then choose Operate. Scale resizes the apparatus. Escape cancels a move or resize."},
+     "on the guide, then choose Operate. Scale resizes the apparatus. Escape cancels a move or resize.", false,
+     "help.spirograph-moving",
+     "[Lift wheel](spiro-lift), [Operate](spiro-operate)"},
     {"Your own pattern canvas",
      "Materials includes a custom tile alongside the pattern gallery. Choose Edit custom pattern "
      "to open its separate canvas. Left draws black; right draws white. The repeating preview shows "
      "the material mask. Set width and height from 1 to 128 pixels.\n\n"
      "The tile has independent Undo and Redo and is saved for the next launch. Return to main canvas "
-     "restores the picture, view, selection and history. Primary and Alt supply its colors when painting."},
+     "restores the picture, view, selection and history. Primary and Alt supply its colors when painting.", false,
+     "help.custom-pattern",
+     "[Patterns](patterns-gallery), [Edit custom pattern](edit-custom-pattern), "
+     "[Pattern canvas](custom-pattern-canvas), [Width](pattern-width), [Height](pattern-height)"},
     {"Interface settings, saving and recovery",
      "File > Settings offers an interface hue, including blue, pink, purple and green. Its preview "
      "changes the controls without recoloring your picture, icons or golden selected tools. Cancel "
@@ -342,12 +413,15 @@ inline constexpr HelpTopic help_topics[] = {
      "browser. Yes opens an unsaved recovered copy, No keeps that snapshot for later, and Cancel stops "
      "browsing. Save the recovered copy to an explicit destination. Recovery never overwrites the "
      "original file. Existing Rainstar Paint preferences and recovery records remain available in Plan "
-     "Paint."},
+     "Paint.", false,
+     "help.settings-recovery",
+     "[Interface hue](settings-theme-hue), [Crash recovery](settings-recovery)"},
     {"The name Plan Paint",
      "For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, "
      "plans to give you hope and a future.\n\nJeremiah 29:11\n\n"
      "Plan Paint is the name of the application from version 1.0. Earlier releases were called Rainstar "
-     "Paint."},
+     "Paint.", false,
+     "help.name"},
     {"Dithering and posterizing",
      "Select an area, open the Selection arrow, and choose Dither / posterize. Choose 2-32 colors "
      "and Crosswind, Weave, Scrambled, Drift, or Posterize. The preview prepares the exact result. "
@@ -356,7 +430,9 @@ inline constexpr HelpTopic help_topics[] = {
      "For local changes, open the Brushes arrow and choose Dithering brush. Its spray is denser "
      "near the center. Normally, sampled pixels move halfway toward their neighborhood average. "
      "Enable Brightness / saturation noise in the Tool ribbon for small color variations instead. "
-     "Both modes use existing artwork, preserve alpha, and respect the active selection."},
+     "Both modes use existing artwork, preserve alpha, and respect the active selection.", false,
+     "help.dithering",
+     "[Brushes](brush-menu), [Brightness / saturation noise](dither-brush-noise), [Undo](undo)"},
     {"Language and accessible drawing",
      "Choose Settings > Canvas controls to draw without holding a pointer button. Enter Canvas X and Canvas "
      "Y in original image pixels, then choose Move to position. Primary click and Alt click perform one "
@@ -368,6 +444,10 @@ inline constexpr HelpTopic help_topics[] = {
      "choose a pixel, Space paints black, and Enter paints white.\n\nChoose Language in Settings and restart "
      "Plan Paint to apply it. Use system language follows the operating system preference list. English is "
      "built into the application and remains available when a translation file is missing. Translation files "
-     "live in the languages folder."},
+     "live in the languages folder.", false,
+     "help.language-accessible",
+     "[Canvas controls](settings-canvas-controls), [Canvas control panel](canvas-controls), "
+     "[Constrain shape](canvas-constrain), [Draw from center](canvas-center), [Fill pegs](spiro-fill), "
+     "[Language](settings-language), [Undo](undo)"},
 };
 } // namespace paint
