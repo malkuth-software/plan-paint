@@ -4205,7 +4205,7 @@ void help_book_reaches_its_controls() {
     static_cast<void>(window.dispatch_key({gf::KeyAction::down, gf::PhysicalKey::f1}));
     window.perform_layout();
     const std::shared_ptr<gf::HelpBookViewer> viewer =
-        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help"));
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
     require(editor.show_help && viewer != nullptr && (*viewer).current_page() == "help.first-picture",
             "F1 over Pencil opens Make your first picture");
     const gf::HelpShowResult result = help.show_control("tool-2");
@@ -4246,7 +4246,7 @@ void restored_help_and_selection_workflows() {
     require(editor.show_help && editor.canvas().client_rectangle().width == width - 370,
             "F1 opens the docked book and reduces canvas viewport");
     const std::shared_ptr<gf::HelpBookViewer> viewer =
-        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help"));
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
     require(viewer != nullptr && (*viewer).current_page() == "help.welcome", "the book opens at the welcome");
     static_cast<void>(window.dispatch_key(help));
     window.perform_layout();
@@ -4345,16 +4345,16 @@ void path_node_drag_and_overlap() {
     require(!white(editor.document.image.get(60, 20)) && !white(editor.document.image.get(95, 65)),
             "overlapping new paths preserve old segments");
     std::size_t undo = editor.document.undo_history.size();
-    fixture.pointer(gf::PointerAction::down, 15, 20, gf::PointerButton::secondary);
-    fixture.pointer(gf::PointerAction::move, 30, 30, gf::PointerButton::secondary);
-    fixture.pointer(gf::PointerAction::move, 35, 35, gf::PointerButton::secondary);
+    fixture.pointer(gf::PointerAction::down, 15, 20, gf::PointerButton::primary);
+    fixture.pointer(gf::PointerAction::move, 30, 30, gf::PointerButton::primary);
+    fixture.pointer(gf::PointerAction::move, 35, 35, gf::PointerButton::primary);
     require(editor.document.path.nodes[0].x == 35 && editor.document.path.nodes[3].x == 35 &&
                 white(editor.document.image.get(40, 20)) && !white(editor.document.image.get(65, 27)),
-            "right-drag redraws every branch connected to the junction before release");
+            "dragging a knob redraws every branch connected to the junction before release");
     require(paint::equal(editor.document.image.get(50, 50), {45, 110, 90, 255}) &&
                 !white(editor.document.image.get(100, 45)),
             "moving a junction preserves the background and independent crossing run");
-    fixture.pointer(gf::PointerAction::up, 35, 35, gf::PointerButton::secondary);
+    fixture.pointer(gf::PointerAction::up, 35, 35, gf::PointerButton::primary);
     require(editor.document.undo_history.size() == undo + 1, "one node drag creates one undo step");
     editor.execute("undo");
     require(editor.document.path.nodes[0].x == 15 && editor.document.path.nodes[3].x == 15,
@@ -4691,6 +4691,8 @@ void centered_circle_and_materials() {
     editor.document.ink.size = 1;
     fixture.pointer(gf::PointerAction::down, 60, 45, gf::PointerButton::primary, gf::Modifier::control);
     fixture.pointer(gf::PointerAction::move, 72, 61, gf::PointerButton::primary, gf::Modifier::control);
+    // The window's next frame draws the preview (shape_endpoints_follow_grants).
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
     require(!display_white(editor, 40, 45) && !display_white(editor, 80, 45) &&
                 !display_white(editor, 60, 25) && !display_white(editor, 60, 65) &&
                 white(editor.document.image.get(40, 45)),
@@ -5513,10 +5515,11 @@ void ribbon_collapse_and_reopen() {
     window.perform_layout();
     const double expanded = (*plan_ribbon(window)).ribbon_height();
     // No empty band under the commands: the plane is the three command rows
-    // and the captions (88 units at text scale 1), the rail 27.
+    // (24 units each, GUI.Forms' target size) and the captions (94 units at
+    // text scale 1), the rail 27.
     const gf::Ribbon::Parts plane_parts = (*ribbon_bar(window)).parts();
-    require(plane_parts.command_plane.bounds.height == 88 && plane_parts.tab_rail.bounds.height == 27 &&
-                expanded == 27 + 88,
+    require(plane_parts.command_plane.bounds.height == 94 && plane_parts.tab_rail.bounds.height == 27 &&
+                expanded == 27 + 94,
             "the command plane is exactly the rows and captions, with no dead space under the commands");
     routed_button(window, "home-tab");
     window.perform_layout();

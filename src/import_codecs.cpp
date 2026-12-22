@@ -410,8 +410,8 @@ std::string prepare_svg(const stxlib::xml::Document& document, const stxlib::xml
 // SVG import: the source read and inspected by stxlib::xml (its limits and
 // refusals above), then drawn by GUI.Forms' VectorDrawing (stx_svg, in
 // bounded memory, in place of LunaSVG) from the prepared text. Masks are
-// drawn. stx_svg does not draw text, patterns or markers; the file is
-// imported without them and what was dropped is recorded in the source's
+// drawn, and text from the bundled faces. stx_svg does not draw patterns or
+// markers; the file is imported without them and what was dropped is recorded in the source's
 // diagnostics (SvgSource::dropped), which the editor shows, so nothing
 // disappears silently. Raster images and filters stay refused
 // (inspect_svg), and so does a mask the drawing cannot hold (one used

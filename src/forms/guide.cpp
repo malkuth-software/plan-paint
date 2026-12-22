@@ -358,7 +358,10 @@ bool Editor::path_knob_pointer(const gf::PointerEvent& event, Point point) {
     const bool extending = document.path.extending;
     const int node = hit_path_node(point);
     if (event.button == gf::PointerButton::secondary) {
-        if (node < 0) {
+        // A line with only its first anchor placed has no knob to remove: the
+        // press cancels it (pointer, end_path_geometry).
+        const bool pending = extending && !edit_path_nodes && document.path.nodes.size() - document.path.start == 1;
+        if (node < 0 || pending) {
             return false;
         }
         // A refused removal (the run is at its minimum) leaves the knob.

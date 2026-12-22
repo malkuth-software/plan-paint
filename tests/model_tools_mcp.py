@@ -248,7 +248,7 @@ def main(argv):
             # The Resize dialog: OK is marked default, and pressing it says what it did.
             ok, text = session.call('command_resize', {})
             check('resize dialog opens', ok, text)
-            ok, text = session.call('snapshot', {})
+            ok, text = session.call('snapshot', {'window': 'Resize'})
             ok_line = next((line for line in text.splitlines() if '[dialog-ok]' in line), '')
             check('dialog OK is marked default', ok and ' default' in ok_line, ok_line or text[-300:])
             # A model never submits a dialog (round 1): pressing OK is refused,
