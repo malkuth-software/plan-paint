@@ -315,6 +315,7 @@ target_link_libraries(paint-forms-tests PRIVATE paint_forms)
 # The sticky-note contract runs with Plan Paint's theme, as the application does.
 gui_forms_add_theme(paint-forms-tests themes/plan-paint FUNCTION plan_paint_theme NAMESPACE paint)
 add_test(NAME paint-forms COMMAND paint-forms-tests --general)
+add_test(NAME paint-frame-update COMMAND paint-forms-tests --frame-update)
 add_test(NAME paint-icon-production-forms COMMAND paint-forms-tests --icon-production)
 add_executable(paint-stored-settings-tests tests/stored_settings_tests.cpp)
 target_link_libraries(paint-stored-settings-tests PRIVATE paint_forms)
@@ -458,4 +459,20 @@ if(Python3_Interpreter_FOUND)
     DEPENDS plan-paint
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     USES_TERMINAL)
+endif()
+
+option(PLAN_PAINT_PREVIEW_LAB "Compare Windows rectangle preview surfaces" OFF)
+if(PLAN_PAINT_PREVIEW_LAB AND WIN32)
+  target_compile_definitions(paint_forms PUBLIC PLAN_PAINT_PREVIEW_LAB=1)
+endif()
+
+option(PLAN_PAINT_DRAG_TRACE "Enable the private macOS MCP rectangle experiment" OFF)
+if(PLAN_PAINT_DRAG_TRACE)
+  if(NOT APPLE)
+    message(FATAL_ERROR "The drag driver uses AppKit")
+  endif()
+  enable_language(OBJCXX)
+  target_sources(paint_forms PRIVATE src/forms/drag_trace.mm)
+  set_source_files_properties(src/forms/drag_trace.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+  target_compile_definitions(paint_forms PRIVATE PLAN_PAINT_DRAG_TRACE=1)
 endif()

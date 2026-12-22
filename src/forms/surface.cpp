@@ -1,3 +1,4 @@
+#include "forms/drag_trace.hpp"
 #include "localization.hpp"
 #include "forms/editor.hpp"
 #include "raster.hpp"
@@ -345,8 +346,10 @@ void PaintCanvas::on_dispose() noexcept {
     RasterCanvas::on_dispose();
 }
 void PaintCanvas::on_paint(gf::Painter& painter, gf::Rect damage) {
+    PAINT_SCOPE(trace_scope, "canvas paint");
     gf::Rect bounds = client_rectangle();
     const std::shared_ptr<Editor> editor = editor_.lock();
+    const gf::PublicationTicket ticket = editor ? (*editor).endpoint_.outstanding() : gf::PublicationTicket{};
     // Everything below moves with the view, so a pan copies the painted
     // canvas (RasterCanvas::set_view). A turned view draws its last frame
     // moved by the pan until the next frame (paint_rotated); only its
@@ -379,6 +382,7 @@ void PaintCanvas::on_paint(gf::Painter& painter, gf::Rect damage) {
     report_opaque_cover(painter, bounds);
     if (editor && turned) {
         paint_rotated(painter, *editor);
+        if (editor) { (*editor).endpoint_.note_painted(ticket); }
         return;
     }
     const gf::LiveSurfaceFrame image = display_surface_ ? (*display_surface_).acquire_latest() : gf::LiveSurfaceFrame{};
@@ -389,7 +393,14 @@ void PaintCanvas::on_paint(gf::Painter& painter, gf::Rect damage) {
         painter.stroke_rect({sheet.x - 0.5, sheet.y - 0.5, sheet.width + 1, sheet.height + 1},
                             gf::Color::rgba(93, 111, 130, 155), 1);
     }
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    if (!editor || !(*editor).draw_game_canvas(painter)) {
+        paint_display(painter);
+    }
+#else
     paint_display(painter);
+#endif
+    if (editor) { (*editor).endpoint_.note_painted(ticket); }
     static_cast<void>(damage);
     if (editor) {
         paint_atlas_context(painter, *editor);
@@ -1105,6 +1116,7 @@ void PaintCanvas::set_transparency_colors(gf::Color first, gf::Color second) {
     invalidate(gf::Dirty::paint);
 }
 void PaintCanvas::paint_display(gf::Painter& painter) {
+    PAINT_SCOPE(trace_scope, "display");
     if (!display_surface_) { return; }
     const gf::LiveSurfaceFrame frame = (*display_surface_).acquire_latest();
     if (!frame) { return; }
@@ -1122,6 +1134,7 @@ void PaintCanvas::paint_display(gf::Painter& painter) {
         // Native-order, pixel-aligned opaque artwork needs no viewport conversion.
         painter.save();
         painter.clip_rect(visible);
+        PAINT_SCOPE(direct, "direct surface");
         painter.draw_live_surface(display_surface_, sheet);
         painter.restore();
         return;
@@ -1309,6 +1322,7 @@ void PaintCanvas::paint_display(gf::Painter& painter) {
         viewport_scale_ = device_scale;
         viewport_sheet_ = {sheet.x, sheet.y};
     }
+    PAINT_SCOPE(viewport, "viewport surface");
     painter.draw_live_surface(viewport_surface_, destination);
 }
 } // namespace paint::forms

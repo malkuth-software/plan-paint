@@ -10,6 +10,46 @@ void require(bool value, const char* message) {
         throw std::runtime_error(message);
     }
 }
+// Independent swept-disk reference for the union of two sides. Includes
+// reversed, clipped, zero-length and subpixel endpoints and exact grid ties.
+void rectangle_coverage() {
+    for (const int size : {1, 2, 3, 6}) {
+        for (const double offset : {0.0, 0.015625, 0.37, 0.5, 0.984375}) {
+            for (const double end : {-1.0, 5.0, 5.13, 12.3}) {
+                paint::Image image;
+                image.reset(12, 12, {0, 0, 0, 0});
+                paint::Ink ink;
+                ink.size = size;
+                ink.primary.a = 173;
+                const paint::Point a{end + offset, 5 + offset}, b{5 + offset, 5 + offset};
+                const paint::Point c{b.x, end + offset};
+                paint::MaterialStroke coat;
+                coat.segment(image, a, b, ink);
+                coat.segment(image, b, c, ink);
+                for (int y = 0; y < 12; ++y) {
+                    for (int x = 0; x < 12; ++x) {
+                        int count = 0;
+                        for (int sy = 0; sy < 32; ++sy) {
+                            for (int sx = 0; sx < 32; ++sx) {
+                                const double px = x + (sx + 0.5) / 32 - 0.5;
+                                const double py = y + (sy + 0.5) / 32 - 0.5;
+                                const double dx = b.x - a.x, dy = c.y - b.y;
+                                const double u = dx == 0 ? 0 : std::clamp((px - a.x) * dx / (dx * dx), 0.0, 1.0);
+                                const double v = dy == 0 ? 0 : std::clamp((py - b.y) * dy / (dy * dy), 0.0, 1.0);
+                                const double rx = px - a.x - u * dx, ry = py - b.y - v * dy;
+                                if (rx * rx + (py - a.y) * (py - a.y) <= size * size * 0.25 ||
+                                    ry * ry + (px - b.x) * (px - b.x) <= size * size * 0.25) {
+                                    ++count;
+                                }
+                            }
+                        }
+                        require(image.get(x, y).a == (173 * count + 512) / 1024, "rectangle coverage");
+                    }
+                }
+            }
+        }
+    }
+}
 void reference_and_tiles(paint::Brush brush) {
     paint::Image actual, reference;
     actual.reset(220, 70, {170, 80, 30, 51});
@@ -113,6 +153,7 @@ void path_history() {
 }
 int main() {
     try {
+        rectangle_coverage();
         reference_and_tiles(paint::Brush::Round);
         reference_and_tiles(paint::Brush::Watercolor);
         reference_and_tiles(paint::Brush::Crayon);

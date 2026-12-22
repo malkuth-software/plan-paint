@@ -7,6 +7,7 @@
 #include <span>
 #include <thread>
 #include <gui_forms/timer.hpp>
+#include <gui_forms/animation/frame_publication/frame_publication.hpp>
 #include <gui_forms/controls/settings.hpp>
 #include "forms/interface_theme.hpp"
 #include "forms/pattern_canvas.hpp"
@@ -751,6 +752,28 @@ class Editor final : public gui_forms::Control {
     static gui_forms::MenuItemSpec menu_separator(const std::string& id);
     void begin(Point point, bool secondary);
     void move(Point point);
+    void render_move(Point point, bool shift, bool control);
+    void pointer_move(Point point);
+    // A shape tool's floating endpoint follows the pointer through GUI.Forms
+    // preview availability (FramePublication, retained): the newest endpoint
+    // waits for the canvas's window to grant a frame, and the canvas's paint
+    // releases it. Any shape whose drag only moves its endpoint.
+    [[nodiscard]] bool floating_shape_drag() const;
+    friend class PaintCanvas;
+    struct Endpoint final {
+        Point position;
+        bool shift, control;
+    };
+    using Publication = gui_forms::FramePublication<Editor, Endpoint>;
+    void preview_endpoint(Publication::Grant grant, gui_forms::FrameTime presentation);
+    Publication endpoint_{*this, &Editor::preview_endpoint};
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    std::shared_ptr<class RectanglePlane> plane_;
+    bool draw_game_canvas(gui_forms::Painter& painter);
+    void drop_plane();
+    bool offer_plane_{};
+    bool fallback_{};
+#endif
     void end(Point point);
     void release_gesture();
     // Says, in a model act's reply, that a floating shape was dropped.

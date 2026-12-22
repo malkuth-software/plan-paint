@@ -1,3 +1,4 @@
+#include "forms/drag_trace.hpp"
 #include "forms/model_tools.hpp"
 
 #include "forms/editor.hpp"
@@ -623,10 +624,35 @@ PendingStateNote::~PendingStateNote() {
     note_model_pending(editor_);
 }
 
+#if defined(PLAN_PAINT_DRAG_TRACE)
+static void profile_rectangle(void* context, const automation::ModelToolCall& call, automation::ModelToolReply& reply) {
+    stxlib::JsonDocument arguments{};
+    if (!read_arguments(call, arguments, reply)) return;
+    int moves = 0;
+    if (!dimension(arguments, "moves", true, 0, moves, reply)) return;
+    Editor& editor = *static_cast<Editor*>(context);
+    const std::string result = drag_trace::run(editor, moves);
+    if (result != "started") {
+        reply.fail(automation::ModelToolError::invalid_arguments, result.c_str(), nullptr);
+        return;
+    }
+    reply_text(reply, result);
+}
+#endif
+
 EditorModelTools::EditorModelTools(Editor& editor) : editor_(editor) {
     for (const DialogOpener& opener : dialog_openers) {
         static_cast<void>(automation::set_opens_dialog(opener.id, true, opener.tool));
     }
+#if defined(PLAN_PAINT_DRAG_TRACE)
+    automation::ModelToolSpec trace{};
+    trace.name = "plan_paint_profile_rectangle";
+    trace.title = "Trace a rectangle";
+    trace.description = "Start a native drag in a disposable blank document. Pause with the rectangle floating after the specified move.";
+    trace.input_schema = R"({"type":"object","properties":{"moves":{"type":"integer","minimum":1,"maximum":1200,"description":"Stop after this many pointer moves at a requested 120 Hz."}},"required":["moves"],"additionalProperties":false})";
+    trace.access = automation::ModelToolAccess::acting;
+    static_cast<void>(automation::register_model_tool(trace, &profile_rectangle, &editor));
+#endif
     automation::ModelToolSpec info{};
     info.name = "plan_paint_image_info";
     info.title = "Picture";
@@ -777,6 +803,10 @@ EditorModelTools::EditorModelTools(Editor& editor) : editor_(editor) {
 }
 
 EditorModelTools::~EditorModelTools() {
+#if defined(PLAN_PAINT_DRAG_TRACE)
+    drag_trace::cancel(editor_);
+    static_cast<void>(automation::unregister_model_tool("plan_paint_profile_rectangle"));
+#endif
     static_cast<void>(automation::unregister_model_tool("plan_paint_image_info"));
     static_cast<void>(automation::unregister_model_tool("plan_paint_resize_image"));
     static_cast<void>(automation::unregister_model_tool("plan_paint_new_image"));

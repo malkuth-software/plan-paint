@@ -4532,6 +4532,71 @@ void direct_path_curve_editing() {
                 "curve selection prevents subsequent node editing");
     }
 }
+void deferred_endpoint() {
+    Fixture fixture;
+    paint::forms::Editor& editor = *fixture.editor;
+    editor.settings.drag_shapes = true;
+    editor.choose_shape(paint::Shape::Rectangle);
+    fixture.pointer(gf::PointerAction::down, 20, 20, gf::PointerButton::primary);
+    const std::shared_ptr<gf::LiveSurface> surface = editor.canvas().display_surface();
+    const std::uint64_t before = (*surface).snapshot().published_generation;
+    for (int i = 0; i < 60; ++i) {
+        fixture.pointer(gf::PointerAction::move, 41 + i, 70, gf::PointerButton::primary);
+    }
+    require((*surface).snapshot().published_generation == before, "a burst stores endpoints without drawing");
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
+    require((*surface).snapshot().published_generation == before + 1 && !display_white(editor, 100, 48) &&
+            display_white(editor, 41, 48), "one frame renders the latest endpoint only");
+    fixture.pointer(gf::PointerAction::move, 106, 76, gf::PointerButton::primary);
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(70)));
+    require((*surface).snapshot().published_generation == before + 1,
+            "an unconsumed frame keeps its slot even past a deadline");
+    PreviewPainter painter;
+    editor.canvas().on_paint(painter, editor.canvas().client_rectangle());
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(95)));
+    require((*surface).snapshot().published_generation == before + 2 && !display_white(editor, 106, 48) &&
+            display_white(editor, 100, 48), "canvas consumption releases the last move without another input");
+    fixture.pointer(gf::PointerAction::move, 110, 77, gf::PointerButton::primary);
+    fixture.pointer(gf::PointerAction::up, 75, 60, gf::PointerButton::primary);
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::seconds(1)));
+    require(editor.document.undo_history.size() == 1 && !white(editor.document.image.get(75, 48)) &&
+            display_white(editor, 110, 48), "release wins over a pending move");
+}
+// Every shape tool's drag goes through GUI.Forms preview availability: a
+// burst of moves renders nothing until the window grants a frame, one
+// grant renders the newest endpoint once, and the X/Y readout shows that
+// endpoint in the same grant (it froze while dragging, 2026-12-12).
+void shape_endpoints_follow_grants() {
+    const paint::Shape shapes[] = {paint::Shape::Line, paint::Shape::Oval, paint::Shape::Rectangle,
+                                   paint::Shape::RoundedRectangle, paint::Shape::Triangle, paint::Shape::Diamond,
+                                   paint::Shape::Hexagon, paint::Shape::RightArrow, paint::Shape::Star5};
+    for (paint::Shape shape : shapes) {
+        Fixture fixture;
+        paint::forms::Editor& editor = *fixture.editor;
+        editor.settings.drag_shapes = true;
+        editor.choose_shape(shape);
+        fixture.pointer(gf::PointerAction::down, 20, 20, gf::PointerButton::primary);
+        const std::shared_ptr<gf::LiveSurface> surface = editor.canvas().display_surface();
+        require(surface != nullptr, "the canvas shows a surface");
+        const std::uint64_t before = (*surface).snapshot().published_generation;
+        for (int i = 0; i < 60; ++i) {
+            fixture.pointer(gf::PointerAction::move, 41 + i, 70, gf::PointerButton::primary);
+        }
+        require((*surface).snapshot().published_generation == before,
+                "a burst of shape moves stores the endpoint without drawing");
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
+        require((*surface).snapshot().published_generation == before + 1,
+                "one grant renders the shape's newest endpoint once");
+        std::shared_ptr<gf::Label> cursor =
+            std::dynamic_pointer_cast<gf::Label>(find_control(*fixture.window, "cursor-status"));
+        require(cursor != nullptr && (*cursor).text.read() == "X: 100   Y: 70 px",
+                "the X/Y readout shows the endpoint the grant rendered");
+        fixture.pointer(gf::PointerAction::up, 75, 60, gf::PointerButton::primary);
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::seconds(1)));
+        require(editor.document.undo_history.size() == 1, "release places the shape once");
+    }
+}
 void click_move_click_shapes() {
     require(!paint::EditorSettings{}.drag_shapes, "click placement is the default");
     const paint::Shape shapes[] = {paint::Shape::Line, paint::Shape::Rectangle, paint::Shape::Star5,
@@ -4564,8 +4629,10 @@ void click_move_click_shapes() {
         editor.choose_shape(paint::Shape::Rectangle);
         fixture.click(20, 20);
         fixture.pointer(gf::PointerAction::move, 90, 65, gf::PointerButton::none);
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
         require(!display_white(editor, 20, 40) && white(editor.document.image.get(20, 40)),
                 "unheld mouse movement updates display-only shape preview");
+        fixture.pointer(gf::PointerAction::move, 113, 76, gf::PointerButton::none);
         if (cancel == 0) {
             static_cast<void>((*fixture.window).dispatch_key({gf::KeyAction::down, gf::PhysicalKey::escape}));
         } else if (cancel == 1) {
@@ -4574,6 +4641,7 @@ void click_move_click_shapes() {
         } else {
             editor.choose_tool(paint::Tool::Pencil);
         }
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::seconds(1)));
         require(editor.document.undo_history.empty() && !editor.document.dirty() &&
                     !editor.canvas().has_pointer_capture() && display_white(editor, 20, 40),
                 "cancel or tool change removes pending shape without artwork or history");
@@ -7613,6 +7681,13 @@ int main(int argc, char** argv) {
     try {
         raster = make_test_raster();
         test_raster_owner = raster.get();
+        if (argc == 2 && std::string(argv[1]) == "--frame-update") {
+            deferred_endpoint();
+            shape_endpoints_follow_grants();
+            click_move_click_shapes();
+            test_raster_owner = nullptr;
+            return 0;
+        }
         if (argc == 2 && std::string(argv[1]) == "--icon-production") {
             icon_production_contracts();
             std::cout << "Icon production forms contracts passed\n";
