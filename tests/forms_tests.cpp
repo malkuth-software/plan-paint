@@ -5657,7 +5657,7 @@ void crop_and_help_actions() {
     require(!(*find_control(window, "help-book")).has_class("help-book") &&
                 !(*find_control(window, "help-book")).theme_override(),
             "the help pane carries no package look");
-    routed_button(window, "help.close");
+    routed_button(window, "help-viewer.close");
     require(!editor.show_help && !selected(window, "help"),
             "visible Close Help button closes the book and clears the highlight");
     routed_button(window, "help");

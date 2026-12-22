@@ -1783,7 +1783,10 @@ void Editor::render_move(Point point, bool shift, bool control) {
     if (path_node_ >= 0) {
         Point next{point.x - handle_offset_.x, point.y - handle_offset_.y};
         Point before = document.path.nodes[static_cast<std::size_t>(path_node_)];
-        if (std::hypot(next.x - before.x, next.y - before.y) > 1e-9) {
+        // Outside Edit nodes a press that stays within two view pixels is a
+        // click, which starts a run at the knob (end).
+        const double still = handle_checkpoint_ || edit_path_nodes ? 1e-9 : 2 / canvas().zoom.read();
+        if (std::hypot(next.x - before.x, next.y - before.y) > still) {
             if (!handle_checkpoint_) {
                 document.checkpoint();
                 handle_checkpoint_ = true;
@@ -1930,6 +1933,14 @@ void Editor::end(Point point) {
     }
     move(point);
     point = current_;
+    if (path_node_ >= 0 && !handle_checkpoint_ && !edit_path_nodes) {
+        // The knob was clicked, not dragged: a new run starts at it.
+        const Point anchor = document.path.nodes[static_cast<std::size_t>(path_node_)];
+        release_gesture();
+        document.add_path_node(anchor);
+        refresh();
+        return;
+    }
     if (curve_handle_ < 0 && !moving_selection_) {
         if (document.tool == Tool::Select || document.tool == Tool::Lasso) {
             Rect bounds = rectangle(start_, point);
