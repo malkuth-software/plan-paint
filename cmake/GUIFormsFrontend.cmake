@@ -139,11 +139,15 @@ endif()
 # Contents/Frameworks and signs the bundle ad hoc (cmake/BundleMacRuntime.cmake).
 include("${PROJECT_SOURCE_DIR}/cmake/BundleMacRuntime.cmake")
 paint_bundle_macos_runtime(plan-paint)
-set_target_properties(plan-paint PROPERTIES
-  MACOSX_BUNDLE_BUNDLE_NAME "Plan Paint"
-  MACOSX_BUNDLE_GUI_IDENTIFIER "com.malkuthsoft.planpaint"
-  MACOSX_BUNDLE_BUNDLE_VERSION "${PAINT_RELEASE_VERSION}"
-  MACOSX_BUNDLE_SHORT_VERSION_STRING "${PAINT_RELEASE_VERSION}")
+# Plan Paint's identity (GUI.Forms application identity) from the one icon
+# image: on Windows the ICON, VERSIONINFO and manifest resources (Explorer's
+# Details tab and SmartScreen read the vendor there), on macOS the .icns and
+# the Info.plist keys, on Linux the .desktop file and icon sizes, and the
+# icon every window shows. Registers plan-paint_application_identity.
+gui_forms_application_identity(plan-paint
+  NAME "Plan Paint" ID com.malkuthsoft.planpaint VERSION "${PAINT_RELEASE_VERSION}"
+  VENDOR "Malkuth Software" ICON assets/app-icon.png
+  DESCRIPTION "Plan Paint" CATEGORIES "Graphics;2DGraphics;RasterGraphics;")
 # The interface faces are compiled into GUI.Forms (font pack stage 4):
 # GUIForms_FONT_DIR holds only their licences and attribution, which Plan
 # Paint carries in licenses/fonts. The canvas text tool's faces are Plan
@@ -267,12 +271,10 @@ if(APPLE)
   target_compile_definitions(paint_forms PRIVATE RAINSTAR_FORMS_NATIVE_PRINT=1)
   set_source_files_properties(${canvas_fonts} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/fonts")
   set_source_files_properties(${toolkit_font_notices} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/licenses/fonts")
-  target_sources(plan-paint PRIVATE ${canvas_fonts} ${toolkit_font_notices} assets/app-icon.icns)
-  set_source_files_properties(assets/app-icon.icns PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  target_sources(plan-paint PRIVATE ${canvas_fonts} ${toolkit_font_notices})
   # The licence and notices travel inside the bundle, as in the package.
   target_sources(plan-paint PRIVATE LICENSE THIRD_PARTY_NOTICES.md)
   set_source_files_properties(LICENSE THIRD_PARTY_NOTICES.md PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-  set_target_properties(plan-paint PROPERTIES MACOSX_BUNDLE_ICON_FILE app-icon.icns)
 endif()
 if(WIN32)
   target_sources(paint_forms PRIVATE src/desktop_windows.cpp src/file_reveal_windows.cpp)
