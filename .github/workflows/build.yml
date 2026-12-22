@@ -48,6 +48,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_publication.py
           python3 -m unittest discover -s tests -p test_package_windows.py
+          python3 -m unittest discover -s tests -p test_gui_forms_sdk.py
       # The std:: weak-spots S1 rules with their shrink-only allowance
       # (tools/std_rules.toml).
       - name: Check the standard-library rules
@@ -290,6 +291,16 @@ jobs:
             python3 template_harness/harness/build_macos_runtimes.py --work "$RUNNER_TEMP/llvm-runtimes" --prefix "$GUI_FORMS_LLVM_RUNTIME" --jobs 4
           fi
           python3 template_harness/harness/macos_runtime_manifest.py "$GUI_FORMS_LLVM_RUNTIME"
+      # The installed SDK GUI.Forms published for the pin (build-<commit>,
+      # checked against the digest under "sdks" in third_party/gui-forms.lock.json):
+      # Plan Paint then links it and compiles no GUI.Forms source, which a
+      # cold Linux build spent most of its 47 minutes on. A platform with no
+      # recorded digest, or a pin with no published build, compiles the
+      # pinned source as before (scripts/restore-gui-forms-sdk.py).
+      - name: Restore the published GUI.Forms SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/restore-gui-forms-sdk.py restore '${{ matrix.platform }}' --github-env
       - name: Configure compiler cache
         run: |
           cache_base="$PWD"

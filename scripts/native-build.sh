@@ -31,9 +31,16 @@ case "$action" in
       compiler_cxx=$(cygpath -m "$compiler_cxx.exe")
     fi
     python3 scripts/fetch-gui-forms.py
-    # The toolkit takes STXlib (its text stack since 2026-11-16) and Skia
-    # from its pinned stx source (cmake/Stx.cmake); nothing else is fetched.
-    set -- -DRAINSTAR_TOOLKIT_SOURCE_DIR="$PWD/gui_forms"
+    if [ -n "${PAINT_GUI_FORMS_SDK:-}" ] && [ -f "$PAINT_GUI_FORMS_SDK/lib/cmake/GUIForms/GUIFormsConfig.cmake" ]; then
+      # The SDK GUI.Forms published for the pin (scripts/restore-gui-forms-sdk.py),
+      # which carries the stx packages beside it: nothing of GUI.Forms is
+      # compiled. The source checkout above still serves its tools.
+      set -- -DCMAKE_PREFIX_PATH="$PAINT_GUI_FORMS_SDK" -DGUI_FORMS_STX_PREFIX="$PAINT_GUI_FORMS_SDK"
+    else
+      # The toolkit takes STXlib (its text stack since 2026-11-16) and Skia
+      # from its pinned stx source (cmake/Stx.cmake); nothing else is fetched.
+      set -- -DRAINSTAR_TOOLKIT_SOURCE_DIR="$PWD/gui_forms"
+    fi
     set -- "$@" -DPAINT_RELEASE_VERSION="${PAINT_RELEASE_VERSION:-$(python3 scripts/release_version.py)}"
     # The codecs are static archives from pinned sources (cmake/ImportFormats.cmake,
     # RAINSTAR_SYSTEM_CODECS OFF): nothing is installed or prebuilt for them.
@@ -74,10 +81,13 @@ case "$action" in
   package|all)
     # GUI.Forms is an EXCLUDE_FROM_ALL subdirectory: build its own targets (its
     # install set) and install it, for the notices the packages copy
-    # (cmake/GUIFormsFrontend.cmake, paint_package_toolkit).
-    cmake --build "$build" --target toolkit/all --parallel "$jobs"
-    rm -rf "$build/gui-forms-sdk"
-    cmake --install "$build/toolkit" --prefix "$build/gui-forms-sdk"
+    # (cmake/GUIFormsFrontend.cmake, paint_package_toolkit). A build against
+    # the published SDK packages from that SDK instead (the configure named it).
+    if [ -d "$build/toolkit" ]; then
+      cmake --build "$build" --target toolkit/all --parallel "$jobs"
+      rm -rf "$build/gui-forms-sdk"
+      cmake --install "$build/toolkit" --prefix "$build/gui-forms-sdk"
+    fi
     cmake --build "$build" --target paint-package
 
     ;;
