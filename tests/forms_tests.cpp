@@ -6064,6 +6064,71 @@ void escape_leaves_the_ribbon_last() {
     press_escape(window);
     require(!editor.text.active, "the next Escape cancels the text");
 }
+// The keyboard's way through the window: every Tab stop is reached and left
+// both ways, the canvas among them.
+void press_key(gf::Window& window, std::uint32_t key, gf::Modifier modifiers) {
+    gf::KeyEvent event{gf::KeyAction::down, key};
+    event.modifiers = modifiers;
+    static_cast<void>(window.dispatch_key(event));
+    event.action = gf::KeyAction::up;
+    static_cast<void>(window.dispatch_key(event));
+    window.perform_layout();
+}
+bool within(gf::Control::Ptr control, const gf::Control::Ptr& ancestor) {
+    while (control && control != ancestor) {
+        control = (*control).parent();
+    }
+    return control != nullptr;
+}
+// The controls the keyboard passes from `start` until it is back there, each
+// once; the ribbon may take several presses for its own stops.
+std::vector<gf::Control::Ptr> tab_round(gf::Window& window, const gf::Control::Ptr& start, gf::Modifier modifiers) {
+    std::vector<gf::Control::Ptr> passed{start};
+    for (int presses = 0; presses < 400; ++presses) {
+        press_key(window, gf::PhysicalKey::tab, modifiers);
+        const gf::Control::Ptr now = window.focused_control();
+        require(now != nullptr, "Tab keeps the keyboard in the window");
+        if (now == start) {
+            return passed;
+        }
+        if (now != passed.back()) {
+            passed.push_back(now);
+        }
+    }
+    throw std::runtime_error("Tab comes back to where it began");
+}
+void tab_reaches_the_canvas_both_ways() {
+    Fixture fixture;
+    gf::Window& window = *fixture.window;
+    const gf::Control::Ptr canvas = window.find("canvas");
+    const gf::Control::Ptr ribbon = window.find("ribbon");
+    require(window.request_focus(canvas), "the canvas takes the keyboard");
+    const std::vector<gf::Control::Ptr> forward = tab_round(window, canvas, gf::Modifier::none);
+    require(forward.size() > 2 && within(forward[1], ribbon), "Tab goes from the canvas to the ribbon");
+    std::size_t place = 0;
+    for (const char* const id :
+         {"status-zoom-out", "status-zoom-in", "status-zoom-reset", "status-tool-size", "zoom-slider"}) {
+        const gf::Control::Ptr stop = window.find(id);
+        const std::vector<gf::Control::Ptr>::const_iterator found = std::find(forward.begin(), forward.end(), stop);
+        require(found != forward.end(), (std::string("Tab reaches ") + id).c_str());
+        const std::size_t at = static_cast<std::size_t>(found - forward.begin());
+        require(at > place, (std::string("Tab reaches the status bar in order: ") + id).c_str());
+        place = at;
+    }
+    std::vector<gf::Control::Ptr> backward = tab_round(window, canvas, gf::Modifier::shift);
+    std::reverse(backward.begin() + 1, backward.end());
+    require(backward == forward, "Shift+Tab goes the same way back");
+
+    // The ribbon is the window's one region.
+    press_key(window, gf::PhysicalKey::f6, gf::Modifier::none);
+    const gf::Control::Ptr entered = window.focused_control();
+    require(within(entered, ribbon), "F6 goes from the canvas to the ribbon");
+    press_key(window, gf::PhysicalKey::f6, gf::Modifier::none);
+    require(window.focused_control() == entered, "F6 with no other region stays in the ribbon");
+    require(window.request_focus(canvas), "the canvas takes the keyboard");
+    press_key(window, gf::PhysicalKey::f6, gf::Modifier::shift);
+    require(within(window.focused_control(), ribbon), "Shift+F6 goes from the canvas to the ribbon");
+}
 // The owner: the Settings dialog hung after a change of canvas surround,
 // whose tile was rendered and its image replaced inside the canvas's paint.
 // A change of setting renders the tile on a worker; paint never loads or
@@ -7878,6 +7943,7 @@ int main(int argc, char** argv) {
         rotated_frames_use_published_images();
         every_painted_frame_shows_one_view();
         escape_leaves_the_ribbon_last();
+        tab_reaches_the_canvas_both_ways();
         canvas_work_is_coalesced_and_stamp_is_cached();
         rotated_pan_shifts_the_frame_and_damages_the_handle();
         rotated_view_prepares_at_once_and_pans_by_fractions();
