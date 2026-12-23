@@ -7,6 +7,7 @@ from toolkit_resources import copy_toolkit_notices
 from check_system_libraries import require_system_libraries
 import argparse
 import json
+import os
 import plistlib
 import shutil
 import re
@@ -150,7 +151,9 @@ def main():
             run(["install_name_tool", "-add_rpath", runtime_path, str(target)])
     require_system_libraries(sorted(seen), allow_shared_cxx_runtime=shared_runtime)
     if args.runtime:
-        audit = ROOT / "template_harness/harness/audit_macos_minimum.py"
+        # The in-house build (scripts/build_in_house.py) names the harness it runs from.
+        harness = Path(os.environ.get("HARNESS_TAPEOUT_TOOLS") or ROOT / "template_harness/harness")
+        audit = harness / "audit_macos_minimum.py"
         subprocess.run([__import__("sys").executable, str(audit), str(app)], check=True)
     for target in sorted(seen):
         identifiers = run(["otool", "-D", str(target)]).splitlines()[1:]

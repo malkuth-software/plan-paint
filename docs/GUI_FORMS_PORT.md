@@ -222,3 +222,9 @@ publishing. It rejects conflicting tags, leaves existing public releases
 unchanged, and skips a main run superseded by a newer commit. Only this job
 receives repository write permission. The latest release link always leads to
 the current published downloads.
+
+## In-house builds
+
+`python3 scripts/build_in_house.py --target <target>` builds and packages Plan Paint from a GUI.Forms SDK that is already built and stored. GUI.Forms itself is never compiled: the command stops when the stored SDK for `third_party/gui-forms.lock.json` is missing, and fails if a GUI.Forms, stx or STXlib source was compiled. The packages go to `dist/<target>`, with `tapeout.json` naming what they were made from. Targets are `linux-x64`, `linux-arm64`, `macos-arm64` (on a Mac) and `windows-x64`.
+
+It needs a template_harness checkout that has `harness/tapeout_app.py` (in or beside this checkout, or named by `HARNESS_TAPEOUT_TOOLS`) and this host's tapeout configuration; template_harness's `docs/adopting.md`, "One tapeout for every application", describes both. GitHub's workers use their own workflows.

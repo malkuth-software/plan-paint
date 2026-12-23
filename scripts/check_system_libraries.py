@@ -168,8 +168,9 @@ def output(arguments):
     return subprocess.check_output(arguments, text=True)
 
 
-def refusals(binary, allow_shared_cxx_runtime=False, objdump="objdump"):
-    """Every import of `binary` that is not the system's, as printable lines."""
+def refusals(binary, allow_shared_cxx_runtime=False, objdump="objdump", resolve=True):
+    """Every import of `binary` that is not the system's, as printable lines. Without `resolve` an ELF
+    program's own NEEDED entries are read alone: ldd runs only this machine's programs."""
     binary = Path(binary)
     with binary.open("rb") as stream:
         kind = binary_format(stream.read(4))
@@ -180,6 +181,8 @@ def refusals(binary, allow_shared_cxx_runtime=False, objdump="objdump"):
         return macos_refusals(imports, allow_shared_cxx_runtime)
     if kind == "elf":
         refused = linux_refusals(linux_needed(output(["readelf", "-d", str(binary)])), allow_shared_cxx_runtime)
+        if not resolve:
+            return refused
         # ldd exits non-zero for a static program; its text still says so.
         listing = subprocess.run(["ldd", str(binary)], text=True, capture_output=True)
         return refused + ldd_refusals(listing.stdout + listing.stderr)
@@ -188,11 +191,11 @@ def refusals(binary, allow_shared_cxx_runtime=False, objdump="objdump"):
     return [f"{binary}: not a Mach-O, ELF or PE file"]
 
 
-def require_system_libraries(binaries, allow_shared_cxx_runtime=False, objdump="objdump"):
+def require_system_libraries(binaries, allow_shared_cxx_runtime=False, objdump="objdump", resolve=True):
     """Raise RuntimeError naming every non-system import of `binaries`."""
     failures = []
     for binary in binaries:
-        for name in refusals(binary, allow_shared_cxx_runtime, objdump):
+        for name in refusals(binary, allow_shared_cxx_runtime, objdump, resolve):
             failures.append(f"{binary}: {name}")
     if failures:
         raise RuntimeError("A shipped program imports only system libraries; found:\n  " + "\n  ".join(failures))
