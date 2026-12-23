@@ -141,12 +141,12 @@ include("${PROJECT_SOURCE_DIR}/cmake/BundleMacRuntime.cmake")
 paint_bundle_macos_runtime(plan-paint)
 # Plan Paint's identity (GUI.Forms application identity) from the one icon
 # image: on Windows the ICON, VERSIONINFO and manifest resources (Explorer's
-# Details tab and SmartScreen read the vendor there), on macOS the .icns and
-# the Info.plist keys, on Linux the .desktop file and icon sizes, and the
+# Details tab and SmartScreen read the vendor there), on macOS the committed
+# .icns (scripts/make-icon.py, Apple's iconutil) and the Info.plist keys, on Linux the .desktop file and icon sizes, and the
 # icon every window shows. Registers plan-paint_application_identity.
 gui_forms_application_identity(plan-paint
   NAME "Plan Paint" ID com.malkuthsoft.planpaint VERSION "${PAINT_RELEASE_VERSION}"
-  VENDOR "Malkuth Software" ICON assets/app-icon.png
+  VENDOR "Malkuth Software" ICON assets/app-icon.png ICNS assets/app-icon.icns
   DESCRIPTION "Plan Paint" CATEGORIES "Graphics;2DGraphics;RasterGraphics;")
 # The interface faces are compiled into GUI.Forms (font pack stage 4):
 # GUIForms_FONT_DIR holds only their licences and attribution, which Plan
