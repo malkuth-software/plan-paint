@@ -5990,80 +5990,6 @@ void drain_canvas_work(Fixture& fixture) {
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     } while ((*fixture.editor).canvas().view_busy() || (*fixture.editor).background_busy());
 }
-// Who takes Escape, with the keyboard in the ribbon: an open picker, menu,
-// Backstage or dialog, then the ribbon, and only then the canvas, which
-// takes the keyboard and loses nothing unfinished.
-void press_escape(gf::Window& window) {
-    gf::KeyEvent escape{gf::KeyAction::down, gf::PhysicalKey::escape};
-    static_cast<void>(window.dispatch_key(escape));
-    escape.action = gf::KeyAction::up;
-    static_cast<void>(window.dispatch_key(escape));
-    window.perform_layout();
-}
-void escape_leaves_the_ribbon_last() {
-    Fixture fixture;
-    gf::Window& window = *fixture.window;
-    paint::forms::Editor& editor = *fixture.editor;
-    const std::shared_ptr<gf::Ribbon> bar = ribbon_bar(window);
-    const gf::Control::Ptr canvas = window.find("canvas");
-
-    // Whatever is open takes it first.
-    require(window.request_focus(bar), "the ribbon takes the keyboard");
-    routed_button(window, "size-menu");
-    require(popup_open(window), "a picker opens");
-    press_escape(window);
-    require(!popup_open(window) && window.focused_control() != canvas, "Escape closes the picker and stops there");
-    require(window.request_focus(bar), "the ribbon takes the keyboard");
-    open_menu(window, "brush-menu");
-    require(popup_open(window), "a drop-down opens");
-    press_escape(window);
-    require(!popup_open(window) && window.focused_control() != canvas, "Escape closes the drop-down and stops there");
-    require(window.request_focus(bar) && (*bar).show_application_menu(), "Backstage opens");
-    window.perform_layout();
-    press_escape(window);
-    require(!(*bar).backstage_open() && window.focused_control() != canvas, "Escape closes Backstage and stops there");
-    require(window.request_focus(bar), "the ribbon takes the keyboard");
-    editor.execute("resize");
-    window.perform_layout();
-    press_escape(window);
-    require(window.find("editor-dialog") == nullptr && window.focused_control() != canvas,
-            "Escape closes the dialog and stops there");
-
-    // Then the ribbon's own step from a command to its tab, then the canvas.
-    editor.execute("select-all");
-    require(editor.document.selection.active, "the picture is selected");
-    require(window.request_focus(bar), "the ribbon takes the keyboard");
-    static_cast<void>(window.dispatch_key({gf::KeyAction::down, gf::PhysicalKey::down}));
-    int presses = 0;
-    while (window.focused_control() == bar && presses < 3) {
-        press_escape(window);
-        ++presses;
-    }
-    require(window.focused_control() == canvas, "Escape the ribbon leaves alone gives the canvas the keyboard");
-    require(editor.document.selection.active, "leaving the ribbon keeps the selection");
-    press_escape(window);
-    require(!editor.document.selection.active, "the next Escape is the canvas's");
-
-    // Unfinished work on the canvas outlives the way back to it.
-    editor.choose_tool(paint::Tool::Path);
-    fixture.click(15, 20);
-    fixture.click(60, 20);
-    require(editor.document.path.extending && window.request_focus(bar), "a path is unfinished");
-    press_escape(window);
-    require(window.focused_control() == canvas && editor.document.path.extending,
-            "leaving the ribbon keeps the unfinished path");
-    press_escape(window);
-    require(!editor.document.path.extending, "the next Escape ends the path");
-    editor.choose_tool(paint::Tool::Text);
-    fixture.click(20, 30);
-    require(editor.text.active && window.dispatch_text({"Hi"}) && window.request_focus(bar), "a text is unfinished");
-    press_escape(window);
-    require(editor.text.active && editor.text.edit.content == "Hi" &&
-                window.focused_control().get() == &editor.canvas_text(),
-            "leaving the ribbon keeps the unfinished text and types in it");
-    press_escape(window);
-    require(!editor.text.active, "the next Escape cancels the text");
-}
 // The keyboard's way through the window: every Tab stop is reached and left
 // both ways, the canvas among them.
 void press_key(gf::Window& window, std::uint32_t key, gf::Modifier modifiers) {
@@ -7942,7 +7868,6 @@ int main(int argc, char** argv) {
         working_view_coordinates_and_reset();
         rotated_frames_use_published_images();
         every_painted_frame_shows_one_view();
-        escape_leaves_the_ribbon_last();
         tab_reaches_the_canvas_both_ways();
         canvas_work_is_coalesced_and_stamp_is_cached();
         rotated_pan_shifts_the_frame_and_damages_the_handle();

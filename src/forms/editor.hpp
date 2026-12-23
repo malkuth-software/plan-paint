@@ -444,9 +444,6 @@ class Editor final : public gui_forms::Control {
     void on_paint(gui_forms::Painter& painter, gui_forms::Rect damage) override;
     void paint_canvas_overlay(gui_forms::Painter& painter, gui_forms::Rect damage);
     void on_key_preview(gui_forms::KeyEvent& event) override;
-    // Escape that nothing in the ribbon used returns the keyboard to the
-    // canvas.
-    void on_key_bubble(gui_forms::KeyEvent& event) override;
     void on_drag(gui_forms::DragEvent& event) override;
     void ready(gui_forms::Window& window, gui_forms::ApplicationWindowHandle handle,
                const std::string& initial_path = {});
