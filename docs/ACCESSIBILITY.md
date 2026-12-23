@@ -4,6 +4,8 @@ Settings > Canvas controls adds a drawing position and discrete actions below th
 
 The panel's checkboxes replace held Alt/color, constrain and center modifiers. With the canvas focused, arrow keys move the virtual drawing position and Space clicks. Without this mode, arrow keys retain normal panning behavior. Click-to-place shapes finish through the panel's Finish stroke action. The panel releases pointer capture after every action so its controls remain reachable.
 
+The canvas is not a Tab stop. From the ribbon, Escape returns the keyboard to it once no menu, picker, Backstage or dialog is open; unfinished text, shapes and selections stay as they are, and the next Escape acts on the canvas.
+
 A keyboard or accessibility activation of a spirograph peg size seats it in the selected socket or first empty socket. The existing pointer drag remains available. On the focused custom pattern canvas, arrow keys choose a pixel, Space paints black and Enter paints white. Changes use the tile's undo history.
 
 Controls expose semantic names, roles, values and actions through GUI.Forms. Numeric dialog fields have human-readable names. A containing focus scope limits the accessible tree and actions to the active dialog or popup; stale background controls cannot invoke commands behind it.

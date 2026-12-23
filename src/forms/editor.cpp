@@ -2200,6 +2200,26 @@ void Editor::on_key_preview(gf::KeyEvent& event) {
         execute(action);
     }
 }
+void Editor::on_key_bubble(gf::KeyEvent& event) {
+    // Reached only by a key that no control, menu, picker or dialog used.
+    if (event.action != gf::KeyAction::down || event.physical_key != gf::PhysicalKey::escape ||
+        event.modifiers != gf::Modifier::none || !window() || pattern_editing || editor_dialog_ ||
+        (*ribbon_).file_menu_open() || (*window()).focus_scope_depth() != 0) {
+        return;
+    }
+    gf::Control::Ptr holder = (*window()).focused_control();
+    while (holder && holder != ribbon_) {
+        holder = (*holder).parent();
+    }
+    if (!holder) {
+        return;
+    }
+    // Unfinished text on the canvas is typed in its own editor. Nothing on
+    // the canvas ends here: the next Escape is the canvas's.
+    const gf::Control::Ptr target =
+        text.active ? std::static_pointer_cast<gf::Control>(canvas_text_) : std::static_pointer_cast<gf::Control>(canvas_);
+    event.handled = (*window()).request_focus(target);
+}
 gf::HostServices& Editor::services() {
     if (!window() || !(*window()).host_services()) {
         throw std::runtime_error(tr("native-host-services-are-not-attached", "Native host services are not attached"));
