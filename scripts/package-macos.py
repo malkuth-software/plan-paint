@@ -34,6 +34,10 @@ def main():
     args = parser.parse_args()
     forms = args.frontend == "forms"
     build = args.build or ("build-forms" if forms else "build")
+    # template_harness marks a build that is only tried out (harness/tapeout_app.py --trial).
+    for folder in ((ROOT / build), (ROOT / build).parent):
+        if (folder / "TRIAL").is_file():
+            raise SystemExit((folder / "TRIAL").read_text(encoding="utf-8"))
     cache = (ROOT / build / "CMakeCache.txt").read_text()
     build_type = re.search(r"^CMAKE_BUILD_TYPE:STRING=(.*)$", cache, re.MULTILINE)
     if not build_type or build_type.group(1) not in ("Release", "MinSizeRel", "RelWithDebInfo"):
