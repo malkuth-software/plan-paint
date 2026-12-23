@@ -46,11 +46,8 @@ endian = 'little'
   set(${out} "${file}" PARENT_SCOPE)
 endfunction()
 
-# Writes the meson cross file for dav1d on x86_64- or aarch64-pc-windows-msvc
-# (the own runtime; GUI.Forms' toolchain file sets CMAKE_SYSTEM_PROCESSOR to
-# AMD64 or ARM64 from its target) and sets `out` to its path. Meson takes each array element as one
-# argument, so the flags CMake holds as command lines are split into words.
-function(rainstar_dav1d_cross_file out)
+# This build's C flags as Meson's compiler takes them, a list in `out`.
+function(rainstar_dav1d_c_args out)
   separate_arguments(c_args NATIVE_COMMAND "${CMAKE_C_FLAGS}")
   # Meson drops an -isystem that names one of the compiler's default include
   # directories, and clang's resource directory is one, so the toolchain's
@@ -76,17 +73,30 @@ function(rainstar_dav1d_cross_file out)
       list(APPEND kept "${word}")
     endif()
   endforeach()
-  set(c_args "${kept}")
-  separate_arguments(link_args NATIVE_COMMAND "${CMAKE_EXE_LINKER_FLAGS} ${CMAKE_C_STANDARD_LIBRARIES}")
-  foreach(list_name IN ITEMS c_args link_args)
-    set(quoted "")
-    foreach(word IN LISTS ${list_name})
-      string(REPLACE "\\" "/" word "${word}")
-      string(REPLACE "'" "\\'" word "${word}")
-      list(APPEND quoted "'${word}'")
-    endforeach()
-    list(JOIN quoted ", " ${list_name}_meson)
+  set(${out} "${kept}" PARENT_SCOPE)
+endfunction()
+
+# The words of a list as the items of a Meson array, in `out`. Meson takes each item as one argument.
+function(rainstar_meson_items out)
+  set(quoted "")
+  foreach(word IN LISTS ARGN)
+    string(REPLACE "\\" "/" word "${word}")
+    string(REPLACE "'" "\\'" word "${word}")
+    list(APPEND quoted "'${word}'")
   endforeach()
+  list(JOIN quoted ", " quoted)
+  set(${out} "${quoted}" PARENT_SCOPE)
+endfunction()
+
+# Writes the meson cross file for dav1d on x86_64- or aarch64-pc-windows-msvc
+# (the own runtime; GUI.Forms' toolchain file sets CMAKE_SYSTEM_PROCESSOR to
+# AMD64 or ARM64 from its target) and sets `out` to its path. Meson takes each array element as one
+# argument, so the flags CMake holds as command lines are split into words.
+function(rainstar_dav1d_cross_file out)
+  rainstar_dav1d_c_args(c_args)
+  separate_arguments(link_args NATIVE_COMMAND "${CMAKE_EXE_LINKER_FLAGS} ${CMAKE_C_STANDARD_LIBRARIES}")
+  rainstar_meson_items(c_args_meson ${c_args})
+  rainstar_meson_items(link_args_meson ${link_args})
   # Meson's CPU family names: x86_64 and aarch64 (its reference tables).
   if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
     set(cpu_family "aarch64")
@@ -112,6 +122,50 @@ needs_exe_wrapper = false
 
 [host_machine]
 system = 'windows'
+cpu_family = '${cpu_family}'
+cpu = '${cpu_family}'
+endian = 'little'
+")
+  set(${out} "${file}" PARENT_SCOPE)
+endfunction()
+
+# Writes the meson cross file for dav1d on macOS built from STXlib's declarations (cmake/macos-from-linux.cmake)
+# or on Linux built from a sysroot (GUI.Forms' cmake/llvm-linux.cmake) and sets `out` to its path. On any host
+# meson then uses this build's compiler, target, headers and link line, and nothing of the host's.
+function(rainstar_dav1d_unix_cross_file out)
+  rainstar_dav1d_c_args(c_args)
+  separate_arguments(link_args NATIVE_COMMAND "${CMAKE_EXE_LINKER_FLAGS} ${CMAKE_C_STANDARD_LIBRARIES}")
+  if(APPLE)
+    set(system "darwin")
+    set(root "-isysroot" "${CMAKE_OSX_SYSROOT}")
+    # Meson asks by linking which functions exist, without the launcher that names a program's imports.
+    list(APPEND link_args "${STXMAC_SYSTEM_STUB}")
+  else()
+    set(system "linux")
+    set(root "--sysroot=${CMAKE_SYSROOT}")
+  endif()
+  if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
+    set(cpu_family "aarch64")
+  else()
+    set(cpu_family "x86_64")
+  endif()
+  rainstar_meson_items(c_args_meson ${root} ${c_args})
+  rainstar_meson_items(link_args_meson ${root} ${link_args})
+  set(file "${CMAKE_BINARY_DIR}/dav1d-${system}.meson")
+  file(WRITE "${file}" "[binaries]
+c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}']
+ar = '${CMAKE_AR}'
+nasm = 'nasm'
+
+[built-in options]
+c_args = [${c_args_meson}]
+c_link_args = [${link_args_meson}]
+
+[properties]
+needs_exe_wrapper = true
+
+[host_machine]
+system = '${system}'
 cpu_family = '${cpu_family}'
 cpu = '${cpu_family}'
 endian = 'little'
@@ -188,6 +242,11 @@ else()
     rainstar_dav1d_cross_file(CROSS_FILE)
   elseif(EMSCRIPTEN)
     rainstar_dav1d_emscripten_cross_file(CROSS_FILE)
+  elseif((APPLE AND STXMAC_API) OR (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND GUI_FORMS_LINUX_SYSROOT))
+    rainstar_dav1d_unix_cross_file(CROSS_FILE)
+    # For macOS on a host of another processor LocalDav1d writes a cross file for Apple's SDK over this one.
+    set(rainstar_host_processor "${CMAKE_HOST_SYSTEM_PROCESSOR}")
+    set(CMAKE_HOST_SYSTEM_PROCESSOR "${CMAKE_SYSTEM_PROCESSOR}")
   endif()
 endif()
 
@@ -203,4 +262,8 @@ FetchContent_Declare(avif
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(avif)
 unset(CROSS_FILE)
+if(DEFINED rainstar_host_processor)
+  set(CMAKE_HOST_SYSTEM_PROCESSOR "${rainstar_host_processor}")
+  unset(rainstar_host_processor)
+endif()
 
