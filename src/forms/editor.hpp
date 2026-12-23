@@ -173,8 +173,11 @@ class PaintCanvas final : public gui_forms::RasterCanvas {
     [[nodiscard]] bool frame_shows_view() const noexcept;
     // Renders the frame when the view turned or zoomed after the display
     // deadline last ran, so that every painted frame shows one view: its
-    // picture, outline, overlay and handle.
-    void render_for_paint(Editor& editor);
+    // picture, outline, overlay and handle. Runs in arrange, which a change
+    // of view asks for (prepare_display); the paint after it only reads.
+    void render_for_frame();
+    // Asks for the display deadline's render.
+    void schedule_display();
     // Evaluates the CONV samples (view_samples_) of the frame area {left,
     // top, columns, rows} (inside rendered_size_) at the current angle and
     // zoom and the frame's origin (rendered_origin_).
@@ -198,8 +201,8 @@ class PaintCanvas final : public gui_forms::RasterCanvas {
     void apply_view(double zoom, gui_drawing::PointF origin);
     std::weak_ptr<Editor> editor_;
     gui_forms::ImageId backing_, repeated_, reference_;
-    // The turned view's last rendered frame. A live surface, because a paint
-    // may publish one (render_for_paint), where a window image may not change.
+    // The turned view's last rendered frame. A live surface, whose next frame
+    // needs no change of the window's image resources.
     std::shared_ptr<gui_forms::LiveSurface> rotated_;
     Image view_source_;
     // The CONV surface through view_source_: built whole for a new picture,
@@ -261,9 +264,10 @@ class Editor final : public gui_forms::Control {
     void prepare_stamp_view();
     // Returns whether the preview shown changed.
     [[nodiscard]] bool render_stamp_view();
-    // Renders the stamp preview again when the view changed after it was
-    // rendered, so that a painted frame shows it at the view's angle.
-    void render_stamp_for_paint();
+    // Whether the stamp preview shown is of the current view. False only
+    // for one a render can bring up to date: new stamp pixels start a worker
+    // at the display deadline.
+    [[nodiscard]] bool stamp_shows_view();
     void start_reshape();
     void request_rotation(double degrees);
     void request_skew(int width, int height, bool scale, double horizontal, double vertical);

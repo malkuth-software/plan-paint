@@ -5900,14 +5900,17 @@ constexpr ViewMark view_marks[] = {{4, 4, {200, 30, 40, 255}},
                                    {100, 4, {30, 160, 60, 255}},
                                    {100, 68, {40, 70, 210, 255}},
                                    {4, 68, {230, 170, 20, 255}}};
-// Paints the canvas as it is now, no timer having run, and finds the marks
-// in the picture it drew where the view (which places the outline, the
+// Lays out and paints the canvas as a frame does, no display deadline having
+// run, and finds the marks in the picture it drew where the view (which places the outline, the
 // overlay and the handle) puts them.
 void require_one_view(Fixture& fixture, const char* message) {
     paint::forms::PaintCanvas& canvas = (*fixture.editor).canvas();
+    (*fixture.window).perform_layout();
+    const std::uint64_t renders = canvas.work_statistics().view_renders;
     const std::uint64_t revision = (*fixture.window).image_resources().snapshot().revision;
     PreviewPainter painter;
     canvas.on_paint(painter, canvas.client_rectangle());
+    require(canvas.work_statistics().view_renders == renders, "painting a turned view renders nothing");
     require((*fixture.window).image_resources().snapshot().revision == revision,
             "painting a turned view changes no window image");
     require(painter.live != nullptr, "a turned view draws its picture");

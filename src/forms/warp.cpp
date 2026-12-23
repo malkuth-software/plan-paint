@@ -712,16 +712,13 @@ void Editor::prepare_stamp_view() {
         canvas().prepare_display();
     }
 }
-void Editor::render_stamp_for_paint() {
+bool Editor::stamp_shows_view() {
     const gui_drawing::PointF origin = canvas().view_origin.read();
     const bool of_view = stamp_rendered_angle_ == canvas().view_angle &&
                          stamp_rendered_zoom_ == canvas().zoom.read() && stamp_rendered_view_origin_.x == origin.x &&
                          stamp_rendered_view_origin_.y == origin.y;
-    // New stamp pixels start a worker, which a paint does not: the display
-    // deadline renders those.
-    if (stamp_rendered_revision_ != 0 && !of_view && stamp_view_generation_ == stamp_pixels_revision_) {
-        static_cast<void>(render_stamp_view());
-    }
+    const bool renderable = stamp_rendered_revision_ != 0 && stamp_view_generation_ == stamp_pixels_revision_;
+    return of_view || !renderable;
 }
 bool Editor::render_stamp_view() {
     if (stamp_placement_ || document.tool != Tool::Stamp || !cursor_client_ || std::abs(canvas().view_angle) < 1e-10 ||
