@@ -176,7 +176,9 @@ def main():
         run(["codesign", "--force", "--sign", "-", str(library)])
     run(["codesign", "--force", "--deep", "--sign", "-", str(app)])
     run(["codesign", "--verify", "--deep", "--strict", str(app)])
-    architecture = run(["uname", "-m"])
+    architecture = run(["lipo", "-archs", str(executable)])
+    if architecture != "arm64":
+        raise RuntimeError(f"The program is for {architecture}; the package is for arm64")
     package_name = "plan-paint"
     package = distribution / f"{package_name}-{args.version}-macos-{architecture}.pkg"
     # The bundle is not relocatable: pkgbuild's default lets Installer replace any
