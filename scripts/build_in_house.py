@@ -1,13 +1,15 @@
-"""Build and package Plan Paint over the stored GUI.Forms tapeout.
+"""Build and package Plan Paint over the GUI.Forms tapeout its pin names.
 
-    python3 scripts/build_in_house.py --target linux-x64
+    python3 scripts/build_in_house.py                     every target in turn
+    python3 scripts/build_in_house.py --target linux-x64  one target
 
 The in-house build: it links the GUI.Forms SDK that template_harness's
-harness/tapeout.py stored for the commit third_party/gui-forms.lock.json pins,
+harness/tapeout.py keeps for the commit third_party/gui-forms.lock.json pins,
 compiles Plan Paint's own sources alone, and packages them with this
-repository's packager into dist/<target>. It stops when that tapeout is
-missing and fails when a toolkit source was compiled. GitHub's workers build
-with their own workflows instead. template_harness is found through
+repository's packager into dist/<target>. It builds that tapeout first
+when it is missing, and fails when a toolkit source was compiled in its own
+build. GitHub's workers build with their own
+workflows instead. template_harness is found through
 HARNESS_TAPEOUT_TOOLS (its harness/ folder), else in or beside this checkout.
 """
 from __future__ import annotations
