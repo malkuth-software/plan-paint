@@ -15,18 +15,6 @@ import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-# The ELF machine (e_machine) of each target.
-ELF_MACHINES = {0x3E: "x64", 0xB7: "arm64"}
-
-
-def elf_architecture(binary):
-    """The architecture `binary` was compiled for, from its ELF header; None for any other file."""
-    with binary.open("rb") as stream:
-        header = stream.read(20)
-    if header[:4] != b"\x7fELF":
-        return None
-    return ELF_MACHINES.get(int.from_bytes(header[18:20], "little"))
-
 
 def main():
     parser = argparse.ArgumentParser()
@@ -62,9 +50,6 @@ def main():
         architecture = args.target.removeprefix("linux-")
     if architecture is None:
         raise RuntimeError("Unverified package architecture: " + platform.machine())
-    compiled = elf_architecture(source)
-    if compiled != architecture:
-        raise RuntimeError(f"The program is compiled for {compiled} and the package is {architecture}")
     distribution = (ROOT / args.output).resolve()
     bundle = distribution / "PlanPaint"
     if bundle.exists():

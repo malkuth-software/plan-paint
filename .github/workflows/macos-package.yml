@@ -24,6 +24,11 @@ permissions:
   contents: write
 jobs:
   package:
+    # INTEGRATOR: both 56bd71b87b5fbc40883e8a7d664cafe57b5df1fc below (this
+    # `uses:` and `harness_commit:`) are to become the template_harness main
+    # commit that holds both d8f245e (folder modes under the runner's umask)
+    # and the hand-over of schema 2 (claude/fix-5-6-build), once merged.
+    # 56bd71b is not on main, and its worker refuses a schema 2 hand-over.
     uses: malkuth-software/template_harness/.github/workflows/harness-macos-package.yml@56bd71b87b5fbc40883e8a7d664cafe57b5df1fc
     with:
       tag: ${{ inputs.tag }}
