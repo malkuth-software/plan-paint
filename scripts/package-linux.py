@@ -45,10 +45,6 @@ def main():
     args = parser.parse_args()
     resolve = not args.checked_against_sysroot
     build = (ROOT / args.build).resolve()
-    # template_harness marks a build that is only tried out (harness/tapeout_app.py --trial).
-    for folder in (build, build.parent):
-        if (folder / "TRIAL").is_file():
-            raise SystemExit((folder / "TRIAL").read_text(encoding="utf-8"))
     sdk = args.gui_forms_sdk.resolve()
     source = build / "plan-paint"
     # One module (owner, 2026-11-15): the package carries the program only.

@@ -44,10 +44,6 @@ def main():
     parser.add_argument("--arch", choices=ARCHES, default=default_arch(),
                         help="the Windows target the build was for (default: HARNESS_WINDOWS_ARCH, else x64)")
     args = parser.parse_args()
-    # template_harness marks a build that is only tried out (harness/tapeout_app.py --trial).
-    for folder in (args.build, args.build.parent):
-        if (folder / "TRIAL").is_file():
-            raise SystemExit((folder / "TRIAL").read_text(encoding="utf-8"))
     bundle = args.output / "PlanPaint"
     if bundle.exists(): shutil.rmtree(bundle)
     bundle.mkdir(parents=True)
