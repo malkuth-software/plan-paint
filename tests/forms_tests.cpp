@@ -5876,7 +5876,8 @@ void rotated_frames_use_published_images() {
         editor.paint_canvas_overlay(frame, {});
         require(window.image_resources().snapshot().revision == revision,
                 "rotation and stamp painting must not replace resources after native synchronization");
-        require(!frame.painted_images.empty(), "every rotated frame contains a published canvas image");
+        require(frame.live && static_cast<bool>((*frame.live).acquire_latest()),
+                "every rotated frame contains a published canvas image");
         for (gf::ImageId image : frame.painted_images) {
             require(std::find(available.begin(), available.end(), image) != available.end(),
                     "every drawn image was available before the frame started");
@@ -5889,6 +5890,93 @@ void rotated_frames_use_published_images() {
     editor.paint_canvas_overlay(prepared, {});
     require(window.image_resources().snapshot().revision == revision,
             "worker completion publishes the prepared image before painting");
+}
+// Four corner marks of the picture, 24 pixels square.
+struct ViewMark {
+    int x = 0, y = 0;
+    paint::Color colour;
+};
+constexpr ViewMark view_marks[] = {{4, 4, {200, 30, 40, 255}},
+                                   {100, 4, {30, 160, 60, 255}},
+                                   {100, 68, {40, 70, 210, 255}},
+                                   {4, 68, {230, 170, 20, 255}}};
+// Paints the canvas as it is now, no timer having run, and finds the marks
+// in the picture it drew where the view (which places the outline, the
+// overlay and the handle) puts them.
+void require_one_view(Fixture& fixture, const char* message) {
+    paint::forms::PaintCanvas& canvas = (*fixture.editor).canvas();
+    const std::uint64_t revision = (*fixture.window).image_resources().snapshot().revision;
+    PreviewPainter painter;
+    canvas.on_paint(painter, canvas.client_rectangle());
+    require((*fixture.window).image_resources().snapshot().revision == revision,
+            "painting a turned view changes no window image");
+    require(painter.live != nullptr, "a turned view draws its picture");
+    const gf::LiveSurfaceFrame picture = (*painter.live).acquire_latest();
+    require(static_cast<bool>(picture), "a turned view's picture is published");
+    int found = 0;
+    for (const ViewMark& mark : view_marks) {
+        const gf::Point centre = canvas.bitmap_point_to_client({mark.x + 12.0, mark.y + 12.0});
+        const int x = static_cast<int>(std::floor(centre.x - painter.live_bounds.x));
+        const int y = static_cast<int>(std::floor(centre.y - painter.live_bounds.y));
+        if (x < 0 || y < 0 || x >= static_cast<int>(picture.width()) || y >= static_cast<int>(picture.height())) {
+            continue;
+        }
+        const std::byte* const pixel =
+            picture.pixels().data() + static_cast<std::size_t>(y) * picture.row_bytes() + static_cast<std::size_t>(x) * 4;
+        const int off = std::max({std::abs(std::to_integer<int>(pixel[0]) - mark.colour.b),
+                                  std::abs(std::to_integer<int>(pixel[1]) - mark.colour.g),
+                                  std::abs(std::to_integer<int>(pixel[2]) - mark.colour.r)});
+        require(off <= 4, message);
+        ++found;
+    }
+    require(found >= 2, "the marks are in view");
+}
+// A frame painted between a change of the view and the display deadline drew
+// the last picture inside the new outline, so a turning canvas jumped about.
+// Whatever turns, zooms or pans the view, and however late the deadline is,
+// every painted frame shows one view.
+void every_painted_frame_shows_one_view() {
+    Fixture fixture;
+    paint::forms::Editor& editor = *fixture.editor;
+    gf::Window& window = *fixture.window;
+    for (const ViewMark& mark : view_marks) {
+        for (int y = 0; y < 24; ++y) {
+            for (int x = 0; x < 24; ++x) {
+                editor.document.image.set(mark.x + x, mark.y + y, mark.colour);
+            }
+        }
+    }
+    editor.settings.rotate_view = true;
+    editor.refresh();
+    editor.canvas().set_view(3, {-60, -50});
+    const gf::Point grip = editor.canvas().point_to_window(editor.canvas().rotation_handle());
+    const gf::Point pivot =
+        fixture.position(editor.document.image.width / 2.0, editor.document.image.height / 2.0);
+    const double dx = grip.x - pivot.x, dy = grip.y - pivot.y;
+    window.dispatch_pointer({gf::PointerAction::down, gf::PointerButton::primary, grip});
+    require(editor.canvas().has_pointer_capture(), "rotation grip captures the drag");
+    for (int step = 1; step <= 12; ++step) {
+        const double angle = step * 0.21;
+        const gf::Point turned{pivot.x + std::cos(angle) * dx - std::sin(angle) * dy,
+                               pivot.y + std::sin(angle) * dx + std::cos(angle) * dy};
+        window.dispatch_pointer({gf::PointerAction::move, gf::PointerButton::primary, turned});
+        require_one_view(fixture, "a dragged view's picture turns with its outline");
+        const paint::forms::CanvasWorkStatistics painted = editor.canvas().work_statistics();
+        require_one_view(fixture, "a second paint of the same view shows the same picture");
+        require(editor.canvas().work_statistics().view_renders == painted.view_renders,
+                "a view already rendered is painted without another render");
+    }
+    window.dispatch_pointer({gf::PointerAction::up, gf::PointerButton::primary, grip});
+    for (const double angle : {0.35, -0.6, 1.9}) {
+        editor.rotate_view(angle);
+        require_one_view(fixture, "a turned view's picture meets its outline");
+        editor.canvas().set_zoom(editor.canvas().zoom.read() * 1.25);
+        require_one_view(fixture, "a zoomed view's picture meets its outline");
+        const gui_drawing::PointF origin = editor.canvas().view_origin.read();
+        editor.canvas().set_view_origin({origin.x + 3.4, origin.y - 2.2});
+        require_one_view(fixture, "a panned view's picture meets its outline");
+        editor.canvas().set_zoom(3);
+    }
 }
 void drain_canvas_work(Fixture& fixture) {
     const gf::FrameTime deadline = gf::FrameClock::now() + std::chrono::seconds(10);
@@ -7711,6 +7799,7 @@ int main(int argc, char** argv) {
         freehand_wand_picker_and_size();
         working_view_coordinates_and_reset();
         rotated_frames_use_published_images();
+        every_painted_frame_shows_one_view();
         canvas_work_is_coalesced_and_stamp_is_cached();
         rotated_pan_shifts_the_frame_and_damages_the_handle();
         rotated_view_prepares_at_once_and_pans_by_fractions();

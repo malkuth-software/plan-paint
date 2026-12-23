@@ -302,10 +302,7 @@ void PaintCanvas::on_detaching_from_window(gf::SurfaceRoot& former_window) noexc
     if (reference_.value) {
         static_cast<void>(former_window.remove_image(reference_));
     }
-    if (rotated_.value && attached_window()) {
-        static_cast<void>((*attached_window()).remove_image(rotated_));
-    }
-    rotated_ = {};
+    rotated_.reset();
     rendered_build_ = 0;
     repeated_ = {};
     reference_ = {};
@@ -330,10 +327,7 @@ void PaintCanvas::on_dispose() noexcept {
     if (window() && reference_.value) {
         static_cast<void>((*window()).remove_image(reference_));
     }
-    if (rotated_.value && attached_window()) {
-        static_cast<void>((*attached_window()).remove_image(rotated_));
-    }
-    rotated_ = {};
+    rotated_.reset();
     rendered_build_ = 0;
     repeated_ = {};
     reference_ = {};
@@ -352,9 +346,13 @@ void PaintCanvas::on_paint(gf::Painter& painter, gf::Rect damage) {
     const gf::PublicationTicket ticket = editor ? (*editor).endpoint_.outstanding() : gf::PublicationTicket{};
     // Everything below moves with the view, so a pan copies the painted
     // canvas (RasterCanvas::set_view). A turned view draws its last frame
-    // moved by the pan until the next frame (paint_rotated); only its
+    // moved by the pan until the display deadline (paint_rotated), and one
+    // turned or zoomed since is rendered here (render_for_paint); only its
     // status line keeps to the viewport, so while one shows, a pan repaints.
     const bool turned = std::abs(view_angle) > 1e-10;
+    if (editor && turned) {
+        render_for_paint(*editor);
+    }
     const bool status_line = turned && !view_error.empty();
     declare_paint_follows_view(!status_line);
     // Paint only reads what is ready: the chosen material's tile once the
@@ -381,7 +379,7 @@ void PaintCanvas::on_paint(gf::Painter& painter, gf::Rect damage) {
     // The surround is opaque, so a pan may copy the canvas's pixels.
     report_opaque_cover(painter, bounds);
     if (editor && turned) {
-        paint_rotated(painter, *editor);
+        paint_rotated(painter);
         if (editor) { (*editor).endpoint_.note_painted(ticket); }
         return;
     }
@@ -655,10 +653,7 @@ void PaintCanvas::publish_source(const Image& source, Rect damage) {
     if (!editor || !(*editor).settings.rotate_view || std::abs(view_angle) < 1e-10) {
         display_request_.disconnect();
         settling_display_ = false;
-        if (rotated_.value && window()) {
-            static_cast<void>((*window()).remove_image(rotated_));
-        }
-        rotated_ = {};
+        rotated_.reset();
         view_source_ = {};
         view_surface_.clear();
         view_damage_ = {};
@@ -776,9 +771,8 @@ void PaintCanvas::prepare_display() {
     if (!window() || std::abs(view_angle) < 1e-10) {
         return;
     }
-    // The first image must exist before native paint can synchronize resources.
-    if (!rotated_.value && !view_source_.pixels.empty()) {
-        render_display(false);
+    if (!rotated_ && !view_source_.pixels.empty()) {
+        static_cast<void>(render_display(false));
         next_display_ = gf::FrameClock::now() + std::chrono::milliseconds(16);
     }
     if (settling_display_) {
@@ -797,16 +791,62 @@ void PaintCanvas::display_frame(gf::FrameTime now) {
     const bool settle = settling_display_;
     settling_display_ = false;
     next_display_ = now + std::chrono::milliseconds(16);
-    render_display(settle);
+    const bool frame_changed = render_display(settle);
     const std::shared_ptr<Editor> owner = editor_.lock();
-    if (owner) {
-        (*owner).render_stamp_view();
+    const bool stamp_changed = owner && (*owner).render_stamp_view();
+    if (frame_changed || stamp_changed) {
+        invalidate(gf::Dirty::paint);
     }
 }
-void PaintCanvas::render_display(bool exact) {
+bool PaintCanvas::frame_shows_view() const noexcept {
+    return rotated_ && rendered_build_ == surface_build_ && rendered_angle_ == view_angle &&
+           rendered_zoom_ == zoom.read();
+}
+void PaintCanvas::render_for_paint(Editor& editor) {
+    if (!frame_shows_view() && !view_source_.pixels.empty()) {
+        static_cast<void>(render_display(false));
+        next_display_ = gf::FrameClock::now() + std::chrono::milliseconds(16);
+    }
+    editor.render_stamp_for_paint();
+}
+bool publish_view_image(std::shared_ptr<gf::LiveSurface>& surface, int width, int height,
+                        std::span<const std::byte> pixels) {
+    const std::size_t stride = static_cast<std::size_t>(width) * 4;
+    const gf::LiveSurfaceDescription wanted{static_cast<unsigned>(width), static_cast<unsigned>(height),
+                                            gf::LiveSurfacePixelFormat::bgra32_premultiplied_srgb,
+                                            gf::default_live_surface_buffer_count, false};
+    if (surface) {
+        const gf::LiveSurfaceDescription current = (*surface).snapshot().description;
+        if (current.width != wanted.width || current.height != wanted.height) {
+            surface.reset();
+        }
+    }
+    gf::LiveSurfaceWriteLease write;
+    if (surface) {
+        write = (*surface).try_acquire_write();
+    }
+    if (!write) {
+        // The first image, another size, or every buffer still held by a present.
+        surface = gf::LiveSurface::create(wanted);
+        if (!surface) {
+            return false;
+        }
+        write = (*surface).try_acquire_write();
+        if (!write) {
+            return false;
+        }
+    }
+    for (int y = 0; y < height; ++y) {
+        const std::size_t row = static_cast<std::size_t>(y);
+        std::memcpy(write.pixels().data() + row * write.row_bytes(), pixels.data() + row * stride, stride);
+    }
+    static_cast<void>(write.publish());
+    return true;
+}
+bool PaintCanvas::render_display(bool exact) {
     const std::shared_ptr<Editor> owner = editor_.lock();
     if (!owner || !window() || std::abs(view_angle) < 1e-10 || view_source_.pixels.empty()) {
-        return;
+        return false;
     }
     const Editor& editor = *owner;
     const gf::Rect viewport = client_rectangle();
@@ -818,17 +858,15 @@ void PaintCanvas::render_display(bool exact) {
     // The frame's CONV samples are kept apart from its composited pixels: an
     // edit resamples only the view over the pixels it changed, and a change
     // of the canvas's other content (its revision) composites again.
-    const bool same_view = rotated_.value && rendered_build_ == surface_build_ && rendered_angle_ == view_angle &&
-                           rendered_zoom_ == scale && rendered_size_.width == width &&
+    const bool same_view = frame_shows_view() && rendered_size_.width == width &&
                            rendered_size_.height == height && rotated_pixels_.size() == frame_pixels * 4 &&
                            view_samples_.size() == frame_pixels;
     const bool damaged = view_damage_.w > 0 && view_damage_.h > 0;
     const bool recomposite = rendered_revision_ != editor.canvas_revision;
     if (same_view && !damaged && !recomposite && rendered_origin_.x == origin.x && rendered_origin_.y == origin.y) {
-        return;
+        return false;
     }
     const gf::Point anchor = view_anchor();
-    const bool same_size = rotated_.value && rendered_size_.width == width && rendered_size_.height == height;
     // A pan alone moves the frame by the whole units nearest to it: the kept
     // pixels keep their samples (the frame's origin moves by those units),
     // so they are exactly what a whole render on that origin would write,
@@ -902,26 +940,13 @@ void PaintCanvas::render_display(bool exact) {
         view_damage_ = {};
     }
     if (moved) {
-        // A frame of the same size is written in place (a live update keeps
-        // the image and its native texture); replacing it re-registered and
-        // re-hashed the whole frame on every pan step.
-        gf::ImageLoadResult uploaded = same_size ? (*window()).update_bgra32_premultiplied(
-                                                       rotated_, width, height, width * 4, rotated_pixels_, *this)
-                                                 : gf::ImageLoadResult{};
-        if (!uploaded) {
-            uploaded = rotated_.value ? (*window()).replace_bgra32_premultiplied(rotated_, width, height, width * 4,
-                                                                                 rotated_pixels_, *this)
-                                      : (*window()).load_bgra32_premultiplied(width, height, width * 4,
-                                                                              rotated_pixels_);
-        }
-        if (!uploaded) {
-            // The next render starts afresh: the kept pixels no longer match an
-            // uploaded frame.
+        if (!publish_view_image(rotated_, width, height, rotated_pixels_)) {
+            // The next render starts afresh: the kept pixels no longer match a
+            // published frame.
             rendered_build_ = 0;
             view_error = tr("unable-to-allocate-the-rotated-view", "Unable to allocate the rotated view.");
-            return;
+            return true;
         }
-        rotated_ = uploaded.image;
     }
     rendered_revision_ = editor.canvas_revision;
     rendered_anchor_ = {anchor.x - residual.x, anchor.y - residual.y};
@@ -932,6 +957,7 @@ void PaintCanvas::render_display(bool exact) {
             *this, std::chrono::milliseconds(120), gf::FrameClock::now() + std::chrono::milliseconds(120),
             DisplayDeadline{std::static_pointer_cast<PaintCanvas>(shared_from_this())});
     }
+    return moved;
 }
 void PaintCanvas::shift_rotated_frame(const Editor& editor, int shift_x, int shift_y) {
     const int width = static_cast<int>(rendered_size_.width), height = static_cast<int>(rendered_size_.height);
@@ -1087,18 +1113,19 @@ gf::Point PaintCanvas::view_anchor() const noexcept {
     const gf::Point anchor{corner.x, corner.y};
     return anchor;
 }
-void PaintCanvas::paint_rotated(gf::Painter& painter, const Editor&) {
-    // Native hosts synchronize image resources before entering paint. Publish
-    // replacements from input/layout/worker delivery, never from this callback.
+void PaintCanvas::paint_rotated(gf::Painter& painter) {
     const gf::Rect viewport = client_rectangle();
-    if (rotated_.value) {
+    // The outline, the overlay and the handle are placed from the view as it
+    // is now, so only a picture of that view is drawn with them
+    // (render_for_paint made it; none here means it could not).
+    if (frame_shows_view()) {
         // The frame was rendered with the bitmap's origin at
         // rendered_anchor_; a pan since moved the painted canvas by the
         // anchor's change, and the frame is drawn moved by as much.
         const gf::Point anchor = view_anchor();
         const gf::Rect frame{anchor.x - rendered_anchor_.x, anchor.y - rendered_anchor_.y, rendered_size_.width,
                              rendered_size_.height};
-        painter.draw_image(rotated_, frame);
+        painter.draw_live_surface(rotated_, frame);
     }
     stroke_outline(painter, {0, 0, view_source_.width, view_source_.height},
                    gf::Color::rgba(93, 111, 130, 155), 1);

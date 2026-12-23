@@ -448,10 +448,7 @@ void Editor::reset_stamp() {
         end_transform_preview();
     }
     stamp_rendered_revision_ = 0;
-    if (stamp_view_image_.value && window()) {
-        static_cast<void>((*window()).remove_image(stamp_view_image_));
-    }
-    stamp_view_image_ = {};
+    stamp_view_image_.reset();
     if (stamp_image_.value != 0 && window()) {
         static_cast<void>((*window()).remove_image(stamp_image_));
     }
@@ -715,11 +712,23 @@ void Editor::prepare_stamp_view() {
         canvas().prepare_display();
     }
 }
-void Editor::render_stamp_view() {
+void Editor::render_stamp_for_paint() {
+    const gui_drawing::PointF origin = canvas().view_origin.read();
+    const bool of_view = stamp_rendered_angle_ == canvas().view_angle &&
+                         stamp_rendered_zoom_ == canvas().zoom.read() && stamp_rendered_view_origin_.x == origin.x &&
+                         stamp_rendered_view_origin_.y == origin.y;
+    // New stamp pixels start a worker, which a paint does not: the display
+    // deadline renders those.
+    if (stamp_rendered_revision_ != 0 && !of_view && stamp_view_generation_ == stamp_pixels_revision_) {
+        static_cast<void>(render_stamp_view());
+    }
+}
+bool Editor::render_stamp_view() {
     if (stamp_placement_ || document.tool != Tool::Stamp || !cursor_client_ || std::abs(canvas().view_angle) < 1e-10 ||
         stamp_preview_.pixels.empty() || !window()) {
+        const bool shown = !stamp_view_destination_.empty();
         stamp_view_destination_ = {};
-        return;
+        return shown;
     }
     const gui_drawing::PointF center = canvas().client_to_bitmap(*cursor_client_);
     const Point origin{std::round(center.x - stamp_preview_.width * 0.5),
@@ -737,16 +746,17 @@ void Editor::render_stamp_view() {
         stamp_rendered_angle_ == canvas().view_angle && stamp_rendered_zoom_ == canvas().zoom.read() &&
         stamp_rendered_viewport_.width == viewport.width &&
         stamp_rendered_viewport_.height == viewport.height) {
-        return;
+        return false;
     }
     const gf::Rect destination = gf::Rect::intersection(
         canvas().client_rectangle(),
         canvas().bitmap_to_client({static_cast<int>(origin.x), static_cast<int>(origin.y),
                                    stamp_preview_.width, stamp_preview_.height}));
     if (destination.empty()) {
+        const bool shown = !stamp_view_destination_.empty();
         stamp_view_destination_ = {};
         stamp_rendered_revision_ = 0;
-        return;
+        return shown;
     }
     ++canvas().work_statistics_.stamp_renders;
     const int width = static_cast<int>(std::ceil(destination.width)),
@@ -778,12 +788,7 @@ void Editor::render_stamp_view() {
         pixels[i * 4 + 2] = static_cast<std::byte>((color.r * color.a + 127) / 255);
         pixels[i * 4 + 3] = static_cast<std::byte>(color.a);
     }
-    const gf::ImageLoadResult result =
-        stamp_view_image_.value ? (*window()).replace_bgra32_premultiplied(stamp_view_image_, width, height,
-                                                                           width * 4, pixels, canvas())
-                                : (*window()).load_bgra32_premultiplied(width, height, width * 4, pixels);
-    if (result) {
-        stamp_view_image_ = result.image;
+    if (publish_view_image(stamp_view_image_, width, height, pixels)) {
         stamp_rendered_revision_ = stamp_pixels_revision_;
         stamp_rendered_prepared_ = prepared;
         stamp_rendered_origin_ = origin;
@@ -794,6 +799,7 @@ void Editor::render_stamp_view() {
         stamp_view_destination_ = {destination.x, destination.y, static_cast<double>(width),
                                    static_cast<double>(height)};
     }
+    return true;
 }
 void Editor::paint_warp_overlay(gf::Painter& painter) {
     const gf::Color blue = gf::Color::rgba(30, 100, 190), white = gf::Color::rgba(255, 255, 255);
@@ -816,9 +822,9 @@ void Editor::paint_warp_overlay(gf::Painter& painter) {
                              : std::round(center.y - height / (2 * canvas().zoom.read()))};
         if (!stamp_placement_ && stamp_image_.value != 0) {
             if (std::abs(canvas().view_angle) > 1e-10) {
-                if (stamp_view_image_.value && !stamp_view_destination_.empty()) {
-                    painter.draw_image(stamp_view_image_, stamp_view_destination_,
-                                       adding_stamp_material_ ? 0.5 : 0.65);
+                if (stamp_view_image_ && !stamp_view_destination_.empty()) {
+                    painter.draw_live_surface(stamp_view_image_, stamp_view_destination_,
+                                              adding_stamp_material_ ? 0.5 : 0.65);
                 }
             } else {
                 painter.draw_image(stamp_image_, bounds, adding_stamp_material_ ? 0.5 : 0.65);

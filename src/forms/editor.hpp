@@ -165,8 +165,16 @@ class PaintCanvas final : public gui_forms::RasterCanvas {
     // fraction of a unit; a change of view replaces it with a frame.
     bool settling_display_ = false;
     // Renders the rotated frame for the current view; exact refuses a frame
-    // left a fraction of a unit from the view (the rest render).
-    void render_display(bool exact);
+    // left a fraction of a unit from the view (the rest render). Returns
+    // whether what the canvas shows changed.
+    [[nodiscard]] bool render_display(bool exact);
+    // Whether the rendered frame is of this picture at the view's angle and
+    // zoom; a pan since is drawn as a move of the frame (paint_rotated).
+    [[nodiscard]] bool frame_shows_view() const noexcept;
+    // Renders the frame when the view turned or zoomed after the display
+    // deadline last ran, so that every painted frame shows one view: its
+    // picture, outline, overlay and handle.
+    void render_for_paint(Editor& editor);
     // Evaluates the CONV samples (view_samples_) of the frame area {left,
     // top, columns, rows} (inside rendered_size_) at the current angle and
     // zoom and the frame's origin (rendered_origin_).
@@ -189,7 +197,10 @@ class PaintCanvas final : public gui_forms::RasterCanvas {
     // handle keeps to the viewport's edge while the content moves.
     void apply_view(double zoom, gui_drawing::PointF origin);
     std::weak_ptr<Editor> editor_;
-    gui_forms::ImageId backing_, repeated_, reference_, rotated_;
+    gui_forms::ImageId backing_, repeated_, reference_;
+    // The turned view's last rendered frame. A live surface, because a paint
+    // may publish one (render_for_paint), where a window image may not change.
+    std::shared_ptr<gui_forms::LiveSurface> rotated_;
     Image view_source_;
     // The CONV surface through view_source_: built whole for a new picture,
     // the rows holding an edit recompiled (publish_source).
@@ -219,7 +230,7 @@ class PaintCanvas final : public gui_forms::RasterCanvas {
     // angle it was last placed for.
     gui_forms::Point backing_anchor_;
     double backing_angle_ = 0;
-    void paint_rotated(gui_forms::Painter& painter, const Editor& editor);
+    void paint_rotated(gui_forms::Painter& painter);
 
     CanvasBacking loaded_backing_ = CanvasBacking::Count;
     // The material the editor's settings choose (the pale felt detached).
@@ -231,6 +242,11 @@ class PaintCanvas final : public gui_forms::RasterCanvas {
     std::uint64_t atlas_revision_ = 0;
     void paint_atlas_context(gui_forms::Painter& painter, const Editor& editor);
 };
+// Publishes `pixels` (BGRA, premultiplied, rows of width * 4 bytes) as the
+// newest frame of `surface`, made here when it is missing, of another size
+// or wholly in use. False when no surface could be made.
+[[nodiscard]] bool publish_view_image(std::shared_ptr<gui_forms::LiveSurface>& surface, int width, int height,
+                                      std::span<const std::byte> pixels);
 // The canvas pan, in screen pixels, of one wheel line (a detented notch):
 // the Scroll distance setting, as in the original (a modest 6 by default).
 double wheel_line_pixels(const EditorSettings& settings);
@@ -243,7 +259,11 @@ class Editor final : public gui_forms::Control {
     void poll_warp();
     void poll_transform_preview();
     void prepare_stamp_view();
-    void render_stamp_view();
+    // Returns whether the preview shown changed.
+    [[nodiscard]] bool render_stamp_view();
+    // Renders the stamp preview again when the view changed after it was
+    // rendered, so that a painted frame shows it at the view's angle.
+    void render_stamp_for_paint();
     void start_reshape();
     void request_rotation(double degrees);
     void request_skew(int width, int height, bool scale, double horizontal, double vertical);
@@ -535,7 +555,7 @@ class Editor final : public gui_forms::Control {
     std::uint64_t transform_preview_generation_ = 1;
     bool transform_preview_pending_ = false, transform_preview_stamp_ = false;
     std::uint64_t stamp_view_generation_ = 0;
-    gui_forms::ImageId stamp_view_image_;
+    std::shared_ptr<gui_forms::LiveSurface> stamp_view_image_;
     gui_forms::Rect stamp_view_destination_;
     std::uint64_t stamp_pixels_revision_ = 1, stamp_rendered_revision_ = 0;
     bool stamp_rendered_prepared_ = false;
