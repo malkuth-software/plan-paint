@@ -163,7 +163,8 @@ void Editor::initialize_control_tree() {
     canvas_ = gf::make_control<PaintCanvas>(gf::StableId("canvas"),
                                             std::static_pointer_cast<Editor>(shared_from_this()));
     (*canvas_).focusable = true;
-    (*canvas_).tab_stop = true;
+    // The canvas takes focus from a press and a command, and is no Tab stop.
+    (*canvas_).tab_stop = false;
     (*canvas_).set_view(1.0, {-16, -16});
     (*canvas_).set_transparency_colors(gf::Color::rgba(255, 255, 255), gf::Color::rgba(240, 240, 240));
     (*canvas_).transparency_cell_size = 12;
