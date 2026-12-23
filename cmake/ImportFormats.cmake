@@ -140,6 +140,9 @@ function(rainstar_dav1d_unix_cross_file out)
     set(root "-isysroot" "${CMAKE_OSX_SYSROOT}")
     # Meson asks by linking which functions exist, without the launcher that names a program's imports.
     list(APPEND link_args "${STXMAC_SYSTEM_STUB}")
+    # clang's own headers come first, as in the toolchain's flags: its <limits.h> includes the system's.
+    # rainstar_dav1d_c_args leaves clang's folder to clang, which reads it after every -isystem.
+    list(TRANSFORM c_args REPLACE "^-isystem$" "-idirafter")
   else()
     set(system "linux")
     set(root "--sysroot=${CMAKE_SYSROOT}")
