@@ -48,7 +48,10 @@ endfunction()
 
 # Writes the meson cross file for dav1d on x86_64- or aarch64-pc-windows-msvc
 # (the own runtime; GUI.Forms' toolchain file sets CMAKE_SYSTEM_PROCESSOR to
-# AMD64 or ARM64 from its target) and sets `out` to its path. Meson takes each array element as one
+# AMD64 or ARM64 from its target), or for arm64 macOS built on the Linux build
+# host (STXlib's cmake/macos-from-linux.cmake: the same -nostdinc and -isystem
+# shape, against STXlib's generated declarations; owner ruling, 2026-12-23),
+# and sets `out` to its path. Meson takes each array element as one
 # argument, so the flags CMake holds as command lines are split into words.
 function(rainstar_dav1d_cross_file out)
   separate_arguments(c_args NATIVE_COMMAND "${CMAKE_C_FLAGS}")
@@ -92,6 +95,33 @@ function(rainstar_dav1d_cross_file out)
     set(cpu_family "aarch64")
   else()
     set(cpu_family "x86_64")
+  endif()
+  if(APPLE)
+    # dav1d is a static archive; meson still links its sanity program, which
+    # nothing runs here (needs_exe_wrapper). Its link takes the pinned gf1
+    # ld64.lld the toolchain names, no system libraries (the declarations
+    # carry no stubs) and leaves the undefined names to the loader.
+    set(file "${CMAKE_BINARY_DIR}/dav1d-macos-cross.meson")
+    file(WRITE "${file}" "[binaries]
+c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}']
+ar = '${CMAKE_AR}'
+strip = '${CMAKE_STRIP}'
+
+[built-in options]
+c_args = [${c_args_meson}, '-mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET}']
+c_link_args = ['--ld-path=${CMAKE_LINKER}', '-nostdlib', '-Wl,-undefined,dynamic_lookup', '-mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET}']
+
+[properties]
+needs_exe_wrapper = true
+
+[host_machine]
+system = 'darwin'
+cpu_family = '${cpu_family}'
+cpu = '${cpu_family}'
+endian = 'little'
+")
+    set(${out} "${file}" PARENT_SCOPE)
+    return()
   endif()
   set(file "${CMAKE_BINARY_DIR}/dav1d-windows-msvc-own.meson")
   file(WRITE "${file}" "[binaries]
@@ -184,7 +214,7 @@ else()
   # set (libavif cmake/Modules/LocalDav1d.cmake). This cross file gives meson
   # this build's compiler, target, headers and link line, so dav1d reads the
   # own runtime and nothing else, as the program does.
-  if(WIN32 AND GUI_FORMS_MSVC_RUNTIME STREQUAL "OWN")
+  if((WIN32 AND GUI_FORMS_MSVC_RUNTIME STREQUAL "OWN") OR (APPLE AND CMAKE_CROSSCOMPILING))
     rainstar_dav1d_cross_file(CROSS_FILE)
   elseif(EMSCRIPTEN)
     rainstar_dav1d_emscripten_cross_file(CROSS_FILE)

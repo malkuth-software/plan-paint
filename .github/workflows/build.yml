@@ -65,7 +65,8 @@ jobs:
           - runner: windows-2022
             platform: windows-x64
             shell: bash
-          - runner: macos-15
+          # Built on the Linux build host; a Mac only runs what it built.
+          - runner: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
             platform: macos-arm64
             shell: bash
           - runner: ubuntu-24.04
@@ -138,40 +139,6 @@ jobs:
       - name: Restore the pinned Windows codec build tools
         if: runner.os == 'Windows'
         run: python scripts/windows_build_tools.py restore
-      # Our own LLVM package (harness/pinned_toolchain.py: llvm-23.1.7-gf1-macos-arm64 from
-      # malkuth-software/toolchain-cache, pinned by SHA-256 in harness/toolchain.lock),
-      # from actions/cache keyed on its SHA-256: fetched only on a miss.
-      - name: Key the pinned toolchain cache
-        id: pinned-toolchain-key
-        if: runner.os == 'macOS'
-        run: python3 "template_harness/harness/pinned_toolchain.py" cache-key --host macos-arm64 --cache "$RUNNER_TEMP/pinned-toolchain" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@v4
-        id: pinned-toolchain
-        if: steps.pinned-toolchain-key.outputs.key != ''
-        with:
-          path: ${{ steps.pinned-toolchain-key.outputs.path }}
-          key: ${{ steps.pinned-toolchain-key.outputs.key }}
-      - name: Install macOS compiler and codecs
-        if: runner.os == 'macOS'
-        env:
-          HOMEBREW_NO_INSTALL_CLEANUP: '1'
-          HOMEBREW_NO_AUTO_UPDATE: '1'
-        run: |
-          brew install cmake ninja ccache pkgconf meson zstd
-          prefix=$(python3 "template_harness/harness/pinned_toolchain.py" path --host macos-arm64 --cache "$RUNNER_TEMP/pinned-toolchain")
-          echo "$prefix/bin" >> "$GITHUB_PATH"
-          # Upstream clang finds no SDK by itself (Homebrew's had a config file for it);
-          # CMake builds that name one (llvm.cmake: the newest 15.x) override this.
-          echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
-          # GUI.Forms and the packager read GUI_FORMS_LLVM_RUNTIME; the
-          # harness toolchain file reads HARNESS_LLVM_RUNTIME.
-          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
-          echo "HARNESS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
-      - uses: actions/cache/save@v4
-        if: steps.pinned-toolchain-key.outputs.key != '' && steps.pinned-toolchain.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
-        with:
-          path: ${{ steps.pinned-toolchain-key.outputs.path }}
-          key: ${{ steps.pinned-toolchain-key.outputs.key }}
       # The project file's [linux_packages.paint] and the pinned LLVM release archive;
       # the downloaded packages are kept per runner image.
       - name: Name the Linux package cache
@@ -279,16 +246,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/restore-toolkit-cache.py '${{ matrix.platform }}'
-      # No GUI.Forms release publishes the macOS 14 runtime for a checkpoint
-      # commit (only tested main builds publish one): build it with the harness,
-      # as GUI.Forms' own CI does, when the restore above found none.
-      - name: Build the macOS 14 LLVM runtime when none was restored
-        if: runner.os == 'macOS'
-        run: |
-          if [ ! -f "$GUI_FORMS_LLVM_RUNTIME/runtime-manifest.json" ]; then
-            python3 template_harness/harness/build_macos_runtimes.py --work "$RUNNER_TEMP/llvm-runtimes" --prefix "$GUI_FORMS_LLVM_RUNTIME" --jobs 4
-          fi
-          python3 template_harness/harness/macos_runtime_manifest.py "$GUI_FORMS_LLVM_RUNTIME"
       - name: Configure compiler cache
         run: |
           cache_base="$PWD"
@@ -306,6 +263,16 @@ jobs:
           path: |
             .build/native/app/_deps/*-src
           key: plan-paint-sources-v1-${{ matrix.platform }}-${{ hashFiles('third_party/gui-forms.lock.json', 'CMakeLists.txt', 'cmake/ImportFormats.cmake') }}
+      # macOS on the Linux build host (owner ruling, 2026-12-23: the build host
+      # builds every macOS target, GitHub's Macs only run what it built): the
+      # Linux x64 build-time tools (built with the Linux runtime above), STXlib
+      # at the commit stx pins, the gf1 ld64.lld for linux-x64 (it fails while
+      # unpublished: nothing links with a stock ld64.lld) and STXlib's
+      # declaration-built runtimes (gui_forms .github/actions/macos-cross), then
+      # scripts/native-build.sh takes STXlib's cmake/macos-from-linux.cmake.
+      - name: Prepare the macOS cross build
+        if: matrix.platform == 'macos-arm64'
+        uses: ./gui_forms/.github/actions/macos-cross
       # The compiler identity plus the macOS runtime: what the codecs and
       # Skia built from source depend on.
       - name: Identify renderer environment
@@ -340,6 +307,7 @@ jobs:
       # exits with status 70 at startup when its operator new is not STXlib's
       # allocator (gui_forms tools/check_allocator_startup.py).
       - name: Check that Plan Paint's library allocator is live at startup
+        if: matrix.platform != 'macos-arm64'
         run: |
           py=python3; command -v python3 >/dev/null || py=python
           program=$(find .build/native/app -maxdepth 4 -type f \( -name 'plan-paint' -o -name 'plan-paint.exe' \) | head -1)
@@ -360,7 +328,23 @@ jobs:
         run: sh scripts/native-build.sh package '${{ matrix.platform }}'
       # Workflow artifacts beginning plan-paint- belong to the harness
       # (projects/plan-paint.toml artifact_prefix), so packages are packages-*.
+      # What the Mac checks and packages: the tree with its installed SDK and the
+      # runtime's notices and manifest, without objects or archives.
+      - name: Pack the macOS build for the Mac
+        if: matrix.platform == 'macos-arm64'
+        run: >-
+          python3 gui_forms/tools/macos_cross.py pack --out .ci/macos-build.tar
+          .build/native/app .build/toolchain/llvm-23.1.7-macos14 gui_forms/tools/check_allocator_startup.py
       - uses: actions/upload-artifact@v4
+        if: matrix.platform == 'macos-arm64'
+        with:
+          name: macos-build
+          path: .ci/macos-build.tar
+          compression-level: 1
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: matrix.platform != 'macos-arm64'
         with:
           name: packages-${{ matrix.platform }}
           path: |
@@ -376,9 +360,49 @@ jobs:
             .build/native/app/Testing/Temporary/LastTest.log
             .build/native/native-canvas.png
           include-hidden-files: true
+  # The Mac runs and packages what the build host built for macOS (owner ruling,
+  # 2026-12-23): the allocator check, then the package script (signing and
+  # pkgbuild) over the unpacked tree. CC and CXX are /usr/bin/false: nothing is
+  # compiled here.
+  application-macos:
+    needs: [prepare, application]
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      CC: /usr/bin/false
+      CXX: /usr/bin/false
+      OBJCXX: /usr/bin/false
+      PAINT_FIXED_ROOT: '1'
+      PAINT_RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-build
+          path: .ci
+      - name: Unpack the build host's tree at the fixed root
+        run: |
+          tar -xf .ci/macos-build.tar
+          mkdir -p /tmp/macos-nuc
+          ln -sfn "$PWD" /tmp/macos-nuc/src
+          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/llvm-23.1.7-macos14" >> "$GITHUB_ENV"
+      - name: Check that Plan Paint's library allocator is live at startup
+        run: |
+          program=$(find .build/native/app -maxdepth 4 -type f -name 'plan-paint' | head -1)
+          test -n "$program" || { echo "no plan-paint program under .build/native/app"; exit 1; }
+          python3 -B gui_forms/tools/check_allocator_startup.py "$program"
+      - name: Package application
+        run: sh scripts/native-build.sh mac-package macos-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-macos-arm64
+          path: |
+            dist/*.zip
+            dist/*.pkg
+          if-no-files-found: error
   release:
     if: needs.prepare.outputs.publish == 'true'
-    needs: [prepare, house-style, application]
+    needs: [prepare, house-style, application, application-macos]
     runs-on: ubuntu-24.04
     concurrency:
       group: paint-publication
@@ -403,7 +427,7 @@ jobs:
   summary:
     name: Plan Paint CI summary
     if: always()
-    needs: [prepare, house-style, application, release]
+    needs: [prepare, house-style, application, application-macos, release]
     runs-on: ubuntu-24.04
     steps:
       - name: Require every job to have passed
