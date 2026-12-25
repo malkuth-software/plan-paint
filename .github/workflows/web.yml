@@ -4,7 +4,7 @@ name: Web build
 # third_party/gui-forms.lock.json pins. Every step is that checkout's
 # tools/web_ci.sh: the native build-time tools a cross build runs (cached
 # by the pin), then emsdk at the release GUI.Forms pins and the
-# paint-web-site target. Two jobs, each inside 30 minutes.
+# paint-web-site target. Two jobs: the tools inside 60 minutes, the site inside 30.
 on:
   pull_request:
     branches: [main]
@@ -25,7 +25,9 @@ jobs:
   host-tools:
     name: Native build-time tools
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: 30
+    # A pin's first build of the tools compiles GUI.Forms' core on 4 threads
+    # of a shared host; later runs restore them from the cache keyed by the pin.
+    timeout-minutes: 60
     env:
       CC: clang
       CXX: clang++
