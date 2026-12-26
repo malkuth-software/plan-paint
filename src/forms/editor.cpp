@@ -312,7 +312,9 @@ void Editor::rebuild_file_menu() {
     items.push_back(menu_item("settings", tr("settings-ellipsis", "Settings…")));
     items.push_back(menu_separator("rule-about"));
     items.push_back(menu_item("about", tr("about-plan-paint", "About Plan Paint")));
-    items.push_back(menu_item("quit", tr("exit", "Exit")));
+    if (!hosted) {
+        items.push_back(menu_item("quit", tr("exit", "Exit")));
+    }
     if (ribbon_) {
         (*ribbon_).set_file_menu(std::move(items), std::move(recent_items), settings.file_menu);
     }
@@ -715,7 +717,9 @@ void Editor::ready(gf::Window& window, gf::ApplicationWindowHandle handle, const
             }
         }
     }
-    start_recovery(opened_path);
+    if (!hosted) {
+        start_recovery(opened_path);
+    }
 #if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
     if (!served_launch && initial_path.empty() && std::getenv("PLAN_PAINT_PREVIEW")) {
         settings.drag_shapes = true;
@@ -3082,7 +3086,9 @@ void Editor::execute(const std::string& command) {
         }
 #endif
         else if (command == "quit") {
-            static_cast<void>(handle_.request_close());
+            if (!hosted) {
+                static_cast<void>(handle_.request_close());
+            }
         } else if (command == "undo") {
             release_gesture();
             document.undo();
@@ -3208,7 +3214,10 @@ void Editor::execute(const std::string& command) {
             }
             invalidate(gf::Dirty::layout | gf::Dirty::paint);
         } else if (command == "full-screen") {
-            gf::HostServiceStatus result = handle_.toggle_full_screen();
+            gf::HostServiceStatus result{gf::HostServiceError::unsupported};
+            if (!hosted) {
+                result = handle_.toggle_full_screen();
+            }
             if (!result.accepted()) {
                 error(tr("full-screen-is-unavailable-from-this", "Full screen is unavailable from this window host."));
             }

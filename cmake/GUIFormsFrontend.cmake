@@ -1,5 +1,10 @@
 set(RAINSTAR_TOOLKIT_SOURCE_DIR "" CACHE PATH "Pinned standalone GUI.Forms source")
-if(RAINSTAR_TOOLKIT_SOURCE_DIR)
+if(PLAN_PAINT_CONTENT)
+  # The host program built GUI.Forms and configured it for itself.
+  if(NOT TARGET GUIForms::Application)
+    message(FATAL_ERROR "PLAN_PAINT_CONTENT: add Plan Paint after the host's GUI.Forms")
+  endif()
+elseif(RAINSTAR_TOOLKIT_SOURCE_DIR)
   set(GUI_FORMS_BUILD_GALLERY OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_ENABLE_HARFBUZZ_TEXT ON CACHE BOOL "" FORCE)
@@ -118,6 +123,13 @@ target_compile_definitions(paint_forms PUBLIC RAINSTAR_VERSION="${PAINT_RELEASE_
 gui_forms_add_form(paint_forms forms/about.form CLASS AboutForm NAMESPACE paint::forms DERIVED)
 gui_forms_add_form(paint_forms forms/english_help.form CLASS EnglishHelpForm NAMESPACE paint::forms DERIVED)
 gui_forms_add_form(paint_forms forms/tool_size.form CLASS ToolSizeForm NAMESPACE paint::forms DERIVED)
+if(EMSCRIPTEN)
+  # The editor's "show in folder" (asset browser) has no file manager here.
+  target_sources(paint_forms PRIVATE src/file_reveal_web.cpp)
+endif()
+if(PLAN_PAINT_CONTENT)
+  return()
+endif()
 add_executable(plan-paint MACOSX_BUNDLE src/forms/main.cpp)
 target_link_libraries(plan-paint PRIVATE paint_forms)
 # All the program's C++ allocations come from STXlib's allocator, as in
@@ -164,8 +176,6 @@ if(EMSCRIPTEN)
   # (PROXY_TO_PTHREAD, the page half, the exports the page calls); these
   # are the program's own memory settings, as the README gives them.
   set_target_properties(plan-paint PROPERTIES OUTPUT_NAME plan_paint SUFFIX ".js")
-  # The editor's "show in folder" (asset browser) has no file manager here.
-  target_sources(paint_forms PRIVATE src/file_reveal_web.cpp)
   target_link_options(plan-paint PRIVATE
     -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=512MB -sMAXIMUM_MEMORY=4GB
     -sSTACK_SIZE=8MB -sDEFAULT_PTHREAD_STACK_SIZE=4MB)

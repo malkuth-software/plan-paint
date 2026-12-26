@@ -11,10 +11,19 @@ gui_forms::Color interface_color(const gui_forms::Control& control, gui_forms::C
 // window's theme, which carries Plan Paint's theme package, tinted to the
 // hue. At the authored royal blue (220) the root has no override and shows
 // the window's theme unchanged.
+//
+// In another program's window (Editor::hosted) that window's theme is the
+// host's, so the host gives Plan Paint's own theme (its package on GUI.Forms'
+// gui-forms base) as `hosted_theme`: it takes the window theme's place, and
+// every root carries it as its override, the authored hue included.
 class InterfaceThemes {
   public:
     // A detached root is left unchanged; apply again once it is attached.
     void apply(gui_forms::Control& root, int hue);
+
+    // The theme in the window theme's place; null (the default) for the
+    // window's own. Set before the first apply.
+    std::shared_ptr<const gui_forms::Theme> hosted_theme;
 
   private:
     // The last tint, shared by every root while the window theme and hue hold.

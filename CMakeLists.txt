@@ -135,6 +135,15 @@ else()
       target_compile_options(plan-paint-legacy PRIVATE -Wall -Wextra -Wpedantic)
   endif()
 endif()
+# Plan Paint's content for a host program that has GUI.Forms already (the
+# malkuthsoft.com site, whose card shows the editor): paint_core and
+# paint_forms on the host's toolkit, with no executable, test or package.
+# The host makes the Editor itself (src/forms/editor.hpp, Editor::hosted).
+option(PLAN_PAINT_CONTENT "Only the editor's libraries, for a program that hosts the editor" OFF)
+if(PLAN_PAINT_CONTENT)
+  include(cmake/GUIFormsFrontend.cmake)
+  return()
+endif()
 enable_testing()
 add_executable(paint-icon-batch-tests tests/icon_batch_tests.cpp)
 target_link_libraries(paint-icon-batch-tests PRIVATE paint_core)

@@ -141,9 +141,9 @@ void InterfaceThemes::apply(gf::Control& root, int hue) {
     if (!window) {
         return;
     }
-    std::shared_ptr<const gf::Theme> wanted;
+    std::shared_ptr<const gf::Theme> wanted = hosted_theme;
     if (hue != 220) {
-        const std::shared_ptr<const gf::Theme> source = (*window).theme_ptr();
+        const std::shared_ptr<const gf::Theme> source = hosted_theme ? hosted_theme : (*window).theme_ptr();
         if (source != source_ || hue != tinted_hue_) {
             tinted_ = tint_theme(source, hue);
             source_ = source;

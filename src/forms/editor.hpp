@@ -317,6 +317,12 @@ class Editor final : public gui_forms::Control {
     // modal loop would hold every MCP call, so it waits for an ordinary
     // launch (File > Recover still opens it).
     bool served_launch = false;
+    // Hosted in another program's window (the malkuthsoft.com site shows
+    // the editor in a card of its page): that window is the host's, so the
+    // File menu has no Exit, Exit and Full screen leave the window alone
+    // (Full screen reports itself unavailable), and ready() starts no
+    // recovery session. Set before ready().
+    bool hosted = false;
     // Fits the picture to the view on a served launch's first show, and
     // again while the window's layout settles (fit_tick).
     void first_show_fit();
