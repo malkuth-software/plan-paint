@@ -44,7 +44,9 @@ std::string without_number(std::string title) {
 } // namespace
 HelpBook::HelpBook(gf::StableId id) : Control(std::move(id)) {}
 void HelpBook::initialize_control_tree() {
-    viewer_ = gf::make_control<gf::HelpBookViewer>(gf::StableId("help"));
+    // Under the book's own ID: a window holds each stable ID once, and the
+    // ribbon's help button is "help".
+    viewer_ = gf::make_control<gf::HelpBookViewer>(gf::StableId("help-book.viewer"));
     add_child(viewer_);
     card_ = gf::make_control<gf::BusinessCard>(gf::StableId("business-card"), gf::BusinessCardPresentation::page);
     add_child(card_);

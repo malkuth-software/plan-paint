@@ -4205,7 +4205,7 @@ void help_book_reaches_its_controls() {
     static_cast<void>(window.dispatch_key({gf::KeyAction::down, gf::PhysicalKey::f1}));
     window.perform_layout();
     const std::shared_ptr<gf::HelpBookViewer> viewer =
-        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help"));
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-book.viewer"));
     require(editor.show_help && viewer != nullptr && (*viewer).current_page() == "help.first-picture",
             "F1 over Pencil opens Make your first picture");
     const gf::HelpShowResult result = help.show_control("tool-2");
@@ -4246,7 +4246,7 @@ void restored_help_and_selection_workflows() {
     require(editor.show_help && editor.canvas().client_rectangle().width == width - 370,
             "F1 opens the docked book and reduces canvas viewport");
     const std::shared_ptr<gf::HelpBookViewer> viewer =
-        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help"));
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-book.viewer"));
     require(viewer != nullptr && (*viewer).current_page() == "help.welcome", "the book opens at the welcome");
     static_cast<void>(window.dispatch_key(help));
     window.perform_layout();
