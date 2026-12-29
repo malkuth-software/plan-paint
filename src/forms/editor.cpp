@@ -339,9 +339,12 @@ void Editor::arrange(gf::Rect bounds) {
     footer += controls_height;
     double sidebar = show_help ? std::min(370.0, bounds.width * 0.38) : 0;
     (*help_).visible = show_help && !pattern_editing;
-    set_child_layout(
-        help_, {bounds.width - sidebar, ribbon_height, sidebar, bounds.height - ribbon_height - footer});
-    const gf::Rect canvas_area{ruler, ribbon_height + ruler, bounds.width - ruler - sidebar,
+    // The help pane and the canvas take what the ribbon, rulers and footer
+    // leave, and never less than nothing, at any size the editor is
+    // arranged at.
+    set_child_layout(help_, {bounds.width - sidebar, ribbon_height, sidebar,
+                             std::max(0.0, bounds.height - ribbon_height - footer)});
+    const gf::Rect canvas_area{ruler, ribbon_height + ruler, std::max(1.0, bounds.width - ruler - sidebar),
                                std::max(1.0, bounds.height - ribbon_height - ruler - footer)};
     set_child_layout(canvas_, canvas_area);
     set_child_layout(canvas_text_, {canvas_area.x + canvas_text_region_.x, canvas_area.y + canvas_text_region_.y,

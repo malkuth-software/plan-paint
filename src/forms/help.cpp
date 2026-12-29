@@ -139,7 +139,8 @@ void HelpBook::arrange(gf::Rect bounds) {
     double width = std::max(1.0, bounds.width - 40);
     double y = 52;
     set_child_layout(close_, {10, 9, 30, 30});
-    set_child_layout(title_, {48, 12, width - 36, 28});
+    // Never less than nothing, at any width the pane is arranged at.
+    set_child_layout(title_, {48, 12, std::max(0.0, width - 36), 28});
     std::vector<gf::Rect> rectangles;
     std::vector<std::shared_ptr<gf::Control>> controls{introduction_};
     for (std::size_t i = 0; i < headers_.size(); ++i) {
@@ -155,7 +156,7 @@ void HelpBook::arrange(gf::Rect bounds) {
     }
     // The card, centred under the topics at most 300 points wide; its
     // measure includes the margin it keeps for its shadow and tilt.
-    const gf::Size card_size = (*card_).measure({std::min(300.0, width - 24), 100000});
+    const gf::Size card_size = (*card_).measure({std::clamp(width - 24, 0.0, 300.0), 100000});
     controls.push_back(card_);
     rectangles.push_back({12 + (width - card_size.width) * 0.5, y + 12, card_size.width, card_size.height});
     y += 12 + card_size.height + 12;
