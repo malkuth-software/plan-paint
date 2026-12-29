@@ -9,8 +9,8 @@ codecs, no GUI.Forms), builds it with clang and ccache when present, and runs
 paint-warp. It needs only CMake, Ninja and the LLVM 23.1.7 toolchain the
 bootstrap restores. The warp kernel and the canvas surface read stxlib::conv:
 put STXlib on CMAKE_PREFIX_PATH (a GUI.Forms SDK prefix) to build and run
-paint-warp; without it only the image code is compiled and there is no
-test. The harness toolchain file is used when the devkit harness is
+paint-warp; without it nothing is compiled (the image code keeps its pixels in
+an STXlib growable block, src/pixel_buffer.hpp) and there is no test. The harness toolchain file is used when the devkit harness is
 checked out at .devkit/ (harness.lock); on macOS only when the LLVM runtime
 prefix it needs is named (PLAN_PAINT_LLVM_RUNTIME, harness.toml's env_prefix).
 
