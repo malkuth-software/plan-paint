@@ -176,6 +176,14 @@ std::ptrdiff_t pop_step(std::deque<Snapshot>& stack, Snapshot& step) {
 void add_bytes(std::size_t& total, std::ptrdiff_t change) {
     total = static_cast<std::size_t>(static_cast<std::ptrdiff_t>(total) + change);
 }
+// A cursor frame's XOR mask (IconFrame::xor_pixels, a std::vector<Color>) as
+// an image's pixels, which the image operations take: one copy.
+PixelBuffer pixels_of(const std::vector<Color>& mask) {
+    PixelBuffer result;
+    result.grow(mask.size());
+    std::copy(mask.begin(), mask.end(), result.begin());
+    return result;
+}
 } // namespace
 void Document::checkpoint() {
     add_bytes(history_bytes, push_step(undo_history, Snapshot{image, atlas, revision, path, curve, selection}));
@@ -583,8 +591,9 @@ void Document::rotate(int turns) {
             frame.image = image;
             if (!frame.xor_pixels.empty()) {
                 Image mask = image;
-                mask.pixels = frame.xor_pixels;
-                frame.xor_pixels = rotate_quarter(mask, turns).pixels;
+                mask.pixels = pixels_of(frame.xor_pixels);
+                const Image turned = rotate_quarter(mask, turns);
+                frame.xor_pixels.assign(turned.pixels.begin(), turned.pixels.end());
             }
             frame.image = replacement;
         }
@@ -617,8 +626,9 @@ void Document::flip(bool horizontal) {
             }
             if (!frame.xor_pixels.empty()) {
                 Image mask = image;
-                mask.pixels = frame.xor_pixels;
-                frame.xor_pixels = flipped(mask, horizontal).pixels;
+                mask.pixels = pixels_of(frame.xor_pixels);
+                const Image turned = flipped(mask, horizontal);
+                frame.xor_pixels.assign(turned.pixels.begin(), turned.pixels.end());
             }
             frame.image = replacement;
         }

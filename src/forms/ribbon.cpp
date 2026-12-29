@@ -158,7 +158,7 @@ void SwatchButton::set_material(const Ink& ink) {
         std::equal(sample.pixels.begin(), sample.pixels.end(), material_pixels_.begin(), equal)) {
         return;
     }
-    material_pixels_ = sample.pixels;
+    material_pixels_.assign(sample.pixels.begin(), sample.pixels.end());
     std::vector<std::uint8_t> png = encode_png(sample);
     if (!material_preview_) {
         material_preview_ = std::make_shared<gf::ImageList>(*attached_window(), gf::Size{48, 36});
