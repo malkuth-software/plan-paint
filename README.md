@@ -195,27 +195,33 @@ Reshape uses a triangle mesh and rejects folds. Final antialiasing uses bounded 
 ## Build
 
 Development builds use **C++20**, **LLVM 23.1.7**, **CMake 3.25+**, Ninja and
-Python 3.11+. The standalone GUI.Forms source and its published compiler caches
-are pinned in `third_party/gui-forms.lock.json`. Paint consumes the standard
+Python 3.11+. GUI.Forms is pinned by a minimum version in `devkit.toml`: a
+native build links the prebuilt SDK of the newest green GUI.Forms build at or
+above it and compiles none of GUI.Forms (the devkit's build guard stops a build
+that would). The browser build is the one place GUI.Forms compiles, from its
+source at the same resolved commit. Paint consumes the standard
 `GUIForms::Application` and shared `Threading` targets. The image codecs
 (libtiff, libwebp, dav1d under libavif) are built statically from pinned
 sources, so the program imports only system libraries.
 
 See [Native build and platform notes](docs/GUI_FORMS_PORT.md) for prerequisites,
-cache imports, macOS runtime handling and the complete platform commands.
-With the matching compiler and dependencies installed on Windows:
+the SDK, macOS runtime handling and the complete platform commands. With the
+devkit harness at `.devkit/` (the commit `harness.lock` pins) and the matching
+compiler installed, on Linux:
 
 ```sh
-python3 scripts/fetch-gui-forms.py
-python3 scripts/restore-toolkit-cache.py windows-x64
-sh scripts/native-build.sh configure windows-x64
+python3 .devkit/harness/harness/resolve_gui_forms.py resolve --devkit devkit.toml --workspace .
+python3 .devkit/harness/harness/resolve_gui_forms.py fetch --platform linux-x64 --workspace .
+python3 .devkit/harness/harness/restore_local.py runtime --platform linux-x64
+sh scripts/native-build.sh configure linux-x64
 cmake --build .build/native/app --parallel 2
 cmake --build .build/native/app --target check
 cmake --build .build/native/app --target paint-package
 ```
 
 The [build workflow](.github/workflows/build.yml) runs separate native Windows
-x64, macOS arm64, Linux x64 and Linux arm64 jobs. New Linux builds target Ubuntu
+x64, macOS arm64, Linux x64 and Linux arm64 jobs; macOS arm64 is built on the
+Linux build host and packaged on a Mac. New Linux builds target Ubuntu
 24.04's ABI; existing release downloads above retain their original requirements.
 The normal canvas uses an opaque GUI.Forms live buffer at physical pixel
 resolution while preserving document transparency and nearest-neighbor zoom.

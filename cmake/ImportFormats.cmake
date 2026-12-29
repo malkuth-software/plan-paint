@@ -218,7 +218,7 @@ else()
 
   # LocalDav1d runs meson during configure; the environment carries the
   # minimum macOS version to its compiler, as CMAKE_OSX_DEPLOYMENT_TARGET does
-  # for ours (template_harness/harness/audit_macos_minimum.py checks the
+  # for ours (the devkit harness's audit_macos_minimum.py checks the
   # package).
   if(APPLE AND CMAKE_OSX_DEPLOYMENT_TARGET)
     set(ENV{MACOSX_DEPLOYMENT_TARGET} "${CMAKE_OSX_DEPLOYMENT_TARGET}")

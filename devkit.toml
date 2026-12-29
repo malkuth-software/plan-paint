@@ -1,0 +1,29 @@
+# Plan Paint's GUI.Forms pin: the major only, with two floors (the devkit
+# harness's harness/harness/resolve_gui_forms.py reads it).
+#
+# A native build takes the newest green GUI.Forms build within the major that
+# is at least `minimum` and, with `minimum_revision`, is that commit or
+# descends from it; it links that build's prebuilt SDK (.sdk/gui-forms-sdk)
+# and never compiles GUI.Forms (the devkit's build guard stops a build that
+# would). GUI.Forms makes no breaking change within a major, so any such build
+# has the API Plan Paint uses. Raise `minimum` or `minimum_revision` in the
+# same commit that first uses newer API.
+#
+# The browser build (web.yml) is the one place GUI.Forms compiles: no web SDK
+# is published, so it checks GUI.Forms' source out at the commit this pin
+# resolves to (scripts/fetch-gui-forms.py), never at a pin of its own.
+[gui_forms]
+repository = "malkuth-software/gui_forms"
+major = 1
+minimum = "1.0.6"
+# GUI.Forms main on 2026-12-29 (the merge of #567), the API this checkout was
+# ported to from df09d23b1. GUI.Forms gains API without a version bump, so the
+# version floor alone would admit an older build.
+minimum_revision = "1604fb1e5f078c7691e7d2d4674eb4c84ae8a90a"
+# "main": the newest build-<sha> pre-release carrying every platform's SDK and
+# cache; "stable": the newest v<major>.* release.
+channel = "main"
+# The platforms whose SDK and cache a candidate must carry (a platform
+# publishes only when its native job passed, so all present means green).
+# linux-x64's SDK also gives the macOS cross build its build-time tools.
+platforms = ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"]

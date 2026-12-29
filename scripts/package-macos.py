@@ -47,7 +47,7 @@ def main():
     # One module: the program imports only /System and /usr/lib. The shared
     # libc++, libc++abi and libunwind are admitted (and bundled below) only
     # while the harness toolchain found no static archives in the runtime
-    # tree (HARNESS_STATIC_CXX_RUNTIME OFF, template_harness llvm.cmake);
+    # tree (HARNESS_STATIC_CXX_RUNTIME OFF, the harness's llvm.cmake);
     # a tree without the entry predates that selection and links them shared.
     static_runtime = re.search(r"^HARNESS_STATIC_CXX_RUNTIME:BOOL=ON$", cache, re.MULTILINE) is not None
     shared_runtime = not static_runtime
@@ -150,7 +150,7 @@ def main():
             run(["install_name_tool", "-add_rpath", runtime_path, str(target)])
     require_system_libraries(sorted(seen), allow_shared_cxx_runtime=shared_runtime)
     if args.runtime:
-        audit = ROOT / "template_harness/harness/audit_macos_minimum.py"
+        audit = ROOT / ".devkit/harness/harness/audit_macos_minimum.py"
         subprocess.run([__import__("sys").executable, str(audit), str(app)], check=True)
     for target in sorted(seen):
         identifiers = run(["otool", "-D", str(target)]).splitlines()[1:]

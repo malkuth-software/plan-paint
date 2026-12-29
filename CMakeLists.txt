@@ -42,6 +42,77 @@ endif()
 option(RAINSTAR_LEGACY_UI "Build the deprecated SDL/ImGui frontend (not released)" OFF)
 option(RAINSTAR_GUI_FORMS "Build the native GUI.Forms frontend from pinned source or a matching SDK" ON)
 option(RAINSTAR_SYSTEM_SDL "Use installed SDL3 for development" ON)
+# GUI.Forms comes prebuilt for every native build: devkit.toml pins it (major
+# and floors), the devkit harness (harness.lock, checked out at .devkit/)
+# resolves the pin to one green build and unpacks its SDK at
+# .sdk/gui-forms-sdk, and nothing of GUI.Forms is compiled here. The
+# harness's DevkitBuildGuard.cmake puts that SDK first on the package path,
+# compiles through ccache with the environment the SDK was built in, and
+# stops a configure or build that would compile GUI.Forms from source or miss
+# the SDK, saying why; -DGUI_FORMS_DEVKIT_ALLOW_FULL_BUILD=ON builds anyway.
+# The browser build is the one exception: no web SDK is published, so it
+# compiles GUI.Forms' source (RAINSTAR_TOOLKIT_SOURCE_DIR), checked out at the
+# commit devkit.toml resolves to (web.yml, scripts/fetch-gui-forms.py).
+set(RAINSTAR_TOOLKIT_SOURCE_DIR "" CACHE PATH "GUI.Forms source at the resolved commit (the browser build only)")
+set(PAINT_DEVKIT_SDK OFF)
+if(RAINSTAR_GUI_FORMS AND EMSCRIPTEN)
+  if(NOT RAINSTAR_TOOLKIT_SOURCE_DIR)
+    message(FATAL_ERROR "The browser build compiles GUI.Forms from source (no web SDK is published): set "
+                        "RAINSTAR_TOOLKIT_SOURCE_DIR to GUI.Forms checked out at the commit devkit.toml "
+                        "resolves to (scripts/fetch-gui-forms.py)")
+  endif()
+elseif(RAINSTAR_GUI_FORMS)
+  if(RAINSTAR_TOOLKIT_SOURCE_DIR AND NOT GUI_FORMS_DEVKIT_ALLOW_FULL_BUILD)
+    message(FATAL_ERROR "A native Plan Paint build links the prebuilt GUI.Forms SDK and compiles none of "
+                        "GUI.Forms: leave RAINSTAR_TOOLKIT_SOURCE_DIR unset (only the browser build takes the "
+                        "source), or configure with -DGUI_FORMS_DEVKIT_ALLOW_FULL_BUILD=ON to compile it anyway")
+  endif()
+  if(NOT RAINSTAR_TOOLKIT_SOURCE_DIR)
+    set(PAINT_DEVKIT_SDK ON)
+  endif()
+endif()
+if(RAINSTAR_GUI_FORMS)
+  # The pin's version floor is what find_package's version means; the major bounds it.
+  file(READ "${CMAKE_CURRENT_SOURCE_DIR}/devkit.toml" paint_devkit_pin)
+  if(NOT paint_devkit_pin MATCHES "minimum = \"([0-9]+\\.[0-9]+\\.[0-9]+)\"")
+    message(FATAL_ERROR "devkit.toml names no [gui_forms] minimum")
+  endif()
+  set(PAINT_GUI_FORMS_MINIMUM "${CMAKE_MATCH_1}")
+endif()
+if(PAINT_DEVKIT_SDK)
+  set(GUI_FORMS_DEVKIT_HARNESS_ROOT "" CACHE PATH
+      "The devkit's harness directory, holding harness/cmake/DevkitBuildGuard.cmake")
+  if(NOT GUI_FORMS_DEVKIT_HARNESS_ROOT)
+    foreach(candidate IN ITEMS "${CMAKE_CURRENT_SOURCE_DIR}/.devkit/harness"
+                               "${CMAKE_CURRENT_SOURCE_DIR}/../gui_forms_devkit/harness")
+      if(EXISTS "${candidate}/harness/cmake/DevkitBuildGuard.cmake")
+        set(GUI_FORMS_DEVKIT_HARNESS_ROOT "${candidate}" CACHE PATH
+            "The devkit's harness directory, holding harness/cmake/DevkitBuildGuard.cmake" FORCE)
+        break()
+      endif()
+    endforeach()
+  endif()
+  if(NOT EXISTS "${GUI_FORMS_DEVKIT_HARNESS_ROOT}/harness/cmake/DevkitBuildGuard.cmake")
+    message(FATAL_ERROR "No devkit harness: check gui_forms_devkit out at .devkit/ at the commit harness.lock "
+                        "pins, or set GUI_FORMS_DEVKIT_HARNESS_ROOT to a gui_forms_devkit's harness/")
+  endif()
+  # Windows builds on STXlib's own runtime, as the SDK was built: GUI.Forms'
+  # cmake/llvm-windows-msvc.cmake with GUI_FORMS_MSVC_RUNTIME=OWN and its three
+  # locations (the devkit's .github/actions/windows-own-runtime cmake-options).
+  # Without OWN every executable fails on duplicate std::exception symbols;
+  # stop here instead.
+  if(CMAKE_CXX_COMPILER_TARGET MATCHES "windows-msvc" AND NOT GUI_FORMS_MSVC_RUNTIME STREQUAL "OWN")
+    message(FATAL_ERROR "Plan Paint builds for ${CMAKE_CXX_COMPILER_TARGET} on STXlib's own runtime, as the "
+                        "SDK was built: configure with -DGUI_FORMS_MSVC_RUNTIME=OWN and GUI_FORMS_OWN_RUNTIME_SOURCE, "
+                        "GUI_FORMS_OWN_RUNTIME_PREFIX and GUI_FORMS_LIBCXX_PREFIX (GUI.Forms' tools/own_runtime.py "
+                        "and tools/toolkit_configure.py toolchain)")
+  endif()
+  set(GUI_FORMS_DEVKIT_WORKSPACE "${CMAKE_CURRENT_SOURCE_DIR}" CACHE PATH
+      "The workspace root: it holds .sdk/gui-forms-sdk, .ccache and .ci")
+  include("${GUI_FORMS_DEVKIT_HARNESS_ROOT}/harness/cmake/DevkitBuildGuard.cmake")
+  gui_forms_devkit_use_sdk()
+  gui_forms_devkit_cache_launcher()
+endif()
 include(FetchContent)
 if(RAINSTAR_LEGACY_UI)
   message(DEPRECATION "The SDL/ImGui frontend is retired. Plan Paint 1.0 ships GUI.Forms only.")
@@ -161,8 +232,6 @@ if(Python3_Interpreter_FOUND)
       --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/tool_size.form"
       --packs "${CMAKE_CURRENT_SOURCE_DIR}/languages" --built-in en-us --base "${CMAKE_CURRENT_SOURCE_DIR}")
   endif()
-  add_test(NAME paint-toolkit-cache COMMAND "${Python3_EXECUTABLE}" -m unittest discover
-    -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_toolkit_cache.py)
   add_test(NAME paint-publication COMMAND "${Python3_EXECUTABLE}" -m unittest discover
     -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_publication.py)
 endif()
@@ -368,3 +437,7 @@ foreach(target IN ITEMS plan-paint-legacy plan-paint)
     endif()
   endif()
 endforeach()
+# The build guard runs once every target exists, and again before every build.
+if(PAINT_DEVKIT_SDK)
+  gui_forms_devkit_build_guard()
+endif()

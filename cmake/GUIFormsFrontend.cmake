@@ -1,4 +1,5 @@
-set(RAINSTAR_TOOLKIT_SOURCE_DIR "" CACHE PATH "Pinned standalone GUI.Forms source")
+# The browser build compiles GUI.Forms' source at the resolved commit; every
+# native build links the prebuilt SDK (CMakeLists.txt, devkit.toml).
 if(RAINSTAR_TOOLKIT_SOURCE_DIR)
   set(GUI_FORMS_BUILD_GALLERY OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -19,7 +20,7 @@ else()
 # Keep the explicitly selected SDK ahead of ambient /usr/local headers. Mixing
 # installed GUI.Forms headers from another SDK with these libraries breaks ABI.
 set(CMAKE_NO_SYSTEM_FROM_IMPORTED ON)
-find_package(GUIForms 1.0 CONFIG REQUIRED COMPONENTS Application Threading)
+find_package(GUIForms ${PAINT_GUI_FORMS_MINIMUM} CONFIG REQUIRED COMPONENTS Application Threading)
 set_property(TARGET GUIForms::Application PROPERTY IMPORTED_NO_SYSTEM TRUE)
 include(CheckCXXSourceCompiles)
 set(CMAKE_REQUIRED_LIBRARIES GUIForms::Application)
@@ -45,7 +46,7 @@ int main() {
 }" PLAN_PAINT_GUI_FORMS_STANDARD)
 unset(CMAKE_REQUIRED_LIBRARIES)
 if(NOT PLAN_PAINT_GUI_FORMS_STANDARD)
-  message(FATAL_ERROR "Plan Paint requires the GUI.Forms SDK pinned in third_party/gui-forms.lock.json (package version 0.6: checkpoint cp29 or later).")
+  message(FATAL_ERROR "Plan Paint requires a GUI.Forms SDK at or above devkit.toml's floors (resolve_gui_forms.py resolve and fetch).")
 endif()
 endif()
 
@@ -438,22 +439,16 @@ else()
 endif()
 
 if(Python3_Interpreter_FOUND)
-  if(RAINSTAR_TOOLKIT_SOURCE_DIR)
-    # The packages read GUI.Forms' notices (and on Windows its fonts) from an
-    # installed SDK: since the text stack moved to STXlib the notices exist only
-    # as the install collects them. scripts/native-build.sh package installs the
-    # embedded toolkit here before building paint-package.
-    set(paint_package_toolkit "${CMAKE_BINARY_DIR}/gui-forms-sdk")
-  else()
-    get_filename_component(paint_package_toolkit "${GUIForms_FONT_DIR}/../../.." ABSOLUTE)
-  endif()
+  # The packages read GUI.Forms' notices (and on Windows its fonts) from the
+  # prebuilt SDK the build links (.sdk/gui-forms-sdk).
+  get_filename_component(paint_package_toolkit "${GUIForms_FONT_DIR}/../../.." ABSOLUTE)
   if(WIN32)
     get_filename_component(paint_compiler_runtime "${CMAKE_CXX_COMPILER}" DIRECTORY)
     set(paint_package_script windows)
     set(paint_package_arguments --runtime-dir "${paint_compiler_runtime}")
   elseif(APPLE)
     set(paint_package_script macos)
-    set(paint_package_arguments --runtime "$ENV{GUI_FORMS_LLVM_RUNTIME}")
+    set(paint_package_arguments --runtime "$ENV{PLAN_PAINT_LLVM_RUNTIME}")
   else()
     set(paint_package_script linux)
   endif()

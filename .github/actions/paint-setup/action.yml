@@ -1,0 +1,155 @@
+# Plan Paint's toolchain and compile environment on one build runner, as the
+# devkit's own .github/actions/devkit-setup sets them for a devkit build: the
+# harness at harness.lock's commit (.devkit/), the pinned LLVM 23.1.7, its
+# Actions caches, the Ubuntu packages and the ccache settings every published
+# GUI.Forms SDK was built with. It leaves GUI.Forms to the caller
+# (resolve_gui_forms.py resolve and fetch: the SDK, and the runtime asset
+# when the build publishes one).
+#
+# Builds run on Windows and Linux only: macos-arm64 is built on the Linux build
+# host (owner ruling, 2026-12-23), and a Mac only packages what it built
+# (build.yml application-macos-package), so no Mac runner compiles.
+#
+# Afterwards: HARNESS_PROJECT (harness.toml), HARNESS_WORKSPACE and
+# HARNESS_ENV_PREFIX=PLAN_PAINT for the harness tools, DEVKIT_HARNESS (the
+# harness's tool directory), PLAN_PAINT_LLVM_RUNTIME for harness/cmake/llvm.cmake
+# on Linux, the ccache settings (CCACHE_BASEDIR is the workspace, so a cache
+# restores on any runner) and the output `identity` (compiler_identity.py).
+name: paint setup
+description: The harness, toolchain, compile environment and project settings for a Plan Paint build
+inputs:
+  linux-profile:
+    description: the harness.toml [linux_packages] profile to install on Linux
+    default: paint
+  save-packages:
+    description: whether this run may save the Ubuntu package cache (main only)
+    default: 'false'
+outputs:
+  identity:
+    description: the compiler and runner image identity, for cache keys
+    value: ${{ steps.compiler.outputs.identity }}
+runs:
+  using: composite
+  steps:
+    # The harness at the commit harness.lock pins, at .devkit/ inside the
+    # checkout (Plan Paint is its own workspace root).
+    - name: Read the harness pin
+      id: harness
+      shell: bash
+      run: |
+        lock=harness.lock
+        repositories=$(sed -n 's/^repository[[:space:]]*=[[:space:]]*"\([A-Za-z0-9_.-]*\/[A-Za-z0-9_.-]*\)".*$/\1/p' "$lock")
+        commits=$(sed -n 's/^commit[[:space:]]*=[[:space:]]*"\([0-9a-f]\{40\}\)".*$/\1/p' "$lock")
+        if [ -z "$repositories" ] || [ "$(printf '%s\n' "$repositories" | wc -l)" -ne 1 ]; then
+          echo "::error::$lock needs exactly one line repository = \"owner/name\""; exit 1
+        fi
+        if [ -z "$commits" ] || [ "$(printf '%s\n' "$commits" | wc -l)" -ne 1 ]; then
+          echo "::error::$lock needs exactly one line commit = \"<40 lowercase hexadecimal characters>\""; exit 1
+        fi
+        echo "repository=$repositories" >> "$GITHUB_OUTPUT"
+        echo "commit=$commits" >> "$GITHUB_OUTPUT"
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      with:
+        repository: ${{ steps.harness.outputs.repository }}
+        ref: ${{ steps.harness.outputs.commit }}
+        path: .devkit
+        persist-credentials: false
+    - name: Verify the harness checkout
+      shell: bash
+      env:
+        PINNED: ${{ steps.harness.outputs.commit }}
+      run: test "$(git -C .devkit rev-parse HEAD)" = "$PINNED"
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      with:
+        python-version: '3.12'
+    - name: Name the project
+      shell: bash
+      run: |
+        # Windows: the D:/a/... spelling (Git Bash's pwd -W), as GUI.Forms' CI writes it.
+        workspace="$(cd "$GITHUB_WORKSPACE" && { pwd -W 2>/dev/null || pwd; })"
+        {
+          echo "HARNESS_PROJECT=$workspace/harness.toml"
+          echo "HARNESS_WORKSPACE=$workspace"
+          echo "HARNESS_ENV_PREFIX=PLAN_PAINT"
+          echo "DEVKIT_HARNESS=$workspace/.devkit/harness/harness"
+        } >> "$GITHUB_ENV"
+    # The Windows tools the harness pins (harness/harness/windows_toolchain.json:
+    # LLVM 23.1.7's, CMake's, Ninja's and ccache's own release archives, checked
+    # by sha256), the same ones GUI.Forms' CI builds its SDK with, put on PATH
+    # for the runner's Git Bash. No MSYS2.
+    - name: Restore the pinned Windows tools
+      if: runner.os == 'Windows'
+      uses: ./.devkit/.github/actions/windows-tools
+      with:
+        path: .devkit/harness
+    - name: Name the Linux package cache
+      id: linux-image
+      if: runner.os == 'Linux'
+      shell: bash
+      run: echo "image=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      id: linux-packages
+      if: runner.os == 'Linux'
+      with:
+        path: ${{ runner.temp }}/apt-archives
+        key: plan-paint-debs-v2-${{ inputs.linux-profile }}-${{ runner.arch }}-${{ hashFiles('.devkit/harness/harness/install_linux_ci_packages.sh', 'harness.toml') }}-${{ steps.linux-image.outputs.image }}
+    # The pinned LLVM (harness/linux_llvm.py), trimmed to what builds read, from
+    # actions/cache keyed on the archive's sha256 and the trim recipe: a job
+    # downloads the 1.2 GB archive only on a miss, and install reuses a hit
+    # only when its tree digest checks.
+    - name: Key the pinned LLVM cache
+      id: linux-llvm-key
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        echo "HARNESS_TOOLCHAIN_CACHE=$RUNNER_TEMP/linux-llvm" >> "$GITHUB_ENV"
+        python3 "$DEVKIT_HARNESS/linux_llvm.py" cache-key --cache "$RUNNER_TEMP/linux-llvm" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      id: linux-llvm
+      if: runner.os == 'Linux'
+      with:
+        path: ${{ steps.linux-llvm-key.outputs.path }}
+        key: ${{ steps.linux-llvm-key.outputs.key }}
+    # The profile's packages, then the pinned LLVM 23.1.7 at /usr/lib/llvm-23
+    # (install_linux_ci_packages.sh puts its bin/ on PATH). GUI.Forms links
+    # LLVM's libc++ 23, libc++abi and libunwind statically on Linux, and so
+    # does Plan Paint (PLAN_PAINT_LLVM_RUNTIME: the runtime the SDK's build
+    # publishes, verified or built by restore_local.py runtime).
+    - name: Install Linux dependencies
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sh "$DEVKIT_HARNESS/install_linux_ci_packages.sh" "${{ inputs.linux-profile }}" "$RUNNER_TEMP/apt-archives"
+        echo "CC=clang" >> "$GITHUB_ENV"
+        echo "CXX=clang++" >> "$GITHUB_ENV"
+        directory="$(python "$DEVKIT_HARNESS/linux_runtime_manifest.py" --directory-name)"
+        echo "PLAN_PAINT_LLVM_RUNTIME=$GITHUB_WORKSPACE/.build/toolchain/$directory" >> "$GITHUB_ENV"
+    - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      if: (runner.os == 'Linux') && steps.linux-llvm-key.outputs.key != '' && steps.linux-llvm.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+      with:
+        path: ${{ steps.linux-llvm-key.outputs.path }}
+        key: ${{ steps.linux-llvm-key.outputs.key }}
+    - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      if: runner.os == 'Linux' && inputs.save-packages == 'true' && steps.linux-packages.outputs.cache-hit != 'true'
+      with:
+        path: ${{ runner.temp }}/apt-archives
+        key: ${{ steps.linux-packages.outputs.cache-primary-key }}
+    # On Windows the pinned LLVM is first on PATH (windows-tools above).
+    - name: Identify the compiler
+      id: compiler
+      shell: bash
+      run: python "$DEVKIT_HARNESS/compiler_identity.py"
+    - name: Configure the compiler cache
+      shell: bash
+      run: |
+        # Windows: D:/a/... (pwd -W), as GUI.Forms' CI fills its caches.
+        cache_base="$(cd "$GITHUB_WORKSPACE" && { pwd -W 2>/dev/null || pwd; })"
+        cache_dir="$cache_base/.ccache"
+        {
+          echo "CCACHE_DIR=$cache_dir"
+          echo "CCACHE_BASEDIR=$cache_base"
+          echo "CCACHE_COMPILERCHECK=content"
+          echo "CCACHE_SLOPPINESS=pch_defines,time_macros"
+          echo "CCACHE_MAXSIZE=900M"
+          echo "LANG=C.UTF-8"
+        } >> "$GITHUB_ENV"

@@ -1,0 +1,79 @@
+# Plan Paint's project file (the devkit harness's harness/project.py reads
+# it; CI sets HARNESS_PROJECT to it and HARNESS_WORKSPACE to the checkout).
+#
+# Plan Paint links the prebuilt GUI.Forms SDK devkit.toml resolves to
+# (.sdk/gui-forms-sdk) and compiles none of GUI.Forms natively; only the
+# browser build compiles GUI.Forms' source, at the resolved commit (web.yml).
+# The checkout is the workspace root: .devkit/, .sdk/, .build/, .ccache/,
+# .ci/ and .toolchain/ sit inside it, ignored by .gitignore.
+
+schema = 1
+
+[project]
+name = "plan-paint"
+repository = "malkuth-software/plan-paint"
+source_dir = "."
+# .build/native-<platform>/plan-paint
+build_name = "plan-paint"
+# PLAN_PAINT_LLVM_RUNTIME (macOS and Linux: harness/cmake/llvm.cmake), PLAN_PAINT_PLATFORM, ...
+env_prefix = "PLAN_PAINT"
+
+[ci]
+# Workflow artifacts beginning plan-paint- belong to the harness, so packages are packages-*.
+artifact_prefix = "plan-paint-"
+native_workflow = ".github/workflows/build.yml"
+# "application (<runner>, <platform>, <shell>)".
+native_job = "application"
+
+[toolchain]
+# The Windows toolchain GUI.Forms publishes and builds its SDK with.
+repository = "malkuth-software/gui_forms"
+asset_prefix = "gui-forms-toolchain-"
+
+[tests]
+# Plan Paint names its tests paint-<area> (tests/icon_batch_tests.cpp is
+# paint-icon-batch), which no stem prefix describes; it uses no change
+# selection.
+name_prefixes = []
+
+# paint: the native job against the prebuilt SDK. The build tools; the X11 and
+# accessibility libraries GUI.Forms' Linux host links; patchelf for packaging;
+# Xvfb for the allocator startup check and the window tests; Ghostscript for
+# the print test. The codecs build from pinned sources (cmake/ImportFormats.cmake).
+[linux_packages.paint]
+packages = [
+    "cmake", "ninja-build", "ccache", "pkg-config",
+    "libx11-dev", "libxext-dev", "libxrandr-dev", "libxcursor-dev", "libxfixes-dev", "libxi-dev",
+    "libatk1.0-dev", "libatk-bridge2.0-dev",
+    "patchelf", "xvfb", "xauth", "ghostscript",
+]
+
+# core: the bootstrap's smoke build (PLAN_PAINT_SMOKE: no codecs or GUI.Forms).
+[linux_packages.core]
+packages = ["cmake", "ninja-build", "ccache", "pkg-config"]
+
+[build]
+configure_variables = []
+
+[cache_manifest]
+profile = "Plan Paint Release against the prebuilt GUI.Forms SDK"
+
+[cache_manifest.native_options]
+build_type = "Release"
+cxx_standard = 20
+bundled_tiff = true
+
+# The devkit's bootstrap (sh bootstrap.sh --workspace DIR --project-file
+# DIR/harness.toml): the notes clone with the plan-paint side branch as the
+# worktree notes-plan-paint, the in-house projects repository, and the smoke
+# build: scripts/smoke-build.py configures PLAN_PAINT_SMOKE (the codec-free
+# warp kernel and its test, without image codecs or GUI.Forms) in
+# .build/native-<platform>/plan-paint-smoke, builds it and runs paint-warp.
+# {python} is the interpreter running the bootstrap.
+[bootstrap]
+restore = ["toolchain"]
+notes_repository = "malkuth-software/notes"
+notes_branch = "plan-paint"
+projects_repository = "malkuth-software/projects"
+smoke = ["{python}", "scripts/smoke-build.py"]
+linux_packages = "core"

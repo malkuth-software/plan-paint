@@ -1,8 +1,11 @@
-# The template_harness commit Plan Paint builds with: the one the pinned
-# GUI.Forms commit's own harness.lock names, because GUI.Forms' tools, run
-# from gui_forms/, find the harness beside it at template_harness/
-# (GUI.Forms tools/harness_link.py). Move it with the GUI.Forms pin;
-# scripts/check_pins.py checks both, and every reusable workflow's @commit.
+# The harness Plan Paint builds with: the GUI.Forms devkit (gui_forms_devkit),
+# whose harness/ holds the GUI.Forms resolver, the build guard, the toolchain
+# and runtime tools and the checks; the same files as template_harness 97ef284
+# where the two overlap (the devkit's harness/README.md records each resync).
+# CI checks it out at .devkit/; locally the same, or give
+# GUI_FORMS_DEVKIT_HARNESS_ROOT a gui_forms_devkit's harness/. Checked by
+# scripts/check_pins.py. Bump with:
+#   python3 .devkit/harness/harness/lock.py bump --to <ref>
 [harness]
-repository = "malkuth-software/template_harness"
-commit = "d58704eb965f32b59c7ba17a933d3d0e6c801a5d"
+repository = "malkuth-software/gui_forms_devkit"
+commit = "ee64fa0b3fd23f05a97a8602506c9f2640abd2fd"
