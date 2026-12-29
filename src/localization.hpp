@@ -77,11 +77,15 @@ std::vector<std::string> system_languages();
 std::filesystem::path application_language_directory();
 std::string match_language(const std::vector<std::string>& preferences, const std::vector<LanguageInfo>& available);
 std::vector<LanguageInfo> discover_languages(const std::filesystem::path& folder);
-// Makes the language file `file` present where the platform fetches it on
+// What fetch_language_file did for a pack the program could not read.
+enum class LanguageFetch { none, fetched, failed };
+// Fetches the language pack `pack` where the platform fetches packs on
 // demand (the browser copy: a translation is fetched from the page's site
-// when it is chosen, not packed with the page). True when the file is there
-// to read; elsewhere true without doing anything.
-bool fetch_language_file(const std::filesystem::path& file);
+// when it is chosen, not packed with the page) and keeps it at pack.file:
+// fetched, or failed. Elsewhere the packs are installed beside the program
+// and nothing is fetched: none. Called after a read of pack.file failed, so
+// the file is never checked and then opened (P1031).
+LanguageFetch fetch_language_file(const LanguageInfo& pack);
 // English literals at call sites are the compiled-in source of truth. A missing
 // key, corrupt pack or absent language directory can never remove that fallback.
 void initialize_language(const std::filesystem::path& folder, std::string_view preference = "system");
