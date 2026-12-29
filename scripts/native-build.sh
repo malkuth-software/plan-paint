@@ -5,6 +5,18 @@ action=${1:-all}
 platform=${2:?Supply windows-x64, windows-arm64, macos-arm64, linux-x64 or linux-arm64}
 build=${PAINT_BUILD_DIR:-.build/native/app}
 jobs=${BUILD_JOBS:-2}
+# macos-arm64 on the Linux build host (owner ruling, 2026-12-23: the build host
+# builds every macOS target, a Mac only packages and runs what it built):
+# STXlib's cmake/macos-from-linux.cmake, set up by GUI.Forms'
+# .github/actions/macos-cross (tools/macos_cross.py prepare). Every tree is
+# configured and built through the fixed root /tmp/macos-nuc/src, the
+# workspace on both machines, so the paths CMake recorded hold on the Mac.
+cross_macos=false
+if [ "$platform" = macos-arm64 ] && [ "$(uname -s)" = Linux ]; then
+  cross_macos=true
+  test -d /tmp/macos-nuc/src || { echo "No fixed root /tmp/macos-nuc/src: run gui_forms/tools/macos_cross.py prepare first" >&2; exit 1; }
+  cd /tmp/macos-nuc/src
+fi
 export CC=clang CXX=clang++ OBJCXX=clang++
 export CCACHE_DIR="${CCACHE_DIR:-$PWD/.ccache}"
 export CCACHE_BASEDIR="${CCACHE_BASEDIR:-$PWD}"
@@ -49,13 +61,21 @@ case "$action" in
       HARNESS_WINDOWS_ARCH=${platform#windows-}
       export HARNESS_WINDOWS_ARCH
       toolchain=$(python3 gui_forms/tools/toolkit_configure.py toolchain)
+    elif [ "$cross_macos" = true ]; then
+      # GUI.Forms' cross options (GUI_FORMS_MACOS_TARGET and the STXlib
+      # settings prepare wrote) and the Linux build-time tools it runs. The
+      # toolchain file names its own compilers: none is given here.
+      : "${GUI_FORMS_HOST_TOOLS_DIR:?the macOS cross build needs GUI_FORMS_HOST_TOOLS_DIR (macos_cross.py host-tools)}"
+      toolchain="$(python3 gui_forms/tools/toolkit_configure.py toolchain) -DGUI_FORMS_HOST_TOOLS_DIR=$GUI_FORMS_HOST_TOOLS_DIR"
     else
       toolchain="-DCMAKE_TOOLCHAIN_FILE=$PWD/template_harness/harness/cmake/llvm.cmake"
+    fi
+    if [ "$cross_macos" = false ]; then
+      set -- -DCMAKE_C_COMPILER="$compiler_c" -DCMAKE_CXX_COMPILER="$compiler_cxx" "$@"
     fi
     # shellcheck disable=SC2086 # the toolchain options are words
     cmake -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
       $toolchain \
-      -DCMAKE_C_COMPILER="$compiler_c" -DCMAKE_CXX_COMPILER="$compiler_cxx" \
       -DRAINSTAR_SYSTEM_CODECS=OFF "$@"
     ;;
 esac
@@ -78,7 +98,11 @@ case "$action" in
     cmake --build "$build" --target toolkit/all --parallel "$jobs"
     rm -rf "$build/gui-forms-sdk"
     cmake --install "$build/toolkit" --prefix "$build/gui-forms-sdk"
-    cmake --build "$build" --target paint-package
+    # The cross-built tree is packaged on a Mac (scripts/package-macos.py):
+    # the build host stops at the installed toolkit the package reads.
+    if [ "$cross_macos" = false ]; then
+      cmake --build "$build" --target paint-package
+    fi
 
     ;;
 esac

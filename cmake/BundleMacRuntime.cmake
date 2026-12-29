@@ -18,6 +18,13 @@ if(NOT CMAKE_SCRIPT_MODE_FILE)
     if(NOT APPLE)
       return()
     endif()
+    # A macOS build on the Linux build host (STXlib's cmake/macos-from-linux.cmake,
+    # owner ruling 2026-12-23) links the C++ runtime statically and has neither
+    # plutil nor codesign: scripts/package-macos.py, run on the Mac that
+    # packages the tree, sets the keys and signs.
+    if(NOT CMAKE_HOST_APPLE)
+      return()
+    endif()
     # A target of its own that runs on every build, after the program and
     # its resources: a resource copied without a relink breaks the seal too.
     add_custom_target(${target}-bundle ALL

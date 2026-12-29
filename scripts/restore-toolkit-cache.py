@@ -106,7 +106,13 @@ def main():
     parser.add_argument("--archive", type=Path)
     args = parser.parse_args()
     print(restore(args.platform, args.archive), flush=True)
-    if args.platform == "macos-arm64":
+    if args.platform == "macos-arm64" and sys.platform.startswith("linux"):
+        # macOS is built on the Linux build host (owner ruling, 2026-12-23): its runtime is the
+        # one STXlib builds from its declarations (GUI.Forms .github/actions/macos-cross), never
+        # a Mac-built one a cache carried.
+        shutil.rmtree(ROOT / RUNTIME, ignore_errors=True)
+        print("macOS on the build host: the cross build prepares the declaration-built runtime", flush=True)
+    elif args.platform == "macos-arm64":
         prepare_runtime()
 
 
