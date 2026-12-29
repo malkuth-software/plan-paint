@@ -47,7 +47,11 @@ void Editor::initialize_canvas_controls() {
 void Editor::arrange_canvas_controls(gf::Rect area) {
     (*canvas_controls_).visible = settings.canvas_controls && !pattern_editing;
     set_child_layout(canvas_controls_, area);
-    const double width = (area.width - 20) / 6;
+    // Six columns in the area less its 10-unit margins, each a face and a
+    // 5-unit gap. A column is never narrower than its gap, so no face is
+    // negative at any size the editor is arranged at (under 50 units
+    // across, (area.width - 20) / 6 - 5 was, and the bounds were refused).
+    const double width = std::max(5.0, (area.width - 20) / 6);
     for (std::size_t i = 0; i < canvas_actions_.size(); ++i) {
         (*canvas_actions_[i]).set_requested_bounds(
             {10 + static_cast<double>(i % 6) * width, 60 + static_cast<double>(i / 6) * 34, width - 5, 30});
