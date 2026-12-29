@@ -157,3 +157,13 @@ jobs:
           name: plan-paint-web-site
           path: .build/web/site
           retention-days: 7
+      # A failed configure keeps CMake's own record of what it tried (the
+      # compiler checks, the try_compile output), which the job log omits.
+      - name: Keep the configure log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plan-paint-web-configure-log
+          path: .build/web/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: ignore
+          retention-days: 7
