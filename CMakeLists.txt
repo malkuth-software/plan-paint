@@ -223,10 +223,33 @@ if(Python3_Interpreter_FOUND)
   # in src/declared_messages.inc) is in the source pack with its English, and
   # every pack's terms name declared messages with the same placeholders, and
   # every value declaration's English still appears in the source or a form:
-  # GUI.Forms' tools/message_packs.py, from the pinned GUI.Forms source.
+  # GUI.Forms' tools/message_packs.py check at the resolved GUI.Forms commit.
+  # The tool is standard-library Python and reads only Plan Paint's sources,
+  # forms and packs, so any copy at that commit serves: the browser build's
+  # source checkout; else the SDK's share/GUIForms/tools/, where an SDK that
+  # installs it carries it (1604fb1e5's install rules do not); else the
+  # tools-only checkout at gui_forms/tools/ that build.yml makes at the
+  # resolved commit. PAINT_MESSAGE_PACKS_TOOL names another.
+  set(paint_message_packs_candidates
+    "${CMAKE_CURRENT_SOURCE_DIR}/.sdk/gui-forms-sdk/share/GUIForms/tools/message_packs.py"
+    "${CMAKE_CURRENT_SOURCE_DIR}/gui_forms/tools/message_packs.py")
   if(RAINSTAR_TOOLKIT_SOURCE_DIR)
+    list(PREPEND paint_message_packs_candidates "${RAINSTAR_TOOLKIT_SOURCE_DIR}/tools/message_packs.py")
+  endif()
+  set(paint_message_packs_default "")
+  foreach(candidate IN LISTS paint_message_packs_candidates)
+    if(EXISTS "${candidate}")
+      set(paint_message_packs_default "${candidate}")
+      break()
+    endif()
+  endforeach()
+  set(PAINT_MESSAGE_PACKS_TOOL "${paint_message_packs_default}" CACHE FILEPATH
+      "GUI.Forms' tools/message_packs.py at the resolved commit, for paint-language-catalogs")
+  if(NOT PAINT_MESSAGE_PACKS_TOOL)
+    message(STATUS "No GUI.Forms tools/message_packs.py at the resolved commit: paint-language-catalogs is not added")
+  else()
     add_test(NAME paint-language-catalogs COMMAND "${Python3_EXECUTABLE}" -B
-      "${RAINSTAR_TOOLKIT_SOURCE_DIR}/tools/message_packs.py" check
+      "${PAINT_MESSAGE_PACKS_TOOL}" check
       --source "${CMAKE_CURRENT_SOURCE_DIR}/src" --declarations "${CMAKE_CURRENT_SOURCE_DIR}/src/declared_messages.inc"
       --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/about.form" --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/english_help.form"
       --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/tool_size.form"
