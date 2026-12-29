@@ -90,6 +90,23 @@ struct EditableCurve {
     bool line_set = false, secondary = false;
     Ink ink;
 };
+// The pixels an undo step changed (owner, 2026-12-29: undo stores only
+// changed tiles): the 64 x 64 tiles of a `width` x `height` image where it
+// differs from the image of the step above it, with this step's pixels.
+// Each rectangle's pixels lie in `pixels` row by row, in rectangle order.
+struct ImageTiles {
+    int width = 0;
+    int height = 0;
+    std::vector<Rect> rects;
+    std::vector<Color> pixels;
+    bool active() const { return width != 0; }
+    std::size_t bytes() const;
+};
+// One undo or redo step. Its picture is whole in `image`, or, when
+// `tiles.active()`, the tiles where it differs from the picture of the step
+// above it in its history. The top step of each history is whole: a push
+// compacts the step it covers, a pop makes the step below whole again
+// (document.cpp, push_step and pop_step).
 struct Snapshot {
     Image image;
     AtlasState atlas;
@@ -97,6 +114,7 @@ struct Snapshot {
     EditablePath path;
     EditableCurve curve;
     FloatingSelection selection;
+    ImageTiles tiles;
     std::size_t bytes() const;
 };
 struct Document {
@@ -151,6 +169,9 @@ struct Document {
     bool has_legacy_xor() const;
     void require_rgba_transform() const;
     void checkpoint();
+    // Takes back the last checkpoint without restoring it: the document's
+    // image stays, and the step below is made whole.
+    void drop_checkpoint();
     void undo();
     void redo();
     void replace(Image replacement, const std::string& path);
