@@ -50,7 +50,7 @@ filesystem src/icon_batch.hpp 1
 filesystem src/icon_export.cpp 11
 filesystem src/icon_export.hpp 2
 numeric-text src/import_codecs.cpp 1
-filesystem src/localization.cpp 6
+filesystem src/localization.cpp 3
 filesystem src/localization.hpp 6
 filesystem src/localization_platform.cpp 3
 filesystem src/main.cpp 1

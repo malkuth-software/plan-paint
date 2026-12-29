@@ -5,7 +5,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <exception>
-#include <system_error>
 #include <vector>
 #if defined(__EMSCRIPTEN__)
 #include <gui_forms/platform/page_files.hpp>
@@ -24,7 +23,7 @@
 // (gui_forms::Application::host_locale, src/localization.cpp); what stays here
 // is where Plan Paint keeps its packs and how the browser copy fetches one.
 namespace paint {
-bool fetch_language_file(const std::filesystem::path& file) {
+LanguageFetch fetch_language_file(const LanguageInfo& pack) {
 #if defined(__EMSCRIPTEN__)
     // The page's pack holds only the index (cmake/GUIFormsFrontend.cmake):
     // the chosen translation is asked of the site's languages/ folder before
@@ -32,20 +31,18 @@ bool fetch_language_file(const std::filesystem::path& file) {
     // system for the run. The program waits for the arrival, not on a fetch:
     // the page fetches and retries on its own timers meanwhile. A file that
     // has not arrived in 10 s leaves the built-in English for this run.
-    std::error_code error;
-    if (std::filesystem::is_regular_file(file, error)) { return true; }
-    const std::string path = "languages/" + path_to_utf8(file.filename());
+    const std::string path = "languages/" + path_to_utf8(pack.file.filename());
     const gui_forms::PageFileAnswer answer = gui_forms::await_page_file(path, std::chrono::seconds(10));
-    if (answer.status != gui_forms::PageFileStatus::arrived) { return false; }
+    if (answer.status != gui_forms::PageFileStatus::arrived) { return LanguageFetch::failed; }
     std::vector<std::uint8_t> bytes(answer.bytes.size());
     for (std::size_t index = 0; index < answer.bytes.size(); ++index) { bytes[index] = static_cast<std::uint8_t>(answer.bytes[index]); }
     try {
-        write_file_atomic(bytes, path_to_utf8(file), "Cannot keep the language pack.");
-    } catch (const std::exception&) { return false; }
-    return true;
+        write_file_atomic(bytes, path_to_utf8(pack.file), "Cannot keep the language pack.");
+    } catch (const std::exception&) { return LanguageFetch::failed; }
+    return LanguageFetch::fetched;
 #else
-    static_cast<void>(file);
-    return true;
+    static_cast<void>(pack);
+    return LanguageFetch::none;
 #endif
 }
 std::filesystem::path application_language_directory() {

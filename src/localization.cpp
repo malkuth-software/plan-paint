@@ -175,8 +175,18 @@ void initialize_language(const std::filesystem::path& folder, std::string_view p
     const std::string selected = match_language(requested, languages);
     for (const LanguageInfo& info : languages) {
         if (info.tag == selected && !info.file.empty()) {
-            if (!fetch_language_file(info.file)) { load_error = "The language pack could not be fetched."; break; }
-            static_cast<void>(active_catalog.load(info.file, selected, load_error)); break;
+            // Read the pack first and fetch it only when the read fails (the
+            // browser copy fetches packs on demand): the file is never
+            // checked and then opened (P1031).
+            if (!active_catalog.load(info.file, selected, load_error)) {
+                const LanguageFetch fetched = fetch_language_file(info);
+                if (fetched == LanguageFetch::failed) {
+                    load_error = "The language pack could not be fetched.";
+                } else if (fetched == LanguageFetch::fetched) {
+                    static_cast<void>(active_catalog.load(info.file, selected, load_error));
+                }
+            }
+            break;
         }
     }
 }
