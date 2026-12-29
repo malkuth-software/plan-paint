@@ -294,9 +294,11 @@ void Document::select(Rect bounds, const std::vector<Point>& lasso) {
         SelectionSource{lifted, bounds.x, bounds.y, false, transparent_selection, ink.secondary});
     std::vector<std::uint8_t> coverage(lifted.pixels.size(), 0);
     checkpoint();
+    PolygonRow row;
     for (int y = 0; y < bounds.h; ++y) {
+        row.cross(lasso, bounds.y + y + 0.5);
         for (int x = 0; x < bounds.w; ++x) {
-            bool inside = lasso.empty() || inside_polygon(lasso, bounds.x + x + 0.5, bounds.y + y + 0.5);
+            bool inside = lasso.empty() || row.inside(bounds.x + x + 0.5);
             coverage[static_cast<std::size_t>(y) * bounds.w + x] = inside ? 1 : 0;
             if (!inside) {
                 lifted.set(x, y, {0, 0, 0, 0});
@@ -369,9 +371,11 @@ void Document::edit_selection(const std::vector<Point>& polygon, bool subtract) 
             }
         }
     }
+    PolygonRow row;
     for (int y = 0; y < image.height; ++y) {
+        row.cross(polygon, y + 0.5);
         for (int x = 0; x < image.width; ++x) {
-            if (inside_polygon(polygon, x + 0.5, y + 0.5)) {
+            if (row.inside(x + 0.5)) {
                 mask.coverage[static_cast<std::size_t>(y) * image.width + x] = subtract ? 0 : 255;
             }
         }

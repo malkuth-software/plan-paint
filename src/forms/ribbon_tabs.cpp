@@ -928,6 +928,7 @@ void Ribbon::apply_tabs() {
     if (signature == tabs_signature_) {
         return;
     }
+    panels_known_ = false;   // a new tab structure: the next update_panels lays the window out
     // The sets' order is the contextual tabs' order in build_tabs.
     std::vector<gf::RibbonTabSetSpec> sets = {{"text-tools", tr("text-tools", "Text tools")},
                                               {"spiro-tools", tr("spirograph-tools", "Spirograph tools")},

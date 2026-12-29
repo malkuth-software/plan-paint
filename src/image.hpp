@@ -5,6 +5,15 @@
 #include <vector>
 
 namespace paint {
+// The one size rule of a picture. What the editor can make and hold (Image::reset, resize, the
+// canvas handles, the model tools) every decoder admits, so each picture it makes it can read
+// back: a saved file, a recovery snapshot, a reload.
+inline constexpr int image_max_side = 32768;
+inline constexpr std::int64_t image_max_pixels = 100000000;
+[[nodiscard]] constexpr bool image_size_admitted(std::int64_t width, std::int64_t height) {
+    return width >= 1 && height >= 1 && width <= image_max_side && height <= image_max_side &&
+           width * height <= image_max_pixels;
+}
 // Color is defined with the pixel buffer (pixel_buffer.hpp).
 bool equal(Color left, Color right);
 // `color` blended over `back` (Image::blend's rule).

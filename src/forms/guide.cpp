@@ -117,10 +117,27 @@ void Editor::paint_guide_overlay(gf::Painter& painter) {
             bottom = std::max(bottom, guide.boundary()[index].y);
         }
         const double step = std::max(1.0, 18 / canvas().zoom.read());
-        for (double y = std::max(0.0, top); y < std::min(static_cast<double>(document.image.height), bottom);
-             y += step) {
-            for (double x = std::max(0.0, left);
-                 x < std::min(static_cast<double>(document.image.width), right); x += step) {
+        // Only the hatch the view shows: its rows and columns start and end at the view's picture
+        // rectangle (the client's four corners in picture pixels), on the same lattice as before,
+        // so the strokes per paint follow the view's size and not the square of the zoom.
+        const gf::Rect area = canvas().client_rectangle();
+        double view_left = 1e30, view_top = 1e30, view_right = -1e30, view_bottom = -1e30;
+        for (int corner = 0; corner < 4; ++corner) {
+            const gui_drawing::PointF point =
+                canvas().client_to_bitmap({corner & 1 ? area.width : 0, corner & 2 ? area.height : 0});
+            view_left = std::min(view_left, point.x);
+            view_right = std::max(view_right, point.x);
+            view_top = std::min(view_top, point.y);
+            view_bottom = std::max(view_bottom, point.y);
+        }
+        const double first_x = std::max(0.0, left);
+        const double first_y = std::max(0.0, top);
+        const double skip_x = std::max(0.0, std::ceil((view_left - step - first_x) / step));
+        const double skip_y = std::max(0.0, std::ceil((view_top - step - first_y) / step));
+        const double end_x = std::min({static_cast<double>(document.image.width), right, view_right + step});
+        const double end_y = std::min({static_cast<double>(document.image.height), bottom, view_bottom + step});
+        for (double y = first_y + skip_y * step; y < end_y; y += step) {
+            for (double x = first_x + skip_x * step; x < end_x; x += step) {
                 if (guide.blocked(static_cast<int>(x), static_cast<int>(y)) > 0.5) {
                     const gf::Point p = screen({x, y});
                     painter.draw_line({p.x - 2, p.y + 2}, {p.x + 2, p.y - 2},

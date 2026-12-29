@@ -315,10 +315,14 @@ void material_fill(Image& image, const std::vector<Point>& points, const Ink& in
                 }
             }
         }
+        PolygonRow hard_row;
+        if (!ink.smooth) {
+            hard_row.cross(points, top + row);
+        }
         for (int x = left; x < right; ++x) {
             std::size_t index = static_cast<std::size_t>(row) * width + x - left;
             if (!ink.smooth) {
-                bool inside = inside_polygon(points, x, top + row);
+                bool inside = hard_row.inside(x);
                 for (int word = 0; word < 16; ++word) {
                     row_coverage[x - left].bits[word] = inside ? UINT64_MAX : 0;
                 }

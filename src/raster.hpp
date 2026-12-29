@@ -185,6 +185,18 @@ void stroke(Image& image, Point start, Point end, const Ink& ink, RasterSpace sp
 void pixel_line(Image& image, Point start, Point end, const Ink& ink);
 void flood(Image& image, int x, int y, const Ink& ink);
 bool inside_polygon(const std::vector<Point>& points, double x, double y);
+// One row of a polygon's coverage: the outline's crossings with the horizontal line at y,
+// found once and sorted, so a row of pixels costs one walk of the edges and a search per
+// pixel instead of a walk of the edges per pixel. inside(x) answers exactly what
+// inside_polygon(points, x, y) answers (the same crossings, the same strict test).
+class PolygonRow {
+  public:
+    void cross(const std::vector<Point>& points, double y);
+    [[nodiscard]] bool inside(double x) const;
+
+  private:
+    std::vector<double> crossings_;
+};
 void polygon(Image& image, const std::vector<Point>& points, const Ink& ink, bool outline, bool fill,
              bool closed = true, Brush fill_brush = Brush::Round, const Ink* fill_material = nullptr);
 std::vector<Point> shape_points(Shape shape, Point start, Point end);

@@ -625,11 +625,19 @@ void Ribbon::update_panels() {
     const bool plane = !(*bar_).minimized.read() && !(*bar_).plane_hidden();
     const bool atlas = tab == "atlas-tab" && plane;
     const bool icon = tab == "icon-tab" && plane;
+    // Laid out on change, never per refresh: only another tab, a collapsed or reopened plane, or
+    // a panel shown or hidden moves anything (refresh runs on every pointer move of a drag).
+    bool moved = !panels_known_ || tab != panels_tab_ || plane != panels_plane_;
+    panels_known_ = true;
+    panels_tab_ = tab;
+    panels_plane_ = plane;
     if ((*atlas_).visible.read() != atlas) {
         (*atlas_).visible = atlas;
+        moved = true;
     }
     if ((*icon_).visible.read() != icon) {
         (*icon_).visible = icon;
+        moved = true;
     }
     if (atlas) {
         (*atlas_).synchronize();
@@ -637,11 +645,12 @@ void Ribbon::update_panels() {
     if (icon) {
         (*icon_).synchronize();
     }
+    const gf::Dirty dirty = moved ? gf::Dirty::layout | gf::Dirty::paint : gf::Dirty::paint;
     if (editor) {
         (*editor).show_hotspot = tab == "atlas-tab" || tab == "icon-tab";
-        (*editor).invalidate(gf::Dirty::layout | gf::Dirty::paint);
+        (*editor).invalidate(dirty);
     }
-    invalidate(gf::Dirty::layout | gf::Dirty::paint);
+    invalidate(dirty);
 }
 
 // Choosing another tab reopens a collapsed plane (the help's "click again or

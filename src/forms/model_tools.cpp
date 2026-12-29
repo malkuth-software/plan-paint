@@ -814,6 +814,7 @@ void EditorModelTools::resize_image(void* context, const automation::ModelToolCa
     const stxlib::Optional<bool> scale_member = arguments.member_boolean(arguments.root(), "scale");
     const bool scale = scale_member.absent() || *scale_member.value();
     Editor& editor = tools.editor_;
+    editor.finish_controls();   // as every other drawing tool does: no gesture outlives a resize
     try {
         editor.document.resize(width, height, scale);
     } catch (const std::exception& refused) {
@@ -844,6 +845,7 @@ void EditorModelTools::new_image(void* context, const automation::ModelToolCall&
                    "ask the user to save or discard them; a model never discards them");
         return;
     }
+    editor.finish_controls();
     editor.document.new_image(width, height);
     editor.refresh();
     reply_text(reply, "a new " + std::to_string(width) + " by " + std::to_string(height) + " picture\n");
@@ -1196,11 +1198,15 @@ void EditorModelTools::gradient(void* context, const automation::ModelToolCall& 
     painted_top = std::max(painted_top, 0);
     painted_right = std::min(painted_right, drawn.width);
     painted_bottom = std::min(painted_bottom, drawn.height);
+    // The polygon's coverage by rows: each row's crossings once, then a search per pixel, so
+    // the cost is rows times points plus the pixels, not pixels times points.
+    PolygonRow row;
     for (int y = painted_top; y < painted_bottom; ++y) {
+        const double py = y + 0.5;
+        if (!area.empty()) row.cross(area, py);
         for (int x = painted_left; x < painted_right; ++x) {
             const double px = x + 0.5;
-            const double py = y + 0.5;
-            if (!area.empty() && !inside_polygon(area, px, py)) continue;
+            if (!area.empty() && !row.inside(px)) continue;
             drawn.blend(x, y, sampler.sample(px, py));
         }
     }

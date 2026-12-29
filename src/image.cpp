@@ -76,11 +76,11 @@ bool from_hex(const std::string& text, Color& color) {
 }
 namespace {
 std::size_t validated_count(int new_width, int new_height) {
-    if (new_width < 1 || new_height < 1 || new_width > 32768 || new_height > 32768) {
+    if (new_width < 1 || new_height < 1 || new_width > image_max_side || new_height > image_max_side) {
         throw std::invalid_argument("Image dimensions must be 1 to 32768 pixels.");
     }
     std::size_t count = static_cast<std::size_t>(new_width) * static_cast<std::size_t>(new_height);
-    if (count > 100000000) {
+    if (!image_size_admitted(new_width, new_height)) {
         throw std::invalid_argument("This image exceeds the 100 megapixel working limit.");
     }
     return count;

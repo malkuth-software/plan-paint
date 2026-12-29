@@ -173,6 +173,10 @@ class Ribbon final : public gui_forms::Control {
     // The structure last given to set_tabs (tab, group and command IDs and
     // tab texts); set_tabs runs only when it changes.
     std::string tabs_signature_;
+    // What update_panels last laid out for: the selected tab and whether the plane shows.
+    bool panels_known_ = false;
+    std::string panels_tab_;
+    bool panels_plane_ = false;
     // The window scale the ribbon icons were last baked at; the settle's
     // scale step (on_scale_settled) rebakes them when it differs.
     double baked_scale_ = 0;
