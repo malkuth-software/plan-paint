@@ -1,12 +1,19 @@
 name: Native builds
 # Plan Paint's CI through template_harness (projects/plan-paint.toml, pinned
-# by harness.lock). Plan Paint is its harness workspace's root, so the
-# harness is checked out at template_harness/ inside the checkout. Each host
-# restores its LLVM 23.1.7 toolchain with the harness's tools, builds the
-# pinned GUI.Forms source (third_party/gui-forms.lock.json) and Plan Paint
-# and packages; tests are not run (compile-only release CI, 2026-11-17).
-# "Plan Paint CI summary" always reports and is the check branch protection
-# requires.
+# by harness.lock, which names the harness the GUI.Forms pin builds with).
+# Plan Paint is its harness workspace's root, so the harness is checked out
+# at template_harness/ inside the checkout. Each host restores its LLVM
+# 23.1.7 toolchain with the harness's tools, takes the pinned GUI.Forms
+# source (third_party/gui-forms.lock.json) with its published compiler cache
+# where the lock names one, builds Plan Paint and packages; tests are not
+# run (compile-only release CI, 2026-11-17). "Plan Paint CI summary" always
+# reports and is the check branch protection requires.
+#
+# Runners: a Linux x64 job runs on the self-hosted NUC (the label in the org
+# variable LINUX_X64_RUNNER) for a same-repository event, and on GitHub's
+# ubuntu-24.04 for a fork's pull request or while the variable is unset. The
+# CI freeze (org variable CI_FREEZE=1) keeps linux-x64 only, the platform
+# that runs on the NUC, and publishes nothing.
 on:
   push:
     branches: [main]
@@ -28,13 +35,13 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   prepare:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
       publish: ${{ steps.version.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         id: checkout
       - name: Select one tested publication version
         id: version
@@ -46,6 +53,13 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_publication.py
           python3 -m unittest discover -s tests -p test_package_windows.py
+      # The pins repeat one another where nothing else checks it: the
+      # harness commit in every reusable workflow call, a full EMSDK_PYTHON.
+      - name: Check that the pins agree
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: |
+          python3 -B -m unittest discover -s tests -p test_pins.py
+          python3 -B scripts/check_pins.py
       # The std:: weak-spots S1 rules with their shrink-only allowance
       # (tools/std_rules.toml).
       - name: Check the standard-library rules
@@ -54,7 +68,7 @@ jobs:
   # The harness's spelling and lifetime checks over first-party C++. The
   # @commit must equal harness.lock.
   house-style:
-    uses: malkuth-software/template_harness/.github/workflows/harness-house-style.yml@5c95a7710f4ec8970cc58698ce259ed41e14ff6a
+    uses: malkuth-software/template_harness/.github/workflows/harness-house-style.yml@d58704eb965f32b59c7ba17a933d3d0e6c801a5d
     with:
       product_path: .
       paths: src tests
@@ -64,25 +78,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: windows-2022
-            platform: windows-x64
-            shell: bash
-          - runner: macos-15
-            platform: macos-arm64
-            shell: bash
-          - runner: ubuntu-24.04
-            platform: linux-x64
-            shell: bash
-          - runner: ubuntu-24.04-arm
-            platform: linux-arm64
-            shell: bash
-    runs-on: ${{ matrix.runner }}
+        # The CI freeze (org variable CI_FREEZE=1) keeps linux-x64 only, the
+        # platform that runs on the self-hosted NUC (runs-on below).
+        include: >-
+          ${{ fromJSON(vars.CI_FREEZE == '1'
+          && '[{"runner": "ubuntu-24.04", "platform": "linux-x64", "shell": "bash"}]'
+          || '[{"runner": "windows-2022", "platform": "windows-x64", "shell": "bash"},
+          {"runner": "macos-15", "platform": "macos-arm64", "shell": "bash"},
+          {"runner": "ubuntu-24.04", "platform": "linux-x64", "shell": "bash"},
+          {"runner": "ubuntu-24.04-arm", "platform": "linux-arm64", "shell": "bash"}]') }}
+    runs-on: ${{ matrix.runner == 'ubuntu-24.04' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || matrix.runner }}
     timeout-minutes: 90
     defaults:
       run:
         shell: ${{ matrix.shell }}
     env:
+      # macOS builds use the macOS 15 SDK (owner ruling, 2026-12-04); the image's
+      # default Xcode may move to 26, so name Xcode 16.4 (SDK 15.5) explicitly.
+      DEVELOPER_DIR: ${{ startsWith(matrix.runner, 'macos') && '/Applications/Xcode_16.4.app/Contents/Developer' || '' }}
+      # own_runtime.py and the cache restore read GUI.Forms' releases.
+      GH_TOKEN: ${{ github.token }}
       PAINT_RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
       BUILD_JOBS: 2
       PAINT_CLIPBOARD_TEST_ISOLATED: 1
@@ -95,7 +110,7 @@ jobs:
       HARNESS_PROJECT: ${{ github.workspace }}/template_harness/projects/plan-paint.toml
       HARNESS_WORKSPACE: ${{ github.workspace }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # The harness at the commit harness.lock pins, at template_harness/.
       - name: Read the harness pin
         id: harness
@@ -103,7 +118,7 @@ jobs:
         run: |
           echo "repository=$(sed -n 's/^repository = "\(.*\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
           echo "commit=$(sed -n 's/^commit = "\([0-9a-f]\{40\}\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: ${{ steps.harness.outputs.repository }}
           ref: ${{ steps.harness.outputs.commit }}
@@ -114,7 +129,7 @@ jobs:
         env:
           COMMIT: ${{ steps.harness.outputs.commit }}
         run: test "$(git -C template_harness rev-parse HEAD)" = "$COMMIT"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       # The Windows tools the harness pins (harness/windows_toolchain.json: LLVM
@@ -175,6 +190,24 @@ jobs:
         with:
           path: ${{ steps.pinned-toolchain-key.outputs.path }}
           key: ${{ steps.pinned-toolchain-key.outputs.key }}
+      # The patched ld64.lld harness/toolchain.lock pins (LLVM 23.1.7 with
+      # llvm/llvm-project PR #225055; the harness's docs/patched-linker.md):
+      # an Actions cache keyed by the asset's SHA-256, then pinned_lld.py,
+      # which downloads it from the public release on a miss and checks it
+      # either way. The harness's cmake/llvm.cmake finds it in the same
+      # directory (<workspace>/.toolchain/lld/<sha256>) and checks it again.
+      - name: Name the pinned macOS linker
+        id: pinned-lld
+        if: runner.os == 'macOS'
+        run: python3 template_harness/harness/pinned_lld.py ci-outputs >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        if: runner.os == 'macOS'
+        with:
+          path: ${{ steps.pinned-lld.outputs.directory }}
+          key: plan-paint-pinned-lld-${{ steps.pinned-lld.outputs.sha256 }}
+      - name: Fetch and verify the pinned macOS linker
+        if: runner.os == 'macOS'
+        run: python3 template_harness/harness/pinned_lld.py path
       # The project file's [linux_packages.paint] and the pinned LLVM release archive;
       # the downloaded packages are kept per runner image.
       - name: Name the Linux package cache
@@ -250,6 +283,10 @@ jobs:
         run: python template_harness/harness/compiler_identity.py
       - name: Fetch the pinned GUI.Forms source
         run: python3 scripts/fetch-gui-forms.py
+      # The checkout is the pinned commit, and it builds with the harness
+      # harness.lock pins (scripts/check_pins.py).
+      - name: Check the GUI.Forms checkout against the pins
+        run: python3 -B scripts/check_pins.py --gui-forms gui_forms
       # Windows builds x86_64-pc-windows-msvc on STXlib's own runtime, as
       # GUI.Forms 1.0 does (no MinGW runtime, Visual C++ tools or Windows
       # SDK): the pinned LLVM archive gives only the compiler (clang, lld), and
@@ -257,12 +294,18 @@ jobs:
       # STXlib's C and Windows runtime from the STXlib commit its stx pin
       # names, and sets the toolchain's three locations in the environment.
       # Cached per pin and recipe, with the key GUI.Forms' CI uses.
+      # The key GUI.Forms' own CI names the runtime by (own_runtime.py key:
+      # the STXlib and libc++ pins, the recipe and the target).
+      - name: Name the own runtime's cache key
+        id: own-runtime-key
+        if: runner.os == 'Windows'
+        run: python gui_forms/tools/own_runtime.py key --github-output
       - uses: actions/cache/restore@v4
         id: own-runtime
         if: runner.os == 'Windows'
         with:
           path: .ci/own-runtime
-          key: gui-own-runtime-v1-${{ steps.compiler.outputs.identity }}-${{ hashFiles('gui_forms/stx.lock', 'gui_forms/tools/own_runtime.py', 'gui_forms/cmake/llvm-windows-msvc.cmake', 'gui_forms/cmake/llvm-windows-msvc-own.cmake') }}
+          key: gui-own-runtime-v2-${{ steps.compiler.outputs.identity }}-${{ steps.own-runtime-key.outputs.key }}
       - name: Build STXlib's own runtime and libc++ for the Windows target
         id: own-runtime-build
         if: runner.os == 'Windows'
@@ -303,6 +346,8 @@ jobs:
           echo "CCACHE_DIR=$cache_dir" >> "$GITHUB_ENV"
           echo "CCACHE_BASEDIR=$cache_base" >> "$GITHUB_ENV"
           echo "CCACHE_COMPILERCHECK=content" >> "$GITHUB_ENV"
+          # As GUI.Forms' CI fills the caches the lock names.
+          echo "CCACHE_SLOPPINESS=pch_defines,time_macros,locale" >> "$GITHUB_ENV"
           ccache --zero-stats
       - uses: actions/cache@v4
         with:
@@ -366,7 +411,7 @@ jobs:
         run: sh scripts/native-build.sh package '${{ matrix.platform }}'
       # Workflow artifacts beginning plan-paint- belong to the harness
       # (projects/plan-paint.toml artifact_prefix), so packages are packages-*.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: packages-${{ matrix.platform }}
           path: |
@@ -374,7 +419,7 @@ jobs:
             dist/*.pkg
             dist/*.tar.gz
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: native-checks-${{ matrix.platform }}
@@ -383,16 +428,17 @@ jobs:
             .build/native/native-canvas.png
           include-hidden-files: true
   release:
-    if: needs.prepare.outputs.publish == 'true'
+    # Never under the CI freeze, which builds linux-x64 alone.
+    if: needs.prepare.outputs.publish == 'true' && vars.CI_FREEZE != '1'
     needs: [prepare, house-style, application]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     concurrency:
       group: paint-publication
       cancel-in-progress: false
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/download-artifact@v4
         with:
           pattern: packages-*
@@ -410,7 +456,7 @@ jobs:
     name: Plan Paint CI summary
     if: always()
     needs: [prepare, house-style, application, release]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     steps:
       - name: Require every job to have passed
         env:

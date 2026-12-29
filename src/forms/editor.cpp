@@ -250,7 +250,7 @@ gf::MenuItemSpec Editor::menu_item(const std::string& id, const std::string& tex
     mark_command(*command, id);
     // The shortcut column shows the key the editor's own key handling
     // answers (Editor::on_key_preview); the menu does not bind it.
-    if (!shortcut.empty()) (*command).set_shortcut(shortcut);
+    if (!shortcut.empty()) (*command).set_declared_shortcut(shortcut);
     menu_subscriptions_.push_back((*command).invoked().subscribe(
         *this, gf::Delegate<const gf::CommandInvocation&>::bind<Editor, &Editor::command_invoked>(*this)));
     commands_.push_back(command);

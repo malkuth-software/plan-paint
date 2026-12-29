@@ -1,5 +1,8 @@
-# PLACEHOLDER until the conformance rebase: the commit below is the pre-conformance pin. The rebase
-# writes the one template_harness main commit that GUI.Forms and every product pin (CONFORMANCE_PREP.md).
+# The template_harness commit Plan Paint builds with: the one the pinned
+# GUI.Forms commit's own harness.lock names, because GUI.Forms' tools, run
+# from gui_forms/, find the harness beside it at template_harness/
+# (GUI.Forms tools/harness_link.py). Move it with the GUI.Forms pin;
+# scripts/check_pins.py checks both, and every reusable workflow's @commit.
 [harness]
 repository = "malkuth-software/template_harness"
-commit = "4d387edeb8461e95c6f2f057a9ce6dbdd6539e16"
+commit = "d58704eb965f32b59c7ba17a933d3d0e6c801a5d"

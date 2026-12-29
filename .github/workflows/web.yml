@@ -5,6 +5,10 @@ name: Web build
 # tools/web_ci.sh: the native build-time tools a cross build runs (cached
 # by the pin), then emsdk at the release GUI.Forms pins and the
 # paint-web-site target. Two jobs, each inside 30 minutes.
+#
+# Runners: both jobs run on the self-hosted NUC (the label in the org
+# variable LINUX_X64_RUNNER) for a same-repository event, and on GitHub's
+# ubuntu-24.04 for a fork's pull request or while the variable is unset.
 on:
   pull_request:
     branches: [main]
@@ -21,7 +25,7 @@ env:
 jobs:
   host-tools:
     name: Native build-time tools
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     env:
       CC: clang
@@ -35,20 +39,20 @@ jobs:
       HARNESS_PROJECT: ${{ github.workspace }}/template_harness/projects/plan-paint.toml
       HARNESS_WORKSPACE: ${{ github.workspace }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # The tools follow the GUI.Forms pin alone.
       - uses: actions/cache/restore@v4
         id: tools
         with:
           path: host-tools.tar
-          key: paint-web-host-tools-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
+          key: paint-web-host-tools-v2-${{ hashFiles('third_party/gui-forms.lock.json', 'harness.lock') }}
       - name: Read the harness pin
         id: harness
         if: steps.tools.outputs.cache-hit != 'true'
         run: |
           echo "repository=$(sed -n 's/^repository = "\(.*\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
           echo "commit=$(sed -n 's/^commit = "\([0-9a-f]\{40\}\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: steps.tools.outputs.cache-hit != 'true'
         with:
           repository: ${{ steps.harness.outputs.repository }}
@@ -97,15 +101,17 @@ jobs:
           path: .ccache
           key: paint-web-host-tools-ccache-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
           restore-keys: paint-web-host-tools-ccache-v1-
+      - name: Check the GUI.Forms checkout against the pins
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: python3 -B scripts/check_pins.py --gui-forms gui_forms
       - name: Build the native tools
         if: steps.tools.outputs.cache-hit != 'true'
         run: sh gui_forms/tools/web_ci.sh host-tools "$GITHUB_WORKSPACE/.build/web-host-tools"
+      # Every tool the host-tools build recorded (gui_forms_host_tools.cmake),
+      # the record and the stx package's tools, at the paths the record names.
       - name: Pack the tools
         if: steps.tools.outputs.cache-hit != 'true'
-        run: |
-          tar -cf host-tools.tar .build/web-host-tools/gui_forms_host_tools.cmake \
-            .build/web-host-tools/gui_forms_form_compiler .build/web-host-tools/gui_forms_theme_check \
-            .build/web-host-tools/gui_forms_stock_icon_generator .build/web-host-tools/stx-package/stx/bin
+        run: sh gui_forms/tools/web_ci.sh pack .build/web-host-tools host-tools.tar
       - uses: actions/cache/save@v4
         if: steps.tools.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
         with:
@@ -116,7 +122,7 @@ jobs:
         with:
           path: host-tools.tar
           key: ${{ steps.tools.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: web-host-tools
           path: host-tools.tar
@@ -124,12 +130,15 @@ jobs:
   site:
     name: Plan Paint web site
     needs: host-tools
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     env:
-      EMSDK_PYTHON: python3
+      # A full path: Emscripten makes EMSDK_PYTHON absolute against each
+      # emcc's working directory, so a bare name breaks the nested emcc that
+      # fills an empty cache (GUI.Forms 0c880f45c; scripts/check_pins.py).
+      EMSDK_PYTHON: /usr/bin/python3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/download-artifact@v4
         with:
           name: web-host-tools
@@ -143,7 +152,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: emsdk
-          key: emsdk-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.emsdk.outputs.version }}
+          key: emsdk-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.emsdk.outputs.version }}-${{ hashFiles('gui_forms/tools/emsdk-patches/*.patch') }}
       # dav1d builds through meson (libavif's LocalDav1d, an Emscripten cross
       # file: cmake/ImportFormats.cmake).
       - name: Install Ninja and meson
@@ -152,7 +161,7 @@ jobs:
         run: sh gui_forms/tools/web_ci.sh emsdk "$GITHUB_WORKSPACE/emsdk"
       - name: Build the web site
         run: sh gui_forms/tools/web_ci.sh paint "$GITHUB_WORKSPACE/emsdk" "$GITHUB_WORKSPACE/.build/web-host-tools" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/.build/web"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: plan-paint-web-site
           path: .build/web/site
