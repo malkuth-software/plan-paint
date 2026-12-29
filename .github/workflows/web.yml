@@ -149,7 +149,7 @@ jobs:
       # compiler checks, the try_compile output), which the job log omits.
       - name: Keep the configure log
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: plan-paint-web-configure-log
           path: .build/web/CMakeFiles/CMakeConfigureLog.yaml
