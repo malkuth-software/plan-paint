@@ -130,8 +130,10 @@ endfunction()
 # Writes the meson cross file for dav1d on macOS built on the Linux build host
 # (STXlib's cmake/macos-from-linux.cmake: arm64-apple-macos14.0 against
 # STXlib's generated declarations, no Apple file) and sets `out` to its path.
-# The compiler carries the toolchain's linker (ld64.lld by --ld-path), so meson
-# finds a Mach-O linker; its link checks (has_function) take libSystem's stub
+# Meson links with the toolchain's linker (c_ld: ld64.lld, which meson hands to
+# clang as --ld-path only when it links; on the compiler line it would be an
+# unused argument, which meson's probes make an error, so dav1d would find no
+# atomics); its link checks (has_function) take libSystem's stub
 # STXMAC_SYSTEM_STUB, which lists every function the declarations carry,
 # since meson links without the toolchain's link launcher.
 function(rainstar_dav1d_macos_cross_file out)
@@ -142,7 +144,8 @@ function(rainstar_dav1d_macos_cross_file out)
   endif()
   set(file "${CMAKE_BINARY_DIR}/dav1d-macos-from-linux.meson")
   file(WRITE "${file}" "[binaries]
-c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}', '--no-default-config', '-fuse-ld=lld', '--ld-path=${CMAKE_LINKER}', '-Wno-unused-command-line-argument']
+c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}', '--no-default-config', '-Wno-unused-command-line-argument']
+c_ld = '${CMAKE_LINKER}'
 ar = '${CMAKE_AR}'
 strip = '${CMAKE_STRIP}'
 
