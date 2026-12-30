@@ -174,8 +174,6 @@ class Ribbon final : public gui_forms::Control {
     // The structure last given to set_tabs (tab, group and command IDs and
     // tab texts); set_tabs runs only when it changes.
     std::string tabs_signature_;
-    // The inputs the kept tab structure was built from; empty until the first build.
-    stxlib::Optional<TabInputs> tabs_built_for_;
     // What update_panels last laid out for: the selected tab and whether the plane shows.
     bool panels_known_ = false;
     std::string panels_tab_;
@@ -247,6 +245,8 @@ class Ribbon final : public gui_forms::Control {
         bool operator==(const TabInputs&) const = default;
     };
     [[nodiscard]] TabInputs tab_inputs() const;
+    // The inputs the kept tab structure was built from; empty until the first build.
+    stxlib::Optional<TabInputs> tabs_built_for_;
     // Rebuilds the tabs only when their inputs differ from the last build's.
     void synchronize_tab_structure();
     void bind_hosted();
