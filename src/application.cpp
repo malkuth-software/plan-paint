@@ -1523,7 +1523,7 @@ void Application::dialogs() {
         ImGui::Separator();
         ImGui::Spacing();
         ImGui::TextUnformatted("Plan Paint\n\nAuthor: Astra\nSponsor: Rainstar\n\n"
-                               "Copyright (c) 2026 joshuah.rainstar@gmail.com\n"
+                               "Copyright (c) 2026 Malkuth Software, LLC\n"
                                "Licensed under the PolyForm Noncommercial License 1.0.0.\n"
                                "Free for non-commercial use; see LICENSE for the terms.\n\n"
                                "An independent implementation inspired by Windows 7/10 Paint. "

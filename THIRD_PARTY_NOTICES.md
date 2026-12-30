@@ -1,6 +1,6 @@
 # Third-party notices
 
-Plan Paint's original code is MIT, Copyright (c) 2026 joshuah.rainstar@gmail.com.
+Plan Paint's original code is MIT, Copyright (c) 2026 Malkuth Software, LLC.
 
 - PlaySuite paper generator, `falseywinchnet/games` commit `c5ea5a658c99042d4eed0aa800e910abadd9e131`: MIT License - Modified, Copyright (c) 2026 Joshuah Rainstar. The unmodified source and license are in `vendor/playsuite-paper`; packages include `licenses/PlaySuite-paper-LICENSE.txt`.
 
