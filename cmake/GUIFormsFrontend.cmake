@@ -211,7 +211,7 @@ if(EMSCRIPTEN)
     VERBATIM)
   # What the program fetches when it needs it: the translations, and
   # GUI.Forms' fallback faces (GUI_FORMS_ON_DEMAND_FONT_FILES), each with a
-  # gzip copy.
+  # brotli copy.
   get_property(paint_on_demand_fonts GLOBAL PROPERTY GUI_FORMS_ON_DEMAND_FONT_FILES)
   set(paint_fetched_outputs)
   set(paint_fetched_names)
@@ -232,7 +232,7 @@ if(EMSCRIPTEN)
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_web_languages} "${paint_site}/languages"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_on_demand_fonts} "${paint_site}/gui_forms/fonts"
     COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=${paint_fetched_list}"
-            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
+            "-DNODE=${GUI_FORMS_WEB_NODE}" -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
     DEPENDS ${paint_web_languages} ${paint_on_demand_fonts}
     COMMENT "Copying the files Plan Paint fetches on demand"
     VERBATIM)
@@ -245,17 +245,17 @@ if(EMSCRIPTEN)
     VERBATIM)
   # The program and its .wasm (and nothing else of the build directory),
   # then page.json, whose version names this module
-  # (packaging/web/write_page_json.cmake), then the gzip copies. Every path in the site is
+  # (packaging/web/write_page_json.cmake), then the brotli copies. Every path in the site is
   # relative, so it works from any folder of any host.
   add_custom_target(paint-web-site ALL
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:plan-paint>"
             "$<TARGET_FILE_DIR:plan-paint>/plan_paint.wasm" "${paint_site}"
     COMMAND ${CMAKE_COMMAND} "-DTEMPLATE=${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "-DSITE=${paint_site}"
             "-DRELEASE=${PAINT_RELEASE_VERSION}" -P "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
-    # gzip copies of what the page downloads, which the shell's .htaccess
-    # sends to a client that accepts gzip (GUI.Forms cmake/web_precompress.cmake).
+    # brotli copies of what the page downloads, which the shell
+    # asks for by URL (GUI.Forms cmake/web_precompress.cmake, page.json "compression").
     COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=plan_paint.wasm|plan_paint.js|assets.data|assets.js|shell.js"
-            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
+            "-DNODE=${GUI_FORMS_WEB_NODE}" -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
     DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs} ${paint_fetched_outputs}
             "${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
     COMMENT "Assembling the Plan Paint site in ${paint_site}"
