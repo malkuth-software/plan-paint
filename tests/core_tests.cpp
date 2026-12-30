@@ -8,6 +8,7 @@
 #include "paint_tools.hpp"
 #include "safe_file.hpp"
 #include "text_session.hpp"
+#include <iterator>
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -1316,7 +1317,8 @@ void test_guides_masks_and_path_swap() {
             "inner-void lasso selects only the enclosed center background");
     paint::Document lifted;
     lifted.new_image(4, 1);
-    lifted.image.pixels = {{19, 35, 97, 121}, {70, 90, 110, 255}, {13, 22, 33, 0}, {7, 8, 9, 255}};
+    const paint::Color lifted_pixels[] = {{19, 35, 97, 121}, {70, 90, 110, 255}, {13, 22, 33, 0}, {7, 8, 9, 255}};
+    std::copy(std::begin(lifted_pixels), std::end(lifted_pixels), lifted.image.pixels.begin());
     const paint::Image original = lifted.image;
     paint::SelectionMask feather;
     feather.bounds = {0, 0, 4, 1};

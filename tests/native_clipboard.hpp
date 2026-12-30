@@ -1,5 +1,6 @@
 #pragma once
 #include "forms/editor.hpp"
+#include <iterator>
 #include <algorithm>
 #include <chrono>
 #include <filesystem>
@@ -22,7 +23,8 @@ class NativeClipboardExchange {
     static Image specimen() {
         Image image;
         image.reset(4, 1);
-        image.pixels = {{231, 7, 91, 0}, {10, 90, 200, 37}, {80, 120, 160, 128}, {255, 1, 33, 255}};
+        const Color pixels[] = {{231, 7, 91, 0}, {10, 90, 200, 37}, {80, 120, 160, 128}, {255, 1, 33, 255}};
+        std::copy(std::begin(pixels), std::end(pixels), image.pixels.begin());
         return image;
     }
     void signal(const char* name) {

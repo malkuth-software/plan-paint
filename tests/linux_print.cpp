@@ -1,4 +1,6 @@
 #include "forms/linux_desktop.hpp"
+#include <algorithm>
+#include <iterator>
 #include <iostream>
 #include <stdexcept>
 int main(int argc, char** argv) {
@@ -8,7 +10,8 @@ int main(int argc, char** argv) {
         }
         paint::Image image;
         image.reset(2, 2);
-        image.pixels = {{255, 0, 0, 255}, {0, 255, 0, 255}, {0, 0, 255, 255}, {255, 0, 255, 0}};
+        const paint::Color pixels[] = {{255, 0, 0, 255}, {0, 255, 0, 255}, {0, 0, 255, 255}, {255, 0, 255, 0}};
+        std::copy(std::begin(pixels), std::end(pixels), image.pixels.begin());
         paint::forms::LinuxPrintSettings settings;
         settings.width_mm = 200;
         settings.height_mm = 100;

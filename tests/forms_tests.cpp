@@ -4453,7 +4453,7 @@ void direct_path_curve_editing() {
         require((*fixture.window).request_focus((*fixture.window).find("edit-path-nodes")),
                 "curve editing fixture cannot focus the ribbon control");
         const paint::CurveGeometry original = editor.document.path.segments[index].geometry;
-        const std::vector<paint::Color> pixels = editor.document.image.pixels;
+        const paint::PixelBuffer pixels = editor.document.image.pixels;
         const std::size_t undo = editor.document.undo_history.size();
         const paint::Point middle = original.at(.5);
         fixture.click(middle.x, middle.y);
@@ -4841,7 +4841,7 @@ void spirograph_accessible_pegs() {
     require(editor.spiro.pegs[0].width == 4 && editor.spiro.pegs[0].loaded &&
                 editor.spiro.pegs[0].ink.b == 190 && !editor.canvas().has_pointer_capture(),
             "accessible peg resize loses ink or captures the pointer");
-    const std::vector<paint::Color> blank = editor.document.image.pixels;
+    const paint::PixelBuffer blank = editor.document.image.pixels;
     routed_button(window, "spiro-holes-menu");
     require(window.find("popup-spiro-hole-3") != nullptr, "numbered hole choices are missing");
     require(window.perform_semantic_action("popup-spiro-hole-3", gf::SemanticAction::press),
@@ -4943,7 +4943,7 @@ void spirograph_lift_controls(int guide = 0, int insert = paint::spiro_default_i
     const double rotation = editor.spiro.wheel_rotation(editor.spiro.angle);
     const paint::Point support = editor.spiro.center;
     const std::uint64_t revision = editor.document.revision;
-    const std::vector<paint::Color> blank = editor.document.image.pixels;
+    const paint::PixelBuffer blank = editor.document.image.pixels;
     routed_button(window, "spiro-lift");
     require(editor.spiro_lift && selected(window, "spiro-lift"),
             "Lift wheel does not expose its active mode");
@@ -5022,7 +5022,7 @@ void spirograph_resize_controls(int guide = 0, int insert = paint::spiro_default
     open_tab(window, "spiro-tab");
     editor.spiro.seat(0, {true, true, {180, 40, 70, 255}, 3});
     editor.spiro.angle = .75;
-    const std::vector<paint::Color> original = editor.document.image.pixels;
+    const paint::PixelBuffer original = editor.document.image.pixels;
     const std::uint64_t revision = editor.document.revision;
     const std::shared_ptr<gf::NumericUpDown> scale =
         std::dynamic_pointer_cast<gf::NumericUpDown>(find_control(window, "spiro-scale"));
@@ -5083,7 +5083,7 @@ void spirograph_apparatus_and_ink() {
     editor.settings.rotate_view = true;
     editor.rotate_view(.35);
     const std::uint64_t revision = editor.document.revision;
-    const std::vector<paint::Color> blank = editor.document.image.pixels;
+    const paint::PixelBuffer blank = editor.document.image.pixels;
     for (int h : {0, 2}) {
         const gf::Rect tray = bounds_of(window, h == 0 ? "spiro-peg-1" : "spiro-peg-4");
         const gf::Point from{tray.x + tray.width / 2, tray.y + tray.height / 2};
@@ -5171,7 +5171,7 @@ void spirograph_apparatus_and_ink() {
                     "spirograph ink escapes active selection in rotated view");
         }
     }
-    const std::vector<paint::Color> drawn = editor.document.image.pixels;
+    const paint::PixelBuffer drawn = editor.document.image.pixels;
     editor.execute("undo");
     require(std::memcmp(blank.data(), editor.document.image.pixels.data(),
                         blank.size() * sizeof(paint::Color)) == 0,
@@ -5687,7 +5687,7 @@ void working_view_coordinates_and_reset() {
     editor.settings.rotate_view = true;
     editor.refresh();
     editor.execute("fit");
-    const std::vector<paint::Color> before = editor.document.image.pixels;
+    const paint::PixelBuffer before = editor.document.image.pixels;
     const std::uint64_t revision = editor.document.revision;
     for (double angle : {0.2, 1.5707963267948966, -1.9, 3.141592653589793}) {
         editor.rotate_view(angle);
@@ -5720,7 +5720,7 @@ void working_view_coordinates_and_reset() {
     fixture.drag(25.5, 25.5, 70.5, 45.5);
     require(!white(editor.document.image.get(25, 25)) && !white(editor.document.image.get(70, 45)),
             "painting in rotated view writes the original document coordinates");
-    const std::vector<paint::Color> painted = editor.document.image.pixels;
+    const paint::PixelBuffer painted = editor.document.image.pixels;
     const std::uint64_t painted_revision = editor.document.revision;
     const gf::Point handle = editor.canvas().point_to_window(editor.canvas().rotation_handle());
     window.dispatch_pointer({gf::PointerAction::down, gf::PointerButton::secondary, handle});
@@ -7003,7 +7003,7 @@ void custom_pattern_canvas_is_independent() {
     paint::forms::Editor& editor = *fixture.editor;
     gf::Window& window = *fixture.window;
     editor.document.image.set(9, 9, {55, 99, 123, 255});
-    const std::vector<paint::Color> original = editor.document.image.pixels;
+    const paint::PixelBuffer original = editor.document.image.pixels;
     const std::uint64_t revision = editor.document.revision;
     const double zoom = editor.canvas().zoom.read();
     editor.toggle_pattern_canvas();
