@@ -22,6 +22,6 @@ opportunity to create useful works.
 Author: Astra
 Sponsor: Rainstar
 
-Copyright (c) 2026 Malkuth Software, LLC
+Copyright (c) 2026 joshuah.rainstar@gmail.com
 Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE and
 THIRD_PARTY_NOTICES.md.

@@ -1,4 +1,4 @@
-// PolyForm Noncommercial License 1.0.0 (LICENSE). Copyright (c) 2026 Malkuth Software, LLC.
+// PolyForm Noncommercial License 1.0.0 (LICENSE). Copyright (c) 2026 joshuah.rainstar@gmail.com.
 // Native adaptation by Astra, sponsored by Joshuah. Thanks to Hashem.
 #include "warp.hpp"
 #include <algorithm>

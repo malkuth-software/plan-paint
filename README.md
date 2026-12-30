@@ -240,7 +240,7 @@ Tests cover image editing, formats, numerical transforms, transparency, real UI 
 
 **Sponsor:** Rainstar
 
-Original code, documentation and artwork are copyright © 2026 Malkuth Software, LLC. You may use, study, modify and share the software, pursuant to the terms in [LICENSE](LICENSE) (PolyForm Noncommercial License 1.0.0). Dependencies retain their [third-party notices](THIRD_PARTY_NOTICES.md).
+Original code, documentation and artwork are copyright © 2026 joshuah.rainstar@gmail.com. You may use, study, modify and share the software, pursuant to the terms in [LICENSE](LICENSE) (PolyForm Noncommercial License 1.0.0). Dependencies retain their [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Plan Paint is an independent implementation. Microsoft and Windows are trademarks of Microsoft Corporation; no Microsoft Paint source code or icon assets are included.
 

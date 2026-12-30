@@ -13,7 +13,7 @@ gf::ProgramIdentity plan_paint_identity() {
     identity.vendor = "Malkuthsoft";
     identity.website = "https://malkuthsoft.com";
     // The About box's first licence line and its credits (forms/about.form).
-    identity.copyright = "Copyright (c) 2026 Malkuth Software, LLC";
+    identity.copyright = "Copyright (c) 2026 joshuah.rainstar@gmail.com";
     identity.credits = "Author: Astra. Sponsor: Rainstar.";
     return identity;
 }
