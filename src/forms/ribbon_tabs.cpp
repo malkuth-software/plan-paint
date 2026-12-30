@@ -907,6 +907,59 @@ void Ribbon::set_tool_tab_width(double width) {
     apply_tabs();
 }
 
+Ribbon::TabInputs Ribbon::tab_inputs() const {
+    TabInputs inputs;
+    inputs.fonts = font_paths_.size();
+    inputs.tool_tab_width = tool_tab_width_;
+    inputs.attached = attached_window() != nullptr;
+    if (inputs.attached) {
+        inputs.scale = (*attached_window()).scale();
+    }
+    const std::map<std::string, gf::ImageId>::const_iterator primary = images_.find("primary-material");
+    if (primary != images_.end()) {
+        inputs.primary = (*primary).second;
+    }
+    const std::map<std::string, gf::ImageId>::const_iterator secondary = images_.find("secondary-material");
+    if (secondary != images_.end()) {
+        inputs.secondary = (*secondary).second;
+    }
+    const std::map<std::string, gf::ImageId>::const_iterator dropper = images_.find("dropper");
+    if (dropper != images_.end()) {
+        inputs.dropper = (*dropper).second;
+    }
+    if (shapes_.gallery && !(*shapes_.gallery).items().empty()) {
+        inputs.first_shape = (*shapes_.gallery).items()[0].image;
+    }
+    const std::shared_ptr<Editor> editor = editor_.lock();
+    if (!editor) {
+        return inputs;
+    }
+    const Document& document = (*editor).document;
+    inputs.editor = true;
+    inputs.tool = document.tool;
+    inputs.family = (*editor).brush_family;
+    inputs.brush = document.ink.brush;
+    inputs.eraser = (*editor).eraser_mode;
+    inputs.placement = (*editor).stamp_placement_active();
+    inputs.peg = (*editor).spiro.selected_peg >= 0;
+    inputs.stamp = document.stamp_shape;
+    inputs.shape = document.shape;
+    inputs.selection = document.selection.active;
+    inputs.sticky = (*editor).text.active && (*editor).text.note.has_value();
+    inputs.stops = (*editor).fill_gradient.stops.size();
+    return inputs;
+}
+
+void Ribbon::synchronize_tab_structure() {
+    const TabInputs inputs = tab_inputs();
+    if (tabs_built_for_.present() && *tabs_built_for_.value() == inputs) {
+        return;
+    }
+    apply_tabs();
+    // Building may load the dropper icon; the kept inputs are the ones the build saw after it.
+    tabs_built_for_ = stxlib::Optional<TabInputs>::of(tab_inputs());
+}
+
 // Gives set_tabs the structure for the editor's state when it differs from
 // the last, then binds the hosted controls it made.
 void Ribbon::apply_tabs() {

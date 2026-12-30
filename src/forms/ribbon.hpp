@@ -1,5 +1,6 @@
 #pragma once
 #include "document.hpp"
+#include "paint_tools.hpp"
 #include <gui_forms/basic_controls.hpp>
 #include <gui_forms/commands/gallery_command/gallery_command.hpp>
 #include <gui_forms/controls/anchored_overlay_layer.hpp>
@@ -173,6 +174,8 @@ class Ribbon final : public gui_forms::Control {
     // The structure last given to set_tabs (tab, group and command IDs and
     // tab texts); set_tabs runs only when it changes.
     std::string tabs_signature_;
+    // The inputs the kept tab structure was built from; empty until the first build.
+    stxlib::Optional<TabInputs> tabs_built_for_;
     // What update_panels last laid out for: the selected tab and whether the plane shows.
     bool panels_known_ = false;
     std::string panels_tab_;
@@ -220,6 +223,32 @@ class Ribbon final : public gui_forms::Control {
     gui_forms::RibbonTabSpec gradient_tab();
     gui_forms::RibbonTabSpec superimpose_tab();
     void apply_tabs();
+    // What build_tabs reads, and nothing else: the tab structure is built when this changes
+    // (a tool, brush family, selection, text session, stop count, font, material image or
+    // scale), kept, and refresh only presents it. Laid out on change, never per event.
+    struct TabInputs {
+        bool editor = false;
+        Tool tool = Tool::Select;
+        BrushFamily family = BrushFamily::Additive;
+        Brush brush = Brush::Round;
+        EraserMode eraser = EraserMode::Hard;
+        bool placement = false;
+        bool peg = false;
+        StampShape stamp = StampShape{};
+        Shape shape = Shape::Rectangle;
+        bool selection = false;
+        bool sticky = false;
+        std::size_t fonts = 0;
+        std::size_t stops = 0;
+        double tool_tab_width = 0;
+        bool attached = false;
+        double scale = 0;
+        gui_forms::ImageId primary, secondary, dropper, first_shape;
+        bool operator==(const TabInputs&) const = default;
+    };
+    [[nodiscard]] TabInputs tab_inputs() const;
+    // Rebuilds the tabs only when their inputs differ from the last build's.
+    void synchronize_tab_structure();
     void bind_hosted();
     std::shared_ptr<gui_forms::Command> command(const std::string& id, const std::string& text);
     gui_forms::MenuItemSpec menu_item(const std::string& id, const std::string& text);

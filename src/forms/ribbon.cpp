@@ -423,6 +423,7 @@ void Ribbon::on_attached_to_window() {
     fill_stamp_shapes();
     fill_gradient_presets();
     tabs_signature_.clear();
+    tabs_built_for_ = stxlib::Optional<TabInputs>::none();
     synchronize();
 }
 
@@ -777,7 +778,7 @@ void Ribbon::synchronize() {
         font_paths_.push_back(face);
     }
     update_color_images();
-    apply_tabs();
+    synchronize_tab_structure();
     synchronize_tab_sets();
     synchronize_commands();
     synchronize_galleries();
