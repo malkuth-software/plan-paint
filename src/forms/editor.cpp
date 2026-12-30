@@ -78,8 +78,8 @@ bool point_inside(Rect rectangle, Point point) {
 Image validated_clipboard_image(const gf::HostImage& source) {
     const std::uint64_t pixels = static_cast<std::uint64_t>(source.width) * source.height;
     const std::uint64_t row_bytes = static_cast<std::uint64_t>(source.width) * sizeof(Color);
-    if (source.width == 0 || source.height == 0 || source.width > 16384 || source.height > 16384 ||
-        pixels > 64000000 || source.row_bytes < row_bytes ||
+    if (!image_size_admitted(static_cast<std::int64_t>(source.width), static_cast<std::int64_t>(source.height)) ||
+        pixels > static_cast<std::uint64_t>(image_max_pixels) || source.row_bytes < row_bytes ||
         source.row_bytes > std::numeric_limits<std::size_t>::max() ||
         (source.height > 0 && source.row_bytes > source.pixels.size() / source.height)) {
         throw std::runtime_error(tr("the-clipboard-image-has-invalid-or", "The clipboard image has invalid or unsafe pixel geometry."));
@@ -970,6 +970,11 @@ void Editor::release_gesture() {
     carpet_stroke_.clear();
     (*canvas_).set_pointer_capture(false);
 }
+void Editor::settle_held_gesture() {
+    if (path_node_ >= 0 || path_swap_handle_ >= 0 || curve_handle_ >= 0 || resize_handle_ >= 0 || moving_selection_) {
+        release_gesture();
+    }
+}
 void Editor::finish_controls(bool deselect) {
     if (stamp_placement_) {
         reset_stamp();
@@ -1619,7 +1624,21 @@ void Editor::move(Point point) {
     }
     if (document.tool == Tool::Pencil || document.tool == Tool::Brush || document.tool == Tool::Fill ||
         document.tool == Tool::Stamp) {
-        constrain_paint(document.image, paint_base_, guide, atlas_painting() && atlas_preserve_alpha);
+        // A pencil or brush segment changed only the pixels round it (the damage published
+        // below); a fill, a stamp or a wrapped atlas stroke may have changed any.
+        Rect stroke_area{};
+        if ((document.tool == Tool::Pencil || document.tool == Tool::Brush) && !(atlas_painting() && atlas_wrap)) {
+            int reach = gesture_ink_.size + 3;
+            if (document.tool == Tool::Brush && brush_family == BrushFamily::Heal) {
+                reach = gesture_ink_.size * 2 + 5;
+            }
+            stroke_area = rectangle(last_, point);
+            stroke_area.x -= reach;
+            stroke_area.y -= reach;
+            stroke_area.w += reach * 2;
+            stroke_area.h += reach * 2;
+        }
+        constrain_paint(document.image, paint_base_, guide, atlas_painting() && atlas_preserve_alpha, stroke_area);
     }
     if (document.tool == Tool::Eraser && atlas_painting() && atlas_preserve_alpha) {
         constrain_paint(document.image, paint_base_, Guide{}, true);
@@ -2552,6 +2571,9 @@ void Editor::execute(const std::string& command) {
         if (command == "undo" || command == "redo") { (*pattern_canvas_).undo(command == "redo"); }
         return;
     }
+    // Delete, cut, rotate, flip, crop and the rest may commit or replace the path, the curve or
+    // the selection that a held drag indexes: no command runs under one.
+    settle_held_gesture();
     try {
         if (command == "sticky-new-paper" && text.note) {
             ++(*text.note).seed;

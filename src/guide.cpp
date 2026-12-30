@@ -181,12 +181,14 @@ static SelectionMask expand_lasso_void(const Image& image, const std::vector<Poi
     const Point center{(left + right) * 0.5, (top + bottom) * 0.5};
     int seed = -1;
     double nearest = std::numeric_limits<double>::max();
+    PolygonRow row;
     for (int y = std::max(0, static_cast<int>(std::floor(top)));
          y < std::min(image.height, static_cast<int>(std::ceil(bottom))); ++y) {
+        row.cross(polygon, y + 0.5);
         for (int x = std::max(0, static_cast<int>(std::floor(left)));
              x < std::min(image.width, static_cast<int>(std::ceil(right))); ++x) {
             const double distance = std::hypot(x + 0.5 - center.x, y + 0.5 - center.y);
-            if (distance < nearest && inside_polygon(polygon, x + 0.5, y + 0.5)) {
+            if (distance < nearest && row.inside(x + 0.5)) {
                 nearest = distance;
                 seed = y * image.width + x;
             }
@@ -262,21 +264,36 @@ SelectionMask tighten_lasso(const Image& image, const std::vector<Point>& polygo
     const std::size_t size = static_cast<std::size_t>(width) * height;
     std::vector<std::uint8_t> inside(size, 0), connected(size, 0);
     std::vector<Lab> labs(size), boundary;
+    // The lasso's coverage by rows (each row's crossings once), then its boundary band from
+    // that mask: an inside pixel with a neighbour outside lies within about a pixel and a half
+    // of the outline. Rows times edges plus the pixels, not pixels times edges.
+    PolygonRow row;
     for (int y = 0; y < height; ++y) {
+        row.cross(polygon, result.bounds.y + y + 0.5);
         for (int x = 0; x < width; ++x) {
             const std::size_t index = static_cast<std::size_t>(y) * width + x;
-            const Point point{result.bounds.x + x + 0.5, result.bounds.y + y + 0.5};
-            if (!inside_polygon(polygon, point.x, point.y)) {
+            if (!row.inside(result.bounds.x + x + 0.5)) {
                 continue;
             }
             inside[index] = 1;
             labs[index] = to_oklab(image.get(result.bounds.x + x, result.bounds.y + y));
-            double distance = 2;
-            for (std::size_t edge = 0; edge < polygon.size(); ++edge) {
-                distance = std::min(
-                    distance, edge_distance(point, polygon[edge], polygon[(edge + 1) % polygon.size()]));
+        }
+    }
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            const std::size_t index = static_cast<std::size_t>(y) * width + x;
+            if (!inside[index]) {
+                continue;
             }
-            if (distance <= 1.5) {
+            bool edge = false;
+            for (int dy = -1; dy <= 1 && !edge; ++dy) {
+                for (int dx = -1; dx <= 1 && !edge; ++dx) {
+                    const int nx = x + dx, ny = y + dy;
+                    edge = nx < 0 || ny < 0 || nx >= width || ny >= height ||
+                           !inside[static_cast<std::size_t>(ny) * width + nx];
+                }
+            }
+            if (edge) {
                 boundary.push_back(labs[index]);
             }
         }
@@ -416,6 +433,23 @@ double Guide::blocked(int x, int y) const {
     }
     return std::clamp(width * 0.5 + 0.5 - distance, 0.0, 1.0);
 }
+double Guide::blocked_on_row(int x, int y, const PolygonRow& row) const {
+    if (!selection.coverage.empty() || nodes.size() < 2) {
+        return blocked(x, y);
+    }
+    const std::vector<Point>& outline = boundary();
+    const Point point{x + 0.5, y + 0.5};
+    if (fill && closed && row.inside(point.x)) {
+        return 1;
+    }
+    double distance = std::numeric_limits<double>::max();
+    const std::size_t edges = closed ? outline.size() : outline.size() - 1;
+    for (std::size_t index = 0; index < edges; ++index) {
+        distance =
+            std::min(distance, edge_distance(point, outline[index], outline[(index + 1) % outline.size()]));
+    }
+    return std::clamp(width * 0.5 + 0.5 - distance, 0.0, 1.0);
+}
 const std::vector<Point>& Guide::boundary() const {
     return segments.empty() ? nodes : curved_boundary;
 }
@@ -520,14 +554,53 @@ void Guide::translate(Point delta) {
     selection.bounds.y += static_cast<int>(std::lround(delta.y));
     rebuild_boundary();
 }
-void constrain_paint(Image& image, const Image& base, const Guide& guide, bool preserve_alpha) {
+void constrain_paint(Image& image, const Image& base, const Guide& guide, bool preserve_alpha, Rect area) {
     if (image.width != base.width || image.height != base.height || (!guide.active() && !preserve_alpha)) {
         return;
     }
-    for (int y = 0; y < image.height; ++y) {
-        for (int x = 0; x < image.width; ++x) {
+    int x0 = 0, y0 = 0, x1 = image.width, y1 = image.height;
+    if (area.w > 0 && area.h > 0) {
+        x0 = std::clamp(area.x, 0, image.width);
+        y0 = std::clamp(area.y, 0, image.height);
+        x1 = std::clamp(area.x + area.w, 0, image.width);
+        y1 = std::clamp(area.y + area.h, 0, image.height);
+    }
+    // A node guide reaches no further than half its width and a half pixel past its outline's
+    // box: beyond it blocked() is 0, so those pixels are left as painted without a test.
+    const bool node_guide = guide.selection.coverage.empty() && guide.nodes.size() >= 2 && !guide.boundary().empty();
+    double reach_left = 0, reach_top = 0, reach_right = 0, reach_bottom = 0;
+    if (node_guide) {
+        const std::vector<Point>& outline = guide.boundary();
+        reach_left = reach_right = outline.front().x;
+        reach_top = reach_bottom = outline.front().y;
+        for (const Point& point : outline) {
+            reach_left = std::min(reach_left, point.x);
+            reach_right = std::max(reach_right, point.x);
+            reach_top = std::min(reach_top, point.y);
+            reach_bottom = std::max(reach_bottom, point.y);
+        }
+        const double pad = guide.width * 0.5 + 0.5;
+        reach_left -= pad;
+        reach_top -= pad;
+        reach_right += pad;
+        reach_bottom += pad;
+    }
+    PolygonRow row;
+    for (int y = y0; y < y1; ++y) {
+        const double centre_y = y + 0.5;
+        const bool row_reached = node_guide && centre_y >= reach_top && centre_y <= reach_bottom;
+        if (row_reached && guide.fill && guide.closed) {
+            row.cross(guide.boundary(), centre_y);
+        }
+        for (int x = x0; x < x1; ++x) {
             const std::size_t index = static_cast<std::size_t>(y) * image.width + x;
-            Color color = interpolate_pixel(image.pixels[index], base.pixels[index], guide.blocked(x, y));
+            double blocked = 0;
+            if (!node_guide) {
+                blocked = guide.active() ? guide.blocked(x, y) : 0.0;
+            } else if (row_reached && x + 0.5 >= reach_left && x + 0.5 <= reach_right) {
+                blocked = guide.blocked_on_row(x, y, row);
+            }
+            Color color = interpolate_pixel(image.pixels[index], base.pixels[index], blocked);
             if (preserve_alpha) {
                 color.a = base.pixels[index].a;
                 if (!color.a) {

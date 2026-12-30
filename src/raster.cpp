@@ -380,6 +380,29 @@ bool inside_polygon(const std::vector<Point>& points, double x, double y) {
     }
     return inside;
 }
+void PolygonRow::cross(const std::vector<Point>& points, double y) {
+    crossings_.clear();
+    if (points.size() < 3) {
+        return;
+    }
+    std::size_t previous = points.size() - 1;
+    for (std::size_t i = 0; i < points.size(); ++i) {
+        const Point a = points[i];
+        const Point b = points[previous];
+        if ((a.y > y) != (b.y > y)) {
+            const double crossing = (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x;
+            crossings_.push_back(crossing);
+        }
+        previous = i;
+    }
+    std::sort(crossings_.begin(), crossings_.end());
+}
+bool PolygonRow::inside(double x) const {
+    // inside_polygon toggles once for every crossing to the right of x (x < crossing).
+    const std::vector<double>::const_iterator first_right = std::upper_bound(crossings_.begin(), crossings_.end(), x);
+    const std::ptrdiff_t right = crossings_.end() - first_right;
+    return (right % 2) == 1;
+}
 static void polygon_native(Image& image, const std::vector<Point>& points, const Ink& ink,
                            bool outline, bool fill, Brush fill_brush,
                            const Ink* fill_material, RasterSpace space,

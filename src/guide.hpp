@@ -37,9 +37,15 @@ struct Guide {
     void clear();
     bool active() const;
     double blocked(int x, int y) const;
+    // blocked(x, y) for a node guide, with `row` already crossed at y + 0.5 through boundary():
+    // the inside test is a search of the row's crossings, not a walk of the outline.
+    double blocked_on_row(int x, int y, const PolygonRow& row) const;
     void translate(Point delta);
 };
-void constrain_paint(Image& image, const Image& base, const Guide& guide, bool preserve_alpha);
+// Holds the painted `image` to the guide (and to the base's alpha when asked) over `area`, the
+// pixels the stroke may have changed; an empty area is the whole picture. Outside the outline's
+// reach a node guide blocks nothing, and those pixels are not tested.
+void constrain_paint(Image& image, const Image& base, const Guide& guide, bool preserve_alpha, Rect area = {});
 struct FloatingSelection;
 void stencil_flood(Image& image, Point point, const Ink& ink, const Guide& guide, bool wrap,
                    const FloatingSelection* selection = nullptr, const Gradient* gradient = nullptr);

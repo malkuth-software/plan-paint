@@ -737,6 +737,9 @@ class Editor final : public gui_forms::Control {
     void move(Point point);
     void end(Point point);
     void release_gesture();
+    // A held knob, handle, resize or move drag points into the document by index; a command
+    // that may replace what it points into ends it first. Every command passes through here.
+    void settle_held_gesture();
     // Says, in a model act's reply, that a floating shape was dropped.
     void report_floating_cancelled();
     void zoom(double factor, gui_forms::Point anchor);
