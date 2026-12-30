@@ -56,7 +56,11 @@ macro(rainstar_dav1d_meson_arguments)
   # Meson drops an -isystem that names one of the compiler's default include
   # directories, and clang's resource directory is one, so the toolchain's
   # -nostdinc and -isystem <resource>/include become -nostdlibinc: the
-  # system directories go, and clang's own headers stay.
+  # system directories go, and clang's own headers stay. They must stay first,
+  # as the toolchain has them (the macOS declarations' limits.h takes INT_MIN
+  # and the rest from clang's), and -nostdlibinc puts them after every
+  # -isystem, so the toolchain's other -isystem directories become -idirafter:
+  # after clang's headers, in the same order, still system headers.
   execute_process(COMMAND "${CMAKE_C_COMPILER}" --target=${CMAKE_C_COMPILER_TARGET} -print-resource-dir
     OUTPUT_VARIABLE resource_dir OUTPUT_STRIP_TRAILING_WHITESPACE)
   file(TO_CMAKE_PATH "${resource_dir}/include" resource_include)
@@ -67,7 +71,7 @@ macro(rainstar_dav1d_meson_arguments)
     if(after_isystem)
       set(after_isystem FALSE)
       if(NOT word_path STREQUAL resource_include)
-        list(APPEND kept "-isystem" "${word}")
+        list(APPEND kept "-idirafter" "${word}")
       endif()
     elseif(word STREQUAL "-isystem")
       set(after_isystem TRUE)
