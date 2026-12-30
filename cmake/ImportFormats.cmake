@@ -247,7 +247,9 @@ endforeach()
 FetchContent_Declare(avif
   URL https://codeload.github.com/AOMediaCodec/libavif/tar.gz/refs/tags/v1.4.2
   URL_HASH SHA256=2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+  # LocalDav1d keeps the CROSS_FILE set above (cmake/PatchLocalDav1d.cmake).
+  PATCH_COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_LIST_DIR}/PatchLocalDav1d.cmake")
 FetchContent_MakeAvailable(avif)
 unset(CROSS_FILE)
 
