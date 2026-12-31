@@ -1,0 +1,5 @@
+
+# cp36 integrator only (never committed): the offscreen capture program.
+add_executable(pp-capture "${PROJECT_SOURCE_DIR}/pp_capture/pp_capture.cpp")
+target_link_libraries(pp-capture PRIVATE paint_forms)
+gui_forms_add_theme(pp-capture themes/plan-paint FUNCTION plan_paint_theme NAMESPACE paint)
