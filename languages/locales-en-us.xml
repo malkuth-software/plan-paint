@@ -200,7 +200,6 @@ DynaPuff, Bubble Sans, Anton and Titan One are bundled poster fonts. Outline let
     <term name="clipboard">Clipboard</term>
     <term name="clone-exactly">Clone exactly</term>
     <term name="close">Close</term>
-    <term name="close-paint-help">Close Paint Help</term>
     <term name="cloud-callout">Cloud callout</term>
     <term name="cobblestones">Cobblestones</term>
     <term name="color">Color</term>
@@ -889,6 +888,7 @@ Guide, the drafting triangle beside Path, protects artwork without entering the 
     <term name="set-source">Set source</term>
     <term name="settings">Settings</term>
     <term name="settings-ellipsis">Settings…</term>
+    <term name="settings-store-could-not-save">The settings could not be saved to the settings store.</term>
     <term name="shadow">Shadow</term>
     <term name="shape">Shape</term>
     <term name="shapes">Shapes</term>
