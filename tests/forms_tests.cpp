@@ -6339,6 +6339,87 @@ void english_language_recovery() {
             "language picker requests every choice rather than an unexplained short list");
 }
 
+// The class: a language chosen in Settings is in force at once, for every
+// pack, and the open editor keeps its state through the change. From the
+// default English, each pack in turn is chosen with the Materials tab
+// selected and the help book open; afterwards the same tab is selected and
+// named in the new language, the same help viewer is still open and shows
+// its labels in it, and the stored setting names the pack. No restart and
+// no reload: the editor and its window are the ones made before the change.
+void language_switch_keeps_state_for_every_pack() {
+    const std::filesystem::path catalogs = std::filesystem::path(__FILE__).parent_path().parent_path() / "languages";
+    paint::initialize_language(catalogs, "en-us");
+    const std::vector<paint::LanguageInfo> packs = paint::available_languages();
+    std::size_t switched = 0;
+    for (std::size_t pack = 0; pack < packs.size(); ++pack) {
+        const std::string tag = packs[pack].tag;
+        if (tag == "en-us") {
+            continue;
+        }
+        paint::initialize_language(catalogs, "en-us");
+        Fixture fixture;
+        paint::forms::Editor& editor = *fixture.editor;
+        gf::Window& window = *fixture.window;
+        editor.settings.language = "en-us";
+        editor.settings.storage_path =
+            (std::filesystem::temp_directory_path() / ("plan-paint-language-switch-" + tag + ".txt")).string();
+        editor.settings.save();
+        routed_button(window, "help");
+        window.perform_layout();
+        const std::shared_ptr<gf::HelpBookViewer> viewer =
+            std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
+        require(editor.show_help && viewer != nullptr && (*viewer).labels().home == "Home",
+                "the help book opens in English before the change");
+        const std::shared_ptr<paint::forms::Ribbon> ribbon =
+            std::dynamic_pointer_cast<paint::forms::Ribbon>(window.find("ribbon"));
+        require(ribbon != nullptr, "Plan Paint's ribbon is in the window");
+        (*ribbon).select_tab("patterns-tab");
+        window.perform_layout();
+        const stxlib::Optional<std::size_t> tab_before = (*ribbon_bar(window)).selected_tab.read();
+        require(tab_before.present() && (*ribbon).selected_tab_id() == "patterns-tab", "the Materials tab is selected");
+
+        editor.execute("settings");
+        window.perform_layout();
+        const std::shared_ptr<gf::ComboBox> choices =
+            std::dynamic_pointer_cast<gf::ComboBox>(find_control(window, "settings-language"));
+        require(choices != nullptr && (*choices).items.read().size() == packs.size() + 1,
+                "Settings offers every pack after Use system language");
+        (*choices).selected_index = stxlib::Optional<std::size_t>::of(pack + 1);
+        (*require_button(window, "dialog-ok")).perform_click();
+        window.perform_layout();
+
+        require(paint::current_language().tag == tag, "the chosen pack is in force at once: " + tag);
+        const std::shared_ptr<paint::forms::Ribbon> remade =
+            std::dynamic_pointer_cast<paint::forms::Ribbon>(window.find("ribbon"));
+        const std::shared_ptr<gf::Ribbon> bar = ribbon_bar(window);
+        const stxlib::Optional<std::size_t> tab_after = (*bar).selected_tab.read();
+        require(remade != nullptr && (*remade).selected_tab_id() == "patterns-tab" && tab_after.present() &&
+                    *tab_after.value() == *tab_before.value(),
+                "the selected tab survives the change: " + tag);
+        const std::string materials = paint::tr("materials", "Materials");
+        require((*bar).tabs()[*tab_after.value()].text == materials, "the selected tab is named in the new pack: " + tag);
+        const std::shared_ptr<gf::HelpBookViewer> after =
+            std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
+        const std::string home = paint::tr("home", "Home");
+        const std::string contents = paint::tr("help-contents", "Contents");
+        require(editor.show_help && after == viewer, "the open help viewer stays open through the change: " + tag);
+        require((*after).labels().home == home && (*after).labels().contents == contents,
+                "the open help viewer shows the new pack's labels: " + tag);
+        // Every pack names at least one of the three otherwise than English,
+        // so the comparisons above see a change, not English twice.
+        require(materials != "Materials" || home != "Home" || contents != "Contents",
+                "the pack translates what the test compares: " + tag);
+        paint::EditorSettings restored;
+        restored.storage_path = editor.settings.storage_path;
+        restored.load();
+        require(editor.settings.language == tag && restored.language == tag, "the choice is stored: " + tag);
+        std::filesystem::remove(editor.settings.storage_path);
+        ++switched;
+    }
+    require(switched + 1 == packs.size() && switched >= 22, "every translated pack was switched to");
+    paint::initialize_language(catalogs, "en-us");
+}
+
 void scroll_distance_bounds_and_settings() {
     Fixture fixture;
     paint::forms::Editor& editor = *fixture.editor;
@@ -7748,6 +7829,7 @@ int main(int argc, char** argv) {
         recovery_editor_contracts();
         scroll_distance_bounds_and_settings();
         english_language_recovery();
+        language_switch_keeps_state_for_every_pack();
         stamp_material_keeps_one_hardness_mask();
         compact_ribbon_keeps_icons_and_fields();
         file_tab_backstage_and_menu();
