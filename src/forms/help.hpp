@@ -48,10 +48,9 @@ std::unique_ptr<gui_forms::HelpBookSystem> make_help_system();
 gui_forms::HelpBookViewerLabels help_viewer_labels();
 gui_forms::HelpBookLabels help_book_labels();
 // The language in force, after a change at run time: the system's
-// translation (or the built-in English) and the docked viewer's labels. The
-// system's own options keep the labels it was made with, so a help window
-// or a popup opened later shows those until Plan Paint starts again.
-void apply_help_language(gui_forms::HelpBookSystem& system, gui_forms::HelpBookViewer& docked);
+// translation (or the built-in English) and its labels, which every viewer,
+// popup and help window takes (HelpBookSystem::relabel).
+void apply_help_language(gui_forms::HelpBookSystem& system);
 // The language in force's help records as a GUI.Forms locale file: each
 // record whose title or body the language pack translates, under the
 // pack's tag and direction. Empty for English.

@@ -174,7 +174,7 @@ gf::HelpBookLabels help_book_labels() {
     labels.close = tr("help-close", "Close help");
     return labels;
 }
-void apply_help_language(gf::HelpBookSystem& system, gf::HelpBookViewer& docked) {
+void apply_help_language(gf::HelpBookSystem& system) {
     const std::string translation = help_translation_xml();
     if (translation.empty()) {
         system.use_built_in_language(true);
@@ -182,7 +182,8 @@ void apply_help_language(gf::HelpBookSystem& system, gf::HelpBookViewer& docked)
         system.use_built_in_language(false);
         static_cast<void>(system.load_translation(translation));
     }
-    docked.set_labels(help_viewer_labels());
+    system.relabel(help_viewer_labels(), help_book_labels(), tr("help-more", "More..."),
+                   tr("plan-paint-help", "Plan Paint Help"));
 }
 std::unique_ptr<gf::HelpBookSystem> make_help_system() {
     gf::HelpBookSystemOptions options{};

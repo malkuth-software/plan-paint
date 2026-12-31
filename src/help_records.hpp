@@ -473,10 +473,10 @@ inline constexpr gui_forms::HelpTopicRecord help_records[] = {
      "socket, or the first empty socket. [Fill pegs](spiro-fill \"show\") loads ink. On the pattern "
      "canvas, arrow keys choose a pixel, Space paints black, and Enter paints white.\n"
      "\n"
-     "Choose [Language](settings-language \"show\") in Settings and restart Plan Paint to apply it. "
-     "Use system language follows the operating system preference list. English is built into the "
-     "application and remains available when a translation file is missing. Translation files live "
-     "in the languages folder.",
+     "Choose [Language](settings-language \"show\") in Settings; the interface changes to it as soon "
+     "as Settings closes. Use system language follows the operating system preference list. English "
+     "is built into the application and remains available when a translation file is missing. Translation "
+     "files live in the languages folder.",
      gui_forms::HelpTopicPlace::after(gui_forms::StableIdLiteral("help.dithering"))},
 };
 // Each record's English as help_content.hpp gives it, the key of its
@@ -898,9 +898,10 @@ inline constexpr HelpRecordSource help_record_sources[] = {
      "socket, or the first empty socket. Fill pegs loads ink. On the pattern canvas, arrow keys "
      "choose a pixel, Space paints black, and Enter paints white.\n"
      "\n"
-     "Choose Language in Settings and restart Plan Paint to apply it. Use system language follows "
-     "the operating system preference list. English is built into the application and remains available "
-     "when a translation file is missing. Translation files live in the languages folder."},
+     "Choose Language in Settings; the interface changes to it as soon as Settings closes. Use system "
+     "language follows the operating system preference list. English is built into the application "
+     "and remains available when a translation file is missing. Translation files live in the languages "
+     "folder."},
 };
 // Each Show me link the records hold, in record order: the record, the
 // word the prose says and the command it shows. A translated body gets
@@ -1122,7 +1123,7 @@ inline constexpr HelpCommandSource help_command_sources[] = {
     {"settings-canvas-controls", "Canvas controls",
      "Choose Settings > Canvas controls to draw without holding a pointer button."},
     {"settings-language", "Language",
-     "Choose Language in Settings and restart Plan Paint to apply it."},
+     "Choose Language in Settings; the interface changes to it as soon as Settings closes."},
     {"settings-recovery", "Crash recovery",
      "Crash recovery is on by default, with a 60-second interval; Settings accepts 15 to 600 seconds."},
     {"settings-rotate-view", "Enable canvas rotation handle",
@@ -1240,7 +1241,7 @@ inline constexpr std::string_view help_built_in_xml =
     "    <control name=\"save\" text=\"Save\" help-line=\"Save writes the complete sheet.\"/>\n"
     "    <control name=\"secondary\" text=\"Alt\" help-line=\"Primary and Alt each hold one material: Solid, No color, a brush, or a pattern.\"/>\n"
     "    <control name=\"settings-canvas-controls\" text=\"Canvas controls\" help-line=\"Choose Settings &gt; Canvas controls to draw without holding a pointer button.\"/>\n"
-    "    <control name=\"settings-language\" text=\"Language\" help-line=\"Choose Language in Settings and restart Plan Paint to apply it.\"/>\n"
+    "    <control name=\"settings-language\" text=\"Language\" help-line=\"Choose Language in Settings; the interface changes to it as soon as Settings closes.\"/>\n"
     "    <control name=\"settings-recovery\" text=\"Crash recovery\" help-line=\"Crash recovery is on by default, with a 60-second interval; Settings accepts 15 to 600 seconds.\"/>\n"
     "    <control name=\"settings-rotate-view\" text=\"Enable canvas rotation handle\" help-line=\"File &gt; Settings &gt; Enable canvas rotation handle enables a grip on the background outside a visible canvas corner.\"/>\n"
     "    <control name=\"show-grid\" text=\"Gridlines\" help-line=\"G: Gridlines\"/>\n"

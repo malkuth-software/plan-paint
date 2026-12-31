@@ -318,7 +318,7 @@ void Editor::apply_language() {
     (*ribbon_).synchronize();
     (*ribbon_).select_tab(tab);
     (*ribbon_).set_minimized(minimized);
-    if (help_system_) { apply_help_language(*help_system_, *(*help_).viewer()); }
+    if (help_system_) { apply_help_language(*help_system_); }
     apply_canvas_control_texts();
     apply_own_texts();
     refresh();

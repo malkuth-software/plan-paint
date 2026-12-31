@@ -443,8 +443,8 @@ inline constexpr HelpTopic help_topics[] = {
      "focused, arrow keys move the drawing position and Space clicks. Undo removes the last completed "
      "mark.\n\nActivate a peg size with the keyboard or an accessibility action to place a peg in the "
      "selected socket, or the first empty socket. Fill pegs loads ink. On the pattern canvas, arrow keys "
-     "choose a pixel, Space paints black, and Enter paints white.\n\nChoose Language in Settings and restart "
-     "Plan Paint to apply it. Use system language follows the operating system preference list. English is "
+     "choose a pixel, Space paints black, and Enter paints white.\n\nChoose Language in Settings; the "
+     "interface changes to it as soon as Settings closes. Use system language follows the operating system preference list. English is "
      "built into the application and remains available when a translation file is missing. Translation files "
      "live in the languages folder.", false,
      "help.language-accessible",
