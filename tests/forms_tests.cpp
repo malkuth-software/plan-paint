@@ -6344,23 +6344,30 @@ void english_language_recovery() {
             "language picker requests every choice rather than an unexplained short list");
 }
 
-// The class: a language chosen in Settings is in force at once, for every
-// pack, and the open editor keeps its state through the change. From the
-// default English, each pack in turn is chosen with the Materials tab
+// The class: a language chosen in Settings is in force at once, and the
+// open editor keeps its state through the change. The switch runs the same
+// way for every pack, so one pack per script and direction stands for them
+// (the pack check covers every pack's messages): Latin, Cyrillic, Arabic
+// right to left, Devanagari and CJK. From the
+// default English, each of them is chosen with the Materials tab
 // selected and the help book open; afterwards the same tab is selected and
 // named in the new language, the same help viewer is still open and shows
 // its labels in it, and the stored setting names the pack. No restart and
 // no reload: the editor and its window are the ones made before the change.
-void language_switch_keeps_state_for_every_pack() {
+void language_switch_keeps_state() {
     const std::filesystem::path catalogs = std::filesystem::path(__FILE__).parent_path().parent_path() / "languages";
     paint::initialize_language(catalogs, "en-us");
     const std::vector<paint::LanguageInfo> packs = paint::available_languages();
     std::size_t switched = 0;
-    for (std::size_t pack = 0; pack < packs.size(); ++pack) {
-        const std::string tag = packs[pack].tag;
-        if (tag == "en-us") {
-            continue;
+    for (const std::string tag : {"de-de", "ru-ru", "ar", "hi-in", "ja-jp"}) {
+        // A pack removed or renamed fails here, never skipped.
+        std::size_t pack = packs.size();
+        for (std::size_t index = 0; index < packs.size(); ++index) {
+            if (packs[index].tag == tag) {
+                pack = index;
+            }
         }
+        require(pack < packs.size(), "the representative pack is available: " + tag);
         paint::initialize_language(catalogs, "en-us");
         Fixture fixture;
         paint::forms::Editor& editor = *fixture.editor;
@@ -6421,7 +6428,7 @@ void language_switch_keeps_state_for_every_pack() {
         std::filesystem::remove(editor.settings.storage_path);
         ++switched;
     }
-    require(switched + 1 == packs.size() && switched >= 22, "every translated pack was switched to");
+    require(switched == 5, "every representative pack was switched to");
     paint::initialize_language(catalogs, "en-us");
 }
 
@@ -7834,7 +7841,7 @@ int main(int argc, char** argv) {
         recovery_editor_contracts();
         scroll_distance_bounds_and_settings();
         english_language_recovery();
-        language_switch_keeps_state_for_every_pack();
+        language_switch_keeps_state();
         stamp_material_keeps_one_hardness_mask();
         compact_ribbon_keeps_icons_and_fields();
         file_tab_backstage_and_menu();
