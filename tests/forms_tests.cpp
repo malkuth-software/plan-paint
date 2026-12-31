@@ -41,6 +41,11 @@ void require(bool condition, const char* message) {
         throw std::runtime_error(message);
     }
 }
+void require(bool condition, const std::string& message) {
+    if (!condition) {
+        throw std::runtime_error(message);
+    }
+}
 bool white(paint::Color color) {
     return paint::equal(color, {255, 255, 255, 255});
 }
