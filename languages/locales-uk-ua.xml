@@ -113,6 +113,7 @@ Microsoft і Windows — торговельні марки Microsoft Corporation
     <term name="brushes">Пензлі</term>
     <term name="burst">Спалах</term>
     <term name="buttons">Ґудзики</term>
+    <term name="bytes-fragment" origin="model"> байт</term>
     <term name="calligraphy-1">Каліграфія 1</term>
     <term name="calligraphy-2">Каліграфія 2</term>
     <term name="calligraphy-brush-1">Каліграфічний пензель 1</term>
@@ -605,6 +606,7 @@ Plan Paint — назва програми починаючи з версії 1.
     <term name="oil">Олія</term>
     <term name="oil-brush">Олійний пензель</term>
     <term name="ok">Гаразд</term>
+    <term name="oklab-lightness" origin="model">Світлість OKLab</term>
     <term name="one-or-more">Один або більше</term>
     <term name="opacity">Непрозорість</term>
     <term name="opacity-percent">Непрозорість %</term>
@@ -663,9 +665,19 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="paint-help-f1">Довідка Paint (F1)</term>
     <term name="paint-load">Кількість фарби</term>
     <term name="palette">Палітра</term>
+    <term name="palette-afterglow" origin="model">Вечірня заграва</term>
+    <term name="palette-arcade" origin="model">Аркада</term>
+    <term name="palette-bordeaux" origin="model">Бордо</term>
+    <term name="palette-camo" origin="model">Камуфляж</term>
     <term name="palette-conversion">Перетворення палітри</term>
     <term name="palette-ellipsis">Палітра…</term>
     <term name="palette-entries">Елементи палітри</term>
+    <term name="palette-glue" origin="model">Клей</term>
+    <term name="palette-lagoon" origin="model">Лагуна</term>
+    <term name="palette-ochre" origin="model">Охра</term>
+    <term name="palette-phosphor" origin="model">Люмінофор</term>
+    <term name="palette-porcelain" origin="model">Порцеляна</term>
+    <term name="palette-royal" origin="model">Королівський</term>
     <term name="paper-color">Колір паперу</term>
     <term name="paper-size-and-margins-in-millimetres">Розмір паперу та поля в міліметрах. Зображення вміщується по центру.</term>
     <term name="paper-texture">Текстура паперу</term>
@@ -694,6 +706,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="phase">Фаза</term>
     <term name="pick-on-canvas">Вибрати на полотні</term>
     <term name="pile-sheet-depth-mm">Глибина ворсу / тканини (mm)</term>
+    <term name="pill" origin="model">Капсула</term>
     <term name="pink-border-image-bounds-pixels-outside">Рожева рамка: межі зображення. Пікселі зовні обрізаються.</term>
     <term name="pixels">Пікселі</term>
     <term name="pixels-fragment"> пікселів</term>
@@ -892,6 +905,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="set-source">Задати джерело</term>
     <term name="settings">Параметри</term>
     <term name="settings-ellipsis">Параметри…</term>
+    <term name="settings-store-could-not-save" origin="model">Не вдалося зберегти параметри у сховищі параметрів.</term>
     <term name="shadow">Тінь</term>
     <term name="shape">Фігура</term>
     <term name="shapes">Фігури</term>
@@ -937,6 +951,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="spray-can">Розпилювач</term>
     <term name="sprite-grid">Сітка спрайтів…</term>
     <term name="sprite-sheet-grid">Сітка аркуша спрайтів</term>
+    <term name="square" origin="model">Квадрат</term>
     <term name="square-288">Квадрат 288</term>
     <term name="square-48">Квадрат 48</term>
     <term name="stabilizer">Стабілізатор</term>
@@ -1034,6 +1049,7 @@ Plan Paint поширюється за ліцензією PolyForm Noncommercial
     <term name="undo">Скасувати дію</term>
     <term name="undo-ctrl-command-z">Скасувати дію (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Незавершений малюнок можна відновити: Файл &gt; Відновити незавершений малюнок…</term>
+    <term name="unknown" origin="model">Невідомо</term>
     <term name="unset-guide">Прибрати напрямну</term>
     <term name="untitled">Без назви</term>
     <term name="up">Угору</term>

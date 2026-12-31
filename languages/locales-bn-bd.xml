@@ -113,6 +113,7 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
     <term name="brushes">তুলি</term>
     <term name="burst">বিস্ফোরণ</term>
     <term name="buttons">বোতাম</term>
+    <term name="bytes-fragment" origin="model"> বাইট</term>
     <term name="calligraphy-1">সুলেখন 1</term>
     <term name="calligraphy-2">সুলেখন 2</term>
     <term name="calligraphy-brush-1">সুলেখন তুলি 1</term>
@@ -605,6 +606,7 @@ PNG, JPEG, সরাসরি রঙের BMP, অসংকুচিত RGB/RGB
     <term name="oil">তেলরং</term>
     <term name="oil-brush">তেলরঙের তুলি</term>
     <term name="ok">ঠিক আছে</term>
+    <term name="oklab-lightness" origin="model">OKLab উজ্জ্বলতা</term>
     <term name="one-or-more">এক বা একাধিক</term>
     <term name="opacity">অস্বচ্ছতা</term>
     <term name="opacity-percent">অস্বচ্ছতা %</term>
@@ -663,9 +665,19 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="paint-help-f1">Paint সহায়তা (F1)</term>
     <term name="paint-load">রঙের পরিমাণ</term>
     <term name="palette">প্যালেট</term>
+    <term name="palette-afterglow" origin="model">গোধূলি আভা</term>
+    <term name="palette-arcade" origin="model">আর্কেড</term>
+    <term name="palette-bordeaux" origin="model">বোর্দো</term>
+    <term name="palette-camo" origin="model">ক্যামো</term>
     <term name="palette-conversion">প্যালেট রূপান্তর</term>
     <term name="palette-ellipsis">প্যালেট…</term>
     <term name="palette-entries">প্যালেটের রং</term>
+    <term name="palette-glue" origin="model">আঠা</term>
+    <term name="palette-lagoon" origin="model">উপহ্রদ</term>
+    <term name="palette-ochre" origin="model">গেরুয়া</term>
+    <term name="palette-phosphor" origin="model">ফসফর</term>
+    <term name="palette-porcelain" origin="model">চীনামাটি</term>
+    <term name="palette-royal" origin="model">রাজকীয়</term>
     <term name="paper-color">কাগজের রং</term>
     <term name="paper-size-and-margins-in-millimetres">কাগজের মাপ ও মার্জিন মিলিমিটারে। ছবিটি কেন্দ্রে মানানসই করে রাখা হয়।</term>
     <term name="paper-texture">কাগজের বুনট</term>
@@ -694,6 +706,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="phase">দশা</term>
     <term name="pick-on-canvas">ক্যানভাসে বাছুন</term>
     <term name="pile-sheet-depth-mm">রোঁয়া / স্তরের গভীরতা (mm)</term>
+    <term name="pill" origin="model">ক্যাপসুল</term>
     <term name="pink-border-image-bounds-pixels-outside">গোলাপি সীমানা: ছবির সীমা। বাইরের পিক্সেল কাটা যাবে।</term>
     <term name="pixels">পিক্সেল</term>
     <term name="pixels-fragment"> পিক্সেল</term>
@@ -892,6 +905,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="set-source">উৎস স্থির করুন</term>
     <term name="settings">সেটিংস</term>
     <term name="settings-ellipsis">সেটিংস…</term>
+    <term name="settings-store-could-not-save" origin="model">সেটিংস ভান্ডারে সেটিংস সংরক্ষণ করা যায়নি।</term>
     <term name="shadow">ছায়া</term>
     <term name="shape">আকৃতি</term>
     <term name="shapes">আকৃতি</term>
@@ -937,6 +951,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="spray-can">স্প্রে ক্যান</term>
     <term name="sprite-grid">স্প্রাইট গ্রিড…</term>
     <term name="sprite-sheet-grid">স্প্রাইট শিট গ্রিড</term>
+    <term name="square" origin="model">বর্গ</term>
     <term name="square-288">বর্গ 288</term>
     <term name="square-48">বর্গ 48</term>
     <term name="stabilizer">স্ট্রোক স্থিতিকারক</term>
@@ -1034,6 +1049,7 @@ Plan Paint PolyForm Noncommercial License 1.0.0-এর অধীনে লাই
     <term name="undo">পূর্বাবস্থায় ফেরান</term>
     <term name="undo-ctrl-command-z">পূর্বাবস্থায় ফেরান (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">অসমাপ্ত শিল্পকর্ম উদ্ধার করা যায়: ফাইল &gt; অসমাপ্ত শিল্পকর্ম উদ্ধার করুন…</term>
+    <term name="unknown" origin="model">অজানা</term>
     <term name="unset-guide">গাইড সরান</term>
     <term name="untitled">শিরোনামহীন</term>
     <term name="up">উপরে</term>

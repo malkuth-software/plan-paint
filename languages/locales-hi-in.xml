@@ -113,6 +113,7 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
     <term name="brushes">ब्रश</term>
     <term name="burst">विस्फोट</term>
     <term name="buttons">बटन</term>
+    <term name="bytes-fragment" origin="model"> बाइट</term>
     <term name="calligraphy-1">सुलेख 1</term>
     <term name="calligraphy-2">सुलेख 2</term>
     <term name="calligraphy-brush-1">सुलेख ब्रश 1</term>
@@ -605,6 +606,7 @@ PNG, JPEG, प्रत्यक्ष-रंग BMP, असंपीड़ि�
     <term name="oil">तेल रंग</term>
     <term name="oil-brush">तेल रंग ब्रश</term>
     <term name="ok">ठीक</term>
+    <term name="oklab-lightness" origin="model">OKLab चमक</term>
     <term name="one-or-more">एक या अधिक</term>
     <term name="opacity">अपारदर्शिता</term>
     <term name="opacity-percent">अपारदर्शिता %</term>
@@ -663,9 +665,19 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="paint-help-f1">Paint सहायता (F1)</term>
     <term name="paint-load">रंग की मात्रा</term>
     <term name="palette">पैलेट</term>
+    <term name="palette-afterglow" origin="model">सांध्य आभा</term>
+    <term name="palette-arcade" origin="model">आर्केड</term>
+    <term name="palette-bordeaux" origin="model">बोर्डो</term>
+    <term name="palette-camo" origin="model">कैमो</term>
     <term name="palette-conversion">पैलेट रूपांतरण</term>
     <term name="palette-ellipsis">पैलेट…</term>
     <term name="palette-entries">पैलेट प्रविष्टियाँ</term>
+    <term name="palette-glue" origin="model">गोंद</term>
+    <term name="palette-lagoon" origin="model">लैगून</term>
+    <term name="palette-ochre" origin="model">गेरू</term>
+    <term name="palette-phosphor" origin="model">फॉस्फर</term>
+    <term name="palette-porcelain" origin="model">चीनी मिट्टी</term>
+    <term name="palette-royal" origin="model">शाही</term>
     <term name="paper-color">कागज़ का रंग</term>
     <term name="paper-size-and-margins-in-millimetres">कागज़ का आकार और हाशिये मिलीमीटर में हैं। चित्र बीच में समाने लायक रखा जाता है।</term>
     <term name="paper-texture">कागज़ की बनावट</term>
@@ -694,6 +706,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="phase">चरण</term>
     <term name="pick-on-canvas">कैनवास पर चुनें</term>
     <term name="pile-sheet-depth-mm">रोएँ / परत की गहराई (mm)</term>
+    <term name="pill" origin="model">कैप्सूल</term>
     <term name="pink-border-image-bounds-pixels-outside">गुलाबी सीमा: चित्र की सीमा। बाहर के पिक्सेल कटेंगे।</term>
     <term name="pixels">पिक्सेल</term>
     <term name="pixels-fragment"> पिक्सेल</term>
@@ -892,6 +905,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="set-source">स्रोत तय करें</term>
     <term name="settings">सेटिंग</term>
     <term name="settings-ellipsis">सेटिंग…</term>
+    <term name="settings-store-could-not-save" origin="model">सेटिंग भंडार में सेटिंग सहेजी नहीं जा सकीं।</term>
     <term name="shadow">छाया</term>
     <term name="shape">आकृति</term>
     <term name="shapes">आकृतियाँ</term>
@@ -937,6 +951,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="spray-can">स्प्रे कैन</term>
     <term name="sprite-grid">स्प्राइट ग्रिड…</term>
     <term name="sprite-sheet-grid">स्प्राइट शीट ग्रिड</term>
+    <term name="square" origin="model">वर्ग</term>
     <term name="square-288">वर्ग 288</term>
     <term name="square-48">वर्ग 48</term>
     <term name="stabilizer">स्ट्रोक स्थिरीकरण</term>
@@ -1034,6 +1049,7 @@ Plan Paint PolyForm Noncommercial License 1.0.0 के अंतर्गत ल
     <term name="undo">पूर्ववत करें</term>
     <term name="undo-ctrl-command-z">पूर्ववत करें (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">अधूरी कलाकृति पुनर्प्राप्त की जा सकती है: फ़ाइल &gt; अधूरी कलाकृति पुनर्प्राप्त करें…</term>
+    <term name="unknown" origin="model">अज्ञात</term>
     <term name="unset-guide">गाइड हटाएँ</term>
     <term name="untitled">बिना शीर्षक</term>
     <term name="up">ऊपर</term>

@@ -113,6 +113,7 @@ Patrocinador: Rainstar</term>
     <term name="brushes">Pincéis</term>
     <term name="burst">Explosão</term>
     <term name="buttons">Botões</term>
+    <term name="bytes-fragment" origin="model"> bytes</term>
     <term name="calligraphy-1">Caligrafia 1</term>
     <term name="calligraphy-2">Caligrafia 2</term>
     <term name="calligraphy-brush-1">Pincel de caligrafia 1</term>
@@ -605,6 +606,7 @@ O ladrilho tem Desfazer e Refazer independentes e fica salvo para a próxima exe
     <term name="oil">Óleo</term>
     <term name="oil-brush">Pincel a óleo</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">Luminosidade OKLab</term>
     <term name="one-or-more">Um ou mais</term>
     <term name="opacity">Opacidade</term>
     <term name="opacity-percent">Opacidade %</term>
@@ -663,9 +665,19 @@ Mova o suporte arrastando seu corpo; o botão vermelho de fechar o remove. Remov
     <term name="paint-help-f1">Ajuda do Paint (F1)</term>
     <term name="paint-load">Carga de tinta</term>
     <term name="palette">Paleta</term>
+    <term name="palette-afterglow" origin="model">Arrebol</term>
+    <term name="palette-arcade" origin="model">Fliperama</term>
+    <term name="palette-bordeaux" origin="model">Bordô</term>
+    <term name="palette-camo" origin="model">Camuflagem</term>
     <term name="palette-conversion">Conversão de paleta</term>
     <term name="palette-ellipsis">Paleta…</term>
     <term name="palette-entries">Entradas da paleta</term>
+    <term name="palette-glue" origin="model">Cola</term>
+    <term name="palette-lagoon" origin="model">Lagoa</term>
+    <term name="palette-ochre" origin="model">Ocre</term>
+    <term name="palette-phosphor" origin="model">Fósforo</term>
+    <term name="palette-porcelain" origin="model">Porcelana</term>
+    <term name="palette-royal" origin="model">Real</term>
     <term name="paper-color">Cor do papel</term>
     <term name="paper-size-and-margins-in-millimetres">Tamanho do papel e margens em milímetros. A imagem é centralizada para caber.</term>
     <term name="paper-texture">Textura do papel</term>
@@ -694,6 +706,7 @@ Mova o suporte arrastando seu corpo; o botão vermelho de fechar o remove. Remov
     <term name="phase">Fase</term>
     <term name="pick-on-canvas">Escolher na tela</term>
     <term name="pile-sheet-depth-mm">Profundidade dos pelos / folha (mm)</term>
+    <term name="pill" origin="model">Pílula</term>
     <term name="pink-border-image-bounds-pixels-outside">Borda rosa: limites da imagem. Pixels externos são cortados.</term>
     <term name="pixels">Pixels</term>
     <term name="pixels-fragment"> pixels</term>
@@ -892,6 +905,7 @@ Guia, o triângulo de desenho ao lado de Caminho, protege a arte sem entrar na i
     <term name="set-source">Definir origem</term>
     <term name="settings">Configurações</term>
     <term name="settings-ellipsis">Configurações…</term>
+    <term name="settings-store-could-not-save" origin="model">Não foi possível salvar as configurações no armazenamento de configurações.</term>
     <term name="shadow">Sombra</term>
     <term name="shape">Forma</term>
     <term name="shapes">Formas</term>
@@ -937,6 +951,7 @@ Instantâneo: </term>
     <term name="spray-can">Spray</term>
     <term name="sprite-grid">Grade de sprites…</term>
     <term name="sprite-sheet-grid">Grade da folha de sprites</term>
+    <term name="square" origin="model">Quadrado</term>
     <term name="square-288">Quadrado 288</term>
     <term name="square-48">Quadrado 48</term>
     <term name="stabilizer">Estabilizador</term>
@@ -1034,6 +1049,7 @@ Suas imagens são suas. Não há conta, assinatura, publicidade ou serviço de e
     <term name="undo">Desfazer</term>
     <term name="undo-ctrl-command-z">Desfazer (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Há trabalho inacabado que pode ser recuperado: Arquivo &gt; Recuperar trabalho inacabado…</term>
+    <term name="unknown" origin="model">Desconhecido</term>
     <term name="unset-guide">Desativar guia</term>
     <term name="untitled">Sem título</term>
     <term name="up">Acima</term>

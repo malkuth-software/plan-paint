@@ -113,6 +113,7 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
     <term name="brushes">ਬੁਰਸ਼</term>
     <term name="burst">ਧਮਾਕਾ</term>
     <term name="buttons">ਬਟਨ</term>
+    <term name="bytes-fragment" origin="model"> ਬਾਈਟ</term>
     <term name="calligraphy-1">ਸੁਲੇਖ 1</term>
     <term name="calligraphy-2">ਸੁਲੇਖ 2</term>
     <term name="calligraphy-brush-1">ਸੁਲੇਖ ਬੁਰਸ਼ 1</term>
@@ -605,6 +606,7 @@ PNG, JPEG, ਸਿੱਧੇ ਰੰਗਾਂ ਵਾਲਾ BMP, ਬਿਨਾਂ ਕ
     <term name="oil">ਤੇਲ ਰੰਗ</term>
     <term name="oil-brush">ਤੇਲ ਰੰਗ ਬੁਰਸ਼</term>
     <term name="ok">ਠੀਕ ਹੈ</term>
+    <term name="oklab-lightness" origin="model">OKLab ਚਮਕ</term>
     <term name="one-or-more">ਇੱਕ ਜਾਂ ਵੱਧ</term>
     <term name="opacity">ਅਪਾਰਦਰਸ਼ਤਾ</term>
     <term name="opacity-percent">ਧੁੰਦਲਾਪਣ %</term>
@@ -663,9 +665,19 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="paint-help-f1">Paint ਮਦਦ (F1)</term>
     <term name="paint-load">ਰੰਗ ਦੀ ਮਾਤਰਾ</term>
     <term name="palette">ਪੈਲੇਟ</term>
+    <term name="palette-afterglow" origin="model">ਸ਼ਾਮ ਦੀ ਲੋਅ</term>
+    <term name="palette-arcade" origin="model">ਆਰਕੇਡ</term>
+    <term name="palette-bordeaux" origin="model">ਬੋਰਡੋ</term>
+    <term name="palette-camo" origin="model">ਕੈਮੋ</term>
     <term name="palette-conversion">ਪੈਲੇਟ ਤਬਦੀਲੀ</term>
     <term name="palette-ellipsis">ਪੈਲੇਟ…</term>
     <term name="palette-entries">ਪੈਲੇਟ ਐਂਟਰੀਆਂ</term>
+    <term name="palette-glue" origin="model">ਗੂੰਦ</term>
+    <term name="palette-lagoon" origin="model">ਝੀਲ</term>
+    <term name="palette-ochre" origin="model">ਗੇਰੂ</term>
+    <term name="palette-phosphor" origin="model">ਫਾਸਫੋਰ</term>
+    <term name="palette-porcelain" origin="model">ਚੀਨੀ ਮਿੱਟੀ</term>
+    <term name="palette-royal" origin="model">ਸ਼ਾਹੀ</term>
     <term name="paper-color">ਕਾਗਜ਼ ਦਾ ਰੰਗ</term>
     <term name="paper-size-and-margins-in-millimetres">ਕਾਗਜ਼ ਦਾ ਆਕਾਰ ਅਤੇ ਹਾਸ਼ੀਏ ਮਿਲੀਮੀਟਰਾਂ ਵਿੱਚ ਹਨ। ਤਸਵੀਰ ਵਿਚਕਾਰ ਸਮਾਈ ਜਾਂਦੀ ਹੈ।</term>
     <term name="paper-texture">ਕਾਗਜ਼ ਦੀ ਬਣਤਰ</term>
@@ -694,6 +706,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="phase">ਪੜਾਅ</term>
     <term name="pick-on-canvas">ਕੈਨਵਸ ਉੱਤੇ ਚੁਣੋ</term>
     <term name="pile-sheet-depth-mm">ਰੋਆਂ / ਪਰਤ ਦੀ ਡੂੰਘਾਈ (mm)</term>
+    <term name="pill" origin="model">ਕੈਪਸੂਲ</term>
     <term name="pink-border-image-bounds-pixels-outside">ਗੁਲਾਬੀ ਹੱਦ: ਚਿੱਤਰ ਦੀ ਸੀਮਾ। ਬਾਹਰਲੇ ਪਿਕਸਲ ਕੱਟੇ ਜਾਣਗੇ।</term>
     <term name="pixels">ਪਿਕਸਲ</term>
     <term name="pixels-fragment"> ਪਿਕਸਲ</term>
@@ -892,6 +905,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="set-source">ਸਰੋਤ ਤੈਅ ਕਰੋ</term>
     <term name="settings">ਸੈਟਿੰਗਾਂ</term>
     <term name="settings-ellipsis">ਸੈਟਿੰਗਾਂ…</term>
+    <term name="settings-store-could-not-save" origin="model">ਸੈਟਿੰਗਾਂ ਨੂੰ ਸੈਟਿੰਗ ਭੰਡਾਰ ਵਿੱਚ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</term>
     <term name="shadow">ਪਰਛਾਵਾਂ</term>
     <term name="shape">ਆਕਾਰ</term>
     <term name="shapes">ਆਕਾਰ</term>
@@ -937,6 +951,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="spray-can">ਸਪਰੇਅ ਕੈਨ</term>
     <term name="sprite-grid">ਸਪ੍ਰਾਈਟ ਜਾਲੀ…</term>
     <term name="sprite-sheet-grid">ਸਪ੍ਰਾਈਟ ਸ਼ੀਟ ਜਾਲੀ</term>
+    <term name="square" origin="model">ਵਰਗ</term>
     <term name="square-288">ਵਰਗ 288</term>
     <term name="square-48">ਵਰਗ 48</term>
     <term name="stabilizer">ਲਕੀਰ ਸਥਿਰ ਕਰਨ ਵਾਲਾ</term>
@@ -1034,6 +1049,7 @@ Plan Paint PolyForm Noncommercial License 1.0.0 ਹੇਠ ਲਾਇਸੈਂਸ�
     <term name="undo">ਵਾਪਸ ਕਰੋ</term>
     <term name="undo-ctrl-command-z">ਵਾਪਸ ਕਰੋ (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">ਅਧੂਰੀ ਕਲਾਕਾਰੀ ਮੁੜ ਪ੍ਰਾਪਤ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ: ਫ਼ਾਈਲ &gt; ਅਧੂਰੀ ਕਲਾਕਾਰੀ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰੋ…</term>
+    <term name="unknown" origin="model">ਅਣਜਾਣ</term>
     <term name="unset-guide">ਗਾਈਡ ਹਟਾਓ</term>
     <term name="untitled">ਬਿਨਾਂ ਸਿਰਲੇਖ</term>
     <term name="up">ਉੱਪਰ</term>

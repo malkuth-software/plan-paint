@@ -113,6 +113,7 @@ Sponsor: Rainstar</term>
     <term name="brushes">Kuas</term>
     <term name="burst">Ledakan</term>
     <term name="buttons">Kancing</term>
+    <term name="bytes-fragment" origin="model"> byte</term>
     <term name="calligraphy-1">Kaligrafi 1</term>
     <term name="calligraphy-2">Kaligrafi 2</term>
     <term name="calligraphy-brush-1">Kuas kaligrafi 1</term>
@@ -605,6 +606,7 @@ Ubin memiliki Urungkan dan Ulangi sendiri dan disimpan untuk peluncuran berikutn
     <term name="oil">Minyak</term>
     <term name="oil-brush">Kuas minyak</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">Kecerahan OKLab</term>
     <term name="one-or-more">Satu atau lebih</term>
     <term name="opacity">Opasitas</term>
     <term name="opacity-percent">Opasitas %</term>
@@ -663,9 +665,19 @@ Pindahkan penyangga dengan menyeret badannya; tombol tutup merah menghapusnya. M
     <term name="paint-help-f1">Bantuan Paint (F1)</term>
     <term name="paint-load">Muatan cat</term>
     <term name="palette">Palet</term>
+    <term name="palette-afterglow" origin="model">Cahaya Senja</term>
+    <term name="palette-arcade" origin="model">Arkade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Kamuflase</term>
     <term name="palette-conversion">Konversi palet</term>
     <term name="palette-ellipsis">Palet…</term>
     <term name="palette-entries">Entri palet</term>
+    <term name="palette-glue" origin="model">Lem</term>
+    <term name="palette-lagoon" origin="model">Laguna</term>
+    <term name="palette-ochre" origin="model">Oker</term>
+    <term name="palette-phosphor" origin="model">Fosfor</term>
+    <term name="palette-porcelain" origin="model">Porselen</term>
+    <term name="palette-royal" origin="model">Bangsawan</term>
     <term name="paper-color">Warna kertas</term>
     <term name="paper-size-and-margins-in-millimetres">Ukuran kertas dan margin dalam milimeter. Gambar dipusatkan agar pas.</term>
     <term name="paper-texture">Tekstur kertas</term>
@@ -694,6 +706,7 @@ Pindahkan penyangga dengan menyeret badannya; tombol tutup merah menghapusnya. M
     <term name="phase">Fase</term>
     <term name="pick-on-canvas">Pilih pada kanvas</term>
     <term name="pile-sheet-depth-mm">Kedalaman bulu / lembar (mm)</term>
+    <term name="pill" origin="model">Pil</term>
     <term name="pink-border-image-bounds-pixels-outside">Bingkai merah muda: batas gambar. Piksel di luar dipotong.</term>
     <term name="pixels">Piksel</term>
     <term name="pixels-fragment"> piksel</term>
@@ -892,6 +905,7 @@ Panduan, segitiga gambar di sebelah Jalur, melindungi karya tanpa masuk ke gamba
     <term name="set-source">Tetapkan sumber</term>
     <term name="settings">Pengaturan</term>
     <term name="settings-ellipsis">Pengaturan…</term>
+    <term name="settings-store-could-not-save" origin="model">Pengaturan tidak dapat disimpan ke penyimpanan pengaturan.</term>
     <term name="shadow">Bayangan</term>
     <term name="shape">Bentuk</term>
     <term name="shapes">Bentuk</term>
@@ -937,6 +951,7 @@ Snapshot: </term>
     <term name="spray-can">Kaleng semprot</term>
     <term name="sprite-grid">Kisi sprite…</term>
     <term name="sprite-sheet-grid">Kisi lembar sprite</term>
+    <term name="square" origin="model">Persegi</term>
     <term name="square-288">Persegi 288</term>
     <term name="square-48">Persegi 48</term>
     <term name="stabilizer">Penstabil</term>
@@ -1034,6 +1049,7 @@ Gambar Anda adalah milik Anda. Tidak ada akun, langganan, iklan, atau layanan un
     <term name="undo">Urungkan</term>
     <term name="undo-ctrl-command-z">Urungkan (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Karya yang belum selesai dapat dipulihkan: Berkas &gt; Pulihkan karya yang belum selesai…</term>
+    <term name="unknown" origin="model">Tidak diketahui</term>
     <term name="unset-guide">Lepas panduan</term>
     <term name="untitled">Tanpa judul</term>
     <term name="up">Naik</term>

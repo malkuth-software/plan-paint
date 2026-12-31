@@ -113,6 +113,7 @@ Mécène : Rainstar</term>
     <term name="brushes">Pinceaux</term>
     <term name="burst">Éclat</term>
     <term name="buttons">Boutons</term>
+    <term name="bytes-fragment" origin="model"> octets</term>
     <term name="calligraphy-1">Calligraphie 1</term>
     <term name="calligraphy-2">Calligraphie 2</term>
     <term name="calligraphy-brush-1">Pinceau calligraphique 1</term>
@@ -605,6 +606,7 @@ La tuile possède ses propres Annuler et Rétablir et est enregistrée pour le p
     <term name="oil">Huile</term>
     <term name="oil-brush">Pinceau à huile</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">Clarté OKLab</term>
     <term name="one-or-more">Un ou plusieurs</term>
     <term name="opacity">Opacité</term>
     <term name="opacity-percent">Opacité %</term>
@@ -663,9 +665,19 @@ Déplacez le support en faisant glisser son corps ; le bouton de fermeture rouge
     <term name="paint-help-f1">Aide de Paint (F1)</term>
     <term name="paint-load">Charge de peinture</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow" origin="model">Rémanence</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Camouflage</term>
     <term name="palette-conversion">Conversion de palette</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Entrées de palette</term>
+    <term name="palette-glue" origin="model">Colle</term>
+    <term name="palette-lagoon" origin="model">Lagon</term>
+    <term name="palette-ochre" origin="model">Ocre</term>
+    <term name="palette-phosphor" origin="model">Phosphore</term>
+    <term name="palette-porcelain" origin="model">Porcelaine</term>
+    <term name="palette-royal" origin="model">Royal</term>
     <term name="paper-color">Couleur du papier</term>
     <term name="paper-size-and-margins-in-millimetres">Format du papier et marges en millimètres. L’image est centrée et ajustée.</term>
     <term name="paper-texture">Texture du papier</term>
@@ -694,6 +706,7 @@ Déplacez le support en faisant glisser son corps ; le bouton de fermeture rouge
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Choisir sur la toile</term>
     <term name="pile-sheet-depth-mm">Profondeur du velours / tissu (mm)</term>
+    <term name="pill" origin="model">Pilule</term>
     <term name="pink-border-image-bounds-pixels-outside">Cadre rose : limites de l’image. Les pixels extérieurs sont rognés.</term>
     <term name="pixels">Pixels</term>
     <term name="pixels-fragment"> pixels</term>
@@ -892,6 +905,7 @@ Guide, l’équerre à côté de Tracé, protège le dessin sans entrer dans l�
     <term name="set-source">Définir la source</term>
     <term name="settings">Réglages</term>
     <term name="settings-ellipsis">Réglages…</term>
+    <term name="settings-store-could-not-save" origin="model">Impossible d’enregistrer les réglages dans le magasin de réglages.</term>
     <term name="shadow">Ombre</term>
     <term name="shape">Forme</term>
     <term name="shapes">Formes</term>
@@ -937,6 +951,7 @@ Instantané : </term>
     <term name="spray-can">Aérographe</term>
     <term name="sprite-grid">Grille de sprites…</term>
     <term name="sprite-sheet-grid">Grille de planche de sprites</term>
+    <term name="square" origin="model">Carré</term>
     <term name="square-288">Carré 288</term>
     <term name="square-48">Carré 48</term>
     <term name="stabilizer">Stabilisateur</term>
@@ -1034,6 +1049,7 @@ Vos images vous appartiennent. Le travail de dessin n’exige aucun compte ni ab
     <term name="undo">Annuler</term>
     <term name="undo-ctrl-command-z">Annuler (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Un dessin inachevé peut être récupéré: Fichier &gt; Récupérer un dessin inachevé…</term>
+    <term name="unknown" origin="model">Inconnu</term>
     <term name="unset-guide">Retirer le guide</term>
     <term name="untitled">Sans titre</term>
     <term name="up">Parent</term>

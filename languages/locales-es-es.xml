@@ -113,6 +113,7 @@ Patrocinador: Rainstar</term>
     <term name="brushes">Pinceles</term>
     <term name="burst">Estallido</term>
     <term name="buttons">Botones</term>
+    <term name="bytes-fragment" origin="model"> bytes</term>
     <term name="calligraphy-1">Caligrafía 1</term>
     <term name="calligraphy-2">Caligrafía 2</term>
     <term name="calligraphy-brush-1">Pincel caligráfico 1</term>
@@ -605,6 +606,7 @@ La baldosa tiene Deshacer y Rehacer independientes y se guarda para el siguiente
     <term name="oil">Óleo</term>
     <term name="oil-brush">Pincel de óleo</term>
     <term name="ok">Aceptar</term>
+    <term name="oklab-lightness" origin="model">Luminosidad OKLab</term>
     <term name="one-or-more">Uno o más</term>
     <term name="opacity">Opacidad</term>
     <term name="opacity-percent">Opacidad %</term>
@@ -663,9 +665,19 @@ Mueve el soporte arrastrando su cuerpo; el botón rojo de cierre lo retira. Quit
     <term name="paint-help-f1">Ayuda de Paint (F1)</term>
     <term name="paint-load">Carga de pintura</term>
     <term name="palette">Paleta</term>
+    <term name="palette-afterglow" origin="model">Arrebol</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Burdeos</term>
+    <term name="palette-camo" origin="model">Camuflaje</term>
     <term name="palette-conversion">Conversión de paleta</term>
     <term name="palette-ellipsis">Paleta…</term>
     <term name="palette-entries">Entradas de paleta</term>
+    <term name="palette-glue" origin="model">Cola</term>
+    <term name="palette-lagoon" origin="model">Laguna</term>
+    <term name="palette-ochre" origin="model">Ocre</term>
+    <term name="palette-phosphor" origin="model">Fósforo</term>
+    <term name="palette-porcelain" origin="model">Porcelana</term>
+    <term name="palette-royal" origin="model">Real</term>
     <term name="paper-color">Color del papel</term>
     <term name="paper-size-and-margins-in-millimetres">Tamaño de papel y márgenes en milímetros. La imagen se centra y ajusta.</term>
     <term name="paper-texture">Textura del papel</term>
@@ -694,6 +706,7 @@ Mueve el soporte arrastrando su cuerpo; el botón rojo de cierre lo retira. Quit
     <term name="phase">Fase</term>
     <term name="pick-on-canvas">Elegir en el lienzo</term>
     <term name="pile-sheet-depth-mm">Profundidad del pelo / tejido (mm)</term>
+    <term name="pill" origin="model">Píldora</term>
     <term name="pink-border-image-bounds-pixels-outside">Borde rosa: límites de la imagen. Se recortan los píxeles exteriores.</term>
     <term name="pixels">Píxeles</term>
     <term name="pixels-fragment"> píxeles</term>
@@ -892,6 +905,7 @@ Guía, la escuadra junto a Trazado, protege el dibujo sin formar parte de la ima
     <term name="set-source">Establecer origen</term>
     <term name="settings">Ajustes</term>
     <term name="settings-ellipsis">Ajustes…</term>
+    <term name="settings-store-could-not-save" origin="model">No se pudieron guardar los ajustes en el almacén de ajustes.</term>
     <term name="shadow">Sombra</term>
     <term name="shape">Forma</term>
     <term name="shapes">Formas</term>
@@ -937,6 +951,7 @@ Instantánea: </term>
     <term name="spray-can">Aerosol</term>
     <term name="sprite-grid">Cuadrícula de sprites…</term>
     <term name="sprite-sheet-grid">Cuadrícula de hoja de sprites</term>
+    <term name="square" origin="model">Cuadrado</term>
     <term name="square-288">Cuadrado 288</term>
     <term name="square-48">Cuadrado 48</term>
     <term name="stabilizer">Estabilizador</term>
@@ -1034,6 +1049,7 @@ Tus imágenes te pertenecen. El flujo de dibujo no tiene cuenta, suscripción, p
     <term name="undo">Deshacer</term>
     <term name="undo-ctrl-command-z">Deshacer (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Se puede recuperar un dibujo sin terminar: Archivo &gt; Recuperar dibujo sin terminar…</term>
+    <term name="unknown" origin="model">Desconocido</term>
     <term name="unset-guide">Quitar guía</term>
     <term name="untitled">Sin título</term>
     <term name="up">Subir</term>
