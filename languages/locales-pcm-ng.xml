@@ -112,6 +112,7 @@ Sponsor: Rainstar</term>
     <term name="brushes">Brushes</term>
     <term name="burst">Burst</term>
     <term name="buttons">Buttons</term>
+    <term name="bytes-fragment" origin="model"> bytes</term>
     <term name="calligraphy-1">Calligraphy 1</term>
     <term name="calligraphy-2">Calligraphy 2</term>
     <term name="calligraphy-brush-1">Calligraphy brush 1</term>
@@ -600,6 +601,7 @@ Tile get own Undo and Redo, and e save for next launch. Return to main canvas re
     <term name="oil">Oil</term>
     <term name="oil-brush">Oil brush</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">OKLab lightness</term>
     <term name="one-or-more">One or more</term>
     <term name="opacity">How solid e be</term>
     <term name="opacity-percent">Opacity %</term>
@@ -658,9 +660,19 @@ Move support by dragging body; red close button remove am. Remove insert clear p
     <term name="paint-help-f1">Paint Help (F1)</term>
     <term name="paint-load">Paint amount</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow" origin="model">Afterglow</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Camo</term>
     <term name="palette-conversion">Palette conversion</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Palette entries</term>
+    <term name="palette-glue" origin="model">Gum</term>
+    <term name="palette-lagoon" origin="model">Lagoon</term>
+    <term name="palette-ochre" origin="model">Ochre</term>
+    <term name="palette-phosphor" origin="model">Phosphor</term>
+    <term name="palette-porcelain" origin="model">Porcelain</term>
+    <term name="palette-royal" origin="model">Royal</term>
     <term name="paper-color">Paper colour</term>
     <term name="paper-size-and-margins-in-millimetres">Paper size and margins na millimetres. Picture go centre and fit.</term>
     <term name="paper-texture">Paper texture</term>
@@ -689,6 +701,7 @@ Move support by dragging body; red close button remove am. Remove insert clear p
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Pick for canvas</term>
     <term name="pile-sheet-depth-mm">Pile / sheet depth (mm)</term>
+    <term name="pill" origin="model">Pill</term>
     <term name="pink-border-image-bounds-pixels-outside">Pink border na image boundary. Pixels outside go cut off.</term>
     <term name="pixels">Pixels</term>
     <term name="pixels-fragment"> pixels</term>
@@ -887,6 +900,7 @@ Guide, drafting triangle beside Path, protect artwork without entering picture. 
     <term name="set-source">Set source</term>
     <term name="settings">Settings</term>
     <term name="settings-ellipsis">Settings…</term>
+    <term name="settings-store-could-not-save" origin="model">E no fit save di settings for di settings store.</term>
     <term name="shadow">Shadow</term>
     <term name="shape">Shape</term>
     <term name="shapes">Shapes</term>
@@ -932,6 +946,7 @@ Snapshot: </term>
     <term name="spray-can">Spray can</term>
     <term name="sprite-grid">Sprite grid…</term>
     <term name="sprite-sheet-grid">Sprite sheet grid</term>
+    <term name="square" origin="model">Square</term>
     <term name="square-288">Square 288</term>
     <term name="square-48">Square 48</term>
     <term name="stabilizer">Stabilizer</term>
@@ -1029,6 +1044,7 @@ Your pictures na your own. No account, subscription, advertisement or upload ser
     <term name="undo">Undo</term>
     <term name="undo-ctrl-command-z">Undo (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Artwork wey never finish fit recover: File &gt; Recover artwork wey never finish…</term>
+    <term name="unknown" origin="model">Nobody know am</term>
     <term name="unset-guide">Remove guide</term>
     <term name="untitled">No title</term>
     <term name="up">Up</term>

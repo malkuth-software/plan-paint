@@ -112,6 +112,7 @@ Microsoft تے Windows، Microsoft Corporation دے تجارتی نشان نیں
     <term name="brushes">برش</term>
     <term name="burst">دھماکا</term>
     <term name="buttons">بٹن</term>
+    <term name="bytes-fragment" origin="model"> بائٹ</term>
     <term name="calligraphy-1">خطاطی 1</term>
     <term name="calligraphy-2">خطاطی 2</term>
     <term name="calligraphy-brush-1">خطاطی برش 1</term>
@@ -600,6 +601,7 @@ PNG، JPEG، سدھے رنگاں والا BMP، بناں کمپریس RGB/RGBA T
     <term name="oil">تیل رنگ</term>
     <term name="oil-brush">تیل رنگ برش</term>
     <term name="ok">ٹھیک اے</term>
+    <term name="oklab-lightness" origin="model">OKLab چمک</term>
     <term name="one-or-more">اک یا ودھ</term>
     <term name="opacity">دھندلاپن</term>
     <term name="opacity-percent">غیر شفافیت %</term>
@@ -658,9 +660,19 @@ SVG درآمد تے راسٹر بندا اے۔ AVIF تے macOS HEIC/HEIF وی ک
     <term name="paint-help-f1">Paint مدد (F1)</term>
     <term name="paint-load">رنگ دی مقدار</term>
     <term name="palette">پیلیٹ</term>
+    <term name="palette-afterglow" origin="model">شام دی لو</term>
+    <term name="palette-arcade" origin="model">آرکیڈ</term>
+    <term name="palette-bordeaux" origin="model">بورڈو</term>
+    <term name="palette-camo" origin="model">کیمو</term>
     <term name="palette-conversion">پیلیٹ تبدیلی</term>
     <term name="palette-ellipsis">پیلیٹ…</term>
     <term name="palette-entries">پیلیٹ اندراج</term>
+    <term name="palette-glue" origin="model">گوند</term>
+    <term name="palette-lagoon" origin="model">جھیل</term>
+    <term name="palette-ochre" origin="model">گیرو</term>
+    <term name="palette-phosphor" origin="model">فاسفر</term>
+    <term name="palette-porcelain" origin="model">چینی مٹی</term>
+    <term name="palette-royal" origin="model">شاہی</term>
     <term name="paper-color">کاغذ دا رنگ</term>
     <term name="paper-size-and-margins-in-millimetres">کاغذ دا سائز تے حاشیے ملی میٹراں وچ نیں۔ تصویر وچکار سمائی جاندی اے۔</term>
     <term name="paper-texture">کاغذ دی بݨتر</term>
@@ -689,6 +701,7 @@ SVG درآمد تے راسٹر بندا اے۔ AVIF تے macOS HEIC/HEIF وی ک
     <term name="phase">پڑاؤ</term>
     <term name="pick-on-canvas">کینوس اُتے چُنو</term>
     <term name="pile-sheet-depth-mm">روآں / پرت دی ڈونگھائی (mm)</term>
+    <term name="pill" origin="model">کیپسول</term>
     <term name="pink-border-image-bounds-pixels-outside">گلابی حاشیہ: تصویر دی حد۔ باہرلے پکسل کٹ جان گے۔</term>
     <term name="pixels">پکسل</term>
     <term name="pixels-fragment"> پکسل</term>
@@ -887,6 +900,7 @@ SVG درآمد تے راسٹر بندا اے۔ AVIF تے macOS HEIC/HEIF وی ک
     <term name="set-source">ماخذ طے کرو</term>
     <term name="settings">ترتیباں</term>
     <term name="settings-ellipsis">ترتیباں…</term>
+    <term name="settings-store-could-not-save" origin="model">ترتیباں نوں ترتیب بھنڈار وچ سانبھیا نئیں جا سکیا۔</term>
     <term name="shadow">پرچھاواں</term>
     <term name="shape">شکل</term>
     <term name="shapes">شکلاں</term>
@@ -932,6 +946,7 @@ SVG درآمد تے راسٹر بندا اے۔ AVIF تے macOS HEIC/HEIF وی ک
     <term name="spray-can">سپرے کین</term>
     <term name="sprite-grid">سپرائٹ جالی…</term>
     <term name="sprite-sheet-grid">سپرائٹ شیٹ جالی</term>
+    <term name="square" origin="model">مربع</term>
     <term name="square-288">مربع 288</term>
     <term name="square-48">مربع 48</term>
     <term name="stabilizer">لکیر سِتھر کرن والا</term>
@@ -1029,6 +1044,7 @@ Plan Paint PolyForm Noncommercial License 1.0.0 ہیٹھ لائسنس شدہ ا�
     <term name="undo">واپس کرو</term>
     <term name="undo-ctrl-command-z">واپس کرو (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">ادھوری کاریگری مُڑ حاصل کیتی جا سکدی اے: فائل &gt; ادھوری کاریگری مُڑ حاصل کرو…</term>
+    <term name="unknown" origin="model">انجان</term>
     <term name="unset-guide">رہنما ہٹاؤ</term>
     <term name="untitled">بناں سرلیکھ</term>
     <term name="up">اُتے</term>

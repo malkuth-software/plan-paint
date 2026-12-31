@@ -112,6 +112,7 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
     <term name="brushes">فُرش</term>
     <term name="burst">انفجار شعاعي</term>
     <term name="buttons">أزرار</term>
+    <term name="bytes-fragment" origin="model"> بايت</term>
     <term name="calligraphy-1">خطاطية 1</term>
     <term name="calligraphy-2">خطاطية 2</term>
     <term name="calligraphy-brush-1">فرشاة خطاطية 1</term>
@@ -600,6 +601,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="oil">زيتي</term>
     <term name="oil-brush">فرشاة زيتية</term>
     <term name="ok">موافق</term>
+    <term name="oklab-lightness" origin="model">إضاءة OKLab</term>
     <term name="one-or-more">واحد أو أكثر</term>
     <term name="opacity">العتامة</term>
     <term name="opacity-percent">العتامة %</term>
@@ -658,9 +660,19 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="paint-help-f1">مساعدة Paint ‏(F1)</term>
     <term name="paint-load">كمية الطلاء</term>
     <term name="palette">لوحة الألوان</term>
+    <term name="palette-afterglow" origin="model">وهج الغروب</term>
+    <term name="palette-arcade" origin="model">أركيد</term>
+    <term name="palette-bordeaux" origin="model">بوردو</term>
+    <term name="palette-camo" origin="model">تمويه</term>
     <term name="palette-conversion">تحويل لوحة الألوان</term>
     <term name="palette-ellipsis">لوحة الألوان…</term>
     <term name="palette-entries">عناصر اللوحة</term>
+    <term name="palette-glue" origin="model">غراء</term>
+    <term name="palette-lagoon" origin="model">بحيرة</term>
+    <term name="palette-ochre" origin="model">مغرة</term>
+    <term name="palette-phosphor" origin="model">فوسفور</term>
+    <term name="palette-porcelain" origin="model">خزف</term>
+    <term name="palette-royal" origin="model">ملكي</term>
     <term name="paper-color">لون الورق</term>
     <term name="paper-size-and-margins-in-millimetres">حجم الورق والهوامش بالمليمتر. تُوسّط الصورة وتُلائم الصفحة.</term>
     <term name="paper-texture">ملمس الورق</term>
@@ -689,6 +701,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="phase">الطور</term>
     <term name="pick-on-canvas">التقاط على لوحة الرسم</term>
     <term name="pile-sheet-depth-mm">عمق الوبر / الطبقة (mm)</term>
+    <term name="pill" origin="model">كبسولة</term>
     <term name="pink-border-image-bounds-pixels-outside">الإطار الوردي: حدود الصورة. تُقتطع البكسلات خارجها.</term>
     <term name="pixels">بكسل</term>
     <term name="pixels-fragment"> بكسل</term>
@@ -887,6 +900,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="set-source">تعيين المصدر</term>
     <term name="settings">الإعدادات</term>
     <term name="settings-ellipsis">الإعدادات…</term>
+    <term name="settings-store-could-not-save" origin="model">تعذّر حفظ الإعدادات في مخزن الإعدادات.</term>
     <term name="shadow">ظل</term>
     <term name="shape">شكل</term>
     <term name="shapes">أشكال</term>
@@ -932,6 +946,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="spray-can">بخاخ طلاء</term>
     <term name="sprite-grid">شبكة الرسوم…</term>
     <term name="sprite-sheet-grid">شبكة ورقة الرسوم</term>
+    <term name="square" origin="model">مربع</term>
     <term name="square-288">مربع 288</term>
     <term name="square-48">مربع 48</term>
     <term name="stabilizer">مثبّت</term>
@@ -1029,6 +1044,7 @@ Plan Paint مرخّص بموجب ترخيص PolyForm Noncommercial License 1.0.0
     <term name="undo">تراجع</term>
     <term name="undo-ctrl-command-z">تراجع (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">يمكن استرداد رسم غير مكتمل: ملف &gt; استرداد رسم غير مكتمل…</term>
+    <term name="unknown" origin="model">غير معروف</term>
     <term name="unset-guide">إلغاء الدليل</term>
     <term name="untitled">بلا عنوان</term>
     <term name="up">أعلى</term>

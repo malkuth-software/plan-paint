@@ -112,6 +112,7 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商标。</term>
     <term name="brushes">画笔</term>
     <term name="burst">爆炸形</term>
     <term name="buttons">纽扣</term>
+    <term name="bytes-fragment" origin="model"> 字节</term>
     <term name="calligraphy-1">书法笔 1</term>
     <term name="calligraphy-2">书法笔 2</term>
     <term name="calligraphy-brush-1">书法画笔 1</term>
@@ -600,6 +601,7 @@ DynaPuff、Bubble Sans、Anton 和 Titan One 是随附的海报字体。“文�
     <term name="oil">油画</term>
     <term name="oil-brush">油画笔</term>
     <term name="ok">确定</term>
+    <term name="oklab-lightness" origin="model">OKLab 明度</term>
     <term name="one-or-more">一个或多个</term>
     <term name="opacity">不透明度</term>
     <term name="opacity-percent">不透明度 %</term>
@@ -658,9 +660,19 @@ SVG 在导入时栅格化。AVIF 和 macOS HEIC/HEIF 也会导入画布；保存
     <term name="paint-help-f1">画图帮助 (F1)</term>
     <term name="paint-load">颜料量</term>
     <term name="palette">调色板</term>
+    <term name="palette-afterglow" origin="model">余晖</term>
+    <term name="palette-arcade" origin="model">街机</term>
+    <term name="palette-bordeaux" origin="model">波尔多</term>
+    <term name="palette-camo" origin="model">迷彩</term>
     <term name="palette-conversion">调色板转换</term>
     <term name="palette-ellipsis">调色板…</term>
     <term name="palette-entries">调色板条目</term>
+    <term name="palette-glue" origin="model">胶水</term>
+    <term name="palette-lagoon" origin="model">泻湖</term>
+    <term name="palette-ochre" origin="model">赭石</term>
+    <term name="palette-phosphor" origin="model">荧光</term>
+    <term name="palette-porcelain" origin="model">瓷器</term>
+    <term name="palette-royal" origin="model">皇家</term>
     <term name="paper-color">纸张颜色</term>
     <term name="paper-size-and-margins-in-millimetres">纸张尺寸和页边距以毫米为单位。图像居中并缩放至适合大小。</term>
     <term name="paper-texture">纸张纹理</term>
@@ -689,6 +701,7 @@ SVG 在导入时栅格化。AVIF 和 macOS HEIC/HEIF 也会导入画布；保存
     <term name="phase">相位</term>
     <term name="pick-on-canvas">在画布上选取</term>
     <term name="pile-sheet-depth-mm">绒毛 / 薄层深度 (mm)</term>
+    <term name="pill" origin="model">胶囊</term>
     <term name="pink-border-image-bounds-pixels-outside">粉色边框表示图像边界。外部像素将被裁剪。</term>
     <term name="pixels">像素</term>
     <term name="pixels-fragment"> 像素</term>
@@ -887,6 +900,7 @@ SVG 在导入时栅格化。AVIF 和 macOS HEIC/HEIF 也会导入画布；保存
     <term name="set-source">设置源点</term>
     <term name="settings">设置</term>
     <term name="settings-ellipsis">设置…</term>
+    <term name="settings-store-could-not-save" origin="model">无法将设置保存到设置存储。</term>
     <term name="shadow">阴影</term>
     <term name="shape">形状</term>
     <term name="shapes">形状</term>
@@ -932,6 +946,7 @@ SVG 在导入时栅格化。AVIF 和 macOS HEIC/HEIF 也会导入画布；保存
     <term name="spray-can">喷罐</term>
     <term name="sprite-grid">精灵网格…</term>
     <term name="sprite-sheet-grid">精灵表网格</term>
+    <term name="square" origin="model">正方形</term>
     <term name="square-288">正方形 288</term>
     <term name="square-48">正方形 48</term>
     <term name="stabilizer">笔触稳定器</term>
@@ -1029,6 +1044,7 @@ Plan Paint 依据 PolyForm Noncommercial License 1.0.0 授权：任何人都可�
     <term name="undo">撤销</term>
     <term name="undo-ctrl-command-z">撤销 (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">可以恢复未完成的作品：文件 &gt; 恢复未完成的作品…</term>
+    <term name="unknown" origin="model">未知</term>
     <term name="unset-guide">取消辅助尺</term>
     <term name="untitled">未命名</term>
     <term name="up">上一级</term>

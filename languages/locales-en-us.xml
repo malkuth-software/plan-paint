@@ -112,6 +112,7 @@ Sponsor: Rainstar</term>
     <term name="brushes">Brushes</term>
     <term name="burst">Burst</term>
     <term name="buttons">Buttons</term>
+    <term name="bytes-fragment"> bytes</term>
     <term name="calligraphy-1">Calligraphy 1</term>
     <term name="calligraphy-2">Calligraphy 2</term>
     <term name="calligraphy-brush-1">Calligraphy brush 1</term>
@@ -600,6 +601,7 @@ The tile has independent Undo and Redo and is saved for the next launch. Return 
     <term name="oil">Oil</term>
     <term name="oil-brush">Oil brush</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness">OKLab lightness</term>
     <term name="one-or-more">One or more</term>
     <term name="opacity">Opacity</term>
     <term name="opacity-percent">Opacity %</term>
@@ -658,9 +660,19 @@ Move the support by dragging its body; the red close button removes it. Removing
     <term name="paint-help-f1">Paint Help (F1)</term>
     <term name="paint-load">Paint load</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow">Afterglow</term>
+    <term name="palette-arcade">Arcade</term>
+    <term name="palette-bordeaux">Bordeaux</term>
+    <term name="palette-camo">Camo</term>
     <term name="palette-conversion">Palette conversion</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Palette entries</term>
+    <term name="palette-glue">Glue</term>
+    <term name="palette-lagoon">Lagoon</term>
+    <term name="palette-ochre">Ochre</term>
+    <term name="palette-phosphor">Phosphor</term>
+    <term name="palette-porcelain">Porcelain</term>
+    <term name="palette-royal">Royal</term>
     <term name="paper-color">Paper color</term>
     <term name="paper-size-and-margins-in-millimetres">Paper size and margins in millimetres. The image is centered to fit.</term>
     <term name="paper-texture">Paper texture</term>
@@ -689,6 +701,7 @@ Move the support by dragging its body; the red close button removes it. Removing
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Pick on canvas</term>
     <term name="pile-sheet-depth-mm">Pile / sheet depth (mm)</term>
+    <term name="pill">Pill</term>
     <term name="pink-border-image-bounds-pixels-outside">Pink border: image bounds. Pixels outside are clipped.</term>
     <term name="pixels">Pixels</term>
     <term name="pixels-fragment"> pixels</term>
@@ -934,6 +947,7 @@ Snapshot: </term>
     <term name="spray-can">Spray can</term>
     <term name="sprite-grid">Sprite grid…</term>
     <term name="sprite-sheet-grid">Sprite sheet grid</term>
+    <term name="square">Square</term>
     <term name="square-288">Square 288</term>
     <term name="square-48">Square 48</term>
     <term name="stabilizer">Stabilizer</term>
@@ -1032,6 +1046,7 @@ Your pictures are yours. There is no account, subscription, advertising, or uplo
     <term name="undo">Undo</term>
     <term name="undo-ctrl-command-z">Undo (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Unfinished artwork can be recovered: File &gt; Recover unfinished artwork…</term>
+    <term name="unknown">Unknown</term>
     <term name="unset-guide">Unset guide</term>
     <term name="untitled">Untitled</term>
     <term name="up">Up</term>

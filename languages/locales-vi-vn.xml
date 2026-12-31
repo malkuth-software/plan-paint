@@ -112,6 +112,7 @@ Nhà tài trợ: Rainstar</term>
     <term name="brushes">Cọ</term>
     <term name="burst">Tia nổ</term>
     <term name="buttons">Khuy</term>
+    <term name="bytes-fragment" origin="model"> byte</term>
     <term name="calligraphy-1">Thư pháp 1</term>
     <term name="calligraphy-2">Thư pháp 2</term>
     <term name="calligraphy-brush-1">Cọ thư pháp 1</term>
@@ -600,6 +601,7 @@ Kéo tay nắm xoay để xoay. Giữ Shift để xoay theo nấc 15°. Escape b
     <term name="oil">Sơn dầu</term>
     <term name="oil-brush">Cọ sơn dầu</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">Độ sáng OKLab</term>
     <term name="one-or-more">Một hoặc nhiều</term>
     <term name="opacity">Độ đục</term>
     <term name="opacity-percent">Độ đục %</term>
@@ -658,9 +660,19 @@ Kéo thân giá đỡ để di chuyển; nút đóng đỏ gỡ nó đi. Gỡ mi
     <term name="paint-help-f1">Trợ giúp Paint (F1)</term>
     <term name="paint-load">Lượng sơn</term>
     <term name="palette">Bảng màu</term>
+    <term name="palette-afterglow" origin="model">Ráng chiều</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Đỏ rượu vang</term>
+    <term name="palette-camo" origin="model">Rằn ri</term>
     <term name="palette-conversion">Chuyển bảng màu</term>
     <term name="palette-ellipsis">Bảng màu…</term>
     <term name="palette-entries">Mục bảng màu</term>
+    <term name="palette-glue" origin="model">Keo</term>
+    <term name="palette-lagoon" origin="model">Đầm phá</term>
+    <term name="palette-ochre" origin="model">Đất son</term>
+    <term name="palette-phosphor" origin="model">Lân quang</term>
+    <term name="palette-porcelain" origin="model">Sứ</term>
+    <term name="palette-royal" origin="model">Hoàng gia</term>
     <term name="paper-color">Màu giấy</term>
     <term name="paper-size-and-margins-in-millimetres">Kích thước giấy và lề tính bằng milimét. Ảnh được căn giữa và thu phóng vừa trang.</term>
     <term name="paper-texture">Kết cấu giấy</term>
@@ -689,6 +701,7 @@ Kéo thân giá đỡ để di chuyển; nút đóng đỏ gỡ nó đi. Gỡ mi
     <term name="phase">Pha</term>
     <term name="pick-on-canvas">Chọn trên khung vẽ</term>
     <term name="pile-sheet-depth-mm">Độ dày lông / lớp (mm)</term>
+    <term name="pill" origin="model">Viên nang</term>
     <term name="pink-border-image-bounds-pixels-outside">Viền hồng: ranh giới ảnh. Các điểm ảnh bên ngoài bị cắt.</term>
     <term name="pixels">Pixel</term>
     <term name="pixels-fragment"> pixel</term>
@@ -887,6 +900,7 @@ Khuôn dẫn, chiếc ê ke cạnh Đường dẫn, bảo vệ tác phẩm mà k
     <term name="set-source">Đặt nguồn</term>
     <term name="settings">Thiết lập</term>
     <term name="settings-ellipsis">Thiết lập…</term>
+    <term name="settings-store-could-not-save" origin="model">Không thể lưu thiết lập vào kho thiết lập.</term>
     <term name="shadow">Bóng đổ</term>
     <term name="shape">Hình</term>
     <term name="shapes">Hình</term>
@@ -932,6 +946,7 @@ Khuôn dẫn, chiếc ê ke cạnh Đường dẫn, bảo vệ tác phẩm mà k
     <term name="spray-can">Bình phun</term>
     <term name="sprite-grid">Lưới sprite…</term>
     <term name="sprite-sheet-grid">Lưới bảng sprite</term>
+    <term name="square" origin="model">Vuông</term>
     <term name="square-288">Vuông 288</term>
     <term name="square-48">Vuông 48</term>
     <term name="stabilizer">Ổn định nét</term>
@@ -1029,6 +1044,7 @@ Tranh của bạn thuộc về bạn. Quy trình vẽ không có tài khoản, �
     <term name="undo">Hoàn tác</term>
     <term name="undo-ctrl-command-z">Hoàn tác (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Có thể khôi phục tác phẩm chưa hoàn tất: Tệp &gt; Khôi phục tác phẩm chưa hoàn tất…</term>
+    <term name="unknown" origin="model">Không rõ</term>
     <term name="unset-guide">Gỡ khuôn dẫn</term>
     <term name="untitled">Chưa đặt tên</term>
     <term name="up">Lên</term>

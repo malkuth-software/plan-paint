@@ -112,6 +112,7 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
     <term name="brushes">ブラシ</term>
     <term name="burst">爆発</term>
     <term name="buttons">ボタン</term>
+    <term name="bytes-fragment" origin="model"> バイト</term>
     <term name="calligraphy-1">カリグラフィー 1</term>
     <term name="calligraphy-2">カリグラフィー 2</term>
     <term name="calligraphy-brush-1">カリグラフィーブラシ 1</term>
@@ -600,6 +601,7 @@ PNG、JPEG、直接色 BMP、非圧縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF�
     <term name="oil">油彩</term>
     <term name="oil-brush">油彩ブラシ</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">OKLab 明度</term>
     <term name="one-or-more">1以上</term>
     <term name="opacity">不透明度</term>
     <term name="opacity-percent">不透明度 %</term>
@@ -658,9 +660,19 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="paint-help-f1">ペイントのヘルプ (F1)</term>
     <term name="paint-load">絵の具の量</term>
     <term name="palette">パレット</term>
+    <term name="palette-afterglow" origin="model">残照</term>
+    <term name="palette-arcade" origin="model">アーケード</term>
+    <term name="palette-bordeaux" origin="model">ボルドー</term>
+    <term name="palette-camo" origin="model">迷彩</term>
     <term name="palette-conversion">パレット変換</term>
     <term name="palette-ellipsis">パレット…</term>
     <term name="palette-entries">パレット項目</term>
+    <term name="palette-glue" origin="model">グルー</term>
+    <term name="palette-lagoon" origin="model">ラグーン</term>
+    <term name="palette-ochre" origin="model">黄土</term>
+    <term name="palette-phosphor" origin="model">蛍光</term>
+    <term name="palette-porcelain" origin="model">磁器</term>
+    <term name="palette-royal" origin="model">ロイヤル</term>
     <term name="paper-color">紙の色</term>
     <term name="paper-size-and-margins-in-millimetres">用紙サイズと余白はミリメートル単位です。画像を中央に収まるように配置します。</term>
     <term name="paper-texture">紙の質感</term>
@@ -689,6 +701,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="phase">位相</term>
     <term name="pick-on-canvas">キャンバスで選択</term>
     <term name="pile-sheet-depth-mm">毛足 / シートの厚さ (mm)</term>
+    <term name="pill" origin="model">カプセル</term>
     <term name="pink-border-image-bounds-pixels-outside">ピンクの枠は画像の境界です。外側のピクセルは切り取られます。</term>
     <term name="pixels">ピクセル</term>
     <term name="pixels-fragment"> ピクセル</term>
@@ -887,6 +900,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="set-source">複製元を設定</term>
     <term name="settings">設定</term>
     <term name="settings-ellipsis">設定…</term>
+    <term name="settings-store-could-not-save" origin="model">設定を設定ストアに保存できませんでした。</term>
     <term name="shadow">影</term>
     <term name="shape">図形</term>
     <term name="shapes">図形</term>
@@ -932,6 +946,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="spray-can">スプレー</term>
     <term name="sprite-grid">スプライトのグリッド…</term>
     <term name="sprite-sheet-grid">スプライトシートのグリッド</term>
+    <term name="square" origin="model">正方形</term>
     <term name="square-288">正方形 288</term>
     <term name="square-48">正方形 48</term>
     <term name="stabilizer">手ぶれ補正</term>
@@ -1029,6 +1044,7 @@ Plan Paint は PolyForm Noncommercial License 1.0.0 の下でライセンスさ�
     <term name="undo">元に戻す</term>
     <term name="undo-ctrl-command-z">元に戻す (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">未完成の作品を復元できます：ファイル &gt; 未完成の作品を復元…</term>
+    <term name="unknown" origin="model">不明</term>
     <term name="unset-guide">ガイドを解除</term>
     <term name="untitled">無題</term>
     <term name="up">上へ</term>

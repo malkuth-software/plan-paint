@@ -112,6 +112,7 @@ Microsoft و Windows علائم تجاری Microsoft Corporation هستند.</te
     <term name="brushes">قلم‌موها</term>
     <term name="burst">انفجار شعاعی</term>
     <term name="buttons">دکمه‌ها</term>
+    <term name="bytes-fragment" origin="model"> بایت</term>
     <term name="calligraphy-1">خوشنویسی 1</term>
     <term name="calligraphy-2">خوشنویسی 2</term>
     <term name="calligraphy-brush-1">قلم‌موی خوشنویسی 1</term>
@@ -600,6 +601,7 @@ DynaPuff، Bubble Sans، Anton و Titan One قلم‌های پوستر همرا�
     <term name="oil">روغنی</term>
     <term name="oil-brush">قلم‌موی روغنی</term>
     <term name="ok">تأیید</term>
+    <term name="oklab-lightness" origin="model">روشنایی OKLab</term>
     <term name="one-or-more">یک یا بیشتر</term>
     <term name="opacity">تیرگی</term>
     <term name="opacity-percent">تیرگی %</term>
@@ -658,9 +660,19 @@ SVG هنگام ورود پیکسلی می‌شود. AVIF و HEIC/HEIF در macOS
     <term name="paint-help-f1">راهنمای Paint ‏(F1)</term>
     <term name="paint-load">مقدار رنگ</term>
     <term name="palette">پالت</term>
+    <term name="palette-afterglow" origin="model">شفق</term>
+    <term name="palette-arcade" origin="model">آرکید</term>
+    <term name="palette-bordeaux" origin="model">بوردو</term>
+    <term name="palette-camo" origin="model">استتار</term>
     <term name="palette-conversion">تبدیل پالت</term>
     <term name="palette-ellipsis">پالت…</term>
     <term name="palette-entries">رنگ‌های پالت</term>
+    <term name="palette-glue" origin="model">چسب</term>
+    <term name="palette-lagoon" origin="model">تالاب</term>
+    <term name="palette-ochre" origin="model">اُخرا</term>
+    <term name="palette-phosphor" origin="model">فسفر</term>
+    <term name="palette-porcelain" origin="model">چینی</term>
+    <term name="palette-royal" origin="model">سلطنتی</term>
     <term name="paper-color">رنگ کاغذ</term>
     <term name="paper-size-and-margins-in-millimetres">اندازهٔ کاغذ و حاشیه‌ها به میلی‌متر. تصویر برای جا شدن در صفحه وسط‌چین می‌شود.</term>
     <term name="paper-texture">بافت کاغذ</term>
@@ -689,6 +701,7 @@ SVG هنگام ورود پیکسلی می‌شود. AVIF و HEIC/HEIF در macOS
     <term name="phase">فاز</term>
     <term name="pick-on-canvas">انتخاب روی بوم</term>
     <term name="pile-sheet-depth-mm">عمق پرز / ورقه (mm)</term>
+    <term name="pill" origin="model">کپسول</term>
     <term name="pink-border-image-bounds-pixels-outside">کادر صورتی: مرز تصویر. پیکسل‌های بیرون بریده می‌شوند.</term>
     <term name="pixels">پیکسل</term>
     <term name="pixels-fragment"> پیکسل</term>
@@ -887,6 +900,7 @@ SVG هنگام ورود پیکسلی می‌شود. AVIF و HEIC/HEIF در macOS
     <term name="set-source">تعیین منبع</term>
     <term name="settings">تنظیمات</term>
     <term name="settings-ellipsis">تنظیمات…</term>
+    <term name="settings-store-could-not-save" origin="model">ذخیرهٔ تنظیمات در انبارهٔ تنظیمات ممکن نشد.</term>
     <term name="shadow">سایه</term>
     <term name="shape">شکل</term>
     <term name="shapes">شکل‌ها</term>
@@ -932,6 +946,7 @@ SVG هنگام ورود پیکسلی می‌شود. AVIF و HEIC/HEIF در macOS
     <term name="spray-can">اسپری رنگ</term>
     <term name="sprite-grid">شبکهٔ اسپرایت…</term>
     <term name="sprite-sheet-grid">شبکهٔ برگهٔ اسپرایت</term>
+    <term name="square" origin="model">مربع</term>
     <term name="square-288">مربع 288</term>
     <term name="square-48">مربع 48</term>
     <term name="stabilizer">لرزش‌گیر</term>
@@ -1029,6 +1044,7 @@ Plan Paint تحت مجوز PolyForm Noncommercial License 1.0.0 منتشر شد�
     <term name="undo">واگرد</term>
     <term name="undo-ctrl-command-z">واگرد (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">اثر ناتمام قابل بازیابی است: فایل &gt; بازیابی اثر ناتمام…</term>
+    <term name="unknown" origin="model">نامشخص</term>
     <term name="unset-guide">برداشتن راهنما</term>
     <term name="untitled">بدون عنوان</term>
     <term name="up">بالا</term>

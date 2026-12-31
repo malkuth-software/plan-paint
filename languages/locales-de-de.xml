@@ -112,6 +112,7 @@ Förderer: Rainstar</term>
     <term name="brushes">Pinsel</term>
     <term name="burst">Strahlenstern</term>
     <term name="buttons">Knöpfe</term>
+    <term name="bytes-fragment" origin="model"> Byte</term>
     <term name="calligraphy-1">Kalligrafie 1</term>
     <term name="calligraphy-2">Kalligrafie 2</term>
     <term name="calligraphy-brush-1">Kalligrafiepinsel 1</term>
@@ -600,6 +601,7 @@ Die Kachel hat einen eigenen Rückgängig-/Wiederholen-Verlauf und wird für den
     <term name="oil">Öl</term>
     <term name="oil-brush">Ölpinsel</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">OKLab-Helligkeit</term>
     <term name="one-or-more">Eins oder mehr</term>
     <term name="opacity">Deckkraft</term>
     <term name="opacity-percent">Deckkraft %</term>
@@ -658,9 +660,19 @@ Ziehen Sie am Körper der Halterung, um sie zu bewegen; die rote Schließen-Scha
     <term name="paint-help-f1">Paint-Hilfe (F1)</term>
     <term name="paint-load">Farbauftrag</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow" origin="model">Abendrot</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Tarnfarbe</term>
     <term name="palette-conversion">Palettenumwandlung</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Paletteneinträge</term>
+    <term name="palette-glue" origin="model">Leim</term>
+    <term name="palette-lagoon" origin="model">Lagune</term>
+    <term name="palette-ochre" origin="model">Ocker</term>
+    <term name="palette-phosphor" origin="model">Phosphor</term>
+    <term name="palette-porcelain" origin="model">Porzellan</term>
+    <term name="palette-royal" origin="model">Königlich</term>
     <term name="paper-color">Papierfarbe</term>
     <term name="paper-size-and-margins-in-millimetres">Papiergröße und Ränder in Millimetern. Das Bild wird zentriert eingepasst.</term>
     <term name="paper-texture">Papierstruktur</term>
@@ -689,6 +701,7 @@ Ziehen Sie am Körper der Halterung, um sie zu bewegen; die rote Schließen-Scha
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Auf Zeichenfläche wählen</term>
     <term name="pile-sheet-depth-mm">Flor-/Stofftiefe (mm)</term>
+    <term name="pill" origin="model">Pille</term>
     <term name="pink-border-image-bounds-pixels-outside">Rosa Rahmen: Bildgrenzen. Pixel außerhalb werden abgeschnitten.</term>
     <term name="pixels">Pixel</term>
     <term name="pixels-fragment"> Pixel</term>
@@ -887,6 +900,7 @@ Schablone, das Zeichendreieck neben Pfad, schützt das Bild, ohne Teil davon zu 
     <term name="set-source">Quelle festlegen</term>
     <term name="settings">Einstellungen</term>
     <term name="settings-ellipsis">Einstellungen…</term>
+    <term name="settings-store-could-not-save" origin="model">Die Einstellungen konnten nicht im Einstellungsspeicher gespeichert werden.</term>
     <term name="shadow">Schatten</term>
     <term name="shape">Form</term>
     <term name="shapes">Formen</term>
@@ -932,6 +946,7 @@ Momentaufnahme: </term>
     <term name="spray-can">Sprühdose</term>
     <term name="sprite-grid">Sprite-Raster…</term>
     <term name="sprite-sheet-grid">Sprite-Bogen-Raster</term>
+    <term name="square" origin="model">Quadrat</term>
     <term name="square-288">Quadrat 288</term>
     <term name="square-48">Quadrat 48</term>
     <term name="stabilizer">Stabilisator</term>
@@ -1029,6 +1044,7 @@ Ihre Bilder gehören Ihnen. Der Zeichenablauf enthält weder Konto noch Abonneme
     <term name="undo">Rückgängig</term>
     <term name="undo-ctrl-command-z">Rückgängig (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Unfertige Bilder können wiederhergestellt werden: Datei &gt; Unfertiges Bild wiederherstellen…</term>
+    <term name="unknown" origin="model">Unbekannt</term>
     <term name="unset-guide">Schablone aufheben</term>
     <term name="untitled">Unbenannt</term>
     <term name="up">Aufwärts</term>

@@ -112,6 +112,7 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
     <term name="brushes">מברשות</term>
     <term name="burst">התפרצות</term>
     <term name="buttons">כפתורים</term>
+    <term name="bytes-fragment" origin="model"> בתים</term>
     <term name="calligraphy-1">קליגרפיה 1</term>
     <term name="calligraphy-2">קליגרפיה 2</term>
     <term name="calligraphy-brush-1">מברשת קליגרפיה 1</term>
@@ -600,6 +601,7 @@ Plan Paint הוא שם היישום החל מגרסה 1.0. גרסאות קודמ
     <term name="oil">שמן</term>
     <term name="oil-brush">מברשת שמן</term>
     <term name="ok">אישור</term>
+    <term name="oklab-lightness" origin="model">בהירות OKLab</term>
     <term name="one-or-more">אחד או יותר</term>
     <term name="opacity">אטימות</term>
     <term name="opacity-percent">אטימות %</term>
@@ -658,9 +660,19 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="paint-help-f1">עזרת Paint ‏(F1)</term>
     <term name="paint-load">כמות צבע</term>
     <term name="palette">לוח צבעים</term>
+    <term name="palette-afterglow" origin="model">זוהר שקיעה</term>
+    <term name="palette-arcade" origin="model">ארקייד</term>
+    <term name="palette-bordeaux" origin="model">בורדו</term>
+    <term name="palette-camo" origin="model">הסוואה</term>
     <term name="palette-conversion">המרת לוח צבעים</term>
     <term name="palette-ellipsis">לוח צבעים…</term>
     <term name="palette-entries">ערכי לוח הצבעים</term>
+    <term name="palette-glue" origin="model">דבק</term>
+    <term name="palette-lagoon" origin="model">לגונה</term>
+    <term name="palette-ochre" origin="model">אוכרה</term>
+    <term name="palette-phosphor" origin="model">זרחן</term>
+    <term name="palette-porcelain" origin="model">חרסינה</term>
+    <term name="palette-royal" origin="model">מלכותי</term>
     <term name="paper-color">צבע נייר</term>
     <term name="paper-size-and-margins-in-millimetres">גודל נייר ושוליים במילימטרים. התמונה ממורכזת ומותאמת לעמוד.</term>
     <term name="paper-texture">מרקם נייר</term>
@@ -689,6 +701,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="phase">מופע</term>
     <term name="pick-on-canvas">בחירה במשטח הציור</term>
     <term name="pile-sheet-depth-mm">עומק סיבים / יריעה (mm)</term>
+    <term name="pill" origin="model">גלולה</term>
     <term name="pink-border-image-bounds-pixels-outside">מסגרת ורודה: גבולות התמונה. פיקסלים מחוץ לה ייחתכו.</term>
     <term name="pixels">פיקסלים</term>
     <term name="pixels-fragment"> פיקסלים</term>
@@ -887,6 +900,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="set-source">קביעת מקור</term>
     <term name="settings">הגדרות</term>
     <term name="settings-ellipsis">הגדרות…</term>
+    <term name="settings-store-could-not-save" origin="model">לא ניתן לשמור את ההגדרות במאגר ההגדרות.</term>
     <term name="shadow">צל</term>
     <term name="shape">צורה</term>
     <term name="shapes">צורות</term>
@@ -932,6 +946,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="spray-can">תרסיס צבע</term>
     <term name="sprite-grid">רשת דמויות…</term>
     <term name="sprite-sheet-grid">רשת גיליון דמויות</term>
+    <term name="square" origin="model">ריבוע</term>
     <term name="square-288">ריבוע 288</term>
     <term name="square-48">ריבוע 48</term>
     <term name="stabilizer">מייצב</term>
@@ -1029,6 +1044,7 @@ Plan Paint מופץ ברישיון PolyForm Noncommercial License 1.0.0: מות�
     <term name="undo">ביטול פעולה</term>
     <term name="undo-ctrl-command-z">ביטול פעולה (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">ניתן לשחזר יצירה שלא הושלמה: קובץ &gt; שחזור יצירה שלא הושלמה…</term>
+    <term name="unknown" origin="model">לא ידוע</term>
     <term name="unset-guide">ביטול מדריך</term>
     <term name="untitled">ללא שם</term>
     <term name="up">למעלה</term>

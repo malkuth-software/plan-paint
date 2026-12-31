@@ -112,6 +112,7 @@ Mdhamini: Rainstar</term>
     <term name="brushes">Brashi</term>
     <term name="burst">Mlipuko</term>
     <term name="buttons">Vifungo</term>
+    <term name="bytes-fragment" origin="model"> baiti</term>
     <term name="calligraphy-1">Kaligrafia 1</term>
     <term name="calligraphy-2">Kaligrafia 2</term>
     <term name="calligraphy-brush-1">Brashi ya kaligrafia 1</term>
@@ -600,6 +601,7 @@ Kigae kina Tengua na Rudia zake na huhifadhiwa kwa uanzishaji unaofuata. Rudi kw
     <term name="oil">Mafuta</term>
     <term name="oil-brush">Brashi ya mafuta</term>
     <term name="ok">Sawa</term>
+    <term name="oklab-lightness" origin="model">Mwangaza wa OKLab</term>
     <term name="one-or-more">Moja au zaidi</term>
     <term name="opacity">Uwazi hafifu</term>
     <term name="opacity-percent">Uwazi hafifu %</term>
@@ -658,9 +660,19 @@ Sogeza tegemeo kwa kuburuta mwili wake; kitufe chekundu cha kufunga hukiondoa. K
     <term name="paint-help-f1">Msaada wa Paint (F1)</term>
     <term name="paint-load">Kiasi cha rangi</term>
     <term name="palette">Paleti</term>
+    <term name="palette-afterglow" origin="model">Mwanga wa jioni</term>
+    <term name="palette-arcade" origin="model">Akedi</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Kamuflaji</term>
     <term name="palette-conversion">Badilisha paleti</term>
     <term name="palette-ellipsis">Paleti…</term>
     <term name="palette-entries">Vipengee vya paleti</term>
+    <term name="palette-glue" origin="model">Gundi</term>
+    <term name="palette-lagoon" origin="model">Ziwa la pwani</term>
+    <term name="palette-ochre" origin="model">Rangi ya udongo</term>
+    <term name="palette-phosphor" origin="model">Fosfori</term>
+    <term name="palette-porcelain" origin="model">Kauri</term>
+    <term name="palette-royal" origin="model">Kifalme</term>
     <term name="paper-color">Rangi ya karatasi</term>
     <term name="paper-size-and-margins-in-millimetres">Ukubwa wa karatasi na pambizo kwa milimita. Picha huwekwa katikati ili itoshee.</term>
     <term name="paper-texture">Umbile la karatasi</term>
@@ -689,6 +701,7 @@ Sogeza tegemeo kwa kuburuta mwili wake; kitufe chekundu cha kufunga hukiondoa. K
     <term name="phase">Awamu</term>
     <term name="pick-on-canvas">Chagua kwenye turubai</term>
     <term name="pile-sheet-depth-mm">Kina cha manyoya / laha (mm)</term>
+    <term name="pill" origin="model">Kidonge</term>
     <term name="pink-border-image-bounds-pixels-outside">Mpaka wa waridi: mipaka ya picha. Pikseli za nje hukatwa.</term>
     <term name="pixels">Pikseli</term>
     <term name="pixels-fragment"> pikseli</term>
@@ -887,6 +900,7 @@ Mwongozo, pembetatu ya kuchora karibu na Njia, hulinda mchoro bila kuingia kweny
     <term name="set-source">Weka chanzo</term>
     <term name="settings">Mipangilio</term>
     <term name="settings-ellipsis">Mipangilio…</term>
+    <term name="settings-store-could-not-save" origin="model">Mipangilio haikuweza kuhifadhiwa kwenye hifadhi ya mipangilio.</term>
     <term name="shadow">Kivuli</term>
     <term name="shape">Umbo</term>
     <term name="shapes">Maumbo</term>
@@ -932,6 +946,7 @@ Picha ya muda: </term>
     <term name="spray-can">Kopo la kunyunyizia</term>
     <term name="sprite-grid">Gridi ya sprite…</term>
     <term name="sprite-sheet-grid">Gridi ya laha ya sprite</term>
+    <term name="square" origin="model">Mraba</term>
     <term name="square-288">Mraba 288</term>
     <term name="square-48">Mraba 48</term>
     <term name="stabilizer">Kidhibiti mtetemo</term>
@@ -1029,6 +1044,7 @@ Picha zako ni zako. Hakuna akaunti, usajili, matangazo au huduma ya kupakia kati
     <term name="undo">Tengua</term>
     <term name="undo-ctrl-command-z">Tengua (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Mchoro ambao haujakamilika unaweza kurejeshwa: Faili &gt; Rejesha mchoro ambao haujakamilika…</term>
+    <term name="unknown" origin="model">Haijulikani</term>
     <term name="unset-guide">Ondoa mwongozo</term>
     <term name="untitled">Bila kichwa</term>
     <term name="up">Juu</term>
