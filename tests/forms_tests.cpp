@@ -6324,8 +6324,10 @@ void english_language_recovery() {
         paint::EditorSettings restored;
         restored.storage_path = editor.settings.storage_path;
         restored.load();
-        require(restored.language == "en-us" && paint::current_language().tag == language,
-                "OK persists English for restart without changing an active editing session");
+        // The language changes at run time: OK switches the open editor to
+        // English at once and stores it for the next start.
+        require(restored.language == "en-us" && paint::current_language().tag == "en-us",
+                "OK switches to English at once and persists it");
         std::filesystem::remove(editor.settings.storage_path);
     }
     paint::initialize_language(catalogs, "en-us");
