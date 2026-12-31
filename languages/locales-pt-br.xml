@@ -460,6 +460,28 @@ Arraste a alça de rotação para girar. Shift fixa em 15°. Escape desmarca.</t
     <term name="height">Altura</term>
     <term name="height-px">Altura (px)</term>
     <term name="hello-a-picture-can-begin-with">Olá! Uma imagem pode começar com um pequeno traço. Este guia mostra onde clicar e como tentar novamente. Feche este livro com o botão de fechar (×) ou clique no botão ? à direita da faixa de opções. F1 também o mostra ou esconde.</term>
+    <term name="help-back" origin="model">Voltar</term>
+    <term name="help-caution" origin="model">Cuidado</term>
+    <term name="help-close" origin="model">Fechar a ajuda</term>
+    <term name="help-contents" origin="model">Conteúdo</term>
+    <term name="help-dock" origin="model">Encaixar</term>
+    <term name="help-find" origin="model">Localizar</term>
+    <term name="help-find-in-page" origin="model">Localizar na página</term>
+    <term name="help-forward" origin="model">Avançar</term>
+    <term name="help-hide" origin="model">Ocultar</term>
+    <term name="help-index" origin="model">Índice</term>
+    <term name="help-more" origin="model">Mais...</term>
+    <term name="help-note" origin="model">Observação</term>
+    <term name="help-nothing-found" origin="model">Nada encontrado.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Não foi possível imprimir a página.</term>
+    <term name="help-page-of" origin="model">Página {0} de {1}</term>
+    <term name="help-search-help" origin="model">Pesquisar na ajuda</term>
+    <term name="help-search-results" origin="model">Resultados da pesquisa</term>
+    <term name="help-show" origin="model">Mostrar</term>
+    <term name="help-show-me" origin="model">Mostre-me</term>
+    <term name="help-tip" origin="model">Dica</term>
+    <term name="help-type-a-keyword" origin="model">Digite uma palavra-chave</term>
+    <term name="help-window" origin="model">Janela</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Hexágono</term>
     <term name="hexagon-360">Hexágono 360</term>
@@ -517,7 +539,7 @@ Arraste a alça de rotação para girar. Shift fixa em 15°. Escape desmarca.</t
     <term name="laid-paper">Papel vergê</term>
     <term name="language">Idioma</term>
     <term name="language-and-accessible-drawing">Idioma e desenho acessível</term>
-    <term name="language-changes-take-effect-after-restarting">As mudanças de idioma entram em vigor após reiniciar o Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Não foi possível carregar o pacote de idioma; o idioma continua como estava.</term>
     <term name="leaf">Folha</term>
     <term name="leave-atlas">Sair do atlas</term>
     <term name="left-arrow">Seta para a esquerda</term>
@@ -761,6 +783,7 @@ O botão da paleta alterna Básica, Personalizada e Temática. Personalizada tem
     <term name="print-preview">Visualizar impressão</term>
     <term name="print-preview-ellipsis">Visualizar impressão…</term>
     <term name="printer">Impressora</term>
+    <term name="printing-is-not-available" origin="model">Este computador não tem serviço de impressão.</term>
     <term name="production">Produção</term>
     <term name="properties">Propriedades…</term>
     <term name="protect-body">Proteger corpo</term>
@@ -998,6 +1021,7 @@ Iluminação e tingimento fazem parte da textura.</term>
     <term name="the-margins-must-leave-room-for">As margens devem deixar espaço para a imagem.</term>
     <term name="the-name-plan-paint">O nome Plan Paint</term>
     <term name="the-native-dialog-service-could-not">O serviço nativo de caixas de diálogo não concluiu a solicitação</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Não foi possível imprimir a imagem.</term>
     <term name="the-stamp-is-still-preparing-try">O carimbo ainda está sendo preparado. Tente remodelar após concluir.</term>
     <term name="the-stamp-preview-exceeds-the-display">A prévia do carimbo excede o limite de recursos de exibição.</term>
     <term name="the-transform-preview-exceeds-the-display">A prévia da transformação excede o limite de recursos de exibição.</term>

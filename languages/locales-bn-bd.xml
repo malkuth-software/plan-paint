@@ -460,6 +460,28 @@ PNG, JPEG, সরাসরি রঙের BMP, অসংকুচিত RGB/RGB
     <term name="height">উচ্চতা</term>
     <term name="height-px">উচ্চতা (px)</term>
     <term name="hello-a-picture-can-begin-with">স্বাগতম! ছোট্ট একটি দাগ থেকেই ছবি শুরু হতে পারে। কোথায় ক্লিক করবেন আর কীভাবে আবার চেষ্টা করবেন, এই নির্দেশিকা তা দেখায়। বন্ধ করার × বোতাম বা রিবনের ডান প্রান্তের ? বোতাম দিয়ে বইটি বন্ধ করুন। F1 দিয়েও এটি দেখানো বা লুকানো যায়।</term>
+    <term name="help-back" origin="model">পেছনে</term>
+    <term name="help-caution" origin="model">সতর্কতা</term>
+    <term name="help-close" origin="model">সহায়তা বন্ধ করুন</term>
+    <term name="help-contents" origin="model">সূচিপত্র</term>
+    <term name="help-dock" origin="model">ডক করুন</term>
+    <term name="help-find" origin="model">খুঁজুন</term>
+    <term name="help-find-in-page" origin="model">পাতায় খুঁজুন</term>
+    <term name="help-forward" origin="model">সামনে</term>
+    <term name="help-hide" origin="model">লুকান</term>
+    <term name="help-index" origin="model">নির্ঘণ্ট</term>
+    <term name="help-more" origin="model">আরও...</term>
+    <term name="help-note" origin="model">টীকা</term>
+    <term name="help-nothing-found" origin="model">কিছু পাওয়া যায়নি।</term>
+    <term name="help-page-could-not-be-printed" origin="model">পাতাটি মুদ্রণ করা যায়নি।</term>
+    <term name="help-page-of" origin="model">পাতা {0} / {1}</term>
+    <term name="help-search-help" origin="model">সহায়তায় খুঁজুন</term>
+    <term name="help-search-results" origin="model">অনুসন্ধানের ফলাফল</term>
+    <term name="help-show" origin="model">দেখান</term>
+    <term name="help-show-me" origin="model">দেখিয়ে দিন</term>
+    <term name="help-tip" origin="model">পরামর্শ</term>
+    <term name="help-type-a-keyword" origin="model">একটি মূলশব্দ লিখুন</term>
+    <term name="help-window" origin="model">উইন্ডো</term>
     <term name="hex">হেক্স</term>
     <term name="hexagon">ষড়ভুজ</term>
     <term name="hexagon-360">ষড়ভুজ 360</term>
@@ -517,7 +539,7 @@ PNG, JPEG, সরাসরি রঙের BMP, অসংকুচিত RGB/RGB
     <term name="laid-paper">আঁশের রেখাযুক্ত কাগজ</term>
     <term name="language">ভাষা</term>
     <term name="language-and-accessible-drawing">ভাষা ও অভিগম্য আঁকা</term>
-    <term name="language-changes-take-effect-after-restarting">Plan Paint পুনরায় চালু করলে ভাষা পরিবর্তন কার্যকর হবে।</term>
+    <term name="language-pack-could-not-be-had" origin="model">ভাষা প্যাকটি লোড করা যায়নি; ভাষা আগের মতোই থাকছে।</term>
     <term name="leaf">পাতা</term>
     <term name="leave-atlas">অ্যাটলাস ছাড়ুন</term>
     <term name="left-arrow">বাম তীর</term>
@@ -761,6 +783,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="print-preview">মুদ্রণের পূর্বরূপ</term>
     <term name="print-preview-ellipsis">মুদ্রণের পূর্বরূপ…</term>
     <term name="printer">প্রিন্টার</term>
+    <term name="printing-is-not-available" origin="model">এই কম্পিউটারে কোনো মুদ্রণ পরিষেবা নেই।</term>
     <term name="production">উৎপাদন</term>
     <term name="properties">বৈশিষ্ট্য…</term>
     <term name="protect-body">ভেতরের অংশ রক্ষা করুন</term>
@@ -998,6 +1021,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="the-margins-must-leave-room-for">মার্জিনের পর ছবির জন্য জায়গা থাকতে হবে।</term>
     <term name="the-name-plan-paint">Plan Paint নামটি</term>
     <term name="the-native-dialog-service-could-not">নেটিভ ডায়ালগ সেবা অনুরোধ শেষ করতে পারেনি</term>
+    <term name="the-picture-could-not-be-printed" origin="model">ছবিটি মুদ্রণ করা যায়নি।</term>
     <term name="the-stamp-is-still-preparing-try">স্ট্যাম্প এখনও প্রস্তুত হচ্ছে। শেষ হলে পুনরাকৃতির চেষ্টা করুন।</term>
     <term name="the-stamp-preview-exceeds-the-display">স্ট্যাম্পের পূর্বরূপ প্রদর্শন সম্পদের সীমা ছাড়িয়েছে।</term>
     <term name="the-transform-preview-exceeds-the-display">রূপান্তরের পূর্বরূপ প্রদর্শন সম্পদের সীমা ছাড়িয়েছে।</term>

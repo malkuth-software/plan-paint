@@ -619,6 +619,16 @@ void Ribbon::select_tab(const std::string& tab_id) {
     }
 }
 
+bool Ribbon::minimized() const {
+    return (*bar_).minimized.read();
+}
+
+void Ribbon::set_minimized(bool collapsed) {
+    if ((*bar_).minimized.read() != collapsed) {
+        (*bar_).minimized = collapsed;
+    }
+}
+
 // The atlas and icon panels cover the command plane of their tabs.
 void Ribbon::update_panels() {
     const std::shared_ptr<Editor> editor = editor_.lock();
@@ -859,7 +869,7 @@ void Ribbon::synchronize_commands() {
     set_checked("heal-source", (*editor).set_heal_source);
     set_menu_checked("superimpose-paste", (*editor).superimpose_paste);
     set_text("text-place", (*editor).text.note ? tr("apply", "Apply") : tr("place-text", "Place text"));
-    set_text("stamp-shapes-menu", stamp_shape_name(document.stamp_shape));
+    set_text("stamp-shapes-menu", tr_value(stamp_shape_name(document.stamp_shape)));
     set_enabled("context-stamp-apply", (*editor).can_apply_stamp_placement());
     const bool warp = (*editor).warp_active();
     set_enabled("warp-place", warp);

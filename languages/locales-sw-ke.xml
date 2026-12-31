@@ -460,6 +460,28 @@ Buruta kishikio cha mzunguko kuzungusha. Shift hufunga kwa hatua za 15°. Escape
     <term name="height">Urefu</term>
     <term name="height-px">Urefu (px)</term>
     <term name="hello-a-picture-can-begin-with">Habari! Picha inaweza kuanza kwa alama moja ndogo. Mwongozo huu huonyesha pa kubofya na jinsi ya kujaribu tena. Funga kitabu hiki kwa kitufe chake cha kufunga (×), au bofya kitufe cha ? upande wa kulia wa utepe. F1 pia hukificha au kukionyesha.</term>
+    <term name="help-back" origin="model">Nyuma</term>
+    <term name="help-caution" origin="model">Tahadhari</term>
+    <term name="help-close" origin="model">Funga msaada</term>
+    <term name="help-contents" origin="model">Yaliyomo</term>
+    <term name="help-dock" origin="model">Tia gatini</term>
+    <term name="help-find" origin="model">Pata</term>
+    <term name="help-find-in-page" origin="model">Pata kwenye ukurasa</term>
+    <term name="help-forward" origin="model">Mbele</term>
+    <term name="help-hide" origin="model">Ficha</term>
+    <term name="help-index" origin="model">Faharasa</term>
+    <term name="help-more" origin="model">Zaidi...</term>
+    <term name="help-note" origin="model">Kumbuka</term>
+    <term name="help-nothing-found" origin="model">Hakuna kilichopatikana.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Ukurasa haukuweza kuchapishwa.</term>
+    <term name="help-page-of" origin="model">Ukurasa {0} kati ya {1}</term>
+    <term name="help-search-help" origin="model">Tafuta katika msaada</term>
+    <term name="help-search-results" origin="model">Matokeo ya utafutaji</term>
+    <term name="help-show" origin="model">Onyesha</term>
+    <term name="help-show-me" origin="model">Nionyeshe</term>
+    <term name="help-tip" origin="model">Kidokezo</term>
+    <term name="help-type-a-keyword" origin="model">Andika neno kuu</term>
+    <term name="help-window" origin="model">Dirisha</term>
     <term name="hex">Heksadesimali</term>
     <term name="hexagon">Heksagoni</term>
     <term name="hexagon-360">Heksagoni 360</term>
@@ -517,7 +539,7 @@ Buruta kishikio cha mzunguko kuzungusha. Shift hufunga kwa hatua za 15°. Escape
     <term name="laid-paper">Karatasi yenye mistari ya nyuzi</term>
     <term name="language">Lugha</term>
     <term name="language-and-accessible-drawing">Lugha na kuchora kwa ufikivu</term>
-    <term name="language-changes-take-effect-after-restarting">Mabadiliko ya lugha yatatumika baada ya kuanzisha upya Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Kifurushi cha lugha hakikuweza kupakiwa; lugha inabaki kama ilivyokuwa.</term>
     <term name="leaf">Jani</term>
     <term name="leave-atlas">Toka kwenye atlasi</term>
     <term name="left-arrow">Mshale wa kushoto</term>
@@ -761,6 +783,7 @@ Kitufe cha paleti hupitia Msingi, Maalumu na Zenye mandhari. Maalumu ina rangi 2
     <term name="print-preview">Hakikisho la uchapishaji</term>
     <term name="print-preview-ellipsis">Hakikisho la uchapishaji…</term>
     <term name="printer">Printa</term>
+    <term name="printing-is-not-available" origin="model">Kompyuta hii haina huduma ya uchapishaji.</term>
     <term name="production">Uzalishaji</term>
     <term name="properties">Sifa…</term>
     <term name="protect-body">Linda sehemu ya ndani</term>
@@ -998,6 +1021,7 @@ Mwanga na dai ni sehemu ya umbile.</term>
     <term name="the-margins-must-leave-room-for">Pambizo lazima ziachie picha nafasi.</term>
     <term name="the-name-plan-paint">Jina Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Huduma asilia ya mazungumzo haikuweza kukamilisha ombi</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Picha haikuweza kuchapishwa.</term>
     <term name="the-stamp-is-still-preparing-try">Muhuri bado unatayarishwa. Jaribu kubadili umbo baada ya kukamilika.</term>
     <term name="the-stamp-preview-exceeds-the-display">Hakikisho la muhuri limezidi kikomo cha rasilimali za onyesho.</term>
     <term name="the-transform-preview-exceeds-the-display">Hakikisho la ubadilishaji limezidi kikomo cha rasilimali za onyesho.</term>

@@ -145,7 +145,7 @@ void EditorDialog::alpha_clicked(gf::ButtonBase& control) {
             (*editor).refresh();
         }
     } catch (const std::exception& exception) {
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 } // namespace paint::forms

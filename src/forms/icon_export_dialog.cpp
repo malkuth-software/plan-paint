@@ -256,7 +256,7 @@ void EditorDialog::deliver_icon_export() {
     }
     (*export_manifest_).text = manifest.str();
     (*export_manifest_).select(gf::Utf8Offset{0}, gf::Utf8Offset{0});
-    (*error_).text = error;
+    (*error_).text = tr_value(error);
     const bool running = (*export_job_).execute && !done;
     (*export_status_)
         .text = (running ? tr("exporting", "Exporting…") + " · " : "") + std::to_string(completed) + " " +
@@ -307,7 +307,7 @@ void EditorDialog::icon_export_clicked(gf::ButtonBase& control) {
             static_cast<void>((*editor).save_export_report(icon_export_report((*export_job_).plan)));
         }
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
     }
 }
 } // namespace paint::forms

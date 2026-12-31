@@ -41,6 +41,53 @@ std::string without_number(std::string title) {
     }
     return title;
 }
+// An ASCII letter or digit: a Latin word goes on past it. Other scripts are
+// not split into words here (Chinese and Japanese write none, and inflected
+// scripts add endings to the word), so their match is the word's text alone.
+bool word_byte(const char byte) {
+    const unsigned char value = static_cast<unsigned char>(byte);
+    return (value >= '0' && value <= '9') || (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z');
+}
+// Whether `position` of `text` is inside a markdown link already made.
+bool inside_link(const std::string& text, const std::size_t position) {
+    const std::size_t open = text.rfind('[', position);
+    if (open == std::string::npos) {
+        return false;
+    }
+    const std::size_t close = text.rfind(')', position);
+    return close == std::string::npos || close < open;
+}
+// A translated body with its record's Show me links again: each link's
+// word, as the pack translates it, becomes the link where the body first
+// says it as a whole word (help-records.py's rule for the English). A word
+// the translation does not say is left out, never guessed.
+std::string with_links(std::string body, const std::string_view stable_id) {
+    for (const HelpRecordLink& link : help_record_links) {
+        if (link.stable_id != stable_id) {
+            continue;
+        }
+        const std::string word = tr_value(link.word);
+        if (word.empty()) {
+            continue;
+        }
+        std::size_t position = body.find(word);
+        while (position != std::string::npos) {
+            const std::size_t end = position + word.size();
+            const bool starts = position == 0 || (!word_byte(body[position - 1]) && body[position - 1] != '[');
+            const bool ends = end == body.size() || (!word_byte(body[end]) && body[end] != ']');
+            if (starts && ends && !inside_link(body, position)) {
+                break;
+            }
+            position = body.find(word, position + 1);
+        }
+        if (position == std::string::npos) {
+            continue;
+        }
+        const std::string linked = "[" + word + "](" + std::string(link.target) + " \"show\")";
+        body.replace(position, word.size(), linked);
+    }
+    return body;
+}
 } // namespace
 HelpBook::HelpBook(gf::StableId id) : Control(std::move(id)) {}
 void HelpBook::initialize_control_tree() {
@@ -91,11 +138,60 @@ void HelpBook::arrange(gf::Rect bounds) {
     set_child_layout(card_, {(bounds.width - card_size.width) * 0.5, book_height + card_air, card_size.width,
                              card_size.height});
 }
+gf::HelpBookViewerLabels help_viewer_labels() {
+    gf::HelpBookViewerLabels labels{};
+    labels.contents = tr("help-contents", "Contents");
+    labels.index = tr("help-index", "Index");
+    labels.search = tr("search", "Search");
+    labels.hide = tr("help-hide", "Hide");
+    labels.show = tr("help-show", "Show");
+    labels.back = tr("help-back", "Back");
+    labels.forward = tr("help-forward", "Forward");
+    labels.home = tr("home", "Home");
+    labels.print = tr("print", "Print");
+    labels.find = tr("help-find", "Find");
+    labels.show_me = tr("help-show-me", "Show me");
+    labels.dock = tr("help-dock", "Dock");
+    labels.window = tr("help-window", "Window");
+    labels.close = tr("help-close", "Close help");
+    labels.find_previous = tr("previous", "Previous");
+    labels.find_next = tr("next", "Next");
+    labels.results = tr("help-search-results", "Search results");
+    labels.nothing_found = tr("help-nothing-found", "Nothing found.");
+    labels.index_placeholder = tr("help-type-a-keyword", "Type a keyword");
+    labels.search_placeholder = tr("help-search-help", "Search help");
+    labels.find_placeholder = tr("help-find-in-page", "Find in page");
+    labels.print_footer = tr("help-page-of", "Page {0} of {1}");
+    labels.print_failed = tr("help-page-could-not-be-printed", "The page could not be printed.");
+    return labels;
+}
+gf::HelpBookLabels help_book_labels() {
+    gf::HelpBookLabels labels{};
+    labels.note = tr("help-note", "Note");
+    labels.tip = tr("help-tip", "Tip");
+    labels.caution = tr("help-caution", "Caution");
+    labels.show_me = tr("help-show-me", "Show me");
+    labels.close = tr("help-close", "Close help");
+    return labels;
+}
+void apply_help_language(gf::HelpBookSystem& system, gf::HelpBookViewer& docked) {
+    const std::string translation = help_translation_xml();
+    if (translation.empty()) {
+        system.use_built_in_language(true);
+    } else {
+        system.use_built_in_language(false);
+        static_cast<void>(system.load_translation(translation));
+    }
+    docked.set_labels(help_viewer_labels());
+}
 std::unique_ptr<gf::HelpBookSystem> make_help_system() {
     gf::HelpBookSystemOptions options{};
     options.stable_id = "help";
     options.built_in_language = "en-us";
     options.window_title = tr("plan-paint-help", "Plan Paint Help");
+    options.labels = help_viewer_labels();
+    options.book_labels = help_book_labels();
+    options.more = tr("help-more", "More...");
     options.home = "help.welcome";
     options.help_keys = false;
     std::unique_ptr<gf::HelpBookSystem> system = std::make_unique<gf::HelpBookSystem>(std::move(options));
@@ -130,16 +226,38 @@ std::string help_translation_xml() {
         }
         records += ">\n";
         if (body_translated) {
-            records += "        <help>" + xml_escaped(body) + "</help>\n";
+            records += "        <help>" + xml_escaped(with_links(body, source.stable_id)) + "</help>\n";
         }
         records += "      </control>\n";
     }
-    if (records.empty()) {
+    // The commands the links show: their labels and help lines where the
+    // pack translates them (a card and a task file show these).
+    std::string commands;
+    for (const HelpCommandSource& command : help_command_sources) {
+        const std::string text = tr_value(command.text);
+        const std::string line = tr_value(command.help_line);
+        const bool text_translated = text != command.text;
+        const bool line_translated = line != command.help_line;
+        if (!text_translated && !line_translated) {
+            continue;
+        }
+        commands += "    <control name=\"" + xml_escaped(command.target) + "\"";
+        if (text_translated) {
+            commands += " text=\"" + xml_escaped(text) + "\"";
+        }
+        if (line_translated) {
+            commands += " help-line=\"" + xml_escaped(line) + "\"";
+        }
+        commands += "/>\n";
+    }
+    if (records.empty() && commands.empty()) {
         return {};
     }
     std::string xml = "<locale xml:lang=\"" + xml_escaped(language.tag) + "\" name=\"" + xml_escaped(language.name) +
                       "\" direction=\"" + (language.right_to_left ? "rtl" : "ltr") + "\">\n";
-    xml += "  <controls>\n    <control name=\"help\">\n";
+    xml += "  <controls>\n";
+    xml += commands;
+    xml += "    <control name=\"help\">\n";
     xml += records;
     xml += "    </control>\n  </controls>\n</locale>\n";
     return xml;

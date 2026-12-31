@@ -460,6 +460,28 @@ PNG، JPEG، سدھے رنگاں والا BMP، بناں کمپریس RGB/RGBA T
     <term name="height">اُچائی</term>
     <term name="height-px">اُچائی (px)</term>
     <term name="hello-a-picture-can-begin-with">جی آیاں نوں! اک نکے نشان توں تصویر شروع ہو سکدی اے۔ ایہہ رہنمائی دسدی اے کہ کتھے کلک کرنا تے مُڑ کوشش کِویں کرنی اے۔ بند کرن والے × یا ربن دے سجے ? نال کتاب بند کرو۔ F1 وی وکھاؤندا یا لُکاؤندا اے۔</term>
+    <term name="help-back" origin="model">پچھے</term>
+    <term name="help-caution" origin="model">خبردار</term>
+    <term name="help-close" origin="model">مدد بند کرو</term>
+    <term name="help-contents" origin="model">فہرست</term>
+    <term name="help-dock" origin="model">ڈاک کرو</term>
+    <term name="help-find" origin="model">لبھو</term>
+    <term name="help-find-in-page" origin="model">صفحے وچ لبھو</term>
+    <term name="help-forward" origin="model">اگے</term>
+    <term name="help-hide" origin="model">لکاؤ</term>
+    <term name="help-index" origin="model">اشاریہ</term>
+    <term name="help-more" origin="model">ہور...</term>
+    <term name="help-note" origin="model">نوٹ</term>
+    <term name="help-nothing-found" origin="model">کجھ نئیں لبھیا۔</term>
+    <term name="help-page-could-not-be-printed" origin="model">صفحہ چھاپیا نئیں جا سکیا۔</term>
+    <term name="help-page-of" origin="model">صفحہ {0} / {1}</term>
+    <term name="help-search-help" origin="model">مدد وچ لبھو</term>
+    <term name="help-search-results" origin="model">کھوج دے نتیجے</term>
+    <term name="help-show" origin="model">وکھاؤ</term>
+    <term name="help-show-me" origin="model">مینوں وکھاؤ</term>
+    <term name="help-tip" origin="model">صلاح</term>
+    <term name="help-type-a-keyword" origin="model">کوئی کلیدی لفظ لکھو</term>
+    <term name="help-window" origin="model">ونڈو</term>
     <term name="hex">ہیکس</term>
     <term name="hexagon">چھ پاسیاں والی شکل</term>
     <term name="hexagon-360">چھ پاسے 360</term>
@@ -517,7 +539,7 @@ PNG، JPEG، سدھے رنگاں والا BMP، بناں کمپریس RGB/RGBA T
     <term name="laid-paper">ریشے دار دھاریاں والا کاغذ</term>
     <term name="language">بولی</term>
     <term name="language-and-accessible-drawing">بولی تے سوکھی مصوری</term>
-    <term name="language-changes-take-effect-after-restarting">بولی دی تبدیلی Plan Paint مُڑ چلاؤن پچھوں لاگو ہووے گی۔</term>
+    <term name="language-pack-could-not-be-had" origin="model">بولی دا پیک لوڈ نئیں ہو سکیا؛ بولی پہلاں وانگ ای رہوے گی۔</term>
     <term name="leaf">پتا</term>
     <term name="leave-atlas">اٹلس چھڈو</term>
     <term name="left-arrow">کھبّا تیر</term>
@@ -761,6 +783,7 @@ SVG درآمد تے راسٹر بندا اے۔ AVIF تے macOS HEIC/HEIF وی ک
     <term name="print-preview">چھپائی دی جھلک</term>
     <term name="print-preview-ellipsis">چھپائی دی جھلک…</term>
     <term name="printer">پرنٹر</term>
+    <term name="printing-is-not-available" origin="model">ایس کمپیوٹر وچ کوئی چھپائی سروس نئیں۔</term>
     <term name="production">پیداوار</term>
     <term name="properties">خاصیتاں…</term>
     <term name="protect-body">اندرلا حصہ بچاؤ</term>
@@ -998,6 +1021,7 @@ SVG درآمد تے راسٹر بندا اے۔ AVIF تے macOS HEIC/HEIF وی ک
     <term name="the-margins-must-leave-room-for">حاشیے تصویر لئی تھاں چھڈن چاہیدے نیں۔</term>
     <term name="the-name-plan-paint">Plan Paint دا ناں</term>
     <term name="the-native-dialog-service-could-not">مقامی مکالمہ سروس درخواست پوری نئیں کر سکی</term>
+    <term name="the-picture-could-not-be-printed" origin="model">تصویر چھاپی نئیں جا سکی۔</term>
     <term name="the-stamp-is-still-preparing-try">مہر ہالے تیار ہو رہی اے۔ پوری ہون پچھوں مُڑ ڈھالو۔</term>
     <term name="the-stamp-preview-exceeds-the-display">مہر دی جھلک نمائش وسائل دی حد توں وڈی اے۔</term>
     <term name="the-transform-preview-exceeds-the-display">تبدیلی دی جھلک نمائش وسائل دی حد توں وڈی اے۔</term>

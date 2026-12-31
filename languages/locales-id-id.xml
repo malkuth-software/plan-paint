@@ -460,6 +460,28 @@ Seret pegangan putar untuk memutar. Shift mengunci ke 15°. Escape membatalkan s
     <term name="height">Tinggi</term>
     <term name="height-px">Tinggi (px)</term>
     <term name="hello-a-picture-can-begin-with">Halo! Gambar bisa dimulai dari satu goresan kecil. Panduan ini menunjukkan tempat mengeklik dan cara mencoba lagi. Tutup buku ini dengan kotak tutupnya (×), atau klik tombol ? di ujung kanan pita. F1 juga menyembunyikan atau menampilkannya.</term>
+    <term name="help-back" origin="model">Kembali</term>
+    <term name="help-caution" origin="model">Perhatian</term>
+    <term name="help-close" origin="model">Tutup bantuan</term>
+    <term name="help-contents" origin="model">Daftar isi</term>
+    <term name="help-dock" origin="model">Tambatkan</term>
+    <term name="help-find" origin="model">Temukan</term>
+    <term name="help-find-in-page" origin="model">Temukan di halaman</term>
+    <term name="help-forward" origin="model">Maju</term>
+    <term name="help-hide" origin="model">Sembunyikan</term>
+    <term name="help-index" origin="model">Indeks</term>
+    <term name="help-more" origin="model">Lainnya...</term>
+    <term name="help-note" origin="model">Catatan</term>
+    <term name="help-nothing-found" origin="model">Tidak ada yang ditemukan.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Halaman tidak dapat dicetak.</term>
+    <term name="help-page-of" origin="model">Halaman {0} dari {1}</term>
+    <term name="help-search-help" origin="model">Cari di bantuan</term>
+    <term name="help-search-results" origin="model">Hasil pencarian</term>
+    <term name="help-show" origin="model">Tampilkan</term>
+    <term name="help-show-me" origin="model">Tunjukkan</term>
+    <term name="help-tip" origin="model">Kiat</term>
+    <term name="help-type-a-keyword" origin="model">Ketik kata kunci</term>
+    <term name="help-window" origin="model">Jendela</term>
     <term name="hex">Heksadesimal</term>
     <term name="hexagon">Segi enam</term>
     <term name="hexagon-360">Segi enam 360</term>
@@ -517,7 +539,7 @@ Seret pegangan putar untuk memutar. Shift mengunci ke 15°. Escape membatalkan s
     <term name="laid-paper">Kertas bergaris serat</term>
     <term name="language">Bahasa</term>
     <term name="language-and-accessible-drawing">Bahasa dan menggambar yang aksesibel</term>
-    <term name="language-changes-take-effect-after-restarting">Perubahan bahasa berlaku setelah memulai ulang Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Paket bahasa tidak dapat dimuat; bahasa tetap seperti sebelumnya.</term>
     <term name="leaf">Daun</term>
     <term name="leave-atlas">Keluar dari atlas</term>
     <term name="left-arrow">Panah kiri</term>
@@ -761,6 +783,7 @@ Tombol palet bergilir antara Dasar, Khusus, dan Bertema. Khusus memiliki 29 warn
     <term name="print-preview">Pratinjau cetak</term>
     <term name="print-preview-ellipsis">Pratinjau cetak…</term>
     <term name="printer">Pencetak</term>
+    <term name="printing-is-not-available" origin="model">Komputer ini tidak memiliki layanan pencetakan.</term>
     <term name="production">Produksi</term>
     <term name="properties">Properti…</term>
     <term name="protect-body">Lindungi bagian dalam</term>
@@ -998,6 +1021,7 @@ Pencahayaan dan pewarna merupakan bagian dari tekstur.</term>
     <term name="the-margins-must-leave-room-for">Margin harus menyisakan ruang untuk gambar.</term>
     <term name="the-name-plan-paint">Nama Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Layanan dialog asli tidak dapat menyelesaikan permintaan</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Gambar tidak dapat dicetak.</term>
     <term name="the-stamp-is-still-preparing-try">Stempel masih disiapkan. Coba bentuk ulang setelah selesai.</term>
     <term name="the-stamp-preview-exceeds-the-display">Pratinjau stempel melebihi batas sumber daya tampilan.</term>
     <term name="the-transform-preview-exceeds-the-display">Pratinjau transformasi melebihi batas sumber daya tampilan.</term>

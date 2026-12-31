@@ -460,6 +460,28 @@ DynaPuff، Bubble Sans، Anton و Titan One قلم‌های پوستر همرا�
     <term name="height">ارتفاع</term>
     <term name="height-px">ارتفاع (px)</term>
     <term name="hello-a-picture-can-begin-with">سلام! یک تصویر می‌تواند با یک نقش کوچک آغاز شود. این راهنما نشان می‌دهد کجا کلیک کنید و چگونه دوباره تلاش کنید. کتاب را با دکمهٔ بستن × آن ببندید، یا روی دکمهٔ ? در لبهٔ راست نوار ابزار کلیک کنید. F1 نیز آن را پنهان یا نمایان می‌کند.</term>
+    <term name="help-back" origin="model">عقب</term>
+    <term name="help-caution" origin="model">احتیاط</term>
+    <term name="help-close" origin="model">بستن راهنما</term>
+    <term name="help-contents" origin="model">فهرست مطالب</term>
+    <term name="help-dock" origin="model">لنگر انداختن</term>
+    <term name="help-find" origin="model">یافتن</term>
+    <term name="help-find-in-page" origin="model">یافتن در صفحه</term>
+    <term name="help-forward" origin="model">جلو</term>
+    <term name="help-hide" origin="model">پنهان کردن</term>
+    <term name="help-index" origin="model">نمایه</term>
+    <term name="help-more" origin="model">بیشتر...</term>
+    <term name="help-note" origin="model">یادداشت</term>
+    <term name="help-nothing-found" origin="model">چیزی پیدا نشد.</term>
+    <term name="help-page-could-not-be-printed" origin="model">چاپ صفحه ممکن نشد.</term>
+    <term name="help-page-of" origin="model">صفحهٔ {0} از {1}</term>
+    <term name="help-search-help" origin="model">جست‌وجو در راهنما</term>
+    <term name="help-search-results" origin="model">نتایج جست‌وجو</term>
+    <term name="help-show" origin="model">نمایش</term>
+    <term name="help-show-me" origin="model">نشانم بده</term>
+    <term name="help-tip" origin="model">نکته</term>
+    <term name="help-type-a-keyword" origin="model">یک کلیدواژه بنویسید</term>
+    <term name="help-window" origin="model">پنجره</term>
     <term name="hex">شانزده‌شانزدهی</term>
     <term name="hexagon">شش‌ضلعی</term>
     <term name="hexagon-360">شش‌ضلعی 360</term>
@@ -517,7 +539,7 @@ DynaPuff، Bubble Sans، Anton و Titan One قلم‌های پوستر همرا�
     <term name="laid-paper">کاغذ خط‌دار الیافی</term>
     <term name="language">زبان</term>
     <term name="language-and-accessible-drawing">زبان و نقاشی دسترس‌پذیر</term>
-    <term name="language-changes-take-effect-after-restarting">تغییر زبان پس از راه‌اندازی دوبارهٔ Plan Paint اعمال می‌شود.</term>
+    <term name="language-pack-could-not-be-had" origin="model">بارگیری بستهٔ زبان ممکن نشد؛ زبان همان‌طور که بود می‌ماند.</term>
     <term name="leaf">برگ</term>
     <term name="leave-atlas">خروج از اطلس</term>
     <term name="left-arrow">پیکان چپ</term>
@@ -761,6 +783,7 @@ SVG هنگام ورود پیکسلی می‌شود. AVIF و HEIC/HEIF در macOS
     <term name="print-preview">پیش‌نمایش چاپ</term>
     <term name="print-preview-ellipsis">پیش‌نمایش چاپ…</term>
     <term name="printer">چاپگر</term>
+    <term name="printing-is-not-available" origin="model">این رایانه سرویس چاپ ندارد.</term>
     <term name="production">تولید</term>
     <term name="properties">ویژگی‌ها…</term>
     <term name="protect-body">محافظت از بدنه</term>
@@ -998,6 +1021,7 @@ SVG هنگام ورود پیکسلی می‌شود. AVIF و HEIC/HEIF در macOS
     <term name="the-margins-must-leave-room-for">حاشیه‌ها باید برای تصویر جا باقی بگذارند.</term>
     <term name="the-name-plan-paint">نام Plan Paint</term>
     <term name="the-native-dialog-service-could-not">سرویس گفت‌وگوی بومی نتوانست درخواست را کامل کند</term>
+    <term name="the-picture-could-not-be-printed" origin="model">چاپ تصویر ممکن نشد.</term>
     <term name="the-stamp-is-still-preparing-try">مهر هنوز در حال آماده‌سازی است. پس از پایان، شکل‌دهی دوباره را امتحان کنید.</term>
     <term name="the-stamp-preview-exceeds-the-display">پیش‌نمایش مهر از ظرفیت منابع نمایش فراتر می‌رود.</term>
     <term name="the-transform-preview-exceeds-the-display">پیش‌نمایش تبدیل از ظرفیت منابع نمایش فراتر می‌رود.</term>

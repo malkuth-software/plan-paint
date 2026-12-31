@@ -460,6 +460,28 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="height">الارتفاع</term>
     <term name="height-px">الارتفاع (px)</term>
     <term name="hello-a-picture-can-begin-with">مرحبًا! قد تبدأ الصورة بعلامة صغيرة واحدة. يريك هذا الدليل أين تنقر وكيف تعيد المحاولة. أغلق هذا الكتاب بزر الإغلاق ×، أو انقر زر ? عند الحافة اليمنى للشريط. يخفيه F1 أو يظهره أيضًا.</term>
+    <term name="help-back" origin="model">رجوع</term>
+    <term name="help-caution" origin="model">تنبيه</term>
+    <term name="help-close" origin="model">إغلاق التعليمات</term>
+    <term name="help-contents" origin="model">المحتويات</term>
+    <term name="help-dock" origin="model">إرساء</term>
+    <term name="help-find" origin="model">بحث في الصفحة</term>
+    <term name="help-find-in-page" origin="model">البحث في الصفحة</term>
+    <term name="help-forward" origin="model">تقدّم</term>
+    <term name="help-hide" origin="model">إخفاء</term>
+    <term name="help-index" origin="model">الفهرس</term>
+    <term name="help-more" origin="model">المزيد...</term>
+    <term name="help-note" origin="model">ملاحظة</term>
+    <term name="help-nothing-found" origin="model">لم يُعثر على شيء.</term>
+    <term name="help-page-could-not-be-printed" origin="model">تعذّرت طباعة الصفحة.</term>
+    <term name="help-page-of" origin="model">الصفحة {0} من {1}</term>
+    <term name="help-search-help" origin="model">البحث في التعليمات</term>
+    <term name="help-search-results" origin="model">نتائج البحث</term>
+    <term name="help-show" origin="model">إظهار</term>
+    <term name="help-show-me" origin="model">أرني</term>
+    <term name="help-tip" origin="model">تلميح</term>
+    <term name="help-type-a-keyword" origin="model">اكتب كلمة مفتاحية</term>
+    <term name="help-window" origin="model">نافذة</term>
     <term name="hex">ست عشري</term>
     <term name="hexagon">سداسي</term>
     <term name="hexagon-360">سداسي 360</term>
@@ -517,7 +539,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="laid-paper">ورق مسطر الألياف</term>
     <term name="language">اللغة</term>
     <term name="language-and-accessible-drawing">اللغة والرسم الميسّر</term>
-    <term name="language-changes-take-effect-after-restarting">يسري تغيير اللغة بعد إعادة تشغيل Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">تعذّر تحميل حزمة اللغة؛ تبقى اللغة كما كانت.</term>
     <term name="leaf">ورقة نبات</term>
     <term name="leave-atlas">مغادرة الأطلس</term>
     <term name="left-arrow">سهم لليسار</term>
@@ -761,6 +783,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="print-preview">معاينة الطباعة</term>
     <term name="print-preview-ellipsis">معاينة الطباعة…</term>
     <term name="printer">الطابعة</term>
+    <term name="printing-is-not-available" origin="model">لا توجد خدمة طباعة على هذا الحاسوب.</term>
     <term name="production">الإنتاج</term>
     <term name="properties">الخصائص…</term>
     <term name="protect-body">حماية الداخل</term>
@@ -998,6 +1021,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="the-margins-must-leave-room-for">يجب أن تترك الهوامش مساحة للصورة.</term>
     <term name="the-name-plan-paint">اسم Plan Paint</term>
     <term name="the-native-dialog-service-could-not">تعذّر على خدمة الحوارات الأصلية إكمال الطلب</term>
+    <term name="the-picture-could-not-be-printed" origin="model">تعذّرت طباعة الصورة.</term>
     <term name="the-stamp-is-still-preparing-try">لا يزال الختم قيد الإعداد. جرّب إعادة التشكيل بعد انتهائه.</term>
     <term name="the-stamp-preview-exceeds-the-display">تتجاوز معاينة الختم ميزانية موارد العرض.</term>
     <term name="the-transform-preview-exceeds-the-display">تتجاوز معاينة التحويل ميزانية موارد العرض.</term>

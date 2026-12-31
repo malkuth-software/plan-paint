@@ -460,6 +460,28 @@ DynaPuff、Bubble Sans、Anton 和 Titan One 是随附的海报字体。“文�
     <term name="height">高度</term>
     <term name="height-px">高度 (px)</term>
     <term name="hello-a-picture-can-begin-with">你好！一幅画可以从小小的一笔开始。本指南会介绍在哪里单击，以及如何重新尝试。单击关闭按钮 ×，或功能区右端的 ? 按钮，即可关闭本书。F1 也可以显示或隐藏它。</term>
+    <term name="help-back" origin="model">后退</term>
+    <term name="help-caution" origin="model">小心</term>
+    <term name="help-close" origin="model">关闭帮助</term>
+    <term name="help-contents" origin="model">目录</term>
+    <term name="help-dock" origin="model">停靠</term>
+    <term name="help-find" origin="model">查找</term>
+    <term name="help-find-in-page" origin="model">在页面中查找</term>
+    <term name="help-forward" origin="model">前进</term>
+    <term name="help-hide" origin="model">隐藏</term>
+    <term name="help-index" origin="model">索引</term>
+    <term name="help-more" origin="model">更多...</term>
+    <term name="help-note" origin="model">注意</term>
+    <term name="help-nothing-found" origin="model">未找到任何内容。</term>
+    <term name="help-page-could-not-be-printed" origin="model">无法打印该页面。</term>
+    <term name="help-page-of" origin="model">第 {0} 页，共 {1} 页</term>
+    <term name="help-search-help" origin="model">搜索帮助</term>
+    <term name="help-search-results" origin="model">搜索结果</term>
+    <term name="help-show" origin="model">显示</term>
+    <term name="help-show-me" origin="model">指给我看</term>
+    <term name="help-tip" origin="model">提示</term>
+    <term name="help-type-a-keyword" origin="model">输入关键字</term>
+    <term name="help-window" origin="model">窗口</term>
     <term name="hex">十六进制</term>
     <term name="hexagon">六边形</term>
     <term name="hexagon-360">六边形 360</term>
@@ -517,7 +539,7 @@ DynaPuff、Bubble Sans、Anton 和 Titan One 是随附的海报字体。“文�
     <term name="laid-paper">帘纹纸</term>
     <term name="language">语言</term>
     <term name="language-and-accessible-drawing">语言与无障碍绘图</term>
-    <term name="language-changes-take-effect-after-restarting">语言更改将在重新启动 Plan Paint 后生效。</term>
+    <term name="language-pack-could-not-be-had" origin="model">无法加载语言包；语言保持不变。</term>
     <term name="leaf">叶片</term>
     <term name="leave-atlas">退出图集</term>
     <term name="left-arrow">向左箭头</term>
@@ -761,6 +783,7 @@ SVG 在导入时栅格化。AVIF 和 macOS HEIC/HEIF 也会导入画布；保存
     <term name="print-preview">打印预览</term>
     <term name="print-preview-ellipsis">打印预览…</term>
     <term name="printer">打印机</term>
+    <term name="printing-is-not-available" origin="model">此计算机没有打印服务。</term>
     <term name="production">制作</term>
     <term name="properties">属性…</term>
     <term name="protect-body">保护内部</term>
@@ -998,6 +1021,7 @@ SVG 在导入时栅格化。AVIF 和 macOS HEIC/HEIF 也会导入画布；保存
     <term name="the-margins-must-leave-room-for">页边距必须为图像留出空间。</term>
     <term name="the-name-plan-paint">Plan Paint 名称的由来</term>
     <term name="the-native-dialog-service-could-not">原生对话框服务无法完成请求</term>
+    <term name="the-picture-could-not-be-printed" origin="model">无法打印图片。</term>
     <term name="the-stamp-is-still-preparing-try">图章仍在准备中。请在完成后尝试重塑。</term>
     <term name="the-stamp-preview-exceeds-the-display">图章预览超出显示资源预算。</term>
     <term name="the-transform-preview-exceeds-the-display">变换预览超出显示资源预算。</term>

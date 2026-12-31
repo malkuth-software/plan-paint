@@ -460,6 +460,28 @@ PNG, JPEG, ਸਿੱਧੇ ਰੰਗਾਂ ਵਾਲਾ BMP, ਬਿਨਾਂ ਕ
     <term name="height">ਉਚਾਈ</term>
     <term name="height-px">ਉਚਾਈ (px)</term>
     <term name="hello-a-picture-can-begin-with">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਇੱਕ ਨਿੱਕੇ ਨਿਸ਼ਾਨ ਤੋਂ ਤਸਵੀਰ ਸ਼ੁਰੂ ਹੋ ਸਕਦੀ ਹੈ। ਇਹ ਗਾਈਡ ਦੱਸਦੀ ਹੈ ਕਿ ਕਿੱਥੇ ਕਲਿੱਕ ਕਰਨਾ ਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਿਵੇਂ ਕਰਨੀ ਹੈ। ਬੰਦ ਕਰਨ ਵਾਲੇ × ਜਾਂ ਰਿਬਨ ਦੇ ਸੱਜੇ ? ਨਾਲ ਇਹ ਕਿਤਾਬ ਬੰਦ ਕਰੋ। F1 ਵੀ ਦਿਖਾਉਂਦਾ ਜਾਂ ਲੁਕਾਉਂਦਾ ਹੈ।</term>
+    <term name="help-back" origin="model">ਪਿੱਛੇ</term>
+    <term name="help-caution" origin="model">ਸਾਵਧਾਨੀ</term>
+    <term name="help-close" origin="model">ਮਦਦ ਬੰਦ ਕਰੋ</term>
+    <term name="help-contents" origin="model">ਸਮੱਗਰੀ</term>
+    <term name="help-dock" origin="model">ਡੌਕ ਕਰੋ</term>
+    <term name="help-find" origin="model">ਲੱਭੋ</term>
+    <term name="help-find-in-page" origin="model">ਪੰਨੇ ਵਿੱਚ ਲੱਭੋ</term>
+    <term name="help-forward" origin="model">ਅੱਗੇ</term>
+    <term name="help-hide" origin="model">ਲੁਕਾਓ</term>
+    <term name="help-index" origin="model">ਤਤਕਰਾ</term>
+    <term name="help-more" origin="model">ਹੋਰ...</term>
+    <term name="help-note" origin="model">ਨੋਟ</term>
+    <term name="help-nothing-found" origin="model">ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।</term>
+    <term name="help-page-could-not-be-printed" origin="model">ਪੰਨਾ ਛਾਪਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</term>
+    <term name="help-page-of" origin="model">ਪੰਨਾ {0} / {1}</term>
+    <term name="help-search-help" origin="model">ਮਦਦ ਵਿੱਚ ਖੋਜੋ</term>
+    <term name="help-search-results" origin="model">ਖੋਜ ਨਤੀਜੇ</term>
+    <term name="help-show" origin="model">ਦਿਖਾਓ</term>
+    <term name="help-show-me" origin="model">ਮੈਨੂੰ ਦਿਖਾਓ</term>
+    <term name="help-tip" origin="model">ਸੁਝਾਅ</term>
+    <term name="help-type-a-keyword" origin="model">ਕੋਈ ਮੁੱਖ ਸ਼ਬਦ ਲਿਖੋ</term>
+    <term name="help-window" origin="model">ਵਿੰਡੋ</term>
     <term name="hex">ਹੈਕਸ</term>
     <term name="hexagon">ਛੇਭੁਜ</term>
     <term name="hexagon-360">ਛੇਭੁਜ 360</term>
@@ -517,7 +539,7 @@ PNG, JPEG, ਸਿੱਧੇ ਰੰਗਾਂ ਵਾਲਾ BMP, ਬਿਨਾਂ ਕ
     <term name="laid-paper">ਰੇਸ਼ੇਦਾਰ ਧਾਰੀਆਂ ਵਾਲਾ ਕਾਗਜ਼</term>
     <term name="language">ਭਾਸ਼ਾ</term>
     <term name="language-and-accessible-drawing">ਭਾਸ਼ਾ ਅਤੇ ਸੁਗਮ ਚਿੱਤਰਕਾਰੀ</term>
-    <term name="language-changes-take-effect-after-restarting">ਭਾਸ਼ਾ ਦੀ ਤਬਦੀਲੀ Plan Paint ਮੁੜ ਚਲਾਉਣ ਮਗਰੋਂ ਲਾਗੂ ਹੋਵੇਗੀ।</term>
+    <term name="language-pack-could-not-be-had" origin="model">ਭਾਸ਼ਾ ਪੈਕ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ; ਭਾਸ਼ਾ ਪਹਿਲਾਂ ਵਰਗੀ ਹੀ ਰਹੇਗੀ।</term>
     <term name="leaf">ਪੱਤਾ</term>
     <term name="leave-atlas">ਐਟਲਸ ਛੱਡੋ</term>
     <term name="left-arrow">ਖੱਬਾ ਤੀਰ</term>
@@ -761,6 +783,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="print-preview">ਛਪਾਈ ਦੀ ਝਲਕ</term>
     <term name="print-preview-ellipsis">ਛਪਾਈ ਦੀ ਝਲਕ…</term>
     <term name="printer">ਪ੍ਰਿੰਟਰ</term>
+    <term name="printing-is-not-available" origin="model">ਇਸ ਕੰਪਿਊਟਰ ਵਿੱਚ ਕੋਈ ਛਪਾਈ ਸੇਵਾ ਨਹੀਂ ਹੈ।</term>
     <term name="production">ਉਤਪਾਦਨ</term>
     <term name="properties">ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ…</term>
     <term name="protect-body">ਅੰਦਰਲਾ ਹਿੱਸਾ ਬਚਾਓ</term>
@@ -998,6 +1021,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="the-margins-must-leave-room-for">ਹਾਸ਼ੀਏ ਤਸਵੀਰ ਲਈ ਥਾਂ ਛੱਡਣੇ ਚਾਹੀਦੇ ਹਨ।</term>
     <term name="the-name-plan-paint">Plan Paint ਦਾ ਨਾਂ</term>
     <term name="the-native-dialog-service-could-not">ਮੂਲ ਡਾਇਲਾਗ ਸੇਵਾ ਬੇਨਤੀ ਪੂਰੀ ਨਹੀਂ ਕਰ ਸਕੀ</term>
+    <term name="the-picture-could-not-be-printed" origin="model">ਤਸਵੀਰ ਛਾਪੀ ਨਹੀਂ ਜਾ ਸਕੀ।</term>
     <term name="the-stamp-is-still-preparing-try">ਮੋਹਰ ਹਾਲੇ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ। ਪੂਰੀ ਹੋਣ ਮਗਰੋਂ ਮੁੜ ਢਾਲੋ।</term>
     <term name="the-stamp-preview-exceeds-the-display">ਮੋਹਰ ਦੀ ਝਲਕ ਡਿਸਪਲੇ ਸਰੋਤਾਂ ਦੀ ਹੱਦ ਤੋਂ ਵੱਡੀ ਹੈ।</term>
     <term name="the-transform-preview-exceeds-the-display">ਤਬਦੀਲੀ ਦੀ ਝਲਕ ਡਿਸਪਲੇ ਸਰੋਤਾਂ ਦੀ ਹੱਦ ਤੋਂ ਵੱਡੀ ਹੈ।</term>

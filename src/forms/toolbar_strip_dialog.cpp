@@ -204,7 +204,7 @@ void EditorDialog::start_toolbar_strip() {
         strip_worker_ = std::thread(
             StripWork{this, std::static_pointer_cast<EditorDialog>(shared_from_this()), strip_job_});
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
         (*strip_preview_).enabled = true;
     }
 }
@@ -216,7 +216,7 @@ void EditorDialog::deliver_toolbar_strip(const std::shared_ptr<ToolbarStripJob>&
         strip_worker_.join();
     }
     (*strip_preview_).enabled = true;
-    (*error_).text = (*job).error;
+    (*error_).text = tr_value((*job).error);
     (*strip_report_).text = "";
     if (!(*job).error.empty()) {
         return;
@@ -253,7 +253,7 @@ void EditorDialog::strip_clicked(gf::ButtonBase& control) {
             (*error_).text = tr("completed", "Completed");
         }
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
     }
 }
 } // namespace paint::forms

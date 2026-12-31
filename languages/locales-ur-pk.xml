@@ -460,6 +460,28 @@ PNG، JPEG، براہِ راست رنگ BMP، غیر دبے RGB/RGBA TIFF، TGA�
     <term name="height">اونچائی</term>
     <term name="height-px">اونچائی (px)</term>
     <term name="hello-a-picture-can-begin-with">آداب! تصویر ایک چھوٹے سے نشان سے شروع ہو سکتی ہے۔ یہ رہنمائی بتاتی ہے کہ کہاں کلک کریں اور دوبارہ کیسے کوشش کریں۔ بند کرنے والے × یا ربن کے دائیں کنارے پر ? سے یہ کتاب بند کریں۔ F1 بھی اسے دکھاتا یا چھپاتا ہے۔</term>
+    <term name="help-back" origin="model">پیچھے</term>
+    <term name="help-caution" origin="model">احتیاط</term>
+    <term name="help-close" origin="model">مدد بند کریں</term>
+    <term name="help-contents" origin="model">فہرست مضامین</term>
+    <term name="help-dock" origin="model">ڈاک کریں</term>
+    <term name="help-find" origin="model">ڈھونڈیں</term>
+    <term name="help-find-in-page" origin="model">صفحے میں ڈھونڈیں</term>
+    <term name="help-forward" origin="model">آگے</term>
+    <term name="help-hide" origin="model">چھپائیں</term>
+    <term name="help-index" origin="model">اشاریہ</term>
+    <term name="help-more" origin="model">مزید...</term>
+    <term name="help-note" origin="model">نوٹ</term>
+    <term name="help-nothing-found" origin="model">کچھ نہیں ملا۔</term>
+    <term name="help-page-could-not-be-printed" origin="model">صفحہ پرنٹ نہیں ہو سکا۔</term>
+    <term name="help-page-of" origin="model">صفحہ {0} از {1}</term>
+    <term name="help-search-help" origin="model">مدد میں تلاش کریں</term>
+    <term name="help-search-results" origin="model">تلاش کے نتائج</term>
+    <term name="help-show" origin="model">دکھائیں</term>
+    <term name="help-show-me" origin="model">مجھے دکھائیں</term>
+    <term name="help-tip" origin="model">مشورہ</term>
+    <term name="help-type-a-keyword" origin="model">کوئی کلیدی لفظ لکھیں</term>
+    <term name="help-window" origin="model">ونڈو</term>
     <term name="hex">ہیکس</term>
     <term name="hexagon">شش ضلعی</term>
     <term name="hexagon-360">شش ضلعی 360</term>
@@ -517,7 +539,7 @@ PNG، JPEG، براہِ راست رنگ BMP، غیر دبے RGB/RGBA TIFF، TGA�
     <term name="laid-paper">ریشہ دار دھاریوں والا کاغذ</term>
     <term name="language">زبان</term>
     <term name="language-and-accessible-drawing">زبان اور قابلِ رسائی مصوری</term>
-    <term name="language-changes-take-effect-after-restarting">زبان کی تبدیلی Plan Paint دوبارہ شروع کرنے پر لاگو ہوگی۔</term>
+    <term name="language-pack-could-not-be-had" origin="model">زبان کا پیک لوڈ نہیں ہو سکا؛ زبان پہلے جیسی ہی رہے گی۔</term>
     <term name="leaf">پتا</term>
     <term name="leave-atlas">اٹلس چھوڑیں</term>
     <term name="left-arrow">بائیں تیر</term>
@@ -761,6 +783,7 @@ SVG درآمد پر راسٹر بنتا ہے۔ AVIF اور macOS HEIC/HEIF بھ�
     <term name="print-preview">چھپائی کا پیش منظر</term>
     <term name="print-preview-ellipsis">چھپائی کا پیش منظر…</term>
     <term name="printer">پرنٹر</term>
+    <term name="printing-is-not-available" origin="model">اس کمپیوٹر میں کوئی پرنٹ سروس نہیں ہے۔</term>
     <term name="production">پیداوار</term>
     <term name="properties">خصوصیات…</term>
     <term name="protect-body">اندرونی حصہ محفوظ کریں</term>
@@ -998,6 +1021,7 @@ SVG درآمد پر راسٹر بنتا ہے۔ AVIF اور macOS HEIC/HEIF بھ�
     <term name="the-margins-must-leave-room-for">حاشیوں کے بعد تصویر کی جگہ بچنی چاہیے۔</term>
     <term name="the-name-plan-paint">Plan Paint کا نام</term>
     <term name="the-native-dialog-service-could-not">مقامی مکالمہ خدمت درخواست مکمل نہیں کر سکی</term>
+    <term name="the-picture-could-not-be-printed" origin="model">تصویر پرنٹ نہیں ہو سکی۔</term>
     <term name="the-stamp-is-still-preparing-try">مہر ابھی تیار ہو رہی ہے۔ مکمل ہونے کے بعد دوبارہ ڈھالیں۔</term>
     <term name="the-stamp-preview-exceeds-the-display">مہر کا پیش منظر نمائش وسائل کی حد سے بڑا ہے۔</term>
     <term name="the-transform-preview-exceeds-the-display">تبدیلی کا پیش منظر نمائش وسائل کی حد سے بڑا ہے۔</term>

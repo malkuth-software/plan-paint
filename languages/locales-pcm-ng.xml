@@ -460,6 +460,28 @@ Drag rotation handle turn am. Shift snap to 15°. Escape unselect.</term>
     <term name="height">Height</term>
     <term name="height-px">Height (px)</term>
     <term name="hello-a-picture-can-begin-with">Hello! One small mark fit start picture. This guide go show you where to click and how to try again. Close this book with im close box (×), or click ? button for right end of ribbon. F1 fit hide or show am too.</term>
+    <term name="help-back" origin="model">Go back</term>
+    <term name="help-caution" origin="model">Take care</term>
+    <term name="help-close" origin="model">Close help</term>
+    <term name="help-contents" origin="model">Wetin dey inside</term>
+    <term name="help-dock" origin="model">Dock am</term>
+    <term name="help-find" origin="model">Find</term>
+    <term name="help-find-in-page" origin="model">Find for dis page</term>
+    <term name="help-forward" origin="model">Go front</term>
+    <term name="help-hide" origin="model">Hide am</term>
+    <term name="help-index" origin="model">Index</term>
+    <term name="help-more" origin="model">More...</term>
+    <term name="help-note" origin="model">Note</term>
+    <term name="help-nothing-found" origin="model">We no find anything.</term>
+    <term name="help-page-could-not-be-printed" origin="model">E no fit print di page.</term>
+    <term name="help-page-of" origin="model">Page {0} of {1}</term>
+    <term name="help-search-help" origin="model">Find for help</term>
+    <term name="help-search-results" origin="model">Wetin search find</term>
+    <term name="help-show" origin="model">Show am</term>
+    <term name="help-show-me" origin="model">Show me</term>
+    <term name="help-tip" origin="model">Tip</term>
+    <term name="help-type-a-keyword" origin="model">Type one keyword</term>
+    <term name="help-window" origin="model">Window</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Hexagon</term>
     <term name="hexagon-360">Hexagon 360</term>
@@ -517,7 +539,7 @@ Drag rotation handle turn am. Shift snap to 15°. Escape unselect.</term>
     <term name="laid-paper">Laid paper</term>
     <term name="language">Language</term>
     <term name="language-and-accessible-drawing">Language and drawing wey everybody fit use</term>
-    <term name="language-changes-take-effect-after-restarting">Language change go work after you restart Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">E no fit load di language pack; di language go stay as e be.</term>
     <term name="leaf">Leaf</term>
     <term name="leave-atlas">Leave atlas</term>
     <term name="left-arrow">Left arrow</term>
@@ -761,6 +783,7 @@ Palette button cycle Basic, Custom and Themed. Custom get 29 saved colours and T
     <term name="print-preview">Print preview</term>
     <term name="print-preview-ellipsis">Print preview…</term>
     <term name="printer">Printer</term>
+    <term name="printing-is-not-available" origin="model">Dis computer no get printing service.</term>
     <term name="production">Production</term>
     <term name="properties">Properties…</term>
     <term name="protect-body">Protect body</term>
@@ -998,6 +1021,7 @@ Lighting and dye na part of the texture.</term>
     <term name="the-margins-must-leave-room-for">Margins must leave space for picture.</term>
     <term name="the-name-plan-paint">The name Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Native dialog service no fit complete request</term>
+    <term name="the-picture-could-not-be-printed" origin="model">E no fit print di picture.</term>
     <term name="the-stamp-is-still-preparing-try">Stamp still dey prepare. Try reshape after e finish.</term>
     <term name="the-stamp-preview-exceeds-the-display">Stamp preview pass display resource limit.</term>
     <term name="the-transform-preview-exceeds-the-display">Transform preview pass display resource limit.</term>

@@ -260,7 +260,7 @@ std::shared_ptr<gf::NumericUpDown> EditorDialog::number(const std::string& id, g
     (*control).increment = decimals ? 0.01 : 1;
     (*control).value = value;
     std::string accessible = id;
-    if (id == "color-lightness") { accessible = "OKLab lightness"; }
+    if (id == "color-lightness") { accessible = tr_value("OKLab lightness"); }
     else if (id == "color-a") { accessible = "OKLab a"; }
     else if (id == "color-b") { accessible = "OKLab b"; }
     else {
@@ -446,7 +446,6 @@ void EditorDialog::initialize_control_tree() {
         }
         (*language_).selected_index = stxlib::Optional<std::size_t>::of(language_index);
         put(language_, {530, 96, 216, 32});
-        label("settings-language-hint", tr("language-changes-take-effect-after-restarting", "Language changes take effect after restarting Plan Paint."), {530, 143, 216, 88});
         (*std::static_pointer_cast<gf::Label>(controls_.back())).text_wrapping = gf::TextWrapping::word;
         label("settings-accessibility-label", tr("accessibility", "Accessibility"), {530, 248, 216, 28}, true);
         canvas_controls_ = gf::make_control<gf::CheckBox>(gf::StableId("settings-canvas-controls"), tr("canvas-controls", "Canvas controls"));
@@ -912,7 +911,7 @@ void EditorDialog::atlas_changed(double) {
                            std::to_string(unused_x) + "/" + std::to_string(unused_y) + tr("px", " px");
         static_cast<void>((*error_).remove_class("problem"));
     } catch (const std::exception& exception) {
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
         static_cast<void>((*error_).add_class("problem"));
     }
 }
@@ -1121,7 +1120,7 @@ void EditorDialog::clicked(gf::ButtonBase& control) {
             synchronizing_ = false;
         }
     } catch (const std::exception& exception) {
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 void EditorDialog::accept() {
@@ -1179,6 +1178,7 @@ void EditorDialog::accept() {
             (*editor).settings = settings;
             (*editor).close_editor_dialog();
             (*editor).persist_settings();
+            (*editor).choose_language(settings.language);
         } else if (kind_ == EditorDialogKind::settings) {
             EditorSettings settings = (*editor).settings;
             settings.scroll_distance = (*atlas_numbers_[0]).value.read();
@@ -1210,6 +1210,9 @@ void EditorDialog::accept() {
             // Saved after they apply: a settings file that cannot be written
             // is reported and leaves the new settings in force.
             (*editor).persist_settings();
+            // The language last, once the dialog is gone: the editor's text
+            // is built again in it, or the pack is asked for first.
+            (*editor).choose_language(settings.language);
         } else if (kind_ == EditorDialogKind::properties) {
             Document& document = (*editor).document;
             int width = static_cast<int>((*atlas_numbers_[0]).value.read());
@@ -1268,7 +1271,7 @@ void EditorDialog::accept() {
         (*editor).refresh();
         (*editor).complete_deferred_save();
     } catch (const std::exception& exception) {
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 } // namespace paint::forms

@@ -460,6 +460,28 @@ Plan Paint — название приложения начиная с верс�
     <term name="height">Высота</term>
     <term name="height-px">Высота (px)</term>
     <term name="hello-a-picture-can-begin-with">Здравствуйте! Рисунок может начаться с маленького штриха. Эта справка показывает, куда нажимать и как пробовать снова. Закройте книгу кнопкой закрытия × или кнопкой ? справа на ленте. F1 также скрывает и показывает её.</term>
+    <term name="help-back" origin="model">Назад</term>
+    <term name="help-caution" origin="model">Осторожно</term>
+    <term name="help-close" origin="model">Закрыть справку</term>
+    <term name="help-contents" origin="model">Содержание</term>
+    <term name="help-dock" origin="model">Закрепить</term>
+    <term name="help-find" origin="model">Найти</term>
+    <term name="help-find-in-page" origin="model">Найти на странице</term>
+    <term name="help-forward" origin="model">Вперёд</term>
+    <term name="help-hide" origin="model">Скрыть</term>
+    <term name="help-index" origin="model">Указатель</term>
+    <term name="help-more" origin="model">Ещё...</term>
+    <term name="help-note" origin="model">Примечание</term>
+    <term name="help-nothing-found" origin="model">Ничего не найдено.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Не удалось напечатать страницу.</term>
+    <term name="help-page-of" origin="model">Страница {0} из {1}</term>
+    <term name="help-search-help" origin="model">Поиск в справке</term>
+    <term name="help-search-results" origin="model">Результаты поиска</term>
+    <term name="help-show" origin="model">Показать</term>
+    <term name="help-show-me" origin="model">Показать мне</term>
+    <term name="help-tip" origin="model">Совет</term>
+    <term name="help-type-a-keyword" origin="model">Введите ключевое слово</term>
+    <term name="help-window" origin="model">Окно</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Шестиугольник</term>
     <term name="hexagon-360">Шестиугольник 360</term>
@@ -517,7 +539,7 @@ Plan Paint — название приложения начиная с верс�
     <term name="laid-paper">Бумага верже</term>
     <term name="language">Язык</term>
     <term name="language-and-accessible-drawing">Язык и доступное рисование</term>
-    <term name="language-changes-take-effect-after-restarting">Язык изменится после перезапуска Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Не удалось загрузить языковой пакет; язык остаётся прежним.</term>
     <term name="leaf">Лист</term>
     <term name="leave-atlas">Выйти из атласа</term>
     <term name="left-arrow">Стрелка влево</term>
@@ -761,6 +783,7 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="print-preview">Предварительный просмотр печати</term>
     <term name="print-preview-ellipsis">Предварительный просмотр печати…</term>
     <term name="printer">Принтер</term>
+    <term name="printing-is-not-available" origin="model">На этом компьютере нет службы печати.</term>
     <term name="production">Подготовка</term>
     <term name="properties">Свойства…</term>
     <term name="protect-body">Защитить внутреннюю область</term>
@@ -998,6 +1021,7 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="the-margins-must-leave-room-for">Поля должны оставлять место для изображения.</term>
     <term name="the-name-plan-paint">Название Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Нативная служба диалогов не смогла выполнить запрос</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Не удалось напечатать изображение.</term>
     <term name="the-stamp-is-still-preparing-try">Штамп ещё готовится. Попробуйте деформацию после завершения.</term>
     <term name="the-stamp-preview-exceeds-the-display">Предпросмотр штампа превышает лимит ресурсов отображения.</term>
     <term name="the-transform-preview-exceeds-the-display">Предпросмотр преобразования превышает лимит ресурсов отображения.</term>

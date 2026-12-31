@@ -460,6 +460,28 @@ Kéo tay nắm xoay để xoay. Giữ Shift để xoay theo nấc 15°. Escape b
     <term name="height">Chiều cao</term>
     <term name="height-px">Chiều cao (px)</term>
     <term name="hello-a-picture-can-begin-with">Xin chào! Một bức tranh có thể bắt đầu từ một nét nhỏ. Hướng dẫn này chỉ cho bạn nơi cần nhấp và cách thử lại. Đóng sách bằng nút đóng × hoặc nút ? bên phải dải công cụ. F1 cũng ẩn hoặc hiện sách.</term>
+    <term name="help-back" origin="model">Quay lại</term>
+    <term name="help-caution" origin="model">Thận trọng</term>
+    <term name="help-close" origin="model">Đóng trợ giúp</term>
+    <term name="help-contents" origin="model">Mục lục</term>
+    <term name="help-dock" origin="model">Neo</term>
+    <term name="help-find" origin="model">Tìm</term>
+    <term name="help-find-in-page" origin="model">Tìm trong trang</term>
+    <term name="help-forward" origin="model">Tiến tới</term>
+    <term name="help-hide" origin="model">Ẩn</term>
+    <term name="help-index" origin="model">Chỉ mục</term>
+    <term name="help-more" origin="model">Thêm...</term>
+    <term name="help-note" origin="model">Ghi chú</term>
+    <term name="help-nothing-found" origin="model">Không tìm thấy gì.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Không thể in trang.</term>
+    <term name="help-page-of" origin="model">Trang {0} / {1}</term>
+    <term name="help-search-help" origin="model">Tìm trong trợ giúp</term>
+    <term name="help-search-results" origin="model">Kết quả tìm kiếm</term>
+    <term name="help-show" origin="model">Hiện</term>
+    <term name="help-show-me" origin="model">Chỉ cho tôi</term>
+    <term name="help-tip" origin="model">Mẹo</term>
+    <term name="help-type-a-keyword" origin="model">Nhập từ khóa</term>
+    <term name="help-window" origin="model">Cửa sổ</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Lục giác</term>
     <term name="hexagon-360">Lục giác 360</term>
@@ -517,7 +539,7 @@ Kéo tay nắm xoay để xoay. Giữ Shift để xoay theo nấc 15°. Escape b
     <term name="laid-paper">Giấy vân sọc</term>
     <term name="language">Ngôn ngữ</term>
     <term name="language-and-accessible-drawing">Ngôn ngữ và vẽ với trợ năng</term>
-    <term name="language-changes-take-effect-after-restarting">Đổi ngôn ngữ có hiệu lực sau khi khởi động lại Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Không thể tải gói ngôn ngữ; ngôn ngữ vẫn giữ như cũ.</term>
     <term name="leaf">Lá</term>
     <term name="leave-atlas">Rời tập ảnh</term>
     <term name="left-arrow">Mũi tên trái</term>
@@ -761,6 +783,7 @@ Nút bảng màu luân phiên Cơ bản, Tùy chỉnh và Theo chủ đề. Tùy
     <term name="print-preview">Xem trước khi in</term>
     <term name="print-preview-ellipsis">Xem trước khi in…</term>
     <term name="printer">Máy in</term>
+    <term name="printing-is-not-available" origin="model">Máy tính này không có dịch vụ in.</term>
     <term name="production">Sản xuất</term>
     <term name="properties">Thuộc tính…</term>
     <term name="protect-body">Bảo vệ phần trong</term>
@@ -998,6 +1021,7 @@ Kính lúp hiện vòng xem trước pixel 8× quanh con trỏ. Nhấp để ph�
     <term name="the-margins-must-leave-room-for">Lề phải chừa đủ chỗ cho ảnh.</term>
     <term name="the-name-plan-paint">Tên gọi Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Dịch vụ hộp thoại gốc không hoàn tất được yêu cầu</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Không thể in ảnh.</term>
     <term name="the-stamp-is-still-preparing-try">Con dấu vẫn đang được chuẩn bị. Hãy thử nắn hình sau khi hoàn tất.</term>
     <term name="the-stamp-preview-exceeds-the-display">Bản xem trước con dấu vượt quá ngân sách tài nguyên hiển thị.</term>
     <term name="the-transform-preview-exceeds-the-display">Bản xem trước biến đổi vượt quá ngân sách tài nguyên hiển thị.</term>

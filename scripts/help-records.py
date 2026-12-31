@@ -136,7 +136,7 @@ def xml_attribute(value):
             .replace('"', "&quot;"))
 
 
-def inline_refs(stable_id, prose, refs, report, commands):
+def inline_refs(stable_id, prose, refs, report, commands, links):
     for word, target in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", refs):
         pattern = re.compile(r"(?<![\w\[])" + re.escape(word) + r"(?![\w\]])")
         match = pattern.search(prose)
@@ -145,6 +145,7 @@ def inline_refs(stable_id, prose, refs, report, commands):
             continue
         if target not in commands:
             commands[target] = (word, sentence_at(prose, match.start()))
+        links.append((stable_id, word, target))
         prose = prose[:match.start()] + f'[{word}]({target} "show")' + prose[match.end():]
     return prose
 
@@ -154,11 +155,12 @@ def main():
     welcome, entries = topics(SOURCE.read_text(encoding="utf-8"))
     report = []
     commands = {}
+    links = []
     numbered = []
     others = []
     for title, prose, opened, stable_id, refs in entries:
         number = re.match(r"(\d+)\.\s+(.*)", title)
-        record = (number.group(2) if number else title, inline_refs(stable_id, prose, refs, report, commands), stable_id,
+        record = (number.group(2) if number else title, inline_refs(stable_id, prose, refs, report, commands, links), stable_id,
                   title, prose)
         (numbered if number else others).append(record)
     lines = [
@@ -197,6 +199,31 @@ def main():
     for _, _, stable_id, english_title, english_body in numbered + others:
         lines.append("    {\"" + stable_id + "\", \"" + escape(english_title) + "\",")
         lines.append("     " + literal(english_body, 5) + "},")
+    lines += [
+        "};",
+        "// Each Show me link the records hold, in record order: the record, the",
+        "// word the prose says and the command it shows. A translated body gets",
+        "// its links again where it says the word's translation (tr_value).",
+        "struct HelpRecordLink {",
+        "    std::string_view stable_id, word, target;",
+        "};",
+        "inline constexpr HelpRecordLink help_record_links[] = {",
+    ]
+    for stable_id, word, target in links:
+        lines.append("    {\"" + stable_id + "\", \"" + escape(word) + "\", \"" + escape(target) + "\"},")
+    lines += [
+        "};",
+        "// The built-in locale file's commands as a table: the label and help",
+        "// line their translations are looked up by.",
+        "struct HelpCommandSource {",
+        "    std::string_view target, text, help_line;",
+        "};",
+        "inline constexpr HelpCommandSource help_command_sources[] = {",
+    ]
+    for target in sorted(commands):
+        word, line = commands[target]
+        lines.append("    {\"" + escape(target) + "\", \"" + escape(word) + "\",")
+        lines.append("     " + literal(line, 5) + "},")
     lines += [
         "};",
         "// The built-in locale file of the help book: one record per command the",

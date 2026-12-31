@@ -203,7 +203,7 @@ void EditorDialog::deliver_icon_sheet() {
         sheet_worker_.join();
     }
     if (!(*sheet_job_).error.empty()) {
-        (*error_).text = (*sheet_job_).error;
+        (*error_).text = tr_value((*sheet_job_).error);
         (*sheet_status_).text = "";
         return;
     }
@@ -258,7 +258,7 @@ void EditorDialog::icon_sheet_clicked(gf::ButtonBase& control) {
             (*error_).text = tr("png-exported", "PNG exported.");
         }
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
     }
 }
 } // namespace paint::forms

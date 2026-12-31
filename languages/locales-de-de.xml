@@ -460,6 +460,28 @@ Drehgriff zum Drehen ziehen. Shift rastet bei 15° ein. Escape hebt die Auswahl 
     <term name="height">Höhe</term>
     <term name="height-px">Höhe (px)</term>
     <term name="hello-a-picture-can-begin-with">Hallo! Ein Bild kann mit einem kleinen Strich beginnen. Diese Anleitung zeigt, wohin Sie klicken und wie Sie es erneut versuchen können. Schließen Sie dieses Buch mit seinem Schließfeld × oder mit der Schaltfläche ? am rechten Rand des Menübands. F1 blendet es ebenfalls ein oder aus.</term>
+    <term name="help-back" origin="model">Zurück</term>
+    <term name="help-caution" origin="model">Vorsicht</term>
+    <term name="help-close" origin="model">Hilfe schließen</term>
+    <term name="help-contents" origin="model">Inhalt</term>
+    <term name="help-dock" origin="model">Andocken</term>
+    <term name="help-find" origin="model">Suchen</term>
+    <term name="help-find-in-page" origin="model">Auf der Seite suchen</term>
+    <term name="help-forward" origin="model">Vorwärts</term>
+    <term name="help-hide" origin="model">Ausblenden</term>
+    <term name="help-index" origin="model">Index</term>
+    <term name="help-more" origin="model">Mehr...</term>
+    <term name="help-note" origin="model">Hinweis</term>
+    <term name="help-nothing-found" origin="model">Nichts gefunden.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Die Seite konnte nicht gedruckt werden.</term>
+    <term name="help-page-of" origin="model">Seite {0} von {1}</term>
+    <term name="help-search-help" origin="model">Hilfe durchsuchen</term>
+    <term name="help-search-results" origin="model">Suchergebnisse</term>
+    <term name="help-show" origin="model">Einblenden</term>
+    <term name="help-show-me" origin="model">Zeig es mir</term>
+    <term name="help-tip" origin="model">Tipp</term>
+    <term name="help-type-a-keyword" origin="model">Stichwort eingeben</term>
+    <term name="help-window" origin="model">Fenster</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Sechseck</term>
     <term name="hexagon-360">Sechseck 360</term>
@@ -517,7 +539,7 @@ Drehgriff zum Drehen ziehen. Shift rastet bei 15° ein. Escape hebt die Auswahl 
     <term name="laid-paper">Vergépapier</term>
     <term name="language">Sprache</term>
     <term name="language-and-accessible-drawing">Sprache und barrierefreies Zeichnen</term>
-    <term name="language-changes-take-effect-after-restarting">Sprachänderungen werden nach dem Neustart von Plan Paint wirksam.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Das Sprachpaket konnte nicht geladen werden; die Sprache bleibt, wie sie war.</term>
     <term name="leaf">Blatt</term>
     <term name="leave-atlas">Atlas verlassen</term>
     <term name="left-arrow">Pfeil links</term>
@@ -761,6 +783,7 @@ Die Palettenschaltfläche wechselt zwischen Grundfarben, Benutzerdefiniert und T
     <term name="print-preview">Druckvorschau</term>
     <term name="print-preview-ellipsis">Druckvorschau…</term>
     <term name="printer">Drucker</term>
+    <term name="printing-is-not-available" origin="model">Dieser Computer hat keinen Druckdienst.</term>
     <term name="production">Produktion</term>
     <term name="properties">Eigenschaften…</term>
     <term name="protect-body">Innenfläche schützen</term>
@@ -998,6 +1021,7 @@ Beleuchtung und Farbstoff sind Teil der Textur.</term>
     <term name="the-margins-must-leave-room-for">Die Ränder müssen Platz für das Bild lassen.</term>
     <term name="the-name-plan-paint">Der Name Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Der native Dialogdienst konnte die Anfrage nicht abschließen</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Das Bild konnte nicht gedruckt werden.</term>
     <term name="the-stamp-is-still-preparing-try">Der Stempel wird noch vorbereitet. Versuchen Sie das Verformen danach erneut.</term>
     <term name="the-stamp-preview-exceeds-the-display">Die Stempelvorschau überschreitet das Anzeigeressourcenbudget.</term>
     <term name="the-transform-preview-exceeds-the-display">Die Transformationsvorschau überschreitet das Anzeigeressourcenbudget.</term>

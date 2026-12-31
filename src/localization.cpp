@@ -164,15 +164,21 @@ std::string match_language(const std::vector<std::string>& preferences, const st
     return built_in_language.tag;
 #endif
 }
+namespace {
+// The pack a preference picks among the packs found: the user's choice in
+// Settings > Language (or --language) wins; "system" follows the host OS's
+// preferred languages.
+std::string selected_tag(std::string_view preference) {
+    const std::vector<std::string> requested = preference.empty() || preference == "system"
+        ? system_languages() : std::vector<std::string>{std::string(preference)};
+    return match_language(requested, languages);
+}
+} // namespace
 void initialize_language(const std::filesystem::path& folder, std::string_view preference) {
     active_catalog = LanguageCatalog{};
     load_error.clear();
     languages = discover_languages(folder);
-    // The user's choice in Settings > Language (or --language) wins; "system"
-    // follows the host OS's preferred languages.
-    const std::vector<std::string> requested = preference.empty() || preference == "system"
-        ? system_languages() : std::vector<std::string>{std::string(preference)};
-    const std::string selected = match_language(requested, languages);
+    const std::string selected = selected_tag(preference);
     for (const LanguageInfo& info : languages) {
         if (info.tag == selected && !info.file.empty()) {
             // Read the pack first and fetch it only when the read fails (the
@@ -189,6 +195,34 @@ void initialize_language(const std::filesystem::path& folder, std::string_view p
             break;
         }
     }
+}
+const LanguageInfo* language_for(std::string_view preference) {
+    const std::string selected = selected_tag(preference);
+    for (const LanguageInfo& info : languages) {
+        if (info.tag == selected) { return &info; }
+    }
+    return nullptr;
+}
+LanguageSwitch switch_language(std::string_view preference) {
+    const LanguageInfo* const chosen = language_for(preference);
+    if (chosen == nullptr || (*chosen).tag == active_catalog.info().tag) { return LanguageSwitch::unchanged; }
+    if ((*chosen).file.empty()) {
+        // The built-in English: the call sites' own text.
+        active_catalog = LanguageCatalog{};
+        load_error.clear();
+        return LanguageSwitch::switched;
+    }
+    // The pack is read into a catalog of its own, so a refused or missing
+    // pack leaves the language in force as it was.
+    LanguageCatalog next;
+    std::string error;
+    if (!next.load((*chosen).file, (*chosen).tag, error)) {
+        load_error = error;
+        return LanguageSwitch::missing;
+    }
+    active_catalog = std::move(next);
+    load_error.clear();
+    return LanguageSwitch::switched;
 }
 const std::vector<LanguageInfo>& available_languages() { return languages; }
 const LanguageInfo& current_language() { return active_catalog.info(); }

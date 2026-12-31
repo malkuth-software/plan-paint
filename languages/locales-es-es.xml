@@ -460,6 +460,28 @@ Arrastra el tirador de rotación para girar. Shift ajusta a 15°. Escape deselec
     <term name="height">Altura</term>
     <term name="height-px">Altura (px)</term>
     <term name="hello-a-picture-can-begin-with">¡Hola! Una imagen puede empezar con una pequeña marca. Esta guía te muestra dónde hacer clic y cómo volver a intentarlo. Cierra este libro con su botón de cierre × o con el botón ? del borde derecho de la cinta. F1 también lo muestra u oculta.</term>
+    <term name="help-back" origin="model">Atrás</term>
+    <term name="help-caution" origin="model">Precaución</term>
+    <term name="help-close" origin="model">Cerrar la ayuda</term>
+    <term name="help-contents" origin="model">Contenido</term>
+    <term name="help-dock" origin="model">Acoplar</term>
+    <term name="help-find" origin="model">Buscar</term>
+    <term name="help-find-in-page" origin="model">Buscar en la página</term>
+    <term name="help-forward" origin="model">Adelante</term>
+    <term name="help-hide" origin="model">Ocultar</term>
+    <term name="help-index" origin="model">Índice</term>
+    <term name="help-more" origin="model">Más...</term>
+    <term name="help-note" origin="model">Nota</term>
+    <term name="help-nothing-found" origin="model">No se encontró nada.</term>
+    <term name="help-page-could-not-be-printed" origin="model">No se pudo imprimir la página.</term>
+    <term name="help-page-of" origin="model">Página {0} de {1}</term>
+    <term name="help-search-help" origin="model">Buscar en la ayuda</term>
+    <term name="help-search-results" origin="model">Resultados de la búsqueda</term>
+    <term name="help-show" origin="model">Mostrar</term>
+    <term name="help-show-me" origin="model">Muéstramelo</term>
+    <term name="help-tip" origin="model">Consejo</term>
+    <term name="help-type-a-keyword" origin="model">Escribe una palabra clave</term>
+    <term name="help-window" origin="model">Ventana</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Hexágono</term>
     <term name="hexagon-360">Hexágono 360</term>
@@ -517,7 +539,7 @@ Arrastra el tirador de rotación para girar. Shift ajusta a 15°. Escape deselec
     <term name="laid-paper">Papel verjurado</term>
     <term name="language">Idioma</term>
     <term name="language-and-accessible-drawing">Idioma y dibujo accesible</term>
-    <term name="language-changes-take-effect-after-restarting">El cambio de idioma se aplica tras reiniciar Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">No se pudo cargar el paquete de idioma; el idioma sigue como estaba.</term>
     <term name="leaf">Hoja</term>
     <term name="leave-atlas">Salir del atlas</term>
     <term name="left-arrow">Flecha izquierda</term>
@@ -761,6 +783,7 @@ El botón de paleta alterna Básica, Personalizada y Temática. Personalizada ti
     <term name="print-preview">Vista previa de impresión</term>
     <term name="print-preview-ellipsis">Vista previa de impresión…</term>
     <term name="printer">Impresora</term>
+    <term name="printing-is-not-available" origin="model">Este equipo no tiene servicio de impresión.</term>
     <term name="production">Producción</term>
     <term name="properties">Propiedades…</term>
     <term name="protect-body">Proteger interior</term>
@@ -998,6 +1021,7 @@ La luz y el tinte forman parte de la textura.</term>
     <term name="the-margins-must-leave-room-for">Los márgenes deben dejar espacio para la imagen.</term>
     <term name="the-name-plan-paint">El nombre Plan Paint</term>
     <term name="the-native-dialog-service-could-not">El servicio de diálogos nativos no pudo completar la solicitud</term>
+    <term name="the-picture-could-not-be-printed" origin="model">No se pudo imprimir la imagen.</term>
     <term name="the-stamp-is-still-preparing-try">El sello aún se está preparando. Prueba a deformarlo cuando termine.</term>
     <term name="the-stamp-preview-exceeds-the-display">La vista previa del sello supera el presupuesto de recursos de visualización.</term>
     <term name="the-transform-preview-exceeds-the-display">La vista previa de la transformación supera el presupuesto de recursos de visualización.</term>

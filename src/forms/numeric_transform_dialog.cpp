@@ -170,7 +170,7 @@ void EditorDialog::deliver_numeric_transform(const std::shared_ptr<NumericTransf
     (*numeric_status_)
         .text = tr("current-image", "Current image") + " · " + std::to_string((*numeric_source_).canvas.width) + " × " +
                   std::to_string((*numeric_source_).canvas.height);
-    (*error_).text = (*job).error;
+    (*error_).text = tr_value((*job).error);
     if ((*job).error.empty()) {
         publish_image(transform_proof((*job).result.canvas, (*job).result.selection), *numeric_after_);
         (*numeric_apply_).enabled = (*job).result.changed;
@@ -194,7 +194,7 @@ void EditorDialog::numeric_transform_clicked(gf::ButtonBase& control) {
         }
     } catch (const std::exception& exception) {
         (*numeric_preview_).enabled = true;
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 } // namespace paint::forms

@@ -263,7 +263,7 @@ void EditorDialog::deliver_carpet() {
         carpet_worker_.join();
     }
     if (!(*carpet_job_).error.empty()) {
-        (*error_).text = (*carpet_job_).error;
+        (*error_).text = tr_value((*carpet_job_).error);
         return;
     }
     carpet_image_ = std::move((*carpet_job_).image);

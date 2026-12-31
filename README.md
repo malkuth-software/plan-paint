@@ -48,7 +48,7 @@ See the [1.1.2 release notes](docs/releases/1.1.2.md).
 ## New in 1.1.1
 
 - Windows correctly displays ribbon captions made entirely from fallback-font characters, including Russian tabs. Its font fallback uses the bundled Cyrillic, Arabic, Hebrew and Indic faces.
-- The language selector shows all choices when space permits and a visible scrollbar in smaller windows. **Help! English!** beside Help offers a way back to English after restarting.
+- The language selector shows all choices when space permits and a visible scrollbar in smaller windows. **Help! English!** beside Help offers a way back to English at once.
 - Bundled fonts use shared file mappings on macOS and Linux, reducing retained heap copies. Packages strip unneeded binary symbols; the Mac installer uses improved compression. All fonts and language packs remain included.
 - Longer translated ribbon captions fit their button widths.
 

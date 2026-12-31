@@ -89,6 +89,23 @@ LanguageFetch fetch_language_file(const LanguageInfo& pack);
 // English literals at call sites are the compiled-in source of truth. A missing
 // key, corrupt pack or absent language directory can never remove that fallback.
 void initialize_language(const std::filesystem::path& folder, std::string_view preference = "system");
+// What switch_language did: the preference picks the language in force
+// (unchanged); the language now in force is the one it picks (switched);
+// or its pack could not be read and the language in force stays (missing:
+// the browser copy fetches it, request_page_file, and switches again once
+// keep_language_file has kept it).
+enum class LanguageSwitch { unchanged, switched, missing };
+// The language in force, changed at run time (Settings > Language): every
+// tr, tr_format and tr_value answers in it from here on. The program shows
+// it by building its text again (Editor::apply_language).
+LanguageSwitch switch_language(std::string_view preference);
+// The pack `preference` picks among the packs found, or null.
+const LanguageInfo* language_for(std::string_view preference);
+// Where the browser copy's page has `pack` (relative to the page, as
+// gui_forms::request_page_file takes it).
+std::string language_page_path(const LanguageInfo& pack);
+// Keeps a fetched pack at pack.file for the run; false when it cannot.
+bool keep_language_file(const LanguageInfo& pack, const std::vector<std::byte>& bytes);
 const std::vector<LanguageInfo>& available_languages();
 const LanguageInfo& current_language();
 const std::string& language_load_error();

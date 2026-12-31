@@ -460,6 +460,28 @@ Plan Paint הוא שם היישום החל מגרסה 1.0. גרסאות קודמ
     <term name="height">גובה</term>
     <term name="height-px">גובה (px)</term>
     <term name="hello-a-picture-can-begin-with">שלום! תמונה יכולה להתחיל בסימן קטן אחד. מדריך זה מראה היכן ללחוץ וכיצד לנסות שוב. סגרו את הספר בכפתור הסגירה ×, או לחצו על כפתור ? בקצה הימני של רצועת הכלים. גם F1 מסתיר או מציג אותו.</term>
+    <term name="help-back" origin="model">אחורה</term>
+    <term name="help-caution" origin="model">זהירות</term>
+    <term name="help-close" origin="model">סגירת העזרה</term>
+    <term name="help-contents" origin="model">תוכן העניינים</term>
+    <term name="help-dock" origin="model">עגינה</term>
+    <term name="help-find" origin="model">חיפוש בדף</term>
+    <term name="help-find-in-page" origin="model">חיפוש בדף</term>
+    <term name="help-forward" origin="model">קדימה</term>
+    <term name="help-hide" origin="model">הסתרה</term>
+    <term name="help-index" origin="model">אינדקס</term>
+    <term name="help-more" origin="model">עוד...</term>
+    <term name="help-note" origin="model">הערה</term>
+    <term name="help-nothing-found" origin="model">לא נמצא דבר.</term>
+    <term name="help-page-could-not-be-printed" origin="model">לא ניתן היה להדפיס את הדף.</term>
+    <term name="help-page-of" origin="model">עמוד {0} מתוך {1}</term>
+    <term name="help-search-help" origin="model">חיפוש בעזרה</term>
+    <term name="help-search-results" origin="model">תוצאות החיפוש</term>
+    <term name="help-show" origin="model">הצגה</term>
+    <term name="help-show-me" origin="model">הראה לי</term>
+    <term name="help-tip" origin="model">עצה</term>
+    <term name="help-type-a-keyword" origin="model">הקלד מילת מפתח</term>
+    <term name="help-window" origin="model">חלון</term>
     <term name="hex">הקסדצימלי</term>
     <term name="hexagon">משושה</term>
     <term name="hexagon-360">משושה 360</term>
@@ -517,7 +539,7 @@ Plan Paint הוא שם היישום החל מגרסה 1.0. גרסאות קודמ
     <term name="laid-paper">נייר פסים</term>
     <term name="language">שפה</term>
     <term name="language-and-accessible-drawing">שפה וציור נגיש</term>
-    <term name="language-changes-take-effect-after-restarting">שינוי השפה ייכנס לתוקף לאחר הפעלה מחדש של Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">לא ניתן היה לטעון את חבילת השפה; השפה נשארת כפי שהייתה.</term>
     <term name="leaf">עלה</term>
     <term name="leave-atlas">יציאה מהאטלס</term>
     <term name="left-arrow">חץ שמאלה</term>
@@ -761,6 +783,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="print-preview">תצוגה לפני הדפסה</term>
     <term name="print-preview-ellipsis">תצוגה לפני הדפסה…</term>
     <term name="printer">מדפסת</term>
+    <term name="printing-is-not-available" origin="model">למחשב זה אין שירות הדפסה.</term>
     <term name="production">הפקה</term>
     <term name="properties">מאפיינים…</term>
     <term name="protect-body">הגנת גוף</term>
@@ -998,6 +1021,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="the-margins-must-leave-room-for">השוליים חייבים להשאיר מקום לתמונה.</term>
     <term name="the-name-plan-paint">השם Plan Paint</term>
     <term name="the-native-dialog-service-could-not">שירות תיבות הדו־שיח המקורי לא הצליח להשלים את הבקשה</term>
+    <term name="the-picture-could-not-be-printed" origin="model">לא ניתן היה להדפיס את התמונה.</term>
     <term name="the-stamp-is-still-preparing-try">החותמת עדיין בהכנה. נסו לעצב מחדש לאחר סיום ההכנה.</term>
     <term name="the-stamp-preview-exceeds-the-display">תצוגת החותמת חורגת מתקציב משאבי התצוגה.</term>
     <term name="the-transform-preview-exceeds-the-display">תצוגת השינוי חורגת מתקציב משאבי התצוגה.</term>

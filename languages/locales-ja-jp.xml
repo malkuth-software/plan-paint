@@ -460,6 +460,28 @@ PNG、JPEG、直接色 BMP、非圧縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF�
     <term name="height">高さ</term>
     <term name="height-px">高さ (px)</term>
     <term name="hello-a-picture-can-begin-with">こんにちは！ 絵は小さなひと筆から始まります。このガイドではクリックする場所や、やり直す方法を紹介します。閉じるボタン（×）またはリボン右端の ? ボタンでこの本を閉じられます。F1 でも表示と非表示を切り替えられます。</term>
+    <term name="help-back" origin="model">戻る</term>
+    <term name="help-caution" origin="model">注意</term>
+    <term name="help-close" origin="model">ヘルプを閉じる</term>
+    <term name="help-contents" origin="model">目次</term>
+    <term name="help-dock" origin="model">ドッキング</term>
+    <term name="help-find" origin="model">検索</term>
+    <term name="help-find-in-page" origin="model">ページ内を検索</term>
+    <term name="help-forward" origin="model">進む</term>
+    <term name="help-hide" origin="model">隠す</term>
+    <term name="help-index" origin="model">索引</term>
+    <term name="help-more" origin="model">その他...</term>
+    <term name="help-note" origin="model">注</term>
+    <term name="help-nothing-found" origin="model">見つかりませんでした。</term>
+    <term name="help-page-could-not-be-printed" origin="model">ページを印刷できませんでした。</term>
+    <term name="help-page-of" origin="model">{0} / {1} ページ</term>
+    <term name="help-search-help" origin="model">ヘルプを検索</term>
+    <term name="help-search-results" origin="model">検索結果</term>
+    <term name="help-show" origin="model">表示</term>
+    <term name="help-show-me" origin="model">場所を表示</term>
+    <term name="help-tip" origin="model">ヒント</term>
+    <term name="help-type-a-keyword" origin="model">キーワードを入力</term>
+    <term name="help-window" origin="model">ウィンドウ</term>
     <term name="hex">16 進数</term>
     <term name="hexagon">六角形</term>
     <term name="hexagon-360">六角形 360</term>
@@ -517,7 +539,7 @@ PNG、JPEG、直接色 BMP、非圧縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF�
     <term name="laid-paper">簀目紙</term>
     <term name="language">言語</term>
     <term name="language-and-accessible-drawing">言語とアクセシブルな描画</term>
-    <term name="language-changes-take-effect-after-restarting">言語の変更は Plan Paint の再起動後に反映されます。</term>
+    <term name="language-pack-could-not-be-had" origin="model">言語パックを読み込めませんでした。言語は変わりません。</term>
     <term name="leaf">葉</term>
     <term name="leave-atlas">アトラスを終了</term>
     <term name="left-arrow">左矢印</term>
@@ -761,6 +783,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="print-preview">印刷プレビュー</term>
     <term name="print-preview-ellipsis">印刷プレビュー…</term>
     <term name="printer">プリンター</term>
+    <term name="printing-is-not-available" origin="model">このコンピューターには印刷サービスがありません。</term>
     <term name="production">制作</term>
     <term name="properties">プロパティ…</term>
     <term name="protect-body">内部を保護</term>
@@ -998,6 +1021,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="the-margins-must-leave-room-for">余白を調整して画像用のスペースを確保してください。</term>
     <term name="the-name-plan-paint">Plan Paint という名前</term>
     <term name="the-native-dialog-service-could-not">ネイティブダイアログサービスが要求を完了できませんでした</term>
+    <term name="the-picture-could-not-be-printed" origin="model">画像を印刷できませんでした。</term>
     <term name="the-stamp-is-still-preparing-try">スタンプを準備中です。完了してから変形してください。</term>
     <term name="the-stamp-preview-exceeds-the-display">スタンプのプレビューが表示リソース上限を超えています。</term>
     <term name="the-transform-preview-exceeds-the-display">変形プレビューが表示リソース上限を超えています。</term>

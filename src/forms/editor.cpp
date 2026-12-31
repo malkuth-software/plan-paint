@@ -19,6 +19,7 @@
 #include <functional>
 #include <gui_forms/automation/marks/automation_marks.hpp>
 #include <gui_forms/host.hpp>
+#include <gui_forms/platform/page_files.hpp>
 #include <iomanip>
 #include <limits>
 #include <numbers>
@@ -178,9 +179,6 @@ void Editor::initialize_control_tree() {
     (*canvas_text_).set_draws_selection(false);
     (*canvas_text_).hit_test_transparent = true;
     (*canvas_text_).visible = false;
-    (*canvas_text_).accessible_name = tr("canvas-text", "Canvas text");
-    (*canvas_text_).accessible_description =
-        tr("editable-text-box-control-or-command", "Editable text box. Control or Command + Enter places it; Escape cancels.");
     add_child(canvas_text_);
     subscriptions_.push_back((*canvas_text_).layout_requested().subscribe(
         *this, gf::Delegate<std::uint64_t>::bind<Editor, &Editor::canvas_text_layout_requested>(*this)));
@@ -210,7 +208,7 @@ void Editor::initialize_control_tree() {
     file_notice_label_ = gf::make_control<gf::Label>(gf::StableId("file-change-notice"));
     (*file_notice_label_).font = stxlib::Optional<gf::FontSpec>::of(gf::FontSpec{gf::FontRole::control, 13, 600, false});
     add_child(file_notice_label_);
-    file_reload_ = gf::make_control<gf::Button>(gf::StableId("file-reload"), tr("reload-from-disk", "Reload from disk…"));
+    file_reload_ = gf::make_control<gf::Button>(gf::StableId("file-reload"));
     subscriptions_.push_back((*file_reload_).clicked().subscribe(
         *this, gf::Delegate<gf::ButtonBase&>::bind<Editor, &Editor::reload_clicked>(*this)));
     add_child(file_reload_);
@@ -224,7 +222,6 @@ void Editor::initialize_control_tree() {
         add_child(label);
     }
     tool_size_status_ = gf::make_control<gf::Button>(gf::StableId("status-tool-size"), tr("size-3-px", "Size: 3 px"));
-    (*tool_size_status_).accessible_name = tr("current-tool-size-choose-custom-size", "Current tool size; choose custom size");
     zoom_out_ = gf::make_control<gf::Button>(gf::StableId("status-zoom-out"), "−");
     zoom_in_ = gf::make_control<gf::Button>(gf::StableId("status-zoom-in"), "+");
     zoom_reset_ = gf::make_control<gf::Button>(gf::StableId("status-zoom-reset"), "100%");
@@ -236,9 +233,6 @@ void Editor::initialize_control_tree() {
             *this, gf::Delegate<gf::ButtonBase&>::bind<Editor, &Editor::status_clicked>(*this)));
         add_child(button);
     }
-    (*zoom_out_).accessible_name = tr("zoom-out", "Zoom out");
-    (*zoom_in_).accessible_name = tr("zoom-in", "Zoom in");
-    (*zoom_reset_).accessible_name = tr("zoom-percentage-reset-to-100", "Zoom percentage; reset to 100%");
     zoom_slider_ = gf::make_control<ZoomTrackBar>(gf::StableId("zoom-slider"));
     (*zoom_slider_).set_range(-4, 5);
     (*zoom_slider_).value = 0;
@@ -246,14 +240,91 @@ void Editor::initialize_control_tree() {
     (*zoom_slider_).large_change = 1;
     (*zoom_slider_).show_ticks = false;
     (*zoom_slider_).visual_style = gf::TrackBarVisualStyle::classic;
-    (*zoom_slider_).accessible_name = tr("zoom-percentage", "Zoom percentage");
     subscriptions_.push_back(
         (*zoom_slider_)
             .value_changed()
             .subscribe(*this, gf::Delegate<double>::bind<Editor, &Editor::zoom_slider_changed>(*this)));
     add_child(zoom_slider_);
     initialize_canvas_controls();
+    apply_own_texts();
     refresh();
+}
+void Editor::apply_own_texts() {
+    (*canvas_text_).accessible_name = tr("canvas-text", "Canvas text");
+    (*canvas_text_).accessible_description =
+        tr("editable-text-box-control-or-command", "Editable text box. Control or Command + Enter places it; Escape cancels.");
+    (*file_reload_).text = tr("reload-from-disk", "Reload from disk…");
+    (*tool_size_status_).accessible_name = tr("current-tool-size-choose-custom-size", "Current tool size; choose custom size");
+    (*zoom_out_).accessible_name = tr("zoom-out", "Zoom out");
+    (*zoom_in_).accessible_name = tr("zoom-in", "Zoom in");
+    (*zoom_reset_).accessible_name = tr("zoom-percentage-reset-to-100", "Zoom percentage; reset to 100%");
+    (*zoom_slider_).accessible_name = tr("zoom-percentage", "Zoom percentage");
+}
+namespace {
+// A language pack asked for on the editor's behalf (choose_language): kept
+// and put in force when it arrives, reported when it cannot be had. The
+// editor gone first drops the answer (SurfaceRoot::request_page_file).
+struct LanguagePackArrival {
+    std::weak_ptr<Editor> editor;
+    std::string preference;
+    void operator()(gf::PageFileAnswer& answer) const {
+        const std::shared_ptr<Editor> owner = editor.lock();
+        if (owner) { (*owner).language_pack_arrived(answer, preference); }
+    }
+};
+} // namespace
+void Editor::choose_language(const std::string& preference) {
+    const LanguageSwitch result = switch_language(preference);
+    if (result == LanguageSwitch::switched) {
+        apply_language();
+        return;
+    }
+    if (result == LanguageSwitch::unchanged) { return; }
+    // Not readable here: the browser copy fetches the pack from its page's
+    // site; elsewhere the answer is "unavailable" at the next turn, and the
+    // language in force stays.
+    const LanguageInfo* const pack = language_for(preference);
+    gf::BorrowedPointer<gf::Window> owner_window = attached_window();
+    if (pack == nullptr || !owner_window) {
+        error(tr("language-pack-could-not-be-had", "The language pack could not be loaded; the language stays as it was."));
+        return;
+    }
+    (*owner_window).request_page_file(shared_from_this(), language_page_path(*pack),
+                                      LanguagePackArrival{std::static_pointer_cast<Editor>(shared_from_this()), preference});
+}
+void Editor::language_pack_arrived(gf::PageFileAnswer& answer, const std::string& preference) {
+    const LanguageInfo* const pack = language_for(preference);
+    const bool arrived = answer.status == gf::PageFileStatus::arrived;
+    if (pack != nullptr && arrived && keep_language_file(*pack, answer.bytes)) {
+        if (switch_language(preference) == LanguageSwitch::switched) {
+            apply_language();
+            return;
+        }
+        gf::report_unusable_page_file(language_page_path(*pack), language_load_error());
+    }
+    error(tr("language-pack-could-not-be-had", "The language pack could not be loaded; the language stays as it was."));
+}
+void Editor::apply_language() {
+    // The ribbon is made again in the language now in force, where the old
+    // one stood, with its tab and its collapsed state; the File tab follows.
+    (*ribbon_).close_popup();
+    const std::string tab = (*ribbon_).selected_tab_id();
+    const bool minimized = (*ribbon_).minimized();
+    const stxlib::Optional<std::size_t> place = child_index_from_top((*ribbon_).runtime_id());
+    static_cast<void>(remove_child((*ribbon_).runtime_id()));
+    ribbon_ = gf::make_control<Ribbon>(gf::StableId("ribbon"), std::static_pointer_cast<Editor>(shared_from_this()));
+    insert_child(ribbon_, place.value_or(0));
+    rebuild_file_menu();
+    (*ribbon_).synchronize();
+    (*ribbon_).select_tab(tab);
+    (*ribbon_).set_minimized(minimized);
+    if (help_system_) { apply_help_language(*help_system_, *(*help_).viewer()); }
+    apply_canvas_control_texts();
+    apply_own_texts();
+    refresh();
+    // One layout for the change: every text above is set before the window
+    // settles.
+    invalidate(gf::Dirty::layout);
 }
 gf::MenuItemSpec Editor::menu_item(const std::string& id, const std::string& text, const std::string& shortcut) {
     std::shared_ptr<gf::Command> command = std::make_shared<gf::Command>(id, text);
@@ -712,7 +783,7 @@ void Editor::ready(gf::Window& window, gf::ApplicationWindowHandle handle, const
             open_file(initial_path);
             opened_path = initial_path;
         } catch (const std::exception& exception) {
-            startup_open_error = exception.what();
+            startup_open_error = tr_value(exception.what());
             if (status_) {
                 (*status_).text = startup_open_error;
             }
@@ -2249,7 +2320,11 @@ void Editor::persist_settings() {
     }
     if (!stored_saved) { error(tr("settings-store-could-not-save", "The settings could not be saved to the settings store.")); }
 }
-void Editor::error(const std::string& message) {
+// `text` is shown in the language in force: a declared message's English
+// (an exception's text, src/declared_messages.inc) shows as its
+// translation, anything else as it came.
+void Editor::error(const std::string& text) {
+    const std::string message = tr_value(text);
     if (status_) {
         (*status_).text = message;
     }

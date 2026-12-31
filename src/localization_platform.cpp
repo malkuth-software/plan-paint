@@ -31,19 +31,24 @@ LanguageFetch fetch_language_file(const LanguageInfo& pack) {
     // system for the run. The program waits for the arrival, not on a fetch:
     // the page fetches and retries on its own timers meanwhile. A file that
     // has not arrived in 10 s leaves the built-in English for this run.
-    const std::string path = "languages/" + path_to_utf8(pack.file.filename());
-    const gui_forms::PageFileAnswer answer = gui_forms::await_page_file(path, std::chrono::seconds(10));
+    const gui_forms::PageFileAnswer answer = gui_forms::await_page_file(language_page_path(pack), std::chrono::seconds(10));
     if (answer.status != gui_forms::PageFileStatus::arrived) { return LanguageFetch::failed; }
-    std::vector<std::uint8_t> bytes(answer.bytes.size());
-    for (std::size_t index = 0; index < answer.bytes.size(); ++index) { bytes[index] = static_cast<std::uint8_t>(answer.bytes[index]); }
-    try {
-        write_file_atomic(bytes, path_to_utf8(pack.file), "Cannot keep the language pack.");
-    } catch (const std::exception&) { return LanguageFetch::failed; }
-    return LanguageFetch::fetched;
+    return keep_language_file(pack, answer.bytes) ? LanguageFetch::fetched : LanguageFetch::failed;
 #else
     static_cast<void>(pack);
     return LanguageFetch::none;
 #endif
+}
+std::string language_page_path(const LanguageInfo& pack) {
+    return "languages/" + path_to_utf8(pack.file.filename());
+}
+bool keep_language_file(const LanguageInfo& pack, const std::vector<std::byte>& bytes) {
+    std::vector<std::uint8_t> copy(bytes.size());
+    for (std::size_t index = 0; index < bytes.size(); ++index) { copy[index] = static_cast<std::uint8_t>(bytes[index]); }
+    try {
+        write_file_atomic(copy, path_to_utf8(pack.file), "Cannot keep the language pack.");
+    } catch (const std::exception&) { return false; }
+    return true;
 }
 std::filesystem::path application_language_directory() {
 #if defined(__EMSCRIPTEN__)

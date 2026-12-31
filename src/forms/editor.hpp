@@ -6,6 +6,7 @@
 #include <future>
 #include <span>
 #include <thread>
+#include <gui_forms/platform/page_files.hpp>
 #include <gui_forms/timer.hpp>
 #include <gui_forms/animation/frame_publication/frame_publication.hpp>
 #include <gui_forms/controls/settings.hpp>
@@ -390,6 +391,21 @@ class Editor final : public gui_forms::Control {
     // settings already apply: a failure leaves them in force for this run
     // and is reported (error), never dropped, and never undoes the change.
     void persist_settings();
+    // Puts `preference` ("system" or a language tag, Settings > Language) in
+    // force at once: the text is built again in it (apply_language) and the
+    // window lays out once. A pack the program cannot read yet (the browser
+    // copy fetches its packs from the page's site) is asked for on the
+    // editor's behalf, and the change happens when it arrives; a pack that
+    // cannot be had leaves the language in force, and says so.
+    void choose_language(const std::string& preference);
+    // Builds every text the editor holds again in the language in force:
+    // the ribbon (made again, keeping its tab and whether it is collapsed),
+    // the File tab, the help book's translation and labels, the canvas
+    // control panel and the status bar's names.
+    void apply_language();
+    // The answer to choose_language's request for a pack: kept and put in
+    // force, or reported, the language in force staying.
+    void language_pack_arrived(gui_forms::PageFileAnswer& answer, const std::string& preference);
     std::optional<IconEffectSettings> last_icon_effect;
     bool export_toolbar_strip(const Image& image, bool bmp, const std::string& source_path);
     bool export_png_image(const Image& image, const std::string& suggested_name);
@@ -503,12 +519,18 @@ class Editor final : public gui_forms::Control {
     std::shared_ptr<gui_forms::Label> file_notice_label_;
     std::shared_ptr<gui_forms::Button> file_reload_;
     void initialize_canvas_controls();
+    void apply_canvas_control_texts();
+    // The editor's own names and texts (the status bar's buttons, the canvas
+    // text editor, Reload from disk), set when made and again on a change of
+    // language.
+    void apply_own_texts();
     void install_generated_image(Image image);
     void arrange_canvas_controls(gui_forms::Rect area);
     void canvas_control_pointer(gui_forms::PointerAction action, gui_forms::PointerButton button);
     void canvas_control_clicked(gui_forms::ButtonBase& button);
     std::shared_ptr<gui_forms::Panel> canvas_controls_;
     std::array<std::shared_ptr<gui_forms::NumericUpDown>, 3> canvas_positions_;
+    std::array<std::shared_ptr<gui_forms::Label>, 3> canvas_position_labels_;
     std::vector<std::shared_ptr<gui_forms::Button>> canvas_actions_;
     std::shared_ptr<gui_forms::CheckBox> canvas_alt_, canvas_shift_, canvas_center_;
     Point canvas_position_;

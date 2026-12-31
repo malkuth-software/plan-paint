@@ -321,7 +321,7 @@ void EditorDialog::render_icon_effects() {
             .enabled = !std::equal(effect_result_.image.pixels.begin(), effect_result_.image.pixels.end(),
                                      effect_source_.pixels.begin(), equal);
     } catch (const std::exception& exception) {
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
     IconFrame before, after;
     before.image = effect_source_;
@@ -385,7 +385,7 @@ void EditorDialog::effect_clicked(gf::ButtonBase& control) {
         (*editor).close_editor_dialog();
         (*editor).refresh();
     } catch (const std::exception& exception) {
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 } // namespace paint::forms

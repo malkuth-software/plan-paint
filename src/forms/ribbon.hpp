@@ -87,6 +87,14 @@ class Ribbon final : public gui_forms::Control {
     void cancel_spiro_drag();
     void show_transforms();
     void show_atlas();
+    // The selected tab by its stable ID ("home-tab"), and selecting one that
+    // shows; nothing for an ID that does not. With minimized and
+    // set_minimized, what a ribbon made again in another language takes
+    // over from the one it replaces (Editor::apply_language).
+    void select_tab(const std::string& tab_id);
+    std::string selected_tab_id() const;
+    bool minimized() const;
+    void set_minimized(bool collapsed);
     // The Quick Access Toolbar's row plus the ribbon's measured height.
     double ribbon_height() const;
     // The File tab, from one list of editor commands: Backstage, or with
@@ -311,8 +319,6 @@ class Ribbon final : public gui_forms::Control {
     void activate(const std::string& id);
     void apply_choice(const std::string& id);
     void menu_choice(const std::string& id);
-    void select_tab(const std::string& tab_id);
-    std::string selected_tab_id() const;
     void update_panels();
     void tab_changed(const gui_forms::RibbonTabChange& change);
     void minimized_changed(bool minimized);

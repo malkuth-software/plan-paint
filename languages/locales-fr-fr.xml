@@ -460,6 +460,28 @@ Faites glisser la poignée de rotation. Shift : pas de 15°. Escape désélectio
     <term name="height">Hauteur</term>
     <term name="height-px">Hauteur (px)</term>
     <term name="hello-a-picture-can-begin-with">Bonjour ! Une image peut commencer par un simple petit trait. Ce guide vous montre où cliquer et comment recommencer. Fermez ce livre avec sa case de fermeture ×, ou le bouton ? au bord droit du ruban. F1 permet aussi de l’afficher ou de le masquer.</term>
+    <term name="help-back" origin="model">Précédent</term>
+    <term name="help-caution" origin="model">Attention</term>
+    <term name="help-close" origin="model">Fermer l’aide</term>
+    <term name="help-contents" origin="model">Sommaire</term>
+    <term name="help-dock" origin="model">Ancrer</term>
+    <term name="help-find" origin="model">Rechercher</term>
+    <term name="help-find-in-page" origin="model">Rechercher dans la page</term>
+    <term name="help-forward" origin="model">Suivant</term>
+    <term name="help-hide" origin="model">Masquer</term>
+    <term name="help-index" origin="model">Index</term>
+    <term name="help-more" origin="model">Plus...</term>
+    <term name="help-note" origin="model">Remarque</term>
+    <term name="help-nothing-found" origin="model">Aucun résultat.</term>
+    <term name="help-page-could-not-be-printed" origin="model">La page n’a pas pu être imprimée.</term>
+    <term name="help-page-of" origin="model">Page {0} sur {1}</term>
+    <term name="help-search-help" origin="model">Rechercher dans l’aide</term>
+    <term name="help-search-results" origin="model">Résultats de la recherche</term>
+    <term name="help-show" origin="model">Afficher</term>
+    <term name="help-show-me" origin="model">Montre-moi</term>
+    <term name="help-tip" origin="model">Astuce</term>
+    <term name="help-type-a-keyword" origin="model">Tapez un mot-clé</term>
+    <term name="help-window" origin="model">Fenêtre</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Hexagone</term>
     <term name="hexagon-360">Hexagone 360</term>
@@ -517,7 +539,7 @@ Faites glisser la poignée de rotation. Shift : pas de 15°. Escape désélectio
     <term name="laid-paper">Papier vergé</term>
     <term name="language">Langue</term>
     <term name="language-and-accessible-drawing">Langue et dessin accessible</term>
-    <term name="language-changes-take-effect-after-restarting">Le changement de langue prend effet après le redémarrage de Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Le pack de langue n’a pas pu être chargé ; la langue reste inchangée.</term>
     <term name="leaf">Feuille</term>
     <term name="leave-atlas">Quitter l’atlas</term>
     <term name="left-arrow">Flèche gauche</term>
@@ -761,6 +783,7 @@ Le bouton de palette alterne entre De base, Personnalisé et Thématique. Person
     <term name="print-preview">Aperçu avant impression</term>
     <term name="print-preview-ellipsis">Aperçu avant impression…</term>
     <term name="printer">Imprimante</term>
+    <term name="printing-is-not-available" origin="model">Cet ordinateur n’a pas de service d’impression.</term>
     <term name="production">Production</term>
     <term name="properties">Propriétés…</term>
     <term name="protect-body">Protéger l’intérieur</term>
@@ -998,6 +1021,7 @@ L’éclairage et la teinture font partie de la texture.</term>
     <term name="the-margins-must-leave-room-for">Les marges doivent laisser de la place à l’image.</term>
     <term name="the-name-plan-paint">Le nom Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Le service natif de boîtes de dialogue n’a pas pu traiter la demande</term>
+    <term name="the-picture-could-not-be-printed" origin="model">L’image n’a pas pu être imprimée.</term>
     <term name="the-stamp-is-still-preparing-try">Le tampon est encore en préparation. Réessayez de le déformer ensuite.</term>
     <term name="the-stamp-preview-exceeds-the-display">L’aperçu du tampon dépasse le budget de ressources d’affichage.</term>
     <term name="the-transform-preview-exceeds-the-display">L’aperçu de transformation dépasse le budget de ressources d’affichage.</term>

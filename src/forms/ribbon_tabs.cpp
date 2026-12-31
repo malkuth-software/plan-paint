@@ -585,7 +585,7 @@ gf::RibbonTabSpec Ribbon::tool_tab() {
             settings.commands.push_back(button("context-stamp-cancel", tr("cancel", "Cancel"), -1, Size::compact));
         } else {
             gf::RibbonCommandSpec shapes =
-                button("stamp-shapes-menu", stamp_shape_name(document.stamp_shape),
+                button("stamp-shapes-menu", tr_value(stamp_shape_name(document.stamp_shape)),
                        100 + static_cast<int>(stamp_geometry_shape(document.stamp_shape)), Size::large);
             settings.commands.push_back(std::move(shapes));
             settings.commands.push_back(hosted("stamp-transparent", tr("transparent-stamp", "Transparent stamp"), Kind::check_box));

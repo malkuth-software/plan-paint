@@ -460,6 +460,28 @@ PNG, JPEG, प्रत्यक्ष-रंग BMP, असंपीड़ि�
     <term name="height">ऊँचाई</term>
     <term name="height-px">ऊँचाई (px)</term>
     <term name="hello-a-picture-can-begin-with">नमस्ते! एक चित्र छोटी-सी लकीर से शुरू हो सकता है। यह मार्गदर्शिका बताती है कि कहाँ क्लिक करें और फिर से कैसे कोशिश करें। इसे बंद करने के लिए इसका बंद करें बटन × या रिबन के दाएँ किनारे पर ? क्लिक करें। F1 भी इसे दिखाता या छिपाता है।</term>
+    <term name="help-back" origin="model">पीछे</term>
+    <term name="help-caution" origin="model">सावधानी</term>
+    <term name="help-close" origin="model">सहायता बंद करें</term>
+    <term name="help-contents" origin="model">विषय-सूची</term>
+    <term name="help-dock" origin="model">डॉक करें</term>
+    <term name="help-find" origin="model">ढूँढें</term>
+    <term name="help-find-in-page" origin="model">पृष्ठ में ढूँढें</term>
+    <term name="help-forward" origin="model">आगे</term>
+    <term name="help-hide" origin="model">छिपाएँ</term>
+    <term name="help-index" origin="model">अनुक्रमणिका</term>
+    <term name="help-more" origin="model">और...</term>
+    <term name="help-note" origin="model">नोट</term>
+    <term name="help-nothing-found" origin="model">कुछ नहीं मिला।</term>
+    <term name="help-page-could-not-be-printed" origin="model">पृष्ठ प्रिंट नहीं हो सका।</term>
+    <term name="help-page-of" origin="model">पृष्ठ {0} / {1}</term>
+    <term name="help-search-help" origin="model">सहायता में खोजें</term>
+    <term name="help-search-results" origin="model">खोज परिणाम</term>
+    <term name="help-show" origin="model">दिखाएँ</term>
+    <term name="help-show-me" origin="model">मुझे दिखाएँ</term>
+    <term name="help-tip" origin="model">सुझाव</term>
+    <term name="help-type-a-keyword" origin="model">कोई कीवर्ड लिखें</term>
+    <term name="help-window" origin="model">विंडो</term>
     <term name="hex">हेक्स</term>
     <term name="hexagon">षट्भुज</term>
     <term name="hexagon-360">षट्भुज 360</term>
@@ -517,7 +539,7 @@ PNG, JPEG, प्रत्यक्ष-रंग BMP, असंपीड़ि�
     <term name="laid-paper">रेशेदार धारीदार कागज़</term>
     <term name="language">भाषा</term>
     <term name="language-and-accessible-drawing">भाषा और सुलभ चित्रण</term>
-    <term name="language-changes-take-effect-after-restarting">भाषा बदलने का प्रभाव Plan Paint दोबारा शुरू करने पर होगा।</term>
+    <term name="language-pack-could-not-be-had" origin="model">भाषा पैक लोड नहीं हो सका; भाषा पहले जैसी ही रहेगी।</term>
     <term name="leaf">पत्ता</term>
     <term name="leave-atlas">एटलस छोड़ें</term>
     <term name="left-arrow">बायाँ तीर</term>
@@ -761,6 +783,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="print-preview">प्रिंट पूर्वावलोकन</term>
     <term name="print-preview-ellipsis">प्रिंट पूर्वावलोकन…</term>
     <term name="printer">प्रिंटर</term>
+    <term name="printing-is-not-available" origin="model">इस कंप्यूटर में कोई प्रिंट सेवा नहीं है।</term>
     <term name="production">उत्पादन</term>
     <term name="properties">गुण…</term>
     <term name="protect-body">भीतरी भाग सुरक्षित करें</term>
@@ -998,6 +1021,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="the-margins-must-leave-room-for">हाशियों के बाद चित्र के लिए जगह बचनी चाहिए।</term>
     <term name="the-name-plan-paint">Plan Paint नाम</term>
     <term name="the-native-dialog-service-could-not">नेटिव संवाद सेवा अनुरोध पूरा नहीं कर सकी</term>
+    <term name="the-picture-could-not-be-printed" origin="model">चित्र प्रिंट नहीं हो सका।</term>
     <term name="the-stamp-is-still-preparing-try">स्टैम्प अभी तैयार हो रहा है। पूरा होने पर दोबारा ढालने का प्रयास करें।</term>
     <term name="the-stamp-preview-exceeds-the-display">स्टैम्प पूर्वावलोकन प्रदर्शन संसाधन बजट से बड़ा है।</term>
     <term name="the-transform-preview-exceeds-the-display">रूपांतरण पूर्वावलोकन प्रदर्शन संसाधन बजट से बड़ा है।</term>
