@@ -1,4 +1,6 @@
+#include "forms/drag_trace.hpp"
 #include "forms/model_tools.hpp"
+#include "forms/picture_print.hpp"
 #include "forms/editor.hpp"
 #include "forms/stored_settings.hpp"
 #include "alpha_tools.hpp"
@@ -22,6 +24,7 @@
 #include <numbers>
 #include <sstream>
 #include <stdexcept>
+#include "forms/rectangle_plane.hpp"
 namespace paint::forms {
 namespace gf = gui_forms;
 namespace {
@@ -192,8 +195,15 @@ void Editor::initialize_control_tree() {
     help_ = gf::make_control<HelpBook>(gf::StableId("help-book"));
     (*help_).visible = false;
     add_child(help_);
-    subscriptions_.push_back((*help_).close_clicked().subscribe(
-        *this, gf::Delegate<gf::ButtonBase&>::bind<Editor, &Editor::close_help>(*this)));
+    help_system_ = make_help_system();
+    (*help_system_).offer_docked_viewer((*help_).viewer());
+    static_cast<void>((*help_system_).set_presentation(gf::HelpViewerPresentation::docked));
+    subscriptions_.push_back((*help_system_).docked_close_requested().subscribe(
+        *this, gf::Delegate<>::bind<Editor, &Editor::help_close_requested>(*this)));
+    subscriptions_.push_back((*help_system_).docked_shown().subscribe(
+        *this, gf::Delegate<>::bind<Editor, &Editor::help_docked_shown>(*this)));
+    subscriptions_.push_back((*help_system_).presentation_changed().subscribe(
+        *this, gf::Delegate<>::bind<Editor, &Editor::help_presentation_changed>(*this)));
     // The File tab of the ribbon holds the file commands (its application
     // menu and recent pictures).
     rebuild_file_menu();
@@ -470,6 +480,7 @@ gf::Point Editor::screen(Point point) const {
     return client;
 }
 void Editor::paint_canvas_overlay(gf::Painter& painter, gf::Rect) {
+    PAINT_SCOPE(trace_scope, "paint_canvas_overlay");
     painter.save();
     painter.clip_rect(
         {0, 0, (*canvas_).committed_arranged_bounds().width, (*canvas_).committed_arranged_bounds().height});
@@ -596,6 +607,15 @@ bool Editor::help_shortcut() {
     if ((*ribbon_).file_menu_open() || editor_dialog_) {
         return false;
     }
+    // F1 on a ribbon command opens the page that names it, at its line
+    // (Pencil: "Make your first picture"); elsewhere F1 opens and closes
+    // the book.
+    const std::string command = (*ribbon_).hot_command();
+    if (!command.empty() && help_system_ &&
+        ((*help_system_).show(command) || (*help_system_).show_naming_page(command))) {
+        help_page_shown_ = true;
+        return true;
+    }
     execute("help");
     return true;
 }
@@ -607,6 +627,11 @@ void Editor::on_attached_to_window() {
     help_accelerator_ = (*attached_window())
                             .register_accelerator(*this, {gf::PhysicalKey::f1, gf::Modifier::none},
                                                   std::bind(&Editor::help_shortcut, this));
+    // The window's structure for Show me and the contents; F1 stays the
+    // editor's (make_help_system leaves the keys).
+    if (help_system_) {
+        (*help_system_).attach(*attached_window(), handle_, "editor");
+    }
 }
 void Editor::on_detaching_from_window(gf::SurfaceRoot& former_window) noexcept {
     file_subscription_.disconnect();
@@ -617,6 +642,16 @@ void Editor::on_detaching_from_window(gf::SurfaceRoot& former_window) noexcept {
     recovery_timer.reset();
     clear_transform_preview();
     help_accelerator_.disconnect();
+    if (help_system_) {
+        gf::Window* const window = dynamic_cast<gf::Window*>(&former_window);
+        if (window != nullptr) {
+            (*help_system_).detach(*window);
+        }
+    }
+    endpoint_.cancel();
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    drop_plane();
+#endif
     selection_frame_.disconnect();
     text_caret_frame_.disconnect();
     Control::on_detaching_from_window(former_window);
@@ -655,8 +690,13 @@ void Editor::fit_tick() {
     // About 3 s, or until someone zooms.
     if (++fit_checks_ >= 30 || !view_kept) { (*fit_timer_).stop(); }
 }
-void Editor::ready(gf::Window&, gf::ApplicationWindowHandle handle, const std::string& initial_path) {
+void Editor::ready(gf::Window& window, gf::ApplicationWindowHandle handle, const std::string& initial_path) {
     handle_ = handle;
+    // Again with the window's handle, which the help window needs.
+    if (help_system_) {
+        (*help_system_).detach(window);
+        (*help_system_).attach(window, handle, "editor");
+    }
     if (served_launch) {
         static_cast<void>(begin_invoke(FirstShowFit{std::static_pointer_cast<Editor>(shared_from_this())}));
     }
@@ -679,6 +719,12 @@ void Editor::ready(gf::Window&, gf::ApplicationWindowHandle handle, const std::s
         }
     }
     start_recovery(opened_path);
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    if (!served_launch && initial_path.empty() && std::getenv("PLAN_PAINT_PREVIEW")) {
+        settings.drag_shapes = true;
+        choose_shape(Shape::Rectangle);
+    }
+#endif
 }
 void Editor::closing(gf::HostCloseRequest& request) {
     request.cancel = !can_replace();
@@ -693,10 +739,32 @@ void Editor::closing(gf::HostCloseRequest& request) {
 PaintCanvas& Editor::canvas() {
     return *canvas_;
 }
-void Editor::close_help(gf::ButtonBase&) {
+void Editor::help_close_requested() {
     if (show_help) {
         execute("help");
     }
+}
+void Editor::help_docked_shown() {
+    help_page_shown_ = true;
+    if (!show_help) {
+        show_help = true;
+        invalidate(gf::Dirty::layout | gf::Dirty::paint);
+    }
+}
+void Editor::help_presentation_changed() {
+    // In the help window the pane gives its room back to the canvas.
+    const bool docked = (*help_system_).presentation() == gf::HelpViewerPresentation::docked;
+    if (show_help != docked) {
+        show_help = docked;
+        invalidate(gf::Dirty::layout | gf::Dirty::paint);
+    }
+}
+void Editor::show_first_help_page() {
+    if (help_page_shown_ || !help_system_) {
+        return;
+    }
+    help_page_shown_ = true;
+    static_cast<void>((*help_system_).show("help.welcome"));
 }
 int Editor::hit_path_node(Point point) const {
     double nearest = 12;
@@ -771,6 +839,7 @@ void Editor::publish_path_preview() {
     publish_image(composed, *canvas_);
 }
 void Editor::refresh() {
+    PAINT_SCOPE(trace_scope, "refresh");
     note_model_pending(*this);
     if (stamp_placement_ && (document.revision != stamp_placement_revision_ ||
                              document.atlas_epoch != stamp_placement_epoch_)) {
@@ -807,6 +876,7 @@ void Editor::refresh() {
     } else if (stamp_placement_) {
         publish_image(stamp_placement_image(), *canvas_);
     } else if (preview_active_) {
+        PAINT_SCOPE(composition, "compose preview");
         Image composed = preview_;
         if (document.selection.active) {
             document.selection.composite_onto(composed);
@@ -823,6 +893,7 @@ void Editor::refresh() {
         update_transform_preview();
     }
     if (ribbon_) {
+        PAINT_SCOPE(ribbon_sync, "ribbon sync");
         (*ribbon_).synchronize();
     }
     if (editor_dialog_ && (*editor_dialog_).attached_window()) {
@@ -850,6 +921,7 @@ void Editor::update_cursor_status() {
     (*cursor_status_).text = text;
 }
 void Editor::update_status() {
+    PAINT_SCOPE(trace_scope, "update_status");
     if (!status_) {
         return;
     }
@@ -927,6 +999,57 @@ void Editor::status_clicked(gf::ButtonBase& button) {
 void Editor::command_invoked(const gf::CommandInvocation& invocation) {
     execute(invocation.command_id);
 }
+gf::PrintDialog& Editor::print_dialog() {
+    if (!print_dialog_) {
+        print_dialog_ = std::make_shared<gf::PrintDialog>(gf::StableId("print"));
+        gf::PrintDialogLabels labels;
+        labels.print_caption = tr("print", "Print");
+        labels.page_setup_caption = tr("page-setup", "Page setup");
+        labels.paper_hint = tr("paper-size-and-margins-in-millimetres",
+                               "Paper size and margins in millimetres. The image is centered to fit.");
+        labels.width = tr("width", "Width");
+        labels.height = tr("height", "Height");
+        labels.margin = tr("margin", "Margin");
+        labels.a4 = tr("a4", "A4");
+        labels.letter = tr("letter", "Letter");
+        labels.swap_orientation = tr("swap-orientation", "Swap orientation");
+        labels.printer = tr("printer", "Printer");
+        labels.default_printer = tr("default-printer", "Default printer");
+        labels.copies = tr("copies", "Copies");
+        labels.ok = tr("ok", "OK");
+        labels.print = tr("print", "Print");
+        labels.cancel = tr("cancel", "Cancel");
+        labels.margins_too_large =
+            tr("the-margins-must-leave-room-for", "The margins must leave room for the picture.");
+        (*print_dialog_).set_labels(std::move(labels));
+        gf::on((*print_dialog_).closed(), *this, &Editor::on_print_closed);
+    }
+    return *print_dialog_;
+}
+// The picture goes to the host's print facility as one sheet; where the
+// host has no print facility the command says so.
+void Editor::print_picture() {
+    if (!gf::PrintDialog::available(*this)) {
+        throw std::runtime_error(tr("printing-is-not-available", "This computer has no printing service."));
+    }
+    const std::shared_ptr<PictureSheets> sheets = std::make_shared<PictureSheets>(document.output_image());
+    if ((*sheets).sheet_count() == 0U) {
+        return;
+    }
+    static_cast<void>(print_dialog().print(shared_from_this(), tr("plan-paint-picture", "Plan Paint picture"),
+                                           (*sheets).sheet(), sheets));
+}
+void Editor::page_setup_picture() {
+    if (!gf::PrintDialog::available(*this)) {
+        throw std::runtime_error(tr("printing-is-not-available", "This computer has no printing service."));
+    }
+    static_cast<void>(print_dialog().page_setup(shared_from_this()));
+}
+void Editor::on_print_closed(const gf::PrintDialogResult& result) {
+    if (result.outcome == gf::PrintDialogOutcome::failed) {
+        error(tr("the-picture-could-not-be-printed", "The picture could not be printed."));
+    }
+}
 void Editor::report_floating_cancelled() {
     // A model's act (Escape, a right-click, another tool, a drawing tool)
     // that drops a shape still following the pointer says so in its reply
@@ -936,6 +1059,10 @@ void Editor::report_floating_cancelled() {
     static_cast<void>(gf::automation::report_model_effect("cancelled the floating shape; nothing was placed"));
 }
 void Editor::release_gesture() {
+    endpoint_.cancel();
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    drop_plane();
+#endif
     canvas_control_stroke_ = false;
     if (canvas_actions_.size() > 3) { (*canvas_actions_[3]).selected = false; }
     cancel_spiro_drag();
@@ -1053,6 +1180,7 @@ void Editor::choose_tool(Tool tool) {
     refresh();
 }
 void Editor::pointer(const gf::PointerEvent& event) {
+    PAINT_SCOPE(trace_scope, "pointer");
     // Whatever this event leaves floating is named in a model's replies.
     const PendingStateNote pending(*this);
     if (canvas_control_stroke_ && !canvas_control_dispatch_) { return; }
@@ -1132,6 +1260,16 @@ void Editor::pointer(const gf::PointerEvent& event) {
                                       static_cast<int>(std::floor(point.y))) ||
              (document.tool == Tool::Stamp && document.stamp.pixels.empty()))) {
             canvas().cursor = stxlib::Optional<gf::CursorKind>::of(gf::CursorKind::crosshair);
+        }
+        // The coordinate label participates in layout. For an endpoint
+        // sample it changes in the grant that renders the endpoint (the
+        // same frame as the preview); updating it here would schedule a
+        // second paint even while the geometry waits.
+        if (event.action == gf::PointerAction::move && !panning_ &&
+            (!placing_shape_ || event.button != gf::PointerButton::middle) && floating_shape_drag() &&
+            !canvas_control_dispatch_ && window()) {
+            pointer_move(point);
+            return;
         }
         update_cursor_status();
         if (!panning_ && (curve_handle_ >= 0 || path_node_ >= 0 || path_swap_handle_ >= 0 ||
@@ -1520,9 +1658,109 @@ void Editor::begin(Point point, bool secondary) {
     }
     dragging_ = true;
     (*canvas_).set_pointer_capture(true);
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    fallback_ = false;
+    if (document.tool == Tool::Shape && document.shape == Shape::Rectangle) { measurement.begin(); }
+    if (document.tool == Tool::Shape && document.shape == Shape::Rectangle &&
+        !document.curve.base && window()) {
+        pointer_move(point);
+        return;
+    }
+#endif
     move(point);
 }
+void Editor::pointer_move(Point point) {
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    ++measurement.moves;
+#endif
+    // Only the endpoint is replaceable. Brush paths, selection edits and
+    // explicit keyboard steps keep the complete ordered event stream.
+#if defined(PLAN_PAINT_DRAG_TRACE)
+    if (drag_trace::immediate()) {
+        move(point);
+        return;
+    }
+#endif
+    if (!endpoint_.submit({point, shift_, control_})) { move(point); }
+}
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+void Editor::drop_plane() {
+    measurement.finish();
+    const bool redraw = plane_ && (*plane_).frame;
+    plane_.reset();
+    offer_plane_ = false;
+    if (redraw && canvas_ && window()) { (*canvas_).invalidate(gf::Dirty::paint); }
+}
+bool Editor::draw_game_canvas(gf::Painter& painter) {
+    ++measurement.canvas_paints;
+    if (!plane_ || !(*plane_).frame) { return false; }
+    painter.save();
+    painter.clip_rect(canvas().client_rectangle());
+    painter.draw_live_surface((*plane_).frame,
+        canvas().bitmap_to_client({0, 0, document.image.width, document.image.height}));
+    painter.restore();
+    return true;
+}
+#endif
+bool Editor::floating_shape_drag() const {
+    const bool result = dragging_ && document.tool == Tool::Shape && !document.curve.base && curve_handle_ < 0 &&
+                        path_node_ < 0 && !moving_selection_ && !indexed_gesture_ && !stamp_placement_;
+    return result;
+}
+void Editor::preview_endpoint(Publication::Grant grant, gf::FrameTime presentation) {
+    Endpoint endpoint = grant.value;
+    static_cast<void>(presentation);
+    if (!floating_shape_drag()) {
+        endpoint_.release(grant.ticket);
+        return;
+    }
+    try {
+        PAINT_SCOPE(frame, "preview frame");
+#if defined(PLAN_PAINT_DRAG_TRACE)
+        drag_trace::sample_latest(canvas(), endpoint.position.x, endpoint.position.y);
+        const gf::DisplayTiming timing = (*window()).display_timing();
+        drag_trace::frame_target(std::chrono::duration_cast<std::chrono::nanoseconds>(
+            presentation.time_since_epoch()).count(), std::chrono::duration_cast<std::chrono::nanoseconds>(
+            timing.refresh_period).count(), timing.paced());
+#endif
+        const std::shared_ptr<gf::LiveSurface> previous = canvas().display_surface();
+        const std::uint64_t generation = previous ? (*previous).snapshot().published_generation : 0;
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+        ++measurement.grants;
+        offer_plane_ = !fallback_ && preview_path() != PreviewPath::retained && document.shape == Shape::Rectangle;
+#endif
+        render_move(endpoint.position, endpoint.shift, endpoint.control);
+        // The X/Y readout follows the endpoint this grant renders: the
+        // pointer handler deferred it with the geometry.
+        update_cursor_status();
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+        offer_plane_ = false;
+        if (plane_) {
+            if (!(*plane_).frame) { endpoint_.release(grant.ticket); }
+            return;
+        }
+#endif
+        // A subpixel move can give the very same pixels. No damage means
+        // there may be no paint to acknowledge before the next endpoint.
+        if (previous && previous == canvas().display_surface() &&
+            (*previous).snapshot().published_generation == generation) {
+            endpoint_.release(grant.ticket);
+        }
+    } catch (const std::exception& exception) {
+        release_gesture();
+        error(exception.what());
+    }
+}
 void Editor::move(Point point) {
+    // Begin, placement and release always use the event's exact position.
+    endpoint_.cancel();
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    drop_plane();
+#endif
+    render_move(point, shift_, control_);
+}
+void Editor::render_move(Point point, bool shift, bool control) {
+    PAINT_SCOPE(trace_scope, "move");
     if (stamp_placement_) {
         stamp_placement_center_ = point;
         refresh();
@@ -1535,8 +1773,8 @@ void Editor::move(Point point) {
     if (stabilize && (document.tool == Tool::Pencil || document.tool == Tool::Brush)) {
         point = stabilizer_.advance(point, stabilizer_lag);
     }
-    if (shift_ && document.tool == Tool::Shape && curve_handle_ < 0 &&
-        !(control_ && radial_shape(document.shape))) {
+    if (shift && document.tool == Tool::Shape && curve_handle_ < 0 &&
+        !(control && radial_shape(document.shape))) {
         Point anchor = document.curve.base ? document.curve.geometry.start : start_;
         double dx = point.x - anchor.x, dy = point.y - anchor.y;
         if (document.shape == Shape::Line || document.shape == Shape::Bezier ||
@@ -1553,7 +1791,10 @@ void Editor::move(Point point) {
     if (path_node_ >= 0) {
         Point next{point.x - handle_offset_.x, point.y - handle_offset_.y};
         Point before = document.path.nodes[static_cast<std::size_t>(path_node_)];
-        if (std::hypot(next.x - before.x, next.y - before.y) > 1e-9) {
+        // Outside Edit nodes a press that stays within two view pixels is a
+        // click, which starts a run at the knob (end).
+        const double still = handle_checkpoint_ || edit_path_nodes ? 1e-9 : 2 / canvas().zoom.read();
+        if (std::hypot(next.x - before.x, next.y - before.y) > still) {
             if (!handle_checkpoint_) {
                 document.checkpoint();
                 handle_checkpoint_ = true;
@@ -1590,9 +1831,12 @@ void Editor::move(Point point) {
         if (document.curve.base) {
             preview_ = document.curve_image(&point);
         } else {
-            preview_ = document.image;
+            {
+                PAINT_SCOPE(copy_base, "copy base");
+                preview_ = document.image;
+            }
             Point first = start_, last = point;
-            if (control_ && centered_shape(document.shape)) {
+            if (control && centered_shape(document.shape)) {
                 double radius_x = std::abs(point.x - start_.x), radius_y = std::abs(point.y - start_.y);
                 if (radial_shape(document.shape)) {
                     radius_x = radius_y = std::hypot(point.x - start_.x, point.y - start_.y);
@@ -1600,6 +1844,7 @@ void Editor::move(Point point) {
                 first = {start_.x - radius_x, start_.y - radius_y};
                 last = {start_.x + radius_x, start_.y + radius_y};
             }
+            PAINT_SCOPE(draw_geometry, "draw shape");
             draw_shape(preview_, document.shape, first, last, gesture_ink_, document.shape_outline,
                        document.shape_fill, gesture_fill_ink_.brush, &gesture_fill_ink_);
         }
@@ -1665,6 +1910,37 @@ void Editor::move(Point point) {
                       *canvas_, atlas_painting() && atlas_wrap ? Rect{} : damage);
         last_ = point;
         update_status();
+    } else if (floating_shape_drag() && preview_active_ &&
+               !document.selection.active && !document.superimposed.active && !text.active &&
+               !atlas_painting() && warp_mode_ == WarpMode::none) {
+        // The floating endpoint changes only the preview and status. The
+        // publisher includes erased pixels and invalidates their union with
+        // the new outline. Placement, cancellation and tool changes refresh.
+        last_ = point;
+        note_model_pending(*this);
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+        if (offer_plane_ && std::abs(canvas().view_angle) < 1e-10 && window()) {
+            if (!plane_) { plane_ = std::make_shared<RectanglePlane>(); }
+            const bool game = preview_path() == PreviewPath::canvas;
+            const bool sent = game ? (*plane_).draw_canvas(preview_) :
+                (*plane_).show(canvas(), preview_, (*window()).scale());
+            if (sent) {
+                preview_active_ = false;
+                if (game) { ++measurement.canvas_frames; }
+                else { ++measurement.popup_frames; }
+                if (game) { (*canvas_).invalidate(gf::Dirty::paint); }
+                update_status();
+                return;
+            }
+            ++measurement.failures;
+            plane_.reset();
+            fallback_ = true;
+            std::fprintf(stderr, "rectangle-preview=fallback\n");
+        }
+        ++measurement.retained_frames;
+#endif
+        publish_image(preview_, *canvas_);
+        update_status();
     } else {
         last_ = point;
         refresh();
@@ -1679,6 +1955,14 @@ void Editor::end(Point point) {
     }
     move(point);
     point = current_;
+    if (path_node_ >= 0 && !handle_checkpoint_ && !edit_path_nodes) {
+        // The knob was clicked, not dragged: a new run starts at it.
+        const Point anchor = document.path.nodes[static_cast<std::size_t>(path_node_)];
+        release_gesture();
+        document.add_path_node(anchor);
+        refresh();
+        return;
+    }
     if (curve_handle_ < 0 && !moving_selection_) {
         if (document.tool == Tool::Select || document.tool == Tool::Lasso) {
             Rect bounds = rectangle(start_, point);
@@ -1762,7 +2046,7 @@ void Editor::on_key_preview(gf::KeyEvent& event) {
         return;
     }
     if (event.physical_key == gf::PhysicalKey::f1) {
-        execute("help");
+        static_cast<void>(help_shortcut());
         event.handled = true;
         return;
     }
@@ -2799,17 +3083,9 @@ void Editor::execute(const std::string& command) {
 #if RAINSTAR_FORMS_NATIVE_PRINT
         else if (command == "print") {
             finish_controls();
-#if defined(__linux__)
-            open_editor_dialog(EditorDialogKind::linux_print);
-#else
-            static_cast<void>(print_image(document.output_image()));
-#endif
+            print_picture();
         } else if (command == "page-setup") {
-#if defined(__linux__)
-            open_editor_dialog(EditorDialogKind::linux_page_setup);
-#else
-            page_setup();
-#endif
+            page_setup_picture();
         } else if (command == "acquire") {
             if (can_replace()) {
                 std::string path;
@@ -2993,6 +3269,9 @@ void Editor::execute(const std::string& command) {
             open_editor_dialog(EditorDialogKind::english_help);
         } else if (command == "help") {
             show_help = !show_help;
+            if (show_help) {
+                show_first_help_page();
+            }
             invalidate(gf::Dirty::layout | gf::Dirty::paint);
         } else if (command == "about") {
             open_editor_dialog(EditorDialogKind::about);

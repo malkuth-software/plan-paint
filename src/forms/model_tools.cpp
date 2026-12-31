@@ -1,3 +1,4 @@
+#include "forms/drag_trace.hpp"
 #include "forms/model_tools.hpp"
 
 #include "forms/editor.hpp"
@@ -9,6 +10,7 @@
 
 #include <gui_forms/automation/marks/automation_marks.hpp>
 #include <gui_forms/commands/command/command.hpp>
+#include <gui_forms/help/help_contents/help_contents.hpp>
 #include <stxlib/json.hpp>
 #include <stxlib/text.hpp>
 
@@ -131,31 +133,44 @@ std::string size_text(const Document& document) {
     return text;
 }
 
-// The app note a model reads with the server's instructions and as the
-// gui://app/note resource.
+// Plan Paint's note for a model: the server's instructions, the
+// gui://app/note resource and the body of its MCP skill's SKILL.md. It
+// describes the program's world; each tool's own description says how to
+// call it. At most 4096 bytes (set_model_app_note).
 constexpr const char* app_note =
-    "Plan Paint is a raster editor. Picture coordinates are pixels from the picture's top-left corner; "
-    "plan_paint_to_window converts them to window points for pointer, and plan_paint_image_info gives the "
-    "picture's corners in the window.\n"
-    "- Draw with plan_paint_draw (shapes, rotatable), plan_paint_path (filled polygons and Bezier paths), "
-    "plan_paint_stroke (lines through points), plan_paint_fill (bucket fill), plan_paint_gradient and "
-    "plan_paint_text, in picture pixels and #RRGGBB colours; each is one undo step. A point is {x, y}, as in "
-    "GUI.Forms' tools; an [x, y] pair works too. plan_paint_sample reads "
-    "colours back. A batch holds up to 512 steps, so a whole drawing can be one call. plan_paint_set_colour sets "
-    "the Primary or Alt colour; the palette's swatches name their #RRGGBB.\n"
-    "- If the picture is cut off by the window, command_fit fits it to the view (a launch for a model fits it "
-    "when the window first shows).\n"
-    "- With the pointer, the Shape tool's default gesture is click to place: after the press the shape follows the "
-    "pointer and floats until the next click places it; Escape or a right-click cancels it. Bezier and arc curves "
-    "and paths stay editable until Escape (command_release) or another tool commits them. Replies name anything "
-    "floating as pending.\n"
-    "- With the pointer, Edge and Fill paint with the Primary colour unless the colour group gives Fill the Alt "
-    "colour.\n"
-    "- Resize and Properties open dialogs: use plan_paint_resize_image instead. New, Open and Save are "
-    "destructive and ask the user once per launch; Exit (command_quit) closes as the close tool does.\n"
-    "- To finish: save with plan_paint_save (a path for a new picture; a save you ask for with a path asks "
-    "nobody), then call release_control to leave the program open with the user, or disconnect. A disconnect "
-    "with unsaved changes closes nothing and tells you what to save; it is never shown to the user.";
+    "Plan Paint is a raster editor: one picture, a flat grid of RGBA pixels, in one window.\n"
+    "\n"
+    "Two coordinate spaces. Picture pixels count from the picture's top-left corner, and every plan_paint_ tool "
+    "takes them; a point is {x, y}, as in GUI.Forms' tools, or an [x, y] pair. Window points are what pointer "
+    "input takes; plan_paint_to_window converts picture pixels to window points, and plan_paint_image_info gives "
+    "the picture's corners in the window. If the window cuts the picture off, command_fit fits it to the view; "
+    "a launch for a model fits it when the window first shows.\n"
+    "\n"
+    "Colours. Primary and Alt are the two colours the program paints with; plan_paint_set_colour sets either, "
+    "and the palette's swatches name their #RRGGBB. With the pointer, a shape's Edge and Fill paint with Primary "
+    "unless the colour group gives Fill the Alt colour. The tools take #RRGGBB colours of their own, and "
+    "plan_paint_sample reads the picture's colours back.\n"
+    "\n"
+    "Undo steps. Each drawing tool (shapes, rotatable; filled polygons and Bezier paths; lines through points; "
+    "bucket fill; gradients; text) commits at once as one undo step, so a mistake costs one Undo. A batch holds "
+    "up to 512 steps, so a whole drawing can be one call.\n"
+    "\n"
+    "Floating and pending. Drawing with the pointer is different: the Shape tool's default gesture is click to "
+    "place. After the press the shape follows the pointer and floats until the next click places it; Escape or "
+    "a right-click cancels it. Bezier and arc curves and paths stay editable until Escape (command_release) or "
+    "another tool commits them. While anything floats it is not yet part of the picture, and every reply names "
+    "it as pending with how to settle it.\n"
+    "\n"
+    "Dialogs and destructive commands. Resize and Properties open dialogs; plan_paint_resize_image does the same "
+    "without one, and plan_paint_save does Save as. New, Open, Reload, Recover, Save, Save as, Crop and the "
+    "desktop background commands are destructive: they replace the picture, write files or change the desktop, "
+    "and the first of a launch asks the user once. Exit (command_quit) is not destructive: it closes the window "
+    "as the close tool does.\n"
+    "\n"
+    "Finishing safely. Commit or cancel what floats, then save with plan_paint_save (a new picture needs a "
+    "path; a save you ask for with a path asks nobody). Then call release_control to leave the program open "
+    "with the user, or disconnect. A disconnect with unsaved changes closes nothing and tells you what to save; "
+    "it is never shown to the user.";
 
 constexpr const char* draw_schema_head =
     "{\"type\":\"object\",\"properties\":{"
@@ -609,10 +624,35 @@ PendingStateNote::~PendingStateNote() {
     note_model_pending(editor_);
 }
 
+#if defined(PLAN_PAINT_DRAG_TRACE)
+static void profile_rectangle(void* context, const automation::ModelToolCall& call, automation::ModelToolReply& reply) {
+    stxlib::JsonDocument arguments{};
+    if (!read_arguments(call, arguments, reply)) return;
+    int moves = 0;
+    if (!dimension(arguments, "moves", true, 0, moves, reply)) return;
+    Editor& editor = *static_cast<Editor*>(context);
+    const std::string result = drag_trace::run(editor, moves);
+    if (result != "started") {
+        reply.fail(automation::ModelToolError::invalid_arguments, result.c_str(), nullptr);
+        return;
+    }
+    reply_text(reply, result);
+}
+#endif
+
 EditorModelTools::EditorModelTools(Editor& editor) : editor_(editor) {
     for (const DialogOpener& opener : dialog_openers) {
         static_cast<void>(automation::set_opens_dialog(opener.id, true, opener.tool));
     }
+#if defined(PLAN_PAINT_DRAG_TRACE)
+    automation::ModelToolSpec trace{};
+    trace.name = "plan_paint_profile_rectangle";
+    trace.title = "Trace a rectangle";
+    trace.description = "Start a native drag in a disposable blank document. Pause with the rectangle floating after the specified move.";
+    trace.input_schema = R"({"type":"object","properties":{"moves":{"type":"integer","minimum":1,"maximum":1200,"description":"Stop after this many pointer moves at a requested 120 Hz."}},"required":["moves"],"additionalProperties":false})";
+    trace.access = automation::ModelToolAccess::acting;
+    static_cast<void>(automation::register_model_tool(trace, &profile_rectangle, &editor));
+#endif
     automation::ModelToolSpec info{};
     info.name = "plan_paint_image_info";
     info.title = "Picture";
@@ -756,9 +796,17 @@ EditorModelTools::EditorModelTools(Editor& editor) : editor_(editor) {
     static_cast<void>(automation::register_model_tool(probe, &EditorModelTools::sample, this));
 
     static_cast<void>(automation::set_model_app_note(app_note));
+
+    // The skill's task files are the help book's pages: the editor's
+    // HelpBookSystem compiles them from help_records.hpp in the built-in
+    // language (forms/help.hpp), so nothing is declared here.
 }
 
 EditorModelTools::~EditorModelTools() {
+#if defined(PLAN_PAINT_DRAG_TRACE)
+    drag_trace::cancel(editor_);
+    static_cast<void>(automation::unregister_model_tool("plan_paint_profile_rectangle"));
+#endif
     static_cast<void>(automation::unregister_model_tool("plan_paint_image_info"));
     static_cast<void>(automation::unregister_model_tool("plan_paint_resize_image"));
     static_cast<void>(automation::unregister_model_tool("plan_paint_new_image"));

@@ -7,6 +7,7 @@
 #include <span>
 #include <thread>
 #include <gui_forms/timer.hpp>
+#include <gui_forms/animation/frame_publication/frame_publication.hpp>
 #include <gui_forms/controls/settings.hpp>
 #include "forms/interface_theme.hpp"
 #include "forms/pattern_canvas.hpp"
@@ -32,6 +33,7 @@
 #include <gui_forms/controls/track_bar.hpp>
 #include <gui_forms/delegate.hpp>
 #include <gui_forms/host.hpp>
+#include <gui_forms/components/print_dialog/print_dialog.hpp>
 namespace paint::forms {
 class Editor;
 struct BackingRenderJob;
@@ -377,6 +379,8 @@ class Editor final : public gui_forms::Control {
         void operator()(gui_forms::FrameTime) const { ((*editor).*tick)(); }
     };
     bool show_help = false, eraser_soft = false;
+    // The help book's system: its pages, Show me and the help tools.
+    [[nodiscard]] gui_forms::HelpBookSystem& help_system() { return *help_system_; }
     SampleMode picker_mode = SampleMode::Exact;
     bool picker_magnifier = false;
     bool show_rulers = false, show_grid = false, show_status = true, full_screen = false;
@@ -495,6 +499,7 @@ class Editor final : public gui_forms::Control {
     double fitted_zoom_ = 0;
     int fit_checks_ = 0;
     void fit_tick();
+    std::shared_ptr<gui_forms::PrintDialog> print_dialog_;
     std::shared_ptr<gui_forms::Label> file_notice_label_;
     std::shared_ptr<gui_forms::Button> file_reload_;
     void initialize_canvas_controls();
@@ -512,7 +517,13 @@ class Editor final : public gui_forms::Control {
     std::shared_ptr<PatternCanvas> pattern_canvas_;
     std::string pattern_storage_path_;
     bool help_shortcut();
-    void close_help(gui_forms::ButtonBase& button);
+    // The system's docked book: its close box, a page sent to it, and a
+    // move to the help window or back.
+    void help_close_requested();
+    void help_docked_shown();
+    void help_presentation_changed();
+    // Shows the welcome when the pane opens before any page was shown.
+    void show_first_help_page();
     int hit_path_node(Point point) const;
     Point snap_path_point(Point point) const;
     bool path_preview_point(Point& point) const;
@@ -574,6 +585,12 @@ class Editor final : public gui_forms::Control {
     bool synchronizing_zoom_ = false;
     std::shared_ptr<Ribbon> ribbon_;
     std::shared_ptr<HelpBook> help_;
+    // Plan Paint's help (forms/help.hpp make_help_system), shown in the
+    // pane's docked viewer; made with the pane, attached with the window.
+    std::unique_ptr<gui_forms::HelpBookSystem> help_system_;
+    // Whether the pane has shown a page yet (the first opening shows the
+    // welcome).
+    bool help_page_shown_ = false;
     std::shared_ptr<EditorDialog> editor_dialog_;
     // The dialog's own window while it is open as one (a running
     // application); inactive for an overlay dialog (tests, hosts without
@@ -735,6 +752,28 @@ class Editor final : public gui_forms::Control {
     static gui_forms::MenuItemSpec menu_separator(const std::string& id);
     void begin(Point point, bool secondary);
     void move(Point point);
+    void render_move(Point point, bool shift, bool control);
+    void pointer_move(Point point);
+    // A shape tool's floating endpoint follows the pointer through GUI.Forms
+    // preview availability (FramePublication, retained): the newest endpoint
+    // waits for the canvas's window to grant a frame, and the canvas's paint
+    // releases it. Any shape whose drag only moves its endpoint.
+    [[nodiscard]] bool floating_shape_drag() const;
+    friend class PaintCanvas;
+    struct Endpoint final {
+        Point position;
+        bool shift, control;
+    };
+    using Publication = gui_forms::FramePublication<Editor, Endpoint>;
+    void preview_endpoint(Publication::Grant grant, gui_forms::FrameTime presentation);
+    Publication endpoint_{*this, &Editor::preview_endpoint};
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    std::shared_ptr<class RectanglePlane> plane_;
+    bool draw_game_canvas(gui_forms::Painter& painter);
+    void drop_plane();
+    bool offer_plane_{};
+    bool fallback_{};
+#endif
     void end(Point point);
     void release_gesture();
     // A held knob, handle, resize or move drag points into the document by index; a command
@@ -749,6 +788,12 @@ class Editor final : public gui_forms::Control {
     bool can_replace();
     gui_forms::HostServices& services();
     void error(const std::string& message);
+    // Print and page setup through GUI.Forms' print service (PrintDialog
+    // over the host's print facility).
+    gui_forms::PrintDialog& print_dialog();
+    void print_picture();
+    void page_setup_picture();
+    void on_print_closed(const gui_forms::PrintDialogResult& result);
     gui_forms::HostDialogResult dialog(gui_forms::HostDialogRequestPayload payload);
     gui_forms::Point screen(Point point) const;
 };

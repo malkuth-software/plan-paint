@@ -52,6 +52,7 @@ bool paste_from_clipboard(Image& image) {
     image = decode_image([data bytes], [data length]);
     return true;
 }
+#if !RAINSTAR_FORMS_NATIVE_PRINT
 bool print_image(const Image& image) {
     std::vector<std::uint8_t> bytes = encode_png(image);
     NSData* data = [NSData dataWithBytes:bytes.data() length:bytes.size()];
@@ -71,6 +72,7 @@ bool print_image(const Image& image) {
 void page_setup() {
     [[NSPageLayout pageLayout] runModalWithPrintInfo:[NSPrintInfo sharedPrintInfo]];
 }
+#endif
 std::string default_font_path(bool mono, bool bold, bool italic) {
     std::string name = mono ? "Courier New" : "Arial";
     if (bold && italic) {

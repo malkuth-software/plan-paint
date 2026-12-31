@@ -9,9 +9,6 @@
 #include "forms/display.hpp"
 #include "forms/editor.hpp"
 #include "forms/ribbon.hpp"
-#if defined(__linux__)
-#include "forms/linux_desktop.hpp"
-#endif
 #include <algorithm>
 #include <cmath>
 #include <gui_forms/delegate.hpp>
@@ -531,45 +528,6 @@ void EditorDialog::initialize_control_tree() {
         scale_ = gf::make_control<gf::CheckBox>(gf::StableId("properties-monochrome"),
                                                 tr("convert-to-black-and-white", "Convert to black and white"));
         put(scale_, {24, 210, 410, 28});
-#if defined(__linux__)
-    } else if (kind_ == EditorDialogKind::linux_print || kind_ == EditorDialogKind::linux_page_setup) {
-        panel_ = {0, 0, 580, 390};
-        const LinuxPrintSettings& settings = linux_print_settings();
-        label("paper-hint", tr("paper-size-and-margins-in-millimetres", "Paper size and margins in millimetres. The image is centered to fit."),
-              {20, 45, 540, 28});
-        label("paper-width-label", tr("width", "Width"), {20, 90, 140, 28});
-        label("paper-height-label", tr("height", "Height"), {20, 130, 140, 28});
-        label("paper-margin-label", tr("margin", "Margin"), {20, 170, 140, 28});
-        atlas_numbers_.push_back(number("paper-width", {170, 90, 140, 30}, 25, 2000, settings.width_mm, 1));
-        atlas_numbers_.push_back(
-            number("paper-height", {170, 130, 140, 30}, 25, 2000, settings.height_mm, 1));
-        atlas_numbers_.push_back(number("paper-margin", {170, 170, 140, 30}, 0, 200, settings.margin_mm, 1));
-        button("paper-a4", tr("a4", "A4"), {350, 90, 90, 30});
-        button("paper-letter", tr("letter", "Letter"), {450, 90, 90, 30});
-        button("paper-rotate", tr("swap-orientation", "Swap orientation"), {350, 130, 190, 30});
-        if (kind_ == EditorDialogKind::linux_print) {
-            label("printer-label", tr("printer", "Printer"), {20, 214, 140, 28});
-            printer_ = gf::make_control<gf::ComboBox>(gf::StableId("print-printer"));
-            std::vector<std::string> names;
-            try {
-                names = linux_printers();
-            } catch (const std::exception&) {
-            }
-            names.insert(names.begin(), tr("default-printer", "Default printer"));
-            std::size_t selected = 0;
-            for (std::size_t i = 1; i < names.size(); ++i) {
-                if (names[i] == settings.printer) {
-                    selected = i;
-                }
-            }
-            (*printer_).items = std::move(names);
-            (*printer_).selected_index = stxlib::Optional<std::size_t>::of(selected);
-            put(printer_, {170, 214, 370, 30});
-            label("copies-label", tr("copies", "Copies"), {20, 258, 140, 28});
-            atlas_numbers_.push_back(number("print-copies", {170, 258, 140, 30}, 1, 999, settings.copies));
-            label("printer-hint", tr("blank-uses-the-cups-default-printer", "Blank uses the CUPS default printer."), {320, 258, 230, 28});
-        }
-#endif
     } else if (kind_ == EditorDialogKind::print_preview) {
         panel_ = {0, 0, 860, 650};
         label("print-preview-hint", tr("fit-preview-use-page-setup-to", "Fit preview. Use Page setup to choose the paper and orientation."),
@@ -717,7 +675,6 @@ void EditorDialog::initialize_control_tree() {
         "dialog-ok",
         kind_ == EditorDialogKind::english_help                                                ? "OK"
         : kind_ == EditorDialogKind::atlas_gallery || kind_ == EditorDialogKind::print_preview ? tr("close", "Close")
-        : kind_ == EditorDialogKind::linux_print                                               ? tr("print", "Print")
         : kind_ == EditorDialogKind::icon_sizes || kind_ == EditorDialogKind::cursor_sizes ? tr("generate", "Generate")
                                                                                            : tr("ok", "OK"),
         {panel_.width - 212, panel_.height - 41, 90, 28});
@@ -908,10 +865,6 @@ std::string EditorDialog::title() const {
         return tr("image-properties", "Image properties");
     case EditorDialogKind::print_preview:
         return tr("print-preview", "Print preview");
-    case EditorDialogKind::linux_print:
-        return tr("print", "Print");
-    case EditorDialogKind::linux_page_setup:
-        return tr("page-setup", "Page setup");
     }
     return "";
 }
@@ -1275,24 +1228,6 @@ void EditorDialog::accept() {
                 }
             }
             (*editor).jpeg_quality = static_cast<int>((*atlas_numbers_[2]).value.read());
-#if defined(__linux__)
-        } else if (kind_ == EditorDialogKind::linux_print || kind_ == EditorDialogKind::linux_page_setup) {
-            LinuxPrintSettings settings = linux_print_settings();
-            settings.width_mm = (*atlas_numbers_[0]).value.read();
-            settings.height_mm = (*atlas_numbers_[1]).value.read();
-            settings.margin_mm = (*atlas_numbers_[2]).value.read();
-            if (2 * settings.margin_mm >= std::min(settings.width_mm, settings.height_mm)) {
-                throw std::runtime_error(tr("the-margins-must-leave-room-for", "The margins must leave room for the picture."));
-            }
-            if (kind_ == EditorDialogKind::linux_print) {
-                settings.printer = (*printer_).selected_index.read().value_or(0) == 0
-                                       ? ""
-                                       : std::string((*printer_).selected_text());
-                settings.copies = static_cast<int>((*atlas_numbers_[3]).value.read());
-                linux_print_image((*editor).document.output_image(), settings);
-            }
-            linux_print_settings() = settings;
-#endif
         } else if (kind_ == EditorDialogKind::print_preview) {
             // Preview is read-only.
         } else if (kind_ == EditorDialogKind::atlas_gallery) {

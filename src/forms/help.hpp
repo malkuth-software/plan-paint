@@ -1,43 +1,51 @@
 #pragma once
 #include <gui_forms/components/business_card/business_card.hpp>
 #include <gui_forms/basic_controls.hpp>
-#include <gui_forms/controls/scrollable_control.hpp>
+#include <gui_forms/controls/help_book_system.hpp>
+#include <gui_forms/controls/help_book_viewer.hpp>
+#include <memory>
+#include <string>
 namespace paint::forms {
-class HelpBook final : public gui_forms::ScrollableControl {
+// The help pane beside the canvas: GUI.Forms' help book viewer (contents,
+// index and search beside the page, its top bar in the toolkit's theme)
+// above Malkuthsoft's card. The pages are help_records.hpp's records,
+// shown through the editor's HelpBookSystem (make_help_system), which
+// offers this pane's viewer as its docked book.
+class HelpBook final : public gui_forms::Control {
   public:
     explicit HelpBook(gui_forms::StableId id);
     static constexpr bool initialize_tree_after_construction = true;
     void initialize_control_tree();
     void arrange(gui_forms::Rect bounds) override;
-    void on_paint(gui_forms::Painter& painter, gui_forms::Rect damage) override;
-    gui_forms::Event<gui_forms::ButtonBase&>& close_clicked();
-    // Malkuthsoft's card at the foot of the topics: GUI.Forms' business card
+    [[nodiscard]] const std::shared_ptr<gui_forms::HelpBookViewer>& viewer() const { return viewer_; }
+    // Malkuthsoft's card at the foot of the pane: GUI.Forms' business card
     // on the page, printing the process identity (identity.hpp). A click
     // opens it in the hand over the window; there its website goes to the
     // website opener. Holding D while right-clicking its vendor name toggles
-    // GUI.Forms' diagnostic overlay. The book owns it.
+    // GUI.Forms' diagnostic overlay. The pane owns it.
     [[nodiscard]] gui_forms::BusinessCard& card() { return *card_; }
 
   private:
-    std::shared_ptr<gui_forms::Label> title_, introduction_;
-    std::shared_ptr<gui_forms::Button> close_;
-    // The fixed head (help.cpp HelpHeaderBar): paper and rule over the
-    // scrolled topics, under the close box and the title.
-    std::shared_ptr<gui_forms::Control> header_;
+    std::shared_ptr<gui_forms::HelpBookViewer> viewer_;
     std::shared_ptr<gui_forms::BusinessCard> card_;
     // The card in the hand whose website request is subscribed (the window's
     // own card, kept while put away; observed, never owned).
     std::weak_ptr<gui_forms::BusinessCard> hand_card_;
     gui_forms::SubscriptionToken card_open_{};
     gui_forms::SubscriptionToken hand_website_{};
-    std::vector<std::shared_ptr<gui_forms::Button>> headers_;
-    std::vector<std::shared_ptr<gui_forms::Label>> bodies_;
-    std::vector<gui_forms::SubscriptionToken> subscriptions_;
-    void toggle(gui_forms::ButtonBase& button);
     // The page card asked to open: shows the window's card in the hand and
     // routes its website request to the opener.
     void card_open_requested(gui_forms::BusinessCardRequest& request);
     void website_requested(gui_forms::BusinessCardRequest& request);
     void on_dispose() noexcept override;
 };
+// Plan Paint's help: the records of help_records.hpp, the built-in command
+// records, and the language in force as a translation (its packs' terms
+// for each record's English, see help_translation_xml). F1 is the
+// editor's (it opens and closes the pane), so the system leaves the keys.
+std::unique_ptr<gui_forms::HelpBookSystem> make_help_system();
+// The language in force's help records as a GUI.Forms locale file: each
+// record whose title or body the language pack translates, under the
+// pack's tag and direction. Empty for English.
+std::string help_translation_xml();
 } // namespace paint::forms

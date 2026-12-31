@@ -182,6 +182,41 @@ static Color covered_fill_and_stroke(const FillBoundaryPixel& fill, Color stroke
 void MaterialStroke::clear() {
     pixels_.clear();
 }
+// Along an axis the projection depends on just one sample coordinate.
+// Bound its squared residual over the 32 samples, including roundoff and
+// clamping at the caps. A whole row (or column) is in if its farthest
+// sample is in. Mixed rows fall back to the original grid at the joins.
+static bool axis_coverage(PixelCoverage& result, int x, int y, Point start,
+                          double dx, double dy, double length2, double radius) {
+    const bool horizontal = dy == 0;
+    if ((!horizontal && dx != 0) || length2 <= 1e-15) { return false; }
+    const double delta = horizontal ? dx : dy;
+    double farthest = 0;
+    for (int i = 0; i < 32; ++i) {
+        const double along = (horizontal ? x : y) + (i + 0.5) / 32.0 - 0.5 -
+                             (horizontal ? start.x : start.y);
+        const double projection = std::clamp(along * delta / length2, 0.0, 1.0);
+        farthest = std::max(farthest, std::abs(along - projection * delta));
+    }
+    std::uint64_t mask = 0;
+    for (int i = 0; i < 32; ++i) {
+        const double across = (horizontal ? y : x) + (i + 0.5) / 32.0 - 0.5 -
+                              (horizontal ? start.y : start.x);
+        if (across * across > radius * radius) { continue; }
+        if (farthest * farthest + across * across >= radius * radius) { return false; }
+        mask |= std::uint64_t{1} << i;
+    }
+    if (horizontal) {
+        for (int word = 0; word < 16; ++word) {
+            const std::uint64_t pair = (mask >> (word * 2)) & 3;
+            result.bits[word] = (pair & 1 ? UINT64_C(0xffffffff) : 0) |
+                                (pair & 2 ? UINT64_C(0xffffffff00000000) : 0);
+        }
+    } else {
+        result.bits.fill(mask | (mask << 32));
+    }
+    return true;
+}
 void MaterialStroke::segment(Image& image, Point start, Point end, const Ink& ink, RasterSpace space) {
     MaterialSurface material(ink, ink.brush, space);
     double radius = std::max(0.5, ink.size * 0.5), dx = end.x - start.x, dy = end.y - start.y,
@@ -220,7 +255,8 @@ void MaterialStroke::segment(Image& image, Point start, Point end, const Ink& in
             for (int word = 0; word < 16; ++word) {
                 covered.bits[word] = UINT64_MAX;
             }
-            if (ink.smooth && depth < 0.707107) {
+            if (ink.smooth && depth < 0.707107 &&
+                !axis_coverage(covered, x, y, start, dx, dy, length2, radius)) {
                 covered = {};
                 // Integrate the continuous swept disk on a shared 32x32 pixel-area grid.
                 // Samples are unioned across segments, so overlaps and joins never darken twice.
