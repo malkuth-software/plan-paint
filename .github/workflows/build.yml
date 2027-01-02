@@ -186,12 +186,14 @@ jobs:
           ref: ${{ steps.resolved.outputs.revision }}
           path: gui_forms
           persist-credentials: false
+          # Cone mode: `git sparse-checkout set` makes .git/info, which the NUC
+          # runners' git leaves out (non-cone mode writes the file there itself:
+          # ENOENT). Cone mode always checks out the root's files, stx.lock and
+          # harness.lock among them, beside the directories named.
           sparse-checkout: |
             tools
             cmake
-            stx.lock
-            harness.lock
-          sparse-checkout-cone-mode: false
+          sparse-checkout-cone-mode: true
       # STXlib's own runtime and libc++ at the resolved GUI.Forms commit (the
       # devkit's action: the build's runtime asset when it verifies, else
       # GUI.Forms' own_runtime.py builds it), and the toolchain file and -D
