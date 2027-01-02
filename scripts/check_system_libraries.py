@@ -55,7 +55,7 @@ WINDOWS_SYSTEM_DLLS = frozenset({
     "dwmapi.dll", "ntdll.dll", "msvcrt.dll", "ucrtbase.dll", "bcrypt.dll",
     "secur32.dll", "rpcrt4.dll", "setupapi.dll", "winspool.drv", "winmm.dll",
     "crypt32.dll", "normaliz.dll", "uxtheme.dll", "msimg32.dll", "shcore.dll",
-    "dbghelp.dll", "psapi.dll", "userenv.dll", "iphlpapi.dll", "uiautomationcore.dll",
+    "dbghelp.dll", "psapi.dll", "userenv.dll", "iphlpapi.dll", "uiautomationcore.dll", "avrt.dll",
     "api-ms-win-core-synch-l1-2-0.dll"})
 WINDOWS_DLL_ENTRY = re.compile(r"DLL Name:\s*(\S+)")
 
