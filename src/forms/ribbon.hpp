@@ -253,7 +253,15 @@ class Ribbon final : public gui_forms::Control {
         bool attached = false;
         double scale = 0;
         gui_forms::ImageId primary, secondary, dropper, first_shape;
-        bool operator==(const TabInputs&) const = default;
+        bool operator==(const TabInputs& other) const {
+            return editor == other.editor && tool == other.tool && family == other.family && brush == other.brush &&
+                   eraser == other.eraser && placement == other.placement && peg == other.peg &&
+                   stamp == other.stamp && shape == other.shape && selection == other.selection &&
+                   sticky == other.sticky && fonts == other.fonts && stops == other.stops &&
+                   tool_tab_width == other.tool_tab_width && attached == other.attached && scale == other.scale &&
+                   primary == other.primary && secondary == other.secondary && dropper == other.dropper &&
+                   first_shape == other.first_shape;
+        }
     };
     [[nodiscard]] TabInputs tab_inputs() const;
     // The inputs the kept tab structure was built from; empty until the first build.

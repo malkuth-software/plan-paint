@@ -25,7 +25,6 @@ filesystem src/forms/editor.cpp 7
 numeric-text src/forms/editor.cpp 6
 filesystem src/forms/editor.hpp 1
 numeric-text src/forms/gradient_controls.cpp 1
-numeric-text src/forms/help.cpp 1
 filesystem src/forms/icon_batch_dialog.cpp 1
 numeric-text src/forms/icon_batch_dialog.cpp 5
 numeric-text src/forms/icon_export_dialog.cpp 2
@@ -51,8 +50,8 @@ filesystem src/icon_export.cpp 11
 filesystem src/icon_export.hpp 2
 numeric-text src/import_codecs.cpp 1
 filesystem src/localization.cpp 3
-filesystem src/localization.hpp 6
-filesystem src/localization_platform.cpp 3
+filesystem src/localization.hpp 5
+filesystem src/localization_platform.cpp 1
 filesystem src/main.cpp 1
 numeric-text src/main.cpp 1
 filesystem src/paths.hpp 4
