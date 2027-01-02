@@ -76,13 +76,16 @@ jobs:
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: python3 -I tools/check_std_rules.py --config tools/std_rules.toml
   # template_harness's spelling and lifetime checks over first-party C++, at
-  # the commit GUI.Forms 1604fb1e5's own harness.lock names (a reusable
+  # the commit GUI.Forms aa3a19a46's own harness.lock names (a reusable
   # workflow, which the devkit does not carry; one commit for every call,
-  # scripts/check_pins.py).
+  # scripts/check_pins.py). The workflow checks out the harness its
+  # harness_lock names: template_harness.lock, the same commit, since
+  # harness.lock names the devkit, whose harness sits one folder deeper.
   house-style:
-    uses: malkuth-software/template_harness/.github/workflows/harness-house-style.yml@d58704eb965f32b59c7ba17a933d3d0e6c801a5d
+    uses: malkuth-software/template_harness/.github/workflows/harness-house-style.yml@62ec00af67a13bf0c8d0aa5192734f18355b3ddf
     with:
       product_path: .
+      harness_lock: template_harness.lock
       paths: src tests
       lifetime_paths: src tests
   application:
