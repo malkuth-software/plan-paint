@@ -16,10 +16,10 @@
 repository = "malkuth-software/gui_forms"
 major = 1
 minimum = "1.0.6"
-# GUI.Forms main on 2026-12-29 (the merge of #567), the API this checkout was
-# ported to from df09d23b1. GUI.Forms gains API without a version bump, so the
+# GUI.Forms main after the audit fold (#577, aa3a19a46): the SDK this
+# checkout is ported to. GUI.Forms gains API without a version bump, so the
 # version floor alone would admit an older build.
-minimum_revision = "1604fb1e5f078c7691e7d2d4674eb4c84ae8a90a"
+minimum_revision = "aa3a19a464b4b580accd841901ad02efc204a970"
 # "main": the newest build-<sha> pre-release carrying every platform's SDK and
 # cache; "stable": the newest v<major>.* release.
 channel = "main"
