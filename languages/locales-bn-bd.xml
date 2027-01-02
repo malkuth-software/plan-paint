@@ -87,7 +87,6 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
     <term name="billiard-green">বিলিয়ার্ড সবুজ</term>
     <term name="bitmap-images">বিটম্যাপ ছবি</term>
     <term name="black-and-white">কালো ও সাদা</term>
-    <term name="blank-uses-the-cups-default-printer">খালি রাখলে CUPS-এর পূর্বনির্ধারিত প্রিন্টার ব্যবহৃত হবে।</term>
     <term name="blue">নীল</term>
     <term name="blur">ঝাপসা</term>
     <term name="bold">গাঢ়</term>
@@ -113,6 +112,7 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
     <term name="brushes">তুলি</term>
     <term name="burst">বিস্ফোরণ</term>
     <term name="buttons">বোতাম</term>
+    <term name="bytes-fragment" origin="model"> বাইট</term>
     <term name="calligraphy-1">সুলেখন 1</term>
     <term name="calligraphy-2">সুলেখন 2</term>
     <term name="calligraphy-brush-1">সুলেখন তুলি 1</term>
@@ -120,9 +120,7 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
     <term name="cancel">বাতিল</term>
     <term name="cancelled">বাতিল</term>
     <term name="cannot-create-a-desktop-service-channel">ডেস্কটপ সেবার চ্যানেল তৈরি করা যাচ্ছে না।</term>
-    <term name="cannot-create-a-temporary-print-file">অস্থায়ী মুদ্রণ ফাইল তৈরি করা যাচ্ছে না।</term>
     <term name="cannot-read-custom-pattern">নিজস্ব নকশা পড়া যাচ্ছে না</term>
-    <term name="cannot-write-the-print-job">মুদ্রণ কাজ লেখা যাচ্ছে না।</term>
     <term name="canvas-controls">ক্যানভাস নিয়ন্ত্রণ</term>
     <term name="canvas-height">ক্যানভাসের উচ্চতা</term>
     <term name="canvas-resource-synchronization-failed">ক্যানভাসের সম্পদ সমন্বয় ব্যর্থ হয়েছে</term>
@@ -160,7 +158,6 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
 প্রথম প্রস্তুতিতে কয়েক সেকেন্ড লাগতে পারে। প্রস্তুতির সময়ও বিন্দু সরানো যায়। টানার পূর্বরূপে বিন্দু নমুনা নেওয়া হয়; শেষ করার সময় গন্তব্য পিক্সেলের ক্ষেত্রফলে সমাকলন করা হয়। উৎসে সর্বোচ্চ দশ লাখ পিক্সেল থাকতে পারে। Paint খুব বড় বললে ছোট বস্তু বাছুন বা আগে মাপ কমান।</term>
     <term name="choose-hole">ছিদ্র বেছে নিন</term>
     <term name="choose-lift-wheel-to-move-without">না এঁকে সরাতে চাকা তুলুন বেছে নিন। অ্যাম্বার রঙের সীমানা বোঝায় চাকা পথের বাইরে আছে। চাকাটি গাইডে রাখুন, তারপর চালান বেছে নিন। স্কেল পুরো যন্ত্রের আকার বদলায়। Escape সরানো বা আকার বদলানো বাতিল করে।</term>
-    <term name="choose-paper-dimensions-larger-than-twice">কাগজের মাপ মার্জিনের দ্বিগুণের চেয়ে বড় রাখুন।</term>
     <term name="choose-path-at-the-right-of">হোমের ডানে পথ বাছুন। প্রতিটি কোণ বসাতে ক্লিক করুন; পরের ক্লিক পর্যন্ত পরের খণ্ড পয়েন্টারকে অনুসরণ করে। নীল বিন্দু সম্পাদনযোগ্য সংযোগ চিহ্নিত করে। ডান বোতাম দিয়ে বিন্দু টানলে ওই সংযোগের সব শাখা একসঙ্গে সরে।
 
 পথ বাড়ানোর সময় আগের কোনো সংযোগে ক্লিক করলে সেখানে ফিরে যুক্ত হয়ে বর্তমান অংশ শেষ হয়। সেখানে নতুন শাখা শুরু করতে আবার ক্লিক করুন। ফাঁকা ক্যানভাসে ডান-ক্লিক বর্তমান অংশ শেষ করে; অন্য জায়গায় ক্লিক করে আলাদা অংশ শুরু করুন। শুধু প্রথম নোঙর থাকলে ডান-ক্লিক সেটি ও অসমাপ্ত রেখা বাদ দেয়। নতুন অংশ পুরোনোর ওপর পড়লেও পুরোনো অংশ দেখা যায়। পূর্বাবস্থায় ফেরান ও আবার করুন সম্পাদনযোগ্য জ্যামিতি রাখে। Escape বা সরঞ্জাম বদলালে পথ শেষ হয়, সব নোড মুক্ত হয় এবং আঁকা অংশ থাকে।
@@ -172,11 +169,11 @@ Microsoft ও Windows হলো Microsoft Corporation-এর ট্রেডম�
 পথ &gt; মুক্তহস্ত আকৃতি দিয়ে মাউস চেপে অবিচ্ছিন্ন বহিরেখা আঁকুন। ছেড়ে দিলে সেটি বন্ধ হয় এবং বর্তমান প্রান্ত, ভরাট, প্রধান ও Alt উপাদান দিয়ে আঁকা হয়।</term>
     <term name="choose-path-then-enable-edit-nodes">পথ বেছে নিয়ে «নোড সম্পাদনা» চালু করুন। মাউসের প্রধান বোতাম দিয়ে সংযোগবিন্দু টানুন। বিদ্যমান বাঁকা অংশে ক্লিক করলে তার বর্গাকার হাতল দেখা যাবে। হালকা সোনালি চিহ্ন দেখায় কী টানা যাবে। ফাঁকা জায়গায় ক্লিক করলে কিছু যোগ হয় না। প্রতিটি টান একটি পূর্বাবস্থায় ফেরার ধাপ। আবার অংশ যোগ করতে «নোড সম্পাদনা» বন্ধ করুন বা «পথ চালিয়ে যান» বেছে নিন।</term>
     <term name="choose-replacements-individually">আলাদা করে প্রতিস্থাপন বাছুন</term>
-    <term name="choose-settings-canvas-controls-to-draw">পয়েন্টার বোতাম চেপে না রেখে আঁকতে সেটিংস &gt; ক্যানভাস নিয়ন্ত্রণ বাছুন। মূল ছবির পিক্সেল হিসেবে ক্যানভাস X ও ক্যানভাস Y লিখে অবস্থানে যান বাছুন। প্রধান ক্লিক ও Alt ক্লিক একটি করে ক্লিক করে। স্ট্রোক শুরু করুন, সরানোর বোতাম ও স্ট্রোক শেষ করুন দিয়ে অবিচ্ছিন্ন দাগ আঁকা যায়; ধাপ (পিক্সেল) প্রতিটি সরার দূরত্ব ঠিক করে। আকৃতি সীমাবদ্ধ করুন ও কেন্দ্র থেকে আঁকুন সংশোধক কী চেপে রাখার বদলে কাজ করে। ক্যানভাসে ফোকাস থাকলে তীর কী আঁকার অবস্থান সরায় এবং Space ক্লিক করে। পূর্বাবস্থায় ফেরান শেষ সম্পূর্ণ দাগ সরায়।
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">পয়েন্টার বোতাম চেপে না রেখে আঁকতে সেটিংস &gt; ক্যানভাস নিয়ন্ত্রণ বাছুন। মূল ছবির পিক্সেল হিসেবে ক্যানভাস X ও ক্যানভাস Y লিখে অবস্থানে যান বাছুন। প্রধান ক্লিক ও Alt ক্লিক একটি করে ক্লিক করে। স্ট্রোক শুরু করুন, সরানোর বোতাম ও স্ট্রোক শেষ করুন দিয়ে অবিচ্ছিন্ন দাগ আঁকা যায়; ধাপ (পিক্সেল) প্রতিটি সরার দূরত্ব ঠিক করে। আকৃতি সীমাবদ্ধ করুন ও কেন্দ্র থেকে আঁকুন সংশোধক কী চেপে রাখার বদলে কাজ করে। ক্যানভাসে ফোকাস থাকলে তীর কী আঁকার অবস্থান সরায় এবং Space ক্লিক করে। পূর্বাবস্থায় ফেরান শেষ সম্পূর্ণ দাগ সরায়।
 
 কিবোর্ড বা অভিগম্যতার কাজ দিয়ে পিনের মাপ সক্রিয় করলে নির্বাচিত ছিদ্রে, বা প্রথম খালি ছিদ্রে পিন বসে। পিনে রং ভরুন কালি ভরে। নকশার ক্যানভাসে তীর কী পিক্সেল বাছে, Space কালো ও Enter সাদা আঁকে।
 
-সেটিংসে ভাষা বেছে Plan Paint পুনরায় চালু করুন। সিস্টেমের ভাষা ব্যবহার করুন অপারেটিং সিস্টেমের পছন্দের ভাষার তালিকা অনুসরণ করে। ইংরেজি অ্যাপের অন্তর্ভুক্ত, অনুবাদ ফাইল না থাকলেও পাওয়া যায়। অনুবাদ ফাইল languages ফোল্ডারে থাকে।</term>
+সেটিংসে ভাষা বেছে নিন; সেটিংস বন্ধ হওয়ামাত্র ইন্টারফেস সেই ভাষায় বদলে যায়। সিস্টেমের ভাষা ব্যবহার করুন অপারেটিং সিস্টেমের পছন্দের ভাষার তালিকা অনুসরণ করে। ইংরেজি অ্যাপের অন্তর্ভুক্ত, অনুবাদ ফাইল না থাকলেও পাওয়া যায়। অনুবাদ ফাইল languages ফোল্ডারে থাকে।</term>
     <term name="choose-stamp-at-the-right-of">হোমের ডানে স্ট্যাম্প বাছুন। স্ট্যাম্প সরঞ্জাম খুলে 39টি মাস্কের একটি বাছুন: তারা, তীর, হৃদয়, কথার বুদবুদ, বক্ররেখা এবং মূল বৃত্ত, ক্যাপসুল, বর্গ ও আয়ত। প্রস্থ ও উচ্চতা বাছুন। পয়েন্টারের নিচের বহিরেখা যে অংশ নেওয়া হবে তা দেখায়। ছবির অংশে একবার ক্লিক করে স্ট্যাম্প ভরুন। মূল অংশ ছবিতে থাকে।
 
 এখন অন্য জায়গায় ক্লিক করে বারবার ছাপ দিন, বা চেপে টেনে নমুনা দিয়ে ঘষে আঁকুন। R স্ট্যাম্পকে ঘড়ির দিকে 15 ডিগ্রি ঘোরায়; Shift+R উল্টো দিকে। + বড় ও - ছোট করে। এগুলো স্ট্যাম্প বদলায়, ক্যানভাস নয়।
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton ও Titan One সঙ্গে দেওয়া �
     <term name="clipboard">ক্লিপবোর্ড</term>
     <term name="clone-exactly">হুবহু ক্লোন</term>
     <term name="close">বন্ধ করুন</term>
-    <term name="close-paint-help">Paint সহায়তা বন্ধ করুন</term>
     <term name="cloud-callout">মেঘের মতো কথার বুদবুদ</term>
     <term name="cobblestones">পাথর বিছানো পথ</term>
     <term name="color">রং</term>
@@ -463,7 +459,29 @@ PNG, JPEG, সরাসরি রঙের BMP, অসংকুচিত RGB/RGB
     <term name="heart">হৃদয়</term>
     <term name="height">উচ্চতা</term>
     <term name="height-px">উচ্চতা (px)</term>
-    <term name="hello-a-picture-can-begin-with">স্বাগতম! ছোট্ট একটি দাগ থেকেই ছবি শুরু হতে পারে। কোথায় ক্লিক করবেন আর কীভাবে আবার চেষ্টা করবেন, এই নির্দেশিকা তা দেখায়। ওপরে বাঁয়ের × বা রিবনের ডান প্রান্তের ? বোতাম দিয়ে বইটি বন্ধ করুন। F1 দিয়েও এটি দেখানো বা লুকানো যায়।</term>
+    <term name="hello-a-picture-can-begin-with">স্বাগতম! ছোট্ট একটি দাগ থেকেই ছবি শুরু হতে পারে। কোথায় ক্লিক করবেন আর কীভাবে আবার চেষ্টা করবেন, এই নির্দেশিকা তা দেখায়। বন্ধ করার × বোতাম বা রিবনের ডান প্রান্তের ? বোতাম দিয়ে বইটি বন্ধ করুন। F1 দিয়েও এটি দেখানো বা লুকানো যায়।</term>
+    <term name="help-back" origin="model">পেছনে</term>
+    <term name="help-caution" origin="model">সতর্কতা</term>
+    <term name="help-close" origin="model">সহায়তা বন্ধ করুন</term>
+    <term name="help-contents" origin="model">সূচিপত্র</term>
+    <term name="help-dock" origin="model">ডক করুন</term>
+    <term name="help-find" origin="model">খুঁজুন</term>
+    <term name="help-find-in-page" origin="model">পাতায় খুঁজুন</term>
+    <term name="help-forward" origin="model">সামনে</term>
+    <term name="help-hide" origin="model">লুকান</term>
+    <term name="help-index" origin="model">নির্ঘণ্ট</term>
+    <term name="help-more" origin="model">আরও...</term>
+    <term name="help-note" origin="model">টীকা</term>
+    <term name="help-nothing-found" origin="model">কিছু পাওয়া যায়নি।</term>
+    <term name="help-page-could-not-be-printed" origin="model">পাতাটি মুদ্রণ করা যায়নি।</term>
+    <term name="help-page-of" origin="model">পাতা {0} / {1}</term>
+    <term name="help-search-help" origin="model">সহায়তায় খুঁজুন</term>
+    <term name="help-search-results" origin="model">অনুসন্ধানের ফলাফল</term>
+    <term name="help-show" origin="model">দেখান</term>
+    <term name="help-show-me" origin="model">দেখিয়ে দিন</term>
+    <term name="help-tip" origin="model">পরামর্শ</term>
+    <term name="help-type-a-keyword" origin="model">একটি মূলশব্দ লিখুন</term>
+    <term name="help-window" origin="model">উইন্ডো</term>
     <term name="hex">হেক্স</term>
     <term name="hexagon">ষড়ভুজ</term>
     <term name="hexagon-360">ষড়ভুজ 360</term>
@@ -521,7 +539,7 @@ PNG, JPEG, সরাসরি রঙের BMP, অসংকুচিত RGB/RGB
     <term name="laid-paper">আঁশের রেখাযুক্ত কাগজ</term>
     <term name="language">ভাষা</term>
     <term name="language-and-accessible-drawing">ভাষা ও অভিগম্য আঁকা</term>
-    <term name="language-changes-take-effect-after-restarting">Plan Paint পুনরায় চালু করলে ভাষা পরিবর্তন কার্যকর হবে।</term>
+    <term name="language-pack-could-not-be-had" origin="model">ভাষা প্যাকটি লোড করা যায়নি; ভাষা আগের মতোই থাকছে।</term>
     <term name="leaf">পাতা</term>
     <term name="leave-atlas">অ্যাটলাস ছাড়ুন</term>
     <term name="left-arrow">বাম তীর</term>
@@ -605,6 +623,7 @@ PNG, JPEG, সরাসরি রঙের BMP, অসংকুচিত RGB/RGB
     <term name="oil">তেলরং</term>
     <term name="oil-brush">তেলরঙের তুলি</term>
     <term name="ok">ঠিক আছে</term>
+    <term name="oklab-lightness" origin="model">OKLab উজ্জ্বলতা</term>
     <term name="one-or-more">এক বা একাধিক</term>
     <term name="opacity">অস্বচ্ছতা</term>
     <term name="opacity-percent">অস্বচ্ছতা %</term>
@@ -663,9 +682,19 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="paint-help-f1">Paint সহায়তা (F1)</term>
     <term name="paint-load">রঙের পরিমাণ</term>
     <term name="palette">প্যালেট</term>
+    <term name="palette-afterglow" origin="model">গোধূলি আভা</term>
+    <term name="palette-arcade" origin="model">আর্কেড</term>
+    <term name="palette-bordeaux" origin="model">বোর্দো</term>
+    <term name="palette-camo" origin="model">ক্যামো</term>
     <term name="palette-conversion">প্যালেট রূপান্তর</term>
     <term name="palette-ellipsis">প্যালেট…</term>
     <term name="palette-entries">প্যালেটের রং</term>
+    <term name="palette-glue" origin="model">আঠা</term>
+    <term name="palette-lagoon" origin="model">উপহ্রদ</term>
+    <term name="palette-ochre" origin="model">গেরুয়া</term>
+    <term name="palette-phosphor" origin="model">ফসফর</term>
+    <term name="palette-porcelain" origin="model">চীনামাটি</term>
+    <term name="palette-royal" origin="model">রাজকীয়</term>
     <term name="paper-color">কাগজের রং</term>
     <term name="paper-size-and-margins-in-millimetres">কাগজের মাপ ও মার্জিন মিলিমিটারে। ছবিটি কেন্দ্রে মানানসই করে রাখা হয়।</term>
     <term name="paper-texture">কাগজের বুনট</term>
@@ -694,6 +723,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="phase">দশা</term>
     <term name="pick-on-canvas">ক্যানভাসে বাছুন</term>
     <term name="pile-sheet-depth-mm">রোঁয়া / স্তরের গভীরতা (mm)</term>
+    <term name="pill" origin="model">ক্যাপসুল</term>
     <term name="pink-border-image-bounds-pixels-outside">গোলাপি সীমানা: ছবির সীমা। বাইরের পিক্সেল কাটা যাবে।</term>
     <term name="pixels">পিক্সেল</term>
     <term name="pixels-fragment"> পিক্সেল</term>
@@ -753,6 +783,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="print-preview">মুদ্রণের পূর্বরূপ</term>
     <term name="print-preview-ellipsis">মুদ্রণের পূর্বরূপ…</term>
     <term name="printer">প্রিন্টার</term>
+    <term name="printing-is-not-available" origin="model">এই কম্পিউটারে কোনো মুদ্রণ পরিষেবা নেই।</term>
     <term name="production">উৎপাদন</term>
     <term name="properties">বৈশিষ্ট্য…</term>
     <term name="protect-body">ভেতরের অংশ রক্ষা করুন</term>
@@ -892,6 +923,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="set-source">উৎস স্থির করুন</term>
     <term name="settings">সেটিংস</term>
     <term name="settings-ellipsis">সেটিংস…</term>
+    <term name="settings-store-could-not-save" origin="model">সেটিংস ভান্ডারে সেটিংস সংরক্ষণ করা যায়নি।</term>
     <term name="shadow">ছায়া</term>
     <term name="shape">আকৃতি</term>
     <term name="shapes">আকৃতি</term>
@@ -937,6 +969,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="spray-can">স্প্রে ক্যান</term>
     <term name="sprite-grid">স্প্রাইট গ্রিড…</term>
     <term name="sprite-sheet-grid">স্প্রাইট শিট গ্রিড</term>
+    <term name="square" origin="model">বর্গ</term>
     <term name="square-288">বর্গ 288</term>
     <term name="square-48">বর্গ 48</term>
     <term name="stabilizer">স্ট্রোক স্থিতিকারক</term>
@@ -988,6 +1021,7 @@ SVG আমদানিতে রাস্টার হয়। AVIF ও macOS H
     <term name="the-margins-must-leave-room-for">মার্জিনের পর ছবির জন্য জায়গা থাকতে হবে।</term>
     <term name="the-name-plan-paint">Plan Paint নামটি</term>
     <term name="the-native-dialog-service-could-not">নেটিভ ডায়ালগ সেবা অনুরোধ শেষ করতে পারেনি</term>
+    <term name="the-picture-could-not-be-printed" origin="model">ছবিটি মুদ্রণ করা যায়নি।</term>
     <term name="the-stamp-is-still-preparing-try">স্ট্যাম্প এখনও প্রস্তুত হচ্ছে। শেষ হলে পুনরাকৃতির চেষ্টা করুন।</term>
     <term name="the-stamp-preview-exceeds-the-display">স্ট্যাম্পের পূর্বরূপ প্রদর্শন সম্পদের সীমা ছাড়িয়েছে।</term>
     <term name="the-transform-preview-exceeds-the-display">রূপান্তরের পূর্বরূপ প্রদর্শন সম্পদের সীমা ছাড়িয়েছে।</term>
@@ -1034,6 +1068,7 @@ Plan Paint PolyForm Noncommercial License 1.0.0-এর অধীনে লাই
     <term name="undo">পূর্বাবস্থায় ফেরান</term>
     <term name="undo-ctrl-command-z">পূর্বাবস্থায় ফেরান (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">অসমাপ্ত শিল্পকর্ম উদ্ধার করা যায়: ফাইল &gt; অসমাপ্ত শিল্পকর্ম উদ্ধার করুন…</term>
+    <term name="unknown" origin="model">অজানা</term>
     <term name="unset-guide">গাইড সরান</term>
     <term name="untitled">শিরোনামহীন</term>
     <term name="up">উপরে</term>

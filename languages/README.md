@@ -24,6 +24,8 @@ python3 <gui_forms>/tools/message_packs.py template --source src --declarations 
 
 Preserve product names, numeric limits, shortcut key names, named `{placeholders}`, leading/trailing spaces and paragraph breaks. Do not translate filenames, font-family identifiers or internal command IDs. User artwork text is never passed through the translation catalog. Run the `paint-language-catalogs` test after editing a pack.
 
+A term written by a model rather than a translator carries `origin="model"` (`<term name="palette-glue" origin="model">Leim</term>`): search for it to review those terms, and remove the attribute once a person has checked the text. The loader ignores it.
+
 The initial catalogs include menus, settings, tool descriptions, presets and the full in-app help. They were prepared with translation assistance and structural checks; independent native-speaker proofreading remains welcome, especially for specialized geometry and textile terms.
 
 The catalog includes Simplified and Traditional Chinese, Japanese, German, Italian, French, Spanish, Hebrew, Persian, Arabic, Russian, Ukrainian, Nigerian Pidgin, Hindi, Bengali, Urdu, Punjabi in Gurmukhi and Shahmukhi scripts, Brazilian Portuguese, Indonesian, Swahili and Vietnamese. These are language choices, not nationality labels.

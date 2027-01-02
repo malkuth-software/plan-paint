@@ -87,7 +87,6 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商標。</term>
     <term name="billiard-green">撞球綠</term>
     <term name="bitmap-images">點陣影像</term>
     <term name="black-and-white">黑白</term>
-    <term name="blank-uses-the-cups-default-printer">留空使用 CUPS 預設印表機。</term>
     <term name="blue">藍</term>
     <term name="blur">模糊</term>
     <term name="bold">粗體</term>
@@ -113,6 +112,7 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商標。</term>
     <term name="brushes">筆刷</term>
     <term name="burst">爆炸形</term>
     <term name="buttons">鈕扣</term>
+    <term name="bytes-fragment" origin="model"> 位元組</term>
     <term name="calligraphy-1">書法筆 1</term>
     <term name="calligraphy-2">書法筆 2</term>
     <term name="calligraphy-brush-1">書法筆刷 1</term>
@@ -120,9 +120,7 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商標。</term>
     <term name="cancel">取消</term>
     <term name="cancelled">已取消</term>
     <term name="cannot-create-a-desktop-service-channel">無法建立桌面服務通道。</term>
-    <term name="cannot-create-a-temporary-print-file">無法建立臨時列印檔案。</term>
     <term name="cannot-read-custom-pattern">無法讀取自訂圖案</term>
-    <term name="cannot-write-the-print-job">無法寫入列印工作。</term>
     <term name="canvas-controls">畫布控制</term>
     <term name="canvas-height">畫布高度</term>
     <term name="canvas-resource-synchronization-failed">畫布資源同步失敗</term>
@@ -160,7 +158,6 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商標。</term>
 首次準備可能需要幾秒鐘，準備期間也可移動節點。拖曳預覽採用點取樣；完成時則對目標像素面積進行積分。來源物件最多可包含一百萬像素。如果畫圖提示物件過大，請選取更小的物件，或先縮小它。</term>
     <term name="choose-hole">選擇孔位</term>
     <term name="choose-lift-wheel-to-move-without">選擇「提起齒輪」可移動輪子而不繪畫。琥珀色輪廓表示輪子已離開軌道。將輪子放回導軌，再選擇「運轉」。「縮放」調整整套裝置的大小。Escape 取消移動或縮放。</term>
-    <term name="choose-paper-dimensions-larger-than-twice">紙張尺寸必須大於邊界的兩倍。</term>
     <term name="choose-path-at-the-right-of">在「常用」右側選取「路徑」。按一下放置每個轉角；下一條線段會跟隨指針，直到再次按一下。藍點表示可編輯的節點。用右鍵拖曳藍點即可移動它，所有共享該節點的分支也會一起移動。
 
 延伸一條路徑時，按一下之前的任意節點，即可連接回該節點並結束此段路徑。再次按一下可從那裡開始另一條分支。在空白畫布上按一下右鍵可結束目前路徑段，然後在其他位置按一下以開始獨立的路徑段。如果只有第一個錨點，按一下右鍵會丟棄該錨點和待定線段。新路徑與舊路徑重疊時，舊路徑仍然可見。「復原」和「取消復原」會保留可編輯幾何。按 Escape 或切換工具會完成所有路徑並釋放節點，繪圖仍保留在畫布上。
@@ -172,11 +169,11 @@ Microsoft 和 Windows 是 Microsoft Corporation 的商標。</term>
 「路徑 &gt; 手繪形狀」可讓你按住滑鼠按鈕繪製連續輪廓。放開後，輪廓會閉合，並使用目前的「邊緣」「填滿」「主色」和 Alt 材質繪製。</term>
     <term name="choose-path-then-enable-edit-nodes">選擇路徑，然後啟用「編輯節點」，即可用滑鼠主要按鍵拖曳連接點。點選現有的曲線段可顯示其方形控制柄。淺金色醒目提示表示可拖曳的部位。點選空白處不會新增內容。每次拖曳對應一次復原操作。關閉「編輯節點」或選擇「繼續路徑」，即可繼續新增線段。</term>
     <term name="choose-replacements-individually">逐一選擇取代項目</term>
-    <term name="choose-settings-canvas-controls-to-draw">選取「設定 &gt; 畫布控制」，不必按住指標按鈕也能繪圖。以原始影像的像素座標輸入「畫布 X」及「畫布 Y」，再選取「移動到位置」。「主色按一下」和「Alt 按一下」各執行一次點擊。「開始筆觸」、移動按鈕及「結束筆觸」可畫出連續筆跡；「步進（像素）」控制每次移動距離。「限制形狀比例」和「從中心繪製」可取代按住輔助鍵。焦點位於畫布時，方向鍵移動繪圖位置，Space 執行點擊。「復原」移除最近完成的筆跡。
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">選取「設定 &gt; 畫布控制」，不必按住指標按鈕也能繪圖。以原始影像的像素座標輸入「畫布 X」及「畫布 Y」，再選取「移動到位置」。「主色按一下」和「Alt 按一下」各執行一次點擊。「開始筆觸」、移動按鈕及「結束筆觸」可畫出連續筆跡；「步進（像素）」控制每次移動距離。「限制形狀比例」和「從中心繪製」可取代按住輔助鍵。焦點位於畫布時，方向鍵移動繪圖位置，Space 執行點擊。「復原」移除最近完成的筆跡。
 
 使用鍵盤或輔助使用操作啟動筆針大小，可將筆針放進選取的孔位，或第一個空孔。「筆針上墨」可裝入墨水。在圖案畫布上，方向鍵選取像素，Space 畫黑色，Enter 畫白色。
 
-在設定中選取「語言」，重新啟動 Plan Paint 後套用。「使用系統語言」遵循作業系統的偏好語言清單。英文內建於應用程式，翻譯檔案遺失時仍可使用。翻譯檔案位於 languages 資料夾。</term>
+在設定中選取「語言」，關閉設定後介面即切換為該語言。「使用系統語言」遵循作業系統的偏好語言清單。英文內建於應用程式，翻譯檔案遺失時仍可使用。翻譯檔案位於 languages 資料夾。</term>
     <term name="choose-stamp-at-the-right-of">在「常用」右側選取「圖章」。開啟圖章工具，從 39 種蒙版中選取一種，包括星形、箭頭、心形、標注、曲線，以及最初的圓形、膠囊形、正方形和矩形。設定寬度和高度。指針下方的輪廓表示將要採集的區域。在影像的一處按一下即可載入圖章，原圖保持不變。
 
 現在可在其他位置按一下以蓋出重複副本，也可以按住並拖曳，用樣本連續塗繪。R 將圖章順時針旋轉 15 度；Shift+R 反向旋轉。+ 放大圖章，- 縮小圖章。這些按鍵改變的是圖章，而非畫布。
@@ -204,7 +201,6 @@ DynaPuff、Bubble Sans、Anton 和 Titan One 是隨附的海報字型。「文�
     <term name="clipboard">剪貼簿</term>
     <term name="clone-exactly">精確仿製</term>
     <term name="close">關閉</term>
-    <term name="close-paint-help">關閉畫圖說明</term>
     <term name="cloud-callout">雲形文字框</term>
     <term name="cobblestones">鵝卵石</term>
     <term name="color">色彩</term>
@@ -463,7 +459,29 @@ DynaPuff、Bubble Sans、Anton 和 Titan One 是隨附的海報字型。「文�
     <term name="heart">心形</term>
     <term name="height">高度</term>
     <term name="height-px">高度 (px)</term>
-    <term name="hello-a-picture-can-begin-with">你好！一幅畫可以從小小的一筆開始。本指南會介紹在哪裡按一下，以及如何重新嘗試。按一下左上角的 ×，或功能區右端的 ? 按鈕，即可關閉本書。F1 也可以顯示或隱藏它。</term>
+    <term name="hello-a-picture-can-begin-with">你好！一幅畫可以從小小的一筆開始。本指南會介紹在哪裡按一下，以及如何重新嘗試。按一下關閉按鈕 ×，或功能區右端的 ? 按鈕，即可關閉本書。F1 也可以顯示或隱藏它。</term>
+    <term name="help-back" origin="model">上一頁</term>
+    <term name="help-caution" origin="model">小心</term>
+    <term name="help-close" origin="model">關閉說明</term>
+    <term name="help-contents" origin="model">目錄</term>
+    <term name="help-dock" origin="model">停駐</term>
+    <term name="help-find" origin="model">尋找</term>
+    <term name="help-find-in-page" origin="model">在頁面中尋找</term>
+    <term name="help-forward" origin="model">下一頁</term>
+    <term name="help-hide" origin="model">隱藏</term>
+    <term name="help-index" origin="model">索引</term>
+    <term name="help-more" origin="model">更多...</term>
+    <term name="help-note" origin="model">附註</term>
+    <term name="help-nothing-found" origin="model">找不到任何內容。</term>
+    <term name="help-page-could-not-be-printed" origin="model">無法列印此頁面。</term>
+    <term name="help-page-of" origin="model">第 {0} 頁，共 {1} 頁</term>
+    <term name="help-search-help" origin="model">搜尋說明</term>
+    <term name="help-search-results" origin="model">搜尋結果</term>
+    <term name="help-show" origin="model">顯示</term>
+    <term name="help-show-me" origin="model">指給我看</term>
+    <term name="help-tip" origin="model">提示</term>
+    <term name="help-type-a-keyword" origin="model">輸入關鍵字</term>
+    <term name="help-window" origin="model">視窗</term>
     <term name="hex">十六進制</term>
     <term name="hexagon">六邊形</term>
     <term name="hexagon-360">六邊形 360</term>
@@ -521,7 +539,7 @@ DynaPuff、Bubble Sans、Anton 和 Titan One 是隨附的海報字型。「文�
     <term name="laid-paper">簾紋紙</term>
     <term name="language">語言</term>
     <term name="language-and-accessible-drawing">語言與無障礙繪圖</term>
-    <term name="language-changes-take-effect-after-restarting">語言更改將在重新啟動 Plan Paint 後生效。</term>
+    <term name="language-pack-could-not-be-had" origin="model">無法載入語言套件；語言維持不變。</term>
     <term name="leaf">葉片</term>
     <term name="leave-atlas">退出圖集</term>
     <term name="left-arrow">向左箭頭</term>
@@ -605,6 +623,7 @@ DynaPuff、Bubble Sans、Anton 和 Titan One 是隨附的海報字型。「文�
     <term name="oil">油畫</term>
     <term name="oil-brush">油畫筆刷</term>
     <term name="ok">確定</term>
+    <term name="oklab-lightness" origin="model">OKLab 明度</term>
     <term name="one-or-more">一個或多個</term>
     <term name="opacity">不透明度</term>
     <term name="opacity-percent">不透明度 %</term>
@@ -663,9 +682,19 @@ SVG 在導入時點陣化。AVIF 和 macOS HEIC/HEIF 也會導入畫布；儲存
     <term name="paint-help-f1">畫圖說明 (F1)</term>
     <term name="paint-load">顏料量</term>
     <term name="palette">調色盤</term>
+    <term name="palette-afterglow" origin="model">餘暉</term>
+    <term name="palette-arcade" origin="model">街機</term>
+    <term name="palette-bordeaux" origin="model">波爾多</term>
+    <term name="palette-camo" origin="model">迷彩</term>
     <term name="palette-conversion">調色盤轉換</term>
     <term name="palette-ellipsis">調色盤…</term>
     <term name="palette-entries">調色盤項目</term>
+    <term name="palette-glue" origin="model">膠水</term>
+    <term name="palette-lagoon" origin="model">潟湖</term>
+    <term name="palette-ochre" origin="model">赭石</term>
+    <term name="palette-phosphor" origin="model">螢光</term>
+    <term name="palette-porcelain" origin="model">瓷器</term>
+    <term name="palette-royal" origin="model">皇家</term>
     <term name="paper-color">紙張色彩</term>
     <term name="paper-size-and-margins-in-millimetres">紙張尺寸和邊界以公釐為單位。影像置中並縮放至適合大小。</term>
     <term name="paper-texture">紙張紋理</term>
@@ -694,6 +723,7 @@ SVG 在導入時點陣化。AVIF 和 macOS HEIC/HEIF 也會導入畫布；儲存
     <term name="phase">相位</term>
     <term name="pick-on-canvas">在畫布上選取</term>
     <term name="pile-sheet-depth-mm">絨毛 / 薄層深度 (mm)</term>
+    <term name="pill" origin="model">膠囊</term>
     <term name="pink-border-image-bounds-pixels-outside">粉紅色邊框表示影像邊界。外部像素將被裁切。</term>
     <term name="pixels">像素</term>
     <term name="pixels-fragment"> 像素</term>
@@ -753,6 +783,7 @@ SVG 在導入時點陣化。AVIF 和 macOS HEIC/HEIF 也會導入畫布；儲存
     <term name="print-preview">列印預覽</term>
     <term name="print-preview-ellipsis">列印預覽…</term>
     <term name="printer">印表機</term>
+    <term name="printing-is-not-available" origin="model">這部電腦沒有列印服務。</term>
     <term name="production">製作</term>
     <term name="properties">屬性…</term>
     <term name="protect-body">保護內部</term>
@@ -892,6 +923,7 @@ SVG 在導入時點陣化。AVIF 和 macOS HEIC/HEIF 也會導入畫布；儲存
     <term name="set-source">設定源點</term>
     <term name="settings">設定</term>
     <term name="settings-ellipsis">設定…</term>
+    <term name="settings-store-could-not-save" origin="model">無法將設定儲存到設定存放區。</term>
     <term name="shadow">陰影</term>
     <term name="shape">形狀</term>
     <term name="shapes">形狀</term>
@@ -937,6 +969,7 @@ SVG 在導入時點陣化。AVIF 和 macOS HEIC/HEIF 也會導入畫布；儲存
     <term name="spray-can">噴罐</term>
     <term name="sprite-grid">精靈網格…</term>
     <term name="sprite-sheet-grid">精靈圖集網格</term>
+    <term name="square" origin="model">正方形</term>
     <term name="square-288">正方形 288</term>
     <term name="square-48">正方形 48</term>
     <term name="stabilizer">筆觸穩定器</term>
@@ -988,6 +1021,7 @@ SVG 在導入時點陣化。AVIF 和 macOS HEIC/HEIF 也會導入畫布；儲存
     <term name="the-margins-must-leave-room-for">邊界必須為影像留出空間。</term>
     <term name="the-name-plan-paint">Plan Paint 名稱的由來</term>
     <term name="the-native-dialog-service-could-not">原生對話方塊服務無法完成請求</term>
+    <term name="the-picture-could-not-be-printed" origin="model">無法列印圖片。</term>
     <term name="the-stamp-is-still-preparing-try">圖章仍在準備中。請在完成後嘗試重塑。</term>
     <term name="the-stamp-preview-exceeds-the-display">圖章預覽超出顯示資源預算。</term>
     <term name="the-transform-preview-exceeds-the-display">變換預覽超出顯示資源預算。</term>
@@ -1034,6 +1068,7 @@ Plan Paint 依 PolyForm Noncommercial License 1.0.0 授權：任何人都可以�
     <term name="undo">復原</term>
     <term name="undo-ctrl-command-z">復原 (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">可以復原未完成的作品：檔案 &gt; 復原未完成的作品…</term>
+    <term name="unknown" origin="model">未知</term>
     <term name="unset-guide">取消輔助尺</term>
     <term name="untitled">未命名</term>
     <term name="up">上一層</term>

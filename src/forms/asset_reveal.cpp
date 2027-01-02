@@ -88,7 +88,7 @@ void EditorDialog::deliver_asset_reveal(std::shared_ptr<AssetRevealJob> job) {
         return;
     }
     if (!(*job).error.empty()) {
-        (*error_).text = (*job).error;
+        (*error_).text = tr_value((*job).error);
         (*asset_status_).text = tr("could-not-reveal-the-selected-asset", "Could not reveal the selected asset.");
     } else if ((*job).result != RevealOutcome::Cancelled) {
         (*asset_status_)

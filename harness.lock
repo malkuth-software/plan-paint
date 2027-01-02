@@ -1,5 +1,11 @@
-# PLACEHOLDER until the conformance rebase: the commit below is the pre-conformance pin. The rebase
-# writes the one template_harness main commit that GUI.Forms and every product pin (CONFORMANCE_PREP.md).
+# The harness Plan Paint builds with: the GUI.Forms devkit (gui_forms_devkit),
+# whose harness/ holds the GUI.Forms resolver, the build guard, the toolchain
+# and runtime tools and the checks; the same files as template_harness 97ef284
+# where the two overlap (the devkit's harness/README.md records each resync).
+# CI checks it out at .devkit/; locally the same, or give
+# GUI_FORMS_DEVKIT_HARNESS_ROOT a gui_forms_devkit's harness/. Checked by
+# scripts/check_pins.py. Bump with:
+#   python3 .devkit/harness/harness/lock.py bump --to <ref>
 [harness]
-repository = "malkuth-software/template_harness"
-commit = "4d387edeb8461e95c6f2f057a9ce6dbdd6539e16"
+repository = "malkuth-software/gui_forms_devkit"
+commit = "ee64fa0b3fd23f05a97a8602506c9f2640abd2fd"

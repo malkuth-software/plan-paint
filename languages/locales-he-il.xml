@@ -87,7 +87,6 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
     <term name="billiard-green">ירוק ביליארד</term>
     <term name="bitmap-images">תמונות מפת סיביות</term>
     <term name="black-and-white">שחור ולבן</term>
-    <term name="blank-uses-the-cups-default-printer">שדה ריק משתמש במדפסת ברירת המחדל של CUPS.</term>
     <term name="blue">כחול</term>
     <term name="blur">טשטוש</term>
     <term name="bold">מודגש</term>
@@ -113,6 +112,7 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
     <term name="brushes">מברשות</term>
     <term name="burst">התפרצות</term>
     <term name="buttons">כפתורים</term>
+    <term name="bytes-fragment" origin="model"> בתים</term>
     <term name="calligraphy-1">קליגרפיה 1</term>
     <term name="calligraphy-2">קליגרפיה 2</term>
     <term name="calligraphy-brush-1">מברשת קליגרפיה 1</term>
@@ -120,9 +120,7 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
     <term name="cancel">ביטול</term>
     <term name="cancelled">בוטל</term>
     <term name="cannot-create-a-desktop-service-channel">לא ניתן ליצור ערוץ לשירות שולחן העבודה.</term>
-    <term name="cannot-create-a-temporary-print-file">לא ניתן ליצור קובץ הדפסה זמני.</term>
     <term name="cannot-read-custom-pattern">לא ניתן לקרוא את הדוגמה המותאמת</term>
-    <term name="cannot-write-the-print-job">לא ניתן לכתוב את משימת ההדפסה.</term>
     <term name="canvas-controls">פקדי משטח הציור</term>
     <term name="canvas-height">גובה משטח הציור</term>
     <term name="canvas-resource-synchronization-failed">סנכרון משאבי משטח הציור נכשל</term>
@@ -160,7 +158,6 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
 ההכנה הראשונה עשויה לארוך כמה שניות. אפשר להזיז ידיות בזמן ההכנה. תצוגת הגרירה משתמשת בדגימות נקודתיות; בסיום מתבצעת אינטגרציה על שטחי פיקסלי היעד. המקור יכול להכיל לכל היותר מיליון פיקסלים. בחרו עצם קטן יותר או שנו תחילה את גודלו אם Paint מסביר שהוא גדול מדי.</term>
     <term name="choose-hole">בחירת חור</term>
     <term name="choose-lift-wheel-to-move-without">בחרו „הרמת גלגל” כדי להזיז ללא ציור. קו מתאר בצבע ענבר מציין שהגלגל מחוץ למסילה. הניחו את הגלגל על המוביל ואז בחרו „הפעלה”. „קנה מידה” משנה את גודל המתקן. Escape מבטל הזזה או שינוי גודל.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">בחרו ממדי נייר גדולים מפעמיים השוליים.</term>
     <term name="choose-path-at-the-right-of">בחרו מסלול מימין לבית. לחצו להנחת כל פינה; המקטע הבא עוקב אחר הסמן עד הלחיצה. נקודות כחולות מסמנות צמתים ניתנים לעריכה. גררו נקודה בלחצן הימני להזזתה, יחד עם כל הענפים החולקים את הצומת.
 
 בעת הארכת רצף, לחצו על צומת קודם כדי להתחבר אליו ולסיים את הרצף. לחצו שוב כדי להתחיל בו ענף נוסף. לחצו לחיצה ימנית במשטח ריק כדי לסיים את הרצף הנוכחי, ואז במקום אחר להתחלת רצף נפרד. אם קיימת רק נקודת העיגון הראשונה, לחיצה ימנית מבטלת אותה ואת הקו הממתין. רצפים קודמים נשארים גלויים כאשר חדשים חופפים להם. ביטול פעולה וביצוע מחדש שומרים על הגאומטריה הניתנת לעריכה. Escape או החלפת כלי מסיימים את המסלולים ומשחררים את כל הצמתים, תוך השארת הציור.
@@ -172,11 +169,11 @@ Microsoft ו־Windows הם סימנים מסחריים של Microsoft Corporatio
 מסלול &gt; צורה ביד חופשית מאפשר לצייר מתאר רציף תוך החזקת לחצן העכבר. שחררו כדי לסגור ולצבוע אותו בחומרי קצה, מילוי, ראשי ו־Alt הנוכחיים.</term>
     <term name="choose-path-then-enable-edit-nodes">בחרו «מסלול» והפעילו את «עריכת צמתים» כדי לגרור צמתים בלחצן העכבר הראשי. לחצו על קטע מעוקל קיים כדי להציג את הידיות המרובעות שלו. הדגשה זהובה בהירה מראה מה ניתן לגרור. לחיצה בשטח ריק אינה מוסיפה דבר. כל גרירה היא שלב ביטול אחד. כבו את «עריכת צמתים» או בחרו «המשך מסלול» כדי להוסיף שוב קטעים.</term>
     <term name="choose-replacements-individually">בחירת החלפות בנפרד</term>
-    <term name="choose-settings-canvas-controls-to-draw">בחרו הגדרות &gt; פקדי משטח הציור כדי לצייר בלי להחזיק לחצן של התקן הצבעה. הזינו X במשטח הציור ו־Y במשטח הציור בפיקסלים של התמונה המקורית, ואז בחרו מעבר למיקום. לחיצה ראשית ולחיצת Alt מבצעות לחיצה אחת. התחלת משיכה, כפתורי התנועה וסיום משיכה מציירים סימן רציף; צעד (פיקסלים) קובע כל תנועה. הגבלת צורה וציור מהמרכז מחליפים מקשי שינוי מוחזקים. כשמשטח הציור ממוקד, מקשי החצים מזיזים את מיקום הציור ו־Space לוחץ. ביטול פעולה מסיר את הסימן האחרון שהושלם.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">בחרו הגדרות &gt; פקדי משטח הציור כדי לצייר בלי להחזיק לחצן של התקן הצבעה. הזינו X במשטח הציור ו־Y במשטח הציור בפיקסלים של התמונה המקורית, ואז בחרו מעבר למיקום. לחיצה ראשית ולחיצת Alt מבצעות לחיצה אחת. התחלת משיכה, כפתורי התנועה וסיום משיכה מציירים סימן רציף; צעד (פיקסלים) קובע כל תנועה. הגבלת צורה וציור מהמרכז מחליפים מקשי שינוי מוחזקים. כשמשטח הציור ממוקד, מקשי החצים מזיזים את מיקום הציור ו־Space לוחץ. ביטול פעולה מסיר את הסימן האחרון שהושלם.
 
 הפעילו גודל יתד באמצעות המקלדת או פעולת נגישות כדי להניח יתד בשקע הנבחר או בשקע הריק הראשון. מילוי יתדות טוען דיו. במשטח הדוגמה, מקשי החצים בוחרים פיקסל, Space צובע בשחור ו־Enter בלבן.
 
-בחרו שפה בהגדרות והפעילו מחדש את Plan Paint כדי להחיל אותה. שימוש בשפת המערכת עוקב אחר רשימת ההעדפות של מערכת ההפעלה. אנגלית מובנית ביישום ונשארת זמינה כשקובץ תרגום חסר. קובצי התרגום נמצאים בתיקיית languages.</term>
+בחרו שפה בהגדרות; הממשק עובר אליה מיד כשההגדרות נסגרות. שימוש בשפת המערכת עוקב אחר רשימת ההעדפות של מערכת ההפעלה. אנגלית מובנית ביישום ונשארת זמינה כשקובץ תרגום חסר. קובצי התרגום נמצאים בתיקיית languages.</term>
     <term name="choose-stamp-at-the-right-of">בחרו חותמת מימין לבית. פתחו את כלי החותמת ובחרו אחת מ־39 מסכות, ובהן כוכבים, חצים, לבבות, בועות הסבר, עקומות והעיגול, הקפסולה, הריבוע והמלבן המקוריים. בחרו רוחב וגובה. המתאר שמתחת לסמן מראה מה יילכד. לחצו פעם אחת על חלק מהתמונה לטעינת החותמת. המקור נשאר בדף.
 
 כעת לחצו במקומות אחרים להדפסת עותקים חוזרים, או החזיקו וגררו לצביעה בדגימה. R מסובב את החותמת 15 מעלות עם כיוון השעון; Shift+R מסובב לכיוון השני. + מגדיל ו־- מקטין. מקשים אלה משנים את החותמת, לא את משטח הציור.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton ו־Titan One הם גופני כרזות המצור
     <term name="clipboard">לוח העריכה</term>
     <term name="clone-exactly">שכפול מדויק</term>
     <term name="close">סגירה</term>
-    <term name="close-paint-help">סגירת העזרה של Paint</term>
     <term name="cloud-callout">בועת הסבר בענן</term>
     <term name="cobblestones">אבני ריצוף</term>
     <term name="color">צבע</term>
@@ -463,7 +459,29 @@ Plan Paint הוא שם היישום החל מגרסה 1.0. גרסאות קודמ
     <term name="heart">לב</term>
     <term name="height">גובה</term>
     <term name="height-px">גובה (px)</term>
-    <term name="hello-a-picture-can-begin-with">שלום! תמונה יכולה להתחיל בסימן קטן אחד. מדריך זה מראה היכן ללחוץ וכיצד לנסות שוב. סגרו את הספר ב־× שבפינתו השמאלית העליונה, או לחצו על כפתור ? בקצה הימני של רצועת הכלים. גם F1 מסתיר או מציג אותו.</term>
+    <term name="hello-a-picture-can-begin-with">שלום! תמונה יכולה להתחיל בסימן קטן אחד. מדריך זה מראה היכן ללחוץ וכיצד לנסות שוב. סגרו את הספר בכפתור הסגירה ×, או לחצו על כפתור ? בקצה הימני של רצועת הכלים. גם F1 מסתיר או מציג אותו.</term>
+    <term name="help-back" origin="model">אחורה</term>
+    <term name="help-caution" origin="model">זהירות</term>
+    <term name="help-close" origin="model">סגירת העזרה</term>
+    <term name="help-contents" origin="model">תוכן העניינים</term>
+    <term name="help-dock" origin="model">עגינה</term>
+    <term name="help-find" origin="model">חיפוש בדף</term>
+    <term name="help-find-in-page" origin="model">חיפוש בדף</term>
+    <term name="help-forward" origin="model">קדימה</term>
+    <term name="help-hide" origin="model">הסתרה</term>
+    <term name="help-index" origin="model">אינדקס</term>
+    <term name="help-more" origin="model">עוד...</term>
+    <term name="help-note" origin="model">הערה</term>
+    <term name="help-nothing-found" origin="model">לא נמצא דבר.</term>
+    <term name="help-page-could-not-be-printed" origin="model">לא ניתן היה להדפיס את הדף.</term>
+    <term name="help-page-of" origin="model">עמוד {0} מתוך {1}</term>
+    <term name="help-search-help" origin="model">חיפוש בעזרה</term>
+    <term name="help-search-results" origin="model">תוצאות החיפוש</term>
+    <term name="help-show" origin="model">הצגה</term>
+    <term name="help-show-me" origin="model">הראה לי</term>
+    <term name="help-tip" origin="model">עצה</term>
+    <term name="help-type-a-keyword" origin="model">הקלד מילת מפתח</term>
+    <term name="help-window" origin="model">חלון</term>
     <term name="hex">הקסדצימלי</term>
     <term name="hexagon">משושה</term>
     <term name="hexagon-360">משושה 360</term>
@@ -521,7 +539,7 @@ Plan Paint הוא שם היישום החל מגרסה 1.0. גרסאות קודמ
     <term name="laid-paper">נייר פסים</term>
     <term name="language">שפה</term>
     <term name="language-and-accessible-drawing">שפה וציור נגיש</term>
-    <term name="language-changes-take-effect-after-restarting">שינוי השפה ייכנס לתוקף לאחר הפעלה מחדש של Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">לא ניתן היה לטעון את חבילת השפה; השפה נשארת כפי שהייתה.</term>
     <term name="leaf">עלה</term>
     <term name="leave-atlas">יציאה מהאטלס</term>
     <term name="left-arrow">חץ שמאלה</term>
@@ -605,6 +623,7 @@ Plan Paint הוא שם היישום החל מגרסה 1.0. גרסאות קודמ
     <term name="oil">שמן</term>
     <term name="oil-brush">מברשת שמן</term>
     <term name="ok">אישור</term>
+    <term name="oklab-lightness" origin="model">בהירות OKLab</term>
     <term name="one-or-more">אחד או יותר</term>
     <term name="opacity">אטימות</term>
     <term name="opacity-percent">אטימות %</term>
@@ -663,9 +682,19 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="paint-help-f1">עזרת Paint ‏(F1)</term>
     <term name="paint-load">כמות צבע</term>
     <term name="palette">לוח צבעים</term>
+    <term name="palette-afterglow" origin="model">זוהר שקיעה</term>
+    <term name="palette-arcade" origin="model">ארקייד</term>
+    <term name="palette-bordeaux" origin="model">בורדו</term>
+    <term name="palette-camo" origin="model">הסוואה</term>
     <term name="palette-conversion">המרת לוח צבעים</term>
     <term name="palette-ellipsis">לוח צבעים…</term>
     <term name="palette-entries">ערכי לוח הצבעים</term>
+    <term name="palette-glue" origin="model">דבק</term>
+    <term name="palette-lagoon" origin="model">לגונה</term>
+    <term name="palette-ochre" origin="model">אוכרה</term>
+    <term name="palette-phosphor" origin="model">זרחן</term>
+    <term name="palette-porcelain" origin="model">חרסינה</term>
+    <term name="palette-royal" origin="model">מלכותי</term>
     <term name="paper-color">צבע נייר</term>
     <term name="paper-size-and-margins-in-millimetres">גודל נייר ושוליים במילימטרים. התמונה ממורכזת ומותאמת לעמוד.</term>
     <term name="paper-texture">מרקם נייר</term>
@@ -694,6 +723,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="phase">מופע</term>
     <term name="pick-on-canvas">בחירה במשטח הציור</term>
     <term name="pile-sheet-depth-mm">עומק סיבים / יריעה (mm)</term>
+    <term name="pill" origin="model">גלולה</term>
     <term name="pink-border-image-bounds-pixels-outside">מסגרת ורודה: גבולות התמונה. פיקסלים מחוץ לה ייחתכו.</term>
     <term name="pixels">פיקסלים</term>
     <term name="pixels-fragment"> פיקסלים</term>
@@ -753,6 +783,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="print-preview">תצוגה לפני הדפסה</term>
     <term name="print-preview-ellipsis">תצוגה לפני הדפסה…</term>
     <term name="printer">מדפסת</term>
+    <term name="printing-is-not-available" origin="model">למחשב זה אין שירות הדפסה.</term>
     <term name="production">הפקה</term>
     <term name="properties">מאפיינים…</term>
     <term name="protect-body">הגנת גוף</term>
@@ -892,6 +923,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="set-source">קביעת מקור</term>
     <term name="settings">הגדרות</term>
     <term name="settings-ellipsis">הגדרות…</term>
+    <term name="settings-store-could-not-save" origin="model">לא ניתן לשמור את ההגדרות במאגר ההגדרות.</term>
     <term name="shadow">צל</term>
     <term name="shape">צורה</term>
     <term name="shapes">צורות</term>
@@ -937,6 +969,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="spray-can">תרסיס צבע</term>
     <term name="sprite-grid">רשת דמויות…</term>
     <term name="sprite-sheet-grid">רשת גיליון דמויות</term>
+    <term name="square" origin="model">ריבוע</term>
     <term name="square-288">ריבוע 288</term>
     <term name="square-48">ריבוע 48</term>
     <term name="stabilizer">מייצב</term>
@@ -988,6 +1021,7 @@ SVG מומר לרסטר בייבוא. גם AVIF ו־HEIC/HEIF ב־macOS מיוב
     <term name="the-margins-must-leave-room-for">השוליים חייבים להשאיר מקום לתמונה.</term>
     <term name="the-name-plan-paint">השם Plan Paint</term>
     <term name="the-native-dialog-service-could-not">שירות תיבות הדו־שיח המקורי לא הצליח להשלים את הבקשה</term>
+    <term name="the-picture-could-not-be-printed" origin="model">לא ניתן היה להדפיס את התמונה.</term>
     <term name="the-stamp-is-still-preparing-try">החותמת עדיין בהכנה. נסו לעצב מחדש לאחר סיום ההכנה.</term>
     <term name="the-stamp-preview-exceeds-the-display">תצוגת החותמת חורגת מתקציב משאבי התצוגה.</term>
     <term name="the-transform-preview-exceeds-the-display">תצוגת השינוי חורגת מתקציב משאבי התצוגה.</term>
@@ -1034,6 +1068,7 @@ Plan Paint מופץ ברישיון PolyForm Noncommercial License 1.0.0: מות�
     <term name="undo">ביטול פעולה</term>
     <term name="undo-ctrl-command-z">ביטול פעולה (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">ניתן לשחזר יצירה שלא הושלמה: קובץ &gt; שחזור יצירה שלא הושלמה…</term>
+    <term name="unknown" origin="model">לא ידוע</term>
     <term name="unset-guide">ביטול מדריך</term>
     <term name="untitled">ללא שם</term>
     <term name="up">למעלה</term>

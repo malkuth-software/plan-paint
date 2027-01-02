@@ -87,7 +87,6 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
     <term name="billiard-green">बिलियर्ड हरा</term>
     <term name="bitmap-images">बिटमैप छवियाँ</term>
     <term name="black-and-white">काला और सफ़ेद</term>
-    <term name="blank-uses-the-cups-default-printer">खाली छोड़ने पर CUPS का डिफ़ॉल्ट प्रिंटर इस्तेमाल होगा।</term>
     <term name="blue">नीला</term>
     <term name="blur">धुँधला करें</term>
     <term name="bold">मोटा</term>
@@ -113,6 +112,7 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
     <term name="brushes">ब्रश</term>
     <term name="burst">विस्फोट</term>
     <term name="buttons">बटन</term>
+    <term name="bytes-fragment" origin="model"> बाइट</term>
     <term name="calligraphy-1">सुलेख 1</term>
     <term name="calligraphy-2">सुलेख 2</term>
     <term name="calligraphy-brush-1">सुलेख ब्रश 1</term>
@@ -120,9 +120,7 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
     <term name="cancel">रद्द करें</term>
     <term name="cancelled">रद्द</term>
     <term name="cannot-create-a-desktop-service-channel">डेस्कटॉप सेवा चैनल नहीं बनाया जा सकता।</term>
-    <term name="cannot-create-a-temporary-print-file">अस्थायी प्रिंट फ़ाइल नहीं बनाई जा सकती।</term>
     <term name="cannot-read-custom-pattern">कस्टम पैटर्न नहीं पढ़ा जा सकता</term>
-    <term name="cannot-write-the-print-job">प्रिंट कार्य नहीं लिखा जा सकता।</term>
     <term name="canvas-controls">कैनवास नियंत्रण</term>
     <term name="canvas-height">कैनवास की ऊँचाई</term>
     <term name="canvas-resource-synchronization-failed">कैनवास संसाधनों का समन्वयन विफल हुआ</term>
@@ -160,7 +158,6 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
 पहली तैयारी में कुछ सेकंड लग सकते हैं। तैयारी के दौरान भी बिंदु खिसका सकते हैं। खींचते समय पूर्वावलोकन बिंदु नमूने लेता है; पूरा करते समय गंतव्य पिक्सेल के क्षेत्रफल पर समाकलन होता है। स्रोत में अधिकतम दस लाख पिक्सेल हो सकते हैं। यदि Paint आकार बहुत बड़ा बताए तो छोटी वस्तु चुनें या पहले उसका आकार घटाएँ।</term>
     <term name="choose-hole">छेद चुनें</term>
     <term name="choose-lift-wheel-to-move-without">बिना चित्र बनाए खिसकाने के लिए पहिया उठाएँ चुनें। अंबर रंग की सीमा बताती है कि पहिया पटरी से बाहर है। पहिए को गाइड पर रखें, फिर चलाएँ चुनें। पैमाना पूरे उपकरण का आकार बदलता है। Escape खिसकाना या आकार बदलना रद्द करता है।</term>
-    <term name="choose-paper-dimensions-larger-than-twice">कागज़ का आकार हाशिये के दोगुने से बड़ा चुनें।</term>
     <term name="choose-path-at-the-right-of">होम के दाईं ओर पथ चुनें। हर कोना रखने के लिए क्लिक करें; अगला खंड अगले क्लिक तक पॉइंटर के साथ चलता है। नीले बिंदु संपादन योग्य जोड़ हैं। बिंदु को दाएँ बटन से खींचने पर उससे जुड़ी सभी शाखाएँ साथ चलती हैं।
 
 पथ बढ़ाते समय किसी पिछले जोड़ पर क्लिक करने से वापस जुड़कर वर्तमान क्रम समाप्त होता है। वहीं दूसरी शाखा शुरू करने के लिए फिर क्लिक करें। खाली कैनवास पर दायाँ क्लिक वर्तमान क्रम समाप्त करता है; फिर कहीं और क्लिक करके अलग क्रम शुरू करें। केवल पहला एंकर मौजूद हो तो दायाँ क्लिक उसे और अधूरी रेखा को हटा देता है। नए क्रम पुराने क्रमों पर चढ़ें तब भी पुराने दिखाई देते हैं। पूर्ववत करें और फिर करें संपादन योग्य ज्यामिति बनाए रखते हैं। Escape या औज़ार बदलने से पथ पूरे होते हैं और सभी नोड मुक्त होते हैं, लेकिन चित्र बना रहता है।
@@ -172,11 +169,11 @@ Microsoft और Windows, Microsoft Corporation के ट्रेडमार�
 पथ &gt; मुक्तहस्त आकृति में माउस दबाए रखकर निरंतर बाहरी रेखा बना सकते हैं। छोड़ने पर वह बंद होकर वर्तमान किनारा, भराव, मुख्य और Alt सामग्री से बनती है।</term>
     <term name="choose-path-then-enable-edit-nodes">पथ चुनें, फिर «नोड संपादित करें» चालू करके माउस के मुख्य बटन से जोड़ खींचें। किसी मौजूदा वक्र खंड पर क्लिक करने से उसके चौकोर हैंडल दिखेंगे। हल्का सुनहरा रंग बताता है कि क्या खींचा जा सकता है। खाली जगह पर क्लिक करने से कुछ नहीं जुड़ता। हर खिंचाव एक पूर्ववत चरण है। फिर से खंड जोड़ने के लिए «नोड संपादित करें» बंद करें या «पथ जारी रखें» चुनें।</term>
     <term name="choose-replacements-individually">प्रतिस्थापन अलग-अलग चुनें</term>
-    <term name="choose-settings-canvas-controls-to-draw">पॉइंटर बटन दबाए बिना चित्र बनाने के लिए सेटिंग &gt; कैनवास नियंत्रण चुनें। मूल चित्र के पिक्सेल में कैनवास X और कैनवास Y दर्ज करें, फिर स्थान पर जाएँ चुनें। मुख्य क्लिक और Alt क्लिक एक-एक क्लिक करते हैं। स्ट्रोक शुरू करें, दिशा बटन और स्ट्रोक पूरा करें से लगातार निशान बनता है; चरण (पिक्सेल) हर गति का अंतर तय करता है। आकृति सीमित करें और केंद्र से बनाएँ दबाकर रखी जाने वाली संशोधक कुंजियों की जगह लेते हैं। कैनवास पर फ़ोकस होने पर तीर कुंजियाँ चित्रण स्थान बदलती हैं और Space क्लिक करता है। पूर्ववत करें आखिरी पूरा निशान हटाता है।
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">पॉइंटर बटन दबाए बिना चित्र बनाने के लिए सेटिंग &gt; कैनवास नियंत्रण चुनें। मूल चित्र के पिक्सेल में कैनवास X और कैनवास Y दर्ज करें, फिर स्थान पर जाएँ चुनें। मुख्य क्लिक और Alt क्लिक एक-एक क्लिक करते हैं। स्ट्रोक शुरू करें, दिशा बटन और स्ट्रोक पूरा करें से लगातार निशान बनता है; चरण (पिक्सेल) हर गति का अंतर तय करता है। आकृति सीमित करें और केंद्र से बनाएँ दबाकर रखी जाने वाली संशोधक कुंजियों की जगह लेते हैं। कैनवास पर फ़ोकस होने पर तीर कुंजियाँ चित्रण स्थान बदलती हैं और Space क्लिक करता है। पूर्ववत करें आखिरी पूरा निशान हटाता है।
 
 कीबोर्ड या सुलभता कार्रवाई से पिन का आकार सक्रिय करके पिन को चुने हुए छेद, या पहले खाली छेद में रखें। पिनों में रंग भरें स्याही भरता है। पैटर्न कैनवास पर तीर कुंजियाँ पिक्सेल चुनती हैं, Space काला और Enter सफ़ेद रंगता है।
 
-सेटिंग में भाषा चुनकर Plan Paint दोबारा शुरू करें। सिस्टम की भाषा इस्तेमाल करें ऑपरेटिंग सिस्टम की भाषा प्राथमिकता सूची मानता है। अंग्रेज़ी अनुप्रयोग में अंतर्निर्मित है और अनुवाद फ़ाइल न होने पर भी उपलब्ध रहती है। अनुवाद फ़ाइलें languages फ़ोल्डर में रहती हैं।</term>
+सेटिंग में भाषा चुनें; सेटिंग बंद होते ही इंटरफ़ेस उस भाषा में बदल जाता है। सिस्टम की भाषा इस्तेमाल करें ऑपरेटिंग सिस्टम की भाषा प्राथमिकता सूची मानता है। अंग्रेज़ी अनुप्रयोग में अंतर्निर्मित है और अनुवाद फ़ाइल न होने पर भी उपलब्ध रहती है। अनुवाद फ़ाइलें languages फ़ोल्डर में रहती हैं।</term>
     <term name="choose-stamp-at-the-right-of">होम के दाईं ओर स्टैम्प चुनें। स्टैम्प औज़ार खोलकर 39 मास्क में से एक चुनें: तारे, तीर, दिल, कथन-बुलबुले, वक्र तथा मूल वृत्त, कैप्सूल, वर्ग और आयत। चौड़ाई और ऊँचाई तय करें। पॉइंटर के नीचे की सीमा बताती है कि कौन-सा भाग लिया जाएगा। चित्र के किसी भाग पर एक बार क्लिक करके स्टैम्प भरें। मूल भाग चित्र में बना रहता है।
 
 अब दूसरी जगहों पर क्लिक करके बार-बार छापें, या नमूने से लगातार रंगने के लिए दबाकर खींचें। R स्टैम्प को घड़ी की दिशा में 15 डिग्री घुमाता है; Shift+R उलटी दिशा में। + उसे बड़ा और - छोटा करता है। ये कुंजियाँ स्टैम्प बदलती हैं, कैनवास नहीं।
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton और Titan One साथ दिए गए पो�
     <term name="clipboard">क्लिपबोर्ड</term>
     <term name="clone-exactly">सटीक क्लोन</term>
     <term name="close">बंद करें</term>
-    <term name="close-paint-help">Paint सहायता बंद करें</term>
     <term name="cloud-callout">बादल जैसा कथन-बुलबुला</term>
     <term name="cobblestones">पत्थर की सड़क</term>
     <term name="color">रंग</term>
@@ -463,7 +459,29 @@ PNG, JPEG, प्रत्यक्ष-रंग BMP, असंपीड़ि�
     <term name="heart">दिल</term>
     <term name="height">ऊँचाई</term>
     <term name="height-px">ऊँचाई (px)</term>
-    <term name="hello-a-picture-can-begin-with">नमस्ते! एक चित्र छोटी-सी लकीर से शुरू हो सकता है। यह मार्गदर्शिका बताती है कि कहाँ क्लिक करें और फिर से कैसे कोशिश करें। इसे बंद करने के लिए ऊपर बाएँ × या रिबन के दाएँ किनारे पर ? क्लिक करें। F1 भी इसे दिखाता या छिपाता है।</term>
+    <term name="hello-a-picture-can-begin-with">नमस्ते! एक चित्र छोटी-सी लकीर से शुरू हो सकता है। यह मार्गदर्शिका बताती है कि कहाँ क्लिक करें और फिर से कैसे कोशिश करें। इसे बंद करने के लिए इसका बंद करें बटन × या रिबन के दाएँ किनारे पर ? क्लिक करें। F1 भी इसे दिखाता या छिपाता है।</term>
+    <term name="help-back" origin="model">पीछे</term>
+    <term name="help-caution" origin="model">सावधानी</term>
+    <term name="help-close" origin="model">सहायता बंद करें</term>
+    <term name="help-contents" origin="model">विषय-सूची</term>
+    <term name="help-dock" origin="model">डॉक करें</term>
+    <term name="help-find" origin="model">ढूँढें</term>
+    <term name="help-find-in-page" origin="model">पृष्ठ में ढूँढें</term>
+    <term name="help-forward" origin="model">आगे</term>
+    <term name="help-hide" origin="model">छिपाएँ</term>
+    <term name="help-index" origin="model">अनुक्रमणिका</term>
+    <term name="help-more" origin="model">और...</term>
+    <term name="help-note" origin="model">नोट</term>
+    <term name="help-nothing-found" origin="model">कुछ नहीं मिला।</term>
+    <term name="help-page-could-not-be-printed" origin="model">पृष्ठ प्रिंट नहीं हो सका।</term>
+    <term name="help-page-of" origin="model">पृष्ठ {0} / {1}</term>
+    <term name="help-search-help" origin="model">सहायता में खोजें</term>
+    <term name="help-search-results" origin="model">खोज परिणाम</term>
+    <term name="help-show" origin="model">दिखाएँ</term>
+    <term name="help-show-me" origin="model">मुझे दिखाएँ</term>
+    <term name="help-tip" origin="model">सुझाव</term>
+    <term name="help-type-a-keyword" origin="model">कोई कीवर्ड लिखें</term>
+    <term name="help-window" origin="model">विंडो</term>
     <term name="hex">हेक्स</term>
     <term name="hexagon">षट्भुज</term>
     <term name="hexagon-360">षट्भुज 360</term>
@@ -521,7 +539,7 @@ PNG, JPEG, प्रत्यक्ष-रंग BMP, असंपीड़ि�
     <term name="laid-paper">रेशेदार धारीदार कागज़</term>
     <term name="language">भाषा</term>
     <term name="language-and-accessible-drawing">भाषा और सुलभ चित्रण</term>
-    <term name="language-changes-take-effect-after-restarting">भाषा बदलने का प्रभाव Plan Paint दोबारा शुरू करने पर होगा।</term>
+    <term name="language-pack-could-not-be-had" origin="model">भाषा पैक लोड नहीं हो सका; भाषा पहले जैसी ही रहेगी।</term>
     <term name="leaf">पत्ता</term>
     <term name="leave-atlas">एटलस छोड़ें</term>
     <term name="left-arrow">बायाँ तीर</term>
@@ -605,6 +623,7 @@ PNG, JPEG, प्रत्यक्ष-रंग BMP, असंपीड़ि�
     <term name="oil">तेल रंग</term>
     <term name="oil-brush">तेल रंग ब्रश</term>
     <term name="ok">ठीक</term>
+    <term name="oklab-lightness" origin="model">OKLab चमक</term>
     <term name="one-or-more">एक या अधिक</term>
     <term name="opacity">अपारदर्शिता</term>
     <term name="opacity-percent">अपारदर्शिता %</term>
@@ -663,9 +682,19 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="paint-help-f1">Paint सहायता (F1)</term>
     <term name="paint-load">रंग की मात्रा</term>
     <term name="palette">पैलेट</term>
+    <term name="palette-afterglow" origin="model">सांध्य आभा</term>
+    <term name="palette-arcade" origin="model">आर्केड</term>
+    <term name="palette-bordeaux" origin="model">बोर्डो</term>
+    <term name="palette-camo" origin="model">कैमो</term>
     <term name="palette-conversion">पैलेट रूपांतरण</term>
     <term name="palette-ellipsis">पैलेट…</term>
     <term name="palette-entries">पैलेट प्रविष्टियाँ</term>
+    <term name="palette-glue" origin="model">गोंद</term>
+    <term name="palette-lagoon" origin="model">लैगून</term>
+    <term name="palette-ochre" origin="model">गेरू</term>
+    <term name="palette-phosphor" origin="model">फॉस्फर</term>
+    <term name="palette-porcelain" origin="model">चीनी मिट्टी</term>
+    <term name="palette-royal" origin="model">शाही</term>
     <term name="paper-color">कागज़ का रंग</term>
     <term name="paper-size-and-margins-in-millimetres">कागज़ का आकार और हाशिये मिलीमीटर में हैं। चित्र बीच में समाने लायक रखा जाता है।</term>
     <term name="paper-texture">कागज़ की बनावट</term>
@@ -694,6 +723,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="phase">चरण</term>
     <term name="pick-on-canvas">कैनवास पर चुनें</term>
     <term name="pile-sheet-depth-mm">रोएँ / परत की गहराई (mm)</term>
+    <term name="pill" origin="model">कैप्सूल</term>
     <term name="pink-border-image-bounds-pixels-outside">गुलाबी सीमा: चित्र की सीमा। बाहर के पिक्सेल कटेंगे।</term>
     <term name="pixels">पिक्सेल</term>
     <term name="pixels-fragment"> पिक्सेल</term>
@@ -753,6 +783,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="print-preview">प्रिंट पूर्वावलोकन</term>
     <term name="print-preview-ellipsis">प्रिंट पूर्वावलोकन…</term>
     <term name="printer">प्रिंटर</term>
+    <term name="printing-is-not-available" origin="model">इस कंप्यूटर में कोई प्रिंट सेवा नहीं है।</term>
     <term name="production">उत्पादन</term>
     <term name="properties">गुण…</term>
     <term name="protect-body">भीतरी भाग सुरक्षित करें</term>
@@ -892,6 +923,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="set-source">स्रोत तय करें</term>
     <term name="settings">सेटिंग</term>
     <term name="settings-ellipsis">सेटिंग…</term>
+    <term name="settings-store-could-not-save" origin="model">सेटिंग भंडार में सेटिंग सहेजी नहीं जा सकीं।</term>
     <term name="shadow">छाया</term>
     <term name="shape">आकृति</term>
     <term name="shapes">आकृतियाँ</term>
@@ -937,6 +969,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="spray-can">स्प्रे कैन</term>
     <term name="sprite-grid">स्प्राइट ग्रिड…</term>
     <term name="sprite-sheet-grid">स्प्राइट शीट ग्रिड</term>
+    <term name="square" origin="model">वर्ग</term>
     <term name="square-288">वर्ग 288</term>
     <term name="square-48">वर्ग 48</term>
     <term name="stabilizer">स्ट्रोक स्थिरीकरण</term>
@@ -988,6 +1021,7 @@ SVG आयात पर रास्टर बनता है। AVIF और ma
     <term name="the-margins-must-leave-room-for">हाशियों के बाद चित्र के लिए जगह बचनी चाहिए।</term>
     <term name="the-name-plan-paint">Plan Paint नाम</term>
     <term name="the-native-dialog-service-could-not">नेटिव संवाद सेवा अनुरोध पूरा नहीं कर सकी</term>
+    <term name="the-picture-could-not-be-printed" origin="model">चित्र प्रिंट नहीं हो सका।</term>
     <term name="the-stamp-is-still-preparing-try">स्टैम्प अभी तैयार हो रहा है। पूरा होने पर दोबारा ढालने का प्रयास करें।</term>
     <term name="the-stamp-preview-exceeds-the-display">स्टैम्प पूर्वावलोकन प्रदर्शन संसाधन बजट से बड़ा है।</term>
     <term name="the-transform-preview-exceeds-the-display">रूपांतरण पूर्वावलोकन प्रदर्शन संसाधन बजट से बड़ा है।</term>
@@ -1034,6 +1068,7 @@ Plan Paint PolyForm Noncommercial License 1.0.0 के अंतर्गत ल
     <term name="undo">पूर्ववत करें</term>
     <term name="undo-ctrl-command-z">पूर्ववत करें (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">अधूरी कलाकृति पुनर्प्राप्त की जा सकती है: फ़ाइल &gt; अधूरी कलाकृति पुनर्प्राप्त करें…</term>
+    <term name="unknown" origin="model">अज्ञात</term>
     <term name="unset-guide">गाइड हटाएँ</term>
     <term name="untitled">बिना शीर्षक</term>
     <term name="up">ऊपर</term>

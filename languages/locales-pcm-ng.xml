@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Billiard green</term>
     <term name="bitmap-images">Bitmap pictures</term>
     <term name="black-and-white">Black and white</term>
-    <term name="blank-uses-the-cups-default-printer">If you leave am empty, e go use CUPS default printer.</term>
     <term name="blue">Blue</term>
     <term name="blur">Blur</term>
     <term name="bold">Bold</term>
@@ -113,6 +112,7 @@ Sponsor: Rainstar</term>
     <term name="brushes">Brushes</term>
     <term name="burst">Burst</term>
     <term name="buttons">Buttons</term>
+    <term name="bytes-fragment" origin="model"> bytes</term>
     <term name="calligraphy-1">Calligraphy 1</term>
     <term name="calligraphy-2">Calligraphy 2</term>
     <term name="calligraphy-brush-1">Calligraphy brush 1</term>
@@ -120,9 +120,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Cancel</term>
     <term name="cancelled">E cancel</term>
     <term name="cannot-create-a-desktop-service-channel">E no fit create desktop service channel.</term>
-    <term name="cannot-create-a-temporary-print-file">E no fit create temporary print file.</term>
     <term name="cannot-read-custom-pattern">E no fit read custom pattern</term>
-    <term name="cannot-write-the-print-job">E no fit write print job.</term>
     <term name="canvas-controls">Canvas controls</term>
     <term name="canvas-height">Canvas height</term>
     <term name="canvas-resource-synchronization-failed">Canvas resource synchronization no work</term>
@@ -160,7 +158,6 @@ Choose Bézier or Arc place starting line with two clicks (or drag if drag optio
 First preparation fit take some seconds. You fit move knobs while e dey prepare. Drag previews use point samples; finishing integrate destination pixel areas. Source fit get at most one million pixels. Select smaller object or resize am first if Paint talk say e too big.</term>
     <term name="choose-hole">Choose hole</term>
     <term name="choose-lift-wheel-to-move-without">Choose Lift wheel to move wheel without drawing. Amber outline mean say wheel no dey for track. Put wheel for guide, then choose Operate. Scale dey change the whole tool size. Escape dey cancel move or size change.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Choose paper size wey pass margin times two.</term>
     <term name="choose-path-at-the-right-of">Choose Path for right side of Home. Click place each corner; next segment go follow pointer till you click. Blue dots show junctions wey you fit edit. Right-drag dot move am with every branch wey share that junction.
 
 As you dey extend one run, click any earlier junction join back and end the run. Click again start another branch there. Right-click empty canvas finish current run, then click elsewhere start separate run. If only first anchor dey, right-click go remove am and pending line. Earlier runs go still show when new ones overlap. Undo and Redo keep geometry editable. Escape or changing tool finish paths and release all nodes but leave drawing for place.
@@ -172,11 +169,11 @@ Path &gt; Swap segment get Bézier and Arc. Choose one, click active segment bet
 Path &gt; Free-hand shape let you draw continuous outline as you hold mouse button. Release close and paint am with current Edge, Fill, Primary and Alt materials.</term>
     <term name="choose-path-then-enable-edit-nodes">Choose Path, then turn on «Edit nodes» to drag junctions with the main mouse button. Click one curved segment wey dey already to show im square handles. Light-gold highlight go show wetin you fit drag. Click for empty space no go add anything. Each drag na one Undo step. Turn off «Edit nodes» or choose «Continue path» to start to add segments again.</term>
     <term name="choose-replacements-individually">Choose replacement one by one</term>
-    <term name="choose-settings-canvas-controls-to-draw">Choose Settings &gt; Canvas controls draw without holding pointer button. Enter Canvas X and Canvas Y with original picture pixels, then choose Move to position. Primary click and Alt click do one click. Start stroke, movement buttons and Finish stroke draw continuous mark; Step (pixels) control each move. Limit shape and Draw from centre replace modifier keys wey you for hold down. When canvas get focus, arrow keys move drawing position and Space click. Undo remove last mark wey complete.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">Choose Settings &gt; Canvas controls draw without holding pointer button. Enter Canvas X and Canvas Y with original picture pixels, then choose Move to position. Primary click and Alt click do one click. Start stroke, movement buttons and Finish stroke draw continuous mark; Step (pixels) control each move. Limit shape and Draw from centre replace modifier keys wey you for hold down. When canvas get focus, arrow keys move drawing position and Space click. Undo remove last mark wey complete.
 
 Activate peg size with keyboard or accessibility action place peg for selected socket, or first empty socket. Fill pegs load ink. For pattern canvas, arrow keys choose pixel, Space paint black and Enter paint white.
 
-Choose Language for Settings and restart Plan Paint apply am. Use system language follow operating system preference list. English dey built inside app and still dey available if translation file no dey. Translation files dey inside languages folder.</term>
+Choose Language for Settings; di screen go change to am as Settings close. Use system language follow operating system preference list. English dey built inside app and still dey available if translation file no dey. Translation files dey inside languages folder.</term>
     <term name="choose-stamp-at-the-right-of">Choose Stamp for right of Home. Open Stamp tools choose one of 39 masks, including stars, arrows, hearts, callouts, curves and original circle, pill, square and rectangle. Choose width and height. Outline under pointer show wetin you go lift. Click once for part of picture load stamp. Original go remain for page.
 
 Now click other places print copies, or hold and drag scrub with sample. R turn stamp 15 degrees clockwise; Shift+R turn other way. + make am bigger and - smaller. These keys change stamp, no be canvas.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton and Titan One na poster fonts wey come with app. Ou
     <term name="clipboard">Clipboard</term>
     <term name="clone-exactly">Clone exactly</term>
     <term name="close">Close</term>
-    <term name="close-paint-help">Close Paint Help</term>
     <term name="cloud-callout">Cloud callout</term>
     <term name="cobblestones">Paving stones</term>
     <term name="color">Colour</term>
@@ -463,7 +459,29 @@ Drag rotation handle turn am. Shift snap to 15°. Escape unselect.</term>
     <term name="heart">Heart</term>
     <term name="height">Height</term>
     <term name="height-px">Height (px)</term>
-    <term name="hello-a-picture-can-begin-with">Hello! One small mark fit start picture. This guide go show you where to click and how to try again. Close this book with × for top-left, or click ? button for right end of ribbon. F1 fit hide or show am too.</term>
+    <term name="hello-a-picture-can-begin-with">Hello! One small mark fit start picture. This guide go show you where to click and how to try again. Close this book with im close box (×), or click ? button for right end of ribbon. F1 fit hide or show am too.</term>
+    <term name="help-back" origin="model">Go back</term>
+    <term name="help-caution" origin="model">Take care</term>
+    <term name="help-close" origin="model">Close help</term>
+    <term name="help-contents" origin="model">Wetin dey inside</term>
+    <term name="help-dock" origin="model">Dock am</term>
+    <term name="help-find" origin="model">Find</term>
+    <term name="help-find-in-page" origin="model">Find for dis page</term>
+    <term name="help-forward" origin="model">Go front</term>
+    <term name="help-hide" origin="model">Hide am</term>
+    <term name="help-index" origin="model">Index</term>
+    <term name="help-more" origin="model">More...</term>
+    <term name="help-note" origin="model">Note</term>
+    <term name="help-nothing-found" origin="model">We no find anything.</term>
+    <term name="help-page-could-not-be-printed" origin="model">E no fit print di page.</term>
+    <term name="help-page-of" origin="model">Page {0} of {1}</term>
+    <term name="help-search-help" origin="model">Find for help</term>
+    <term name="help-search-results" origin="model">Wetin search find</term>
+    <term name="help-show" origin="model">Show am</term>
+    <term name="help-show-me" origin="model">Show me</term>
+    <term name="help-tip" origin="model">Tip</term>
+    <term name="help-type-a-keyword" origin="model">Type one keyword</term>
+    <term name="help-window" origin="model">Window</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Hexagon</term>
     <term name="hexagon-360">Hexagon 360</term>
@@ -521,7 +539,7 @@ Drag rotation handle turn am. Shift snap to 15°. Escape unselect.</term>
     <term name="laid-paper">Laid paper</term>
     <term name="language">Language</term>
     <term name="language-and-accessible-drawing">Language and drawing wey everybody fit use</term>
-    <term name="language-changes-take-effect-after-restarting">Language change go work after you restart Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">E no fit load di language pack; di language go stay as e be.</term>
     <term name="leaf">Leaf</term>
     <term name="leave-atlas">Leave atlas</term>
     <term name="left-arrow">Left arrow</term>
@@ -605,6 +623,7 @@ Tile get own Undo and Redo, and e save for next launch. Return to main canvas re
     <term name="oil">Oil</term>
     <term name="oil-brush">Oil brush</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">OKLab lightness</term>
     <term name="one-or-more">One or more</term>
     <term name="opacity">How solid e be</term>
     <term name="opacity-percent">Opacity %</term>
@@ -663,9 +682,19 @@ Move support by dragging body; red close button remove am. Remove insert clear p
     <term name="paint-help-f1">Paint Help (F1)</term>
     <term name="paint-load">Paint amount</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow" origin="model">Afterglow</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Camo</term>
     <term name="palette-conversion">Palette conversion</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Palette entries</term>
+    <term name="palette-glue" origin="model">Gum</term>
+    <term name="palette-lagoon" origin="model">Lagoon</term>
+    <term name="palette-ochre" origin="model">Ochre</term>
+    <term name="palette-phosphor" origin="model">Phosphor</term>
+    <term name="palette-porcelain" origin="model">Porcelain</term>
+    <term name="palette-royal" origin="model">Royal</term>
     <term name="paper-color">Paper colour</term>
     <term name="paper-size-and-margins-in-millimetres">Paper size and margins na millimetres. Picture go centre and fit.</term>
     <term name="paper-texture">Paper texture</term>
@@ -694,6 +723,7 @@ Move support by dragging body; red close button remove am. Remove insert clear p
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Pick for canvas</term>
     <term name="pile-sheet-depth-mm">Pile / sheet depth (mm)</term>
+    <term name="pill" origin="model">Pill</term>
     <term name="pink-border-image-bounds-pixels-outside">Pink border na image boundary. Pixels outside go cut off.</term>
     <term name="pixels">Pixels</term>
     <term name="pixels-fragment"> pixels</term>
@@ -753,6 +783,7 @@ Palette button cycle Basic, Custom and Themed. Custom get 29 saved colours and T
     <term name="print-preview">Print preview</term>
     <term name="print-preview-ellipsis">Print preview…</term>
     <term name="printer">Printer</term>
+    <term name="printing-is-not-available" origin="model">Dis computer no get printing service.</term>
     <term name="production">Production</term>
     <term name="properties">Properties…</term>
     <term name="protect-body">Protect body</term>
@@ -892,6 +923,7 @@ Guide, drafting triangle beside Path, protect artwork without entering picture. 
     <term name="set-source">Set source</term>
     <term name="settings">Settings</term>
     <term name="settings-ellipsis">Settings…</term>
+    <term name="settings-store-could-not-save" origin="model">E no fit save di settings for di settings store.</term>
     <term name="shadow">Shadow</term>
     <term name="shape">Shape</term>
     <term name="shapes">Shapes</term>
@@ -937,6 +969,7 @@ Snapshot: </term>
     <term name="spray-can">Spray can</term>
     <term name="sprite-grid">Sprite grid…</term>
     <term name="sprite-sheet-grid">Sprite sheet grid</term>
+    <term name="square" origin="model">Square</term>
     <term name="square-288">Square 288</term>
     <term name="square-48">Square 48</term>
     <term name="stabilizer">Stabilizer</term>
@@ -988,6 +1021,7 @@ Lighting and dye na part of the texture.</term>
     <term name="the-margins-must-leave-room-for">Margins must leave space for picture.</term>
     <term name="the-name-plan-paint">The name Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Native dialog service no fit complete request</term>
+    <term name="the-picture-could-not-be-printed" origin="model">E no fit print di picture.</term>
     <term name="the-stamp-is-still-preparing-try">Stamp still dey prepare. Try reshape after e finish.</term>
     <term name="the-stamp-preview-exceeds-the-display">Stamp preview pass display resource limit.</term>
     <term name="the-transform-preview-exceeds-the-display">Transform preview pass display resource limit.</term>
@@ -1034,6 +1068,7 @@ Your pictures na your own. No account, subscription, advertisement or upload ser
     <term name="undo">Undo</term>
     <term name="undo-ctrl-command-z">Undo (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Artwork wey never finish fit recover: File &gt; Recover artwork wey never finish…</term>
+    <term name="unknown" origin="model">Nobody know am</term>
     <term name="unset-guide">Remove guide</term>
     <term name="untitled">No title</term>
     <term name="up">Up</term>

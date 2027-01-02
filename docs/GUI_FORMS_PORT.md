@@ -1,8 +1,8 @@
 # Plan Paint native build
 
-Plan Paint consumes the standalone [GUI.Forms repository](https://github.com/malkuth-software/gui_forms)
-at the revision in `third_party/gui-forms.lock.json`. This lock also records the
-provider's tested cache release and the SHA-256 of each platform archive.
+Plan Paint links the prebuilt SDK of a green [GUI.Forms](https://github.com/malkuth-software/gui_forms)
+build at or above the minimum version in `devkit.toml`, resolved by the GUI.Forms
+devkit's harness (`.devkit/`, pinned by `harness.lock`).
 Application sources link `GUIForms::Application`; its shared `GUIForms::Threading`
 dependency is shipped alongside it. Never also link static Core, Controls or
 Drawing into the native application.
@@ -31,35 +31,40 @@ and Windows do.
 
 | Platform | Compiler distribution | Build/runtime contract |
 | --- | --- | --- |
-| Windows x64 | LLVM 23.1.7's own windows-msvc archive (template_harness `windows_toolchain.json`) | Windows 10, x86_64-pc-windows-msvc on STXlib's own runtime with static libc++ |
-| macOS arm64 | Homebrew llvm@23 | macOS 14 target with GUI.Forms' matched LLVM runtime |
-| Linux x64 / arm64 | LLVM's own 23.1.7 release archive (template_harness `harness/linux_llvm.py`) on Ubuntu 24.04 | Ubuntu 24.04 system ABI, X11/XWayland |
+| Windows x64 | LLVM 23.1.7's own windows-msvc archive (the devkit harness's `windows_toolchain.json`) | Windows 10, x86_64-pc-windows-msvc on STXlib's own runtime with static libc++ |
+| macOS arm64 | LLVM's own 23.1.7 release archive on the Linux build host, STXlib's `cmake/macos-from-linux.cmake` | macOS 14 target with the runtimes STXlib builds from its declarations |
+| Linux x64 / arm64 | LLVM's own 23.1.7 release archive (the devkit harness's `harness/linux_llvm.py`) on Ubuntu 24.04 | Ubuntu 24.04 system ABI, X11/XWayland |
 
 Put the selected compiler first in PATH and use `clang`/`clang++` for C,
 C++ and Objective-C++. A new compiler requires a fresh build directory.
 No MinGW, MSYS2, Visual C++ tools or Windows SDK headers enter the Windows build.
 
-Windows CI restores the tools template_harness pins in
-`harness/windows_toolchain.json` (LLVM's, CMake's, Ninja's and ccache's own
-release archives, checked by size and sha256) with its
+Windows CI restores the tools the devkit harness pins in
+`harness/harness/windows_toolchain.json` (LLVM's, CMake's, Ninja's and
+ccache's own release archives, checked by size and sha256) with the devkit's
 `.github/actions/windows-tools`, and runs the steps on the runner's Git Bash.
 Meson and NASM, which dav1d's build needs, are their projects' own release
 files pinned by size and sha256 in `scripts/windows_build_tools.json`
 (`scripts/windows_build_tools.py restore`).
 
-The build tools shared with the other Malkuth products (the Windows toolchain
-extraction, the macOS runtime builder and validators, and the LLVM 23 CMake
-toolchain file) come from `template_harness` at the commit `harness.lock`
-pins, checked out at `template_harness/` inside the checkout:
+GUI.Forms is pinned by a minimum version in `devkit.toml` (major, `minimum`
+and `minimum_revision`). The build tools shared with the other Malkuth
+products (the GUI.Forms resolver, the build guard, the toolchain extraction,
+the runtime builders and validators, and the LLVM 23 CMake toolchain file)
+come from the GUI.Forms devkit, `gui_forms_devkit`, at the commit
+`harness.lock` pins, checked out at `.devkit/` inside the checkout;
+`harness.toml` is Plan Paint's project file for its tools. The resolver takes
+the newest green GUI.Forms build at or above the pin and unpacks its SDK at
+`.sdk/gui-forms-sdk`; the build links it and compiles none of GUI.Forms.
+On Windows the toolchain is GUI.Forms' own-runtime one at the resolved
+commit (the devkit's `.github/actions/windows-own-runtime`), passed to the
+recipe as `PAINT_TOOLCHAIN`:
 
 ```sh
-git clone https://github.com/malkuth-software/template_harness.git template_harness
-python3 template_harness/harness/lock.py checkout template_harness
-```
-
-```sh
-python3 scripts/fetch-gui-forms.py
-python3 scripts/restore-toolkit-cache.py windows-x64
+git clone https://github.com/malkuth-software/gui_forms_devkit.git .devkit
+python3 .devkit/harness/harness/lock.py checkout .devkit
+python3 .devkit/harness/harness/resolve_gui_forms.py resolve --devkit devkit.toml --workspace .
+python3 .devkit/harness/harness/resolve_gui_forms.py fetch --platform windows-x64 --workspace .
 sh scripts/native-build.sh configure windows-x64
 cmake --build .build/native/app --parallel 2
 cmake --build .build/native/app --target check
@@ -67,33 +72,33 @@ cmake --build .build/native/app --target paint-package
 python3 scripts/smoke-package.py dist/PlanPaint/plan-paint.exe
 ```
 
-The source fetcher refuses an existing checkout with a different revision or
-tracked modifications. The cache importer verifies both the locked archive
-digest and its source revision before extraction. A missing release or GitHub
-CLI is a cache miss; a corrupt or mismatched payload is rejected. The toolkit
-source is still compiled and Paint's own tests always run.
+`scripts/check_pins.py` checks the pins: `devkit.toml` and `harness.lock`
+are well formed, no source pin of GUI.Forms is left, and every GUI.Forms
+checkout in a workflow takes the resolved revision. The browser build
+(`.github/workflows/web.yml`) is the one place GUI.Forms compiles: no web SDK
+is published, so `scripts/fetch-gui-forms.py` checks GUI.Forms' source out
+at the resolved commit, with `template_harness` beside it at GUI.Forms' own
+`harness.lock` commit.
 
 The shared `scripts/native-build.sh` recipe accepts `configure`, `build`,
 `test`, `package` or `all`, followed by a platform name from the table
 (`windows-x64`, `macos-arm64`, `linux-x64`, `linux-arm64`). `PAINT_BUILD_DIR`
 selects an alternative build directory and `BUILD_JOBS` controls concurrency.
-The `ci-*.sh` wrappers call this same recipe. The workflow supplies dependencies,
-imports the provider cache, caches fetched dependency sources and Skia, then
-saves compiler objects immediately after a successful build.
+The `ci-*.sh` wrappers call this same recipe. The workflow supplies dependencies
+and the SDK, caches fetched dependency sources, then saves compiler objects
+immediately after a successful build.
 Its `Plan Paint CI summary` job always reports and passes only when every
 other job passed; it is the check branch protection requires.
 
-Before configuring macOS or Linux, fetch and build the toolkit's CPU Skia
-archive into `gui_forms/third_party/skia/out/paint`, using
-`third_party/build_skia_cpu.sh` or `third_party/build_skia_cpu_linux.sh`.
 The [workflow](../.github/workflows/build.yml) contains the complete commands.
 Linux tests and the packaged startup check run under Xvfb.
 
-On macOS set `GUI_FORMS_LLVM_RUNTIME` to
-`$PWD/.build/toolchain/llvm-23.1.7-macos14` before importing the cache.
-The importer uses the harness's runtime validator and rebuilds from its
-pinned LLVM source when necessary. Homebrew's prebuilt libc++ is not the
-application runtime. Packaging follows the dependency closure, copies the
+macOS arm64 is built on the Linux build host against the macOS SDK, with
+STXlib's `cmake/macos-from-linux.cmake`, the runtimes STXlib builds from its
+generated declarations at `.build/toolchain/llvm-23.1.7-macos14`
+(GUI.Forms' `tools/macos_cross.py prepare` at the resolved commit) and the
+build-time tools of the linux-x64 SDK; a Mac then packages the tree.
+Homebrew's prebuilt libc++ is not the application runtime. Packaging follows the dependency closure, copies the
 runtime notices and rejects binaries whose minimum exceeds macOS 14.
 Codec libraries must also satisfy that minimum; a successful build on a
 newer machine alone does not establish macOS 14 compatibility.
@@ -222,3 +227,9 @@ publishing. It rejects conflicting tags, leaves existing public releases
 unchanged, and skips a main run superseded by a newer commit. Only this job
 receives repository write permission. The latest release link always leads to
 the current published downloads.
+
+## In-house builds
+
+`python3 scripts/build_in_house.py` builds and packages Plan Paint for every target in turn, and `--target <target>` for one; a target that fails is named and the others go on, and the command then fails. It takes the GUI.Forms SDK for `third_party/gui-forms.lock.json` from the build host's tapeouts and, when it is missing, builds it first, which compiles only what changed since the kept build (template_harness `docs/tapeout-setup.md` sets the host up). The application's own build fails if a GUI.Forms, stx or STXlib source was compiled. The packages go to `dist/<target>`, with `tapeout.json` naming what they were made from. Targets are `linux-x64`, `linux-arm64`, `macos-arm64` and `windows-x64`. For macOS the output is one `*.macos-input.tar.gz` for each application, not yet signed: template_harness's `harness/macos_release.py send` puts it on the draft release, and the workflow `macos-package.yml` signs it and makes the packages with Apple's tools.
+
+It needs a template_harness checkout that has `harness/tapeout_app.py` (in or beside this checkout, or named by `HARNESS_TAPEOUT_TOOLS`) and this host's tapeout configuration; template_harness's `docs/adopting.md`, "One tapeout for every application", describes both. GitHub's workers use their own workflows.

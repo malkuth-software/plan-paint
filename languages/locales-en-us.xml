@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Billiard green</term>
     <term name="bitmap-images">Bitmap images</term>
     <term name="black-and-white">Black and white</term>
-    <term name="blank-uses-the-cups-default-printer">Blank uses the CUPS default printer.</term>
     <term name="blue">Blue</term>
     <term name="blur">Blur</term>
     <term name="bold">Bold</term>
@@ -113,6 +112,7 @@ Sponsor: Rainstar</term>
     <term name="brushes">Brushes</term>
     <term name="burst">Burst</term>
     <term name="buttons">Buttons</term>
+    <term name="bytes-fragment"> bytes</term>
     <term name="calligraphy-1">Calligraphy 1</term>
     <term name="calligraphy-2">Calligraphy 2</term>
     <term name="calligraphy-brush-1">Calligraphy brush 1</term>
@@ -120,9 +120,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Cancel</term>
     <term name="cancelled">Cancelled</term>
     <term name="cannot-create-a-desktop-service-channel">Cannot create a desktop service channel.</term>
-    <term name="cannot-create-a-temporary-print-file">Cannot create a temporary print file.</term>
     <term name="cannot-read-custom-pattern">Cannot read custom pattern</term>
-    <term name="cannot-write-the-print-job">Cannot write the print job.</term>
     <term name="canvas-controls">Canvas controls</term>
     <term name="canvas-height">Canvas height</term>
     <term name="canvas-resource-synchronization-failed">Canvas resource synchronization failed</term>
@@ -160,7 +158,6 @@ Choose Bézier or Arc and place its starting line with two clicks (or drag it wh
 The first preparation can take a few seconds. You may move knobs while it prepares. Drag previews use point samples; finishing integrates destination pixel areas. A source can contain at most one million pixels. Select a smaller object or resize it first if Paint explains that it is too large.</term>
     <term name="choose-hole">Choose hole</term>
     <term name="choose-lift-wheel-to-move-without">Choose Lift wheel to move without drawing. An amber outline means off track. Place the wheel on the guide, then choose Operate. Scale resizes the apparatus. Escape cancels a move or resize.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Choose paper dimensions larger than twice the margin.</term>
     <term name="choose-path-at-the-right-of">Choose Path at the right of Home. Click to place each corner; the next segment follows the pointer until you click. Blue dots mark editable junctions. Right-drag a dot to move it, including every branch sharing that junction.
 
 While extending a run, click any earlier junction to connect back and end the run. Click again to start another branch there. Right-click empty canvas to finish the current run, then click elsewhere to start a separate run. If only its first anchor exists, right-click discards that anchor and the pending line. Earlier runs remain visible when new ones overlap them. Undo and Redo preserve the editable geometry. Escape or changing tools finishes the paths and releases every node while leaving the drawing in place.
@@ -176,7 +173,7 @@ Path &gt; Freehand shape lets you draw a continuous outline while holding the mo
 
 Activate a peg size with the keyboard or an accessibility action to place a peg in the selected socket, or the first empty socket. Fill pegs loads ink. On the pattern canvas, arrow keys choose a pixel, Space paints black, and Enter paints white.
 
-Choose Language in Settings and restart Plan Paint to apply it. Use system language follows the operating system preference list. English is built into the application and remains available when a translation file is missing. Translation files live in the languages folder.</term>
+Choose Language in Settings; the interface changes to it as soon as Settings closes. Use system language follows the operating system preference list. English is built into the application and remains available when a translation file is missing. Translation files live in the languages folder.</term>
     <term name="choose-stamp-at-the-right-of">Choose Stamp at the right of Home. Open Stamp tools and pick one of 39 masks, including stars, arrows, hearts, callouts, curves and the original circle, pill, square and rectangle. Choose its width and height. The outline under the pointer shows what you will lift. Click once over a part of the picture to load the stamp. The original stays on the page.
 
 Now click in other places to print repeated copies, or hold and drag to scrub with the sample. R turns the stamp 15 degrees clockwise; Shift+R turns it the other way. + makes it bigger and - makes it smaller. These keys change the stamp, not the canvas.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton and Titan One are bundled poster fonts. Outline let
     <term name="clipboard">Clipboard</term>
     <term name="clone-exactly">Clone exactly</term>
     <term name="close">Close</term>
-    <term name="close-paint-help">Close Paint Help</term>
     <term name="cloud-callout">Cloud callout</term>
     <term name="cobblestones">Cobblestones</term>
     <term name="color">Color</term>
@@ -463,7 +459,29 @@ Drag the rotation handle to turn. Shift snaps to 15°. Escape deselects.</term>
     <term name="heart">Heart</term>
     <term name="height">Height</term>
     <term name="height-px">Height (px)</term>
-    <term name="hello-a-picture-can-begin-with">Hello! A picture can begin with one little mark. This guide shows you where to click and how to try again. Close this book with the × at its upper left, or click the ? button at the right edge of the ribbon. F1 also hides or shows it.</term>
+    <term name="hello-a-picture-can-begin-with">Hello! A picture can begin with one little mark. This guide shows you where to click and how to try again. Close this book with its close box (×), or click the ? button at the right edge of the ribbon. F1 also hides or shows it.</term>
+    <term name="help-back">Back</term>
+    <term name="help-caution">Caution</term>
+    <term name="help-close">Close help</term>
+    <term name="help-contents">Contents</term>
+    <term name="help-dock">Dock</term>
+    <term name="help-find">Find</term>
+    <term name="help-find-in-page">Find in page</term>
+    <term name="help-forward">Forward</term>
+    <term name="help-hide">Hide</term>
+    <term name="help-index">Index</term>
+    <term name="help-more">More...</term>
+    <term name="help-note">Note</term>
+    <term name="help-nothing-found">Nothing found.</term>
+    <term name="help-page-could-not-be-printed">The page could not be printed.</term>
+    <term name="help-page-of">Page {0} of {1}</term>
+    <term name="help-search-help">Search help</term>
+    <term name="help-search-results">Search results</term>
+    <term name="help-show">Show</term>
+    <term name="help-show-me">Show me</term>
+    <term name="help-tip">Tip</term>
+    <term name="help-type-a-keyword">Type a keyword</term>
+    <term name="help-window">Window</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Hexagon</term>
     <term name="hexagon-360">Hexagon 360</term>
@@ -521,7 +539,7 @@ Drag the rotation handle to turn. Shift snaps to 15°. Escape deselects.</term>
     <term name="laid-paper">Laid paper</term>
     <term name="language">Language</term>
     <term name="language-and-accessible-drawing">Language and accessible drawing</term>
-    <term name="language-changes-take-effect-after-restarting">Language changes take effect after restarting Plan Paint.</term>
+    <term name="language-pack-could-not-be-had">The language pack could not be loaded; the language stays as it was.</term>
     <term name="leaf">Leaf</term>
     <term name="leave-atlas">Leave atlas</term>
     <term name="left-arrow">Left arrow</term>
@@ -605,6 +623,7 @@ The tile has independent Undo and Redo and is saved for the next launch. Return 
     <term name="oil">Oil</term>
     <term name="oil-brush">Oil brush</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness">OKLab lightness</term>
     <term name="one-or-more">One or more</term>
     <term name="opacity">Opacity</term>
     <term name="opacity-percent">Opacity %</term>
@@ -663,9 +682,19 @@ Move the support by dragging its body; the red close button removes it. Removing
     <term name="paint-help-f1">Paint Help (F1)</term>
     <term name="paint-load">Paint load</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow">Afterglow</term>
+    <term name="palette-arcade">Arcade</term>
+    <term name="palette-bordeaux">Bordeaux</term>
+    <term name="palette-camo">Camo</term>
     <term name="palette-conversion">Palette conversion</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Palette entries</term>
+    <term name="palette-glue">Glue</term>
+    <term name="palette-lagoon">Lagoon</term>
+    <term name="palette-ochre">Ochre</term>
+    <term name="palette-phosphor">Phosphor</term>
+    <term name="palette-porcelain">Porcelain</term>
+    <term name="palette-royal">Royal</term>
     <term name="paper-color">Paper color</term>
     <term name="paper-size-and-margins-in-millimetres">Paper size and margins in millimetres. The image is centered to fit.</term>
     <term name="paper-texture">Paper texture</term>
@@ -694,6 +723,7 @@ Move the support by dragging its body; the red close button removes it. Removing
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Pick on canvas</term>
     <term name="pile-sheet-depth-mm">Pile / sheet depth (mm)</term>
+    <term name="pill">Pill</term>
     <term name="pink-border-image-bounds-pixels-outside">Pink border: image bounds. Pixels outside are clipped.</term>
     <term name="pixels">Pixels</term>
     <term name="pixels-fragment"> pixels</term>
@@ -753,6 +783,7 @@ The palette button cycles Basic, Custom and Themed. Custom has 29 saved colors a
     <term name="print-preview">Print preview</term>
     <term name="print-preview-ellipsis">Print preview…</term>
     <term name="printer">Printer</term>
+    <term name="printing-is-not-available">This computer has no printing service.</term>
     <term name="production">Production</term>
     <term name="properties">Properties…</term>
     <term name="protect-body">Protect body</term>
@@ -892,6 +923,7 @@ Guide, the drafting triangle beside Path, protects artwork without entering the 
     <term name="set-source">Set source</term>
     <term name="settings">Settings</term>
     <term name="settings-ellipsis">Settings…</term>
+    <term name="settings-store-could-not-save">The settings could not be saved to the settings store.</term>
     <term name="shadow">Shadow</term>
     <term name="shape">Shape</term>
     <term name="shapes">Shapes</term>
@@ -937,6 +969,7 @@ Snapshot: </term>
     <term name="spray-can">Spray can</term>
     <term name="sprite-grid">Sprite grid…</term>
     <term name="sprite-sheet-grid">Sprite sheet grid</term>
+    <term name="square">Square</term>
     <term name="square-288">Square 288</term>
     <term name="square-48">Square 48</term>
     <term name="stabilizer">Stabilizer</term>
@@ -988,6 +1021,7 @@ Lighting and dye are part of the texture.</term>
     <term name="the-margins-must-leave-room-for">The margins must leave room for the picture.</term>
     <term name="the-name-plan-paint">The name Plan Paint</term>
     <term name="the-native-dialog-service-could-not">The native dialog service could not complete the request</term>
+    <term name="the-picture-could-not-be-printed">The picture could not be printed.</term>
     <term name="the-stamp-is-still-preparing-try">The stamp is still preparing. Try reshape after it finishes.</term>
     <term name="the-stamp-preview-exceeds-the-display">The stamp preview exceeds the display resource budget.</term>
     <term name="the-transform-preview-exceeds-the-display">The transform preview exceeds the display resource budget.</term>
@@ -1034,6 +1068,7 @@ Your pictures are yours. There is no account, subscription, advertising, or uplo
     <term name="undo">Undo</term>
     <term name="undo-ctrl-command-z">Undo (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Unfinished artwork can be recovered: File &gt; Recover unfinished artwork…</term>
+    <term name="unknown">Unknown</term>
     <term name="unset-guide">Unset guide</term>
     <term name="untitled">Untitled</term>
     <term name="up">Up</term>

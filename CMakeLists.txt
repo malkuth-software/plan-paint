@@ -26,22 +26,93 @@ if(PLAN_PAINT_SMOKE)
   enable_testing()
   find_package(stxlib CONFIG QUIET)
   if(TARGET stxlib::algorithms)
-    add_library(paint_smoke_core STATIC src/image.cpp src/warp.cpp src/canvas_surface.cpp)
+    add_library(paint_smoke_core STATIC src/image.cpp src/pixel_buffer.cpp src/warp.cpp src/canvas_surface.cpp)
     target_include_directories(paint_smoke_core PUBLIC src)
     target_link_libraries(paint_smoke_core PUBLIC stxlib::algorithms)
     add_executable(paint-warp-tests tests/warp_tests.cpp)
     target_link_libraries(paint-warp-tests PRIVATE paint_smoke_core)
     add_test(NAME paint-warp COMMAND paint-warp-tests)
   else()
-    message(STATUS "stxlib not found: the smoke build compiles the image code only")
-    add_library(paint_smoke_core STATIC src/image.cpp)
-    target_include_directories(paint_smoke_core PUBLIC src)
+    # The image code keeps its pixels in an STXlib growable block
+    # (src/pixel_buffer.hpp), so without STXlib nothing is compiled.
+    message(STATUS "stxlib not found: the smoke build compiles nothing")
   endif()
   return()
 endif()
 option(RAINSTAR_LEGACY_UI "Build the deprecated SDL/ImGui frontend (not released)" OFF)
 option(RAINSTAR_GUI_FORMS "Build the native GUI.Forms frontend from pinned source or a matching SDK" ON)
 option(RAINSTAR_SYSTEM_SDL "Use installed SDL3 for development" ON)
+# GUI.Forms comes prebuilt for every native build: devkit.toml pins it (major
+# and floors), the devkit harness (harness.lock, checked out at .devkit/)
+# resolves the pin to one green build and unpacks its SDK at
+# .sdk/gui-forms-sdk, and nothing of GUI.Forms is compiled here. The
+# harness's DevkitBuildGuard.cmake puts that SDK first on the package path,
+# compiles through ccache with the environment the SDK was built in, and
+# stops a configure or build that would compile GUI.Forms from source or miss
+# the SDK, saying why; -DGUI_FORMS_DEVKIT_ALLOW_FULL_BUILD=ON builds anyway.
+# The browser build is the one exception: no web SDK is published, so it
+# compiles GUI.Forms' source (RAINSTAR_TOOLKIT_SOURCE_DIR), checked out at the
+# commit devkit.toml resolves to (web.yml, scripts/fetch-gui-forms.py).
+set(RAINSTAR_TOOLKIT_SOURCE_DIR "" CACHE PATH "GUI.Forms source at the resolved commit (the browser build only)")
+set(PAINT_DEVKIT_SDK OFF)
+if(RAINSTAR_GUI_FORMS AND EMSCRIPTEN)
+  if(NOT RAINSTAR_TOOLKIT_SOURCE_DIR)
+    message(FATAL_ERROR "The browser build compiles GUI.Forms from source (no web SDK is published): set "
+                        "RAINSTAR_TOOLKIT_SOURCE_DIR to GUI.Forms checked out at the commit devkit.toml "
+                        "resolves to (scripts/fetch-gui-forms.py)")
+  endif()
+elseif(RAINSTAR_GUI_FORMS)
+  if(RAINSTAR_TOOLKIT_SOURCE_DIR AND NOT GUI_FORMS_DEVKIT_ALLOW_FULL_BUILD)
+    message(FATAL_ERROR "A native Plan Paint build links the prebuilt GUI.Forms SDK and compiles none of "
+                        "GUI.Forms: leave RAINSTAR_TOOLKIT_SOURCE_DIR unset (only the browser build takes the "
+                        "source), or configure with -DGUI_FORMS_DEVKIT_ALLOW_FULL_BUILD=ON to compile it anyway")
+  endif()
+  if(NOT RAINSTAR_TOOLKIT_SOURCE_DIR)
+    set(PAINT_DEVKIT_SDK ON)
+  endif()
+endif()
+if(RAINSTAR_GUI_FORMS)
+  # The pin's version floor is what find_package's version means; the major bounds it.
+  file(READ "${CMAKE_CURRENT_SOURCE_DIR}/devkit.toml" paint_devkit_pin)
+  if(NOT paint_devkit_pin MATCHES "minimum = \"([0-9]+\\.[0-9]+\\.[0-9]+)\"")
+    message(FATAL_ERROR "devkit.toml names no [gui_forms] minimum")
+  endif()
+  set(PAINT_GUI_FORMS_MINIMUM "${CMAKE_MATCH_1}")
+endif()
+if(PAINT_DEVKIT_SDK)
+  set(GUI_FORMS_DEVKIT_HARNESS_ROOT "" CACHE PATH
+      "The devkit's harness directory, holding harness/cmake/DevkitBuildGuard.cmake")
+  if(NOT GUI_FORMS_DEVKIT_HARNESS_ROOT)
+    foreach(candidate IN ITEMS "${CMAKE_CURRENT_SOURCE_DIR}/.devkit/harness"
+                               "${CMAKE_CURRENT_SOURCE_DIR}/../gui_forms_devkit/harness")
+      if(EXISTS "${candidate}/harness/cmake/DevkitBuildGuard.cmake")
+        set(GUI_FORMS_DEVKIT_HARNESS_ROOT "${candidate}" CACHE PATH
+            "The devkit's harness directory, holding harness/cmake/DevkitBuildGuard.cmake" FORCE)
+        break()
+      endif()
+    endforeach()
+  endif()
+  if(NOT EXISTS "${GUI_FORMS_DEVKIT_HARNESS_ROOT}/harness/cmake/DevkitBuildGuard.cmake")
+    message(FATAL_ERROR "No devkit harness: check gui_forms_devkit out at .devkit/ at the commit harness.lock "
+                        "pins, or set GUI_FORMS_DEVKIT_HARNESS_ROOT to a gui_forms_devkit's harness/")
+  endif()
+  # Windows builds on STXlib's own runtime, as the SDK was built: GUI.Forms'
+  # cmake/llvm-windows-msvc.cmake with GUI_FORMS_MSVC_RUNTIME=OWN and its three
+  # locations (the devkit's .github/actions/windows-own-runtime cmake-options).
+  # Without OWN every executable fails on duplicate std::exception symbols;
+  # stop here instead.
+  if(CMAKE_CXX_COMPILER_TARGET MATCHES "windows-msvc" AND NOT GUI_FORMS_MSVC_RUNTIME STREQUAL "OWN")
+    message(FATAL_ERROR "Plan Paint builds for ${CMAKE_CXX_COMPILER_TARGET} on STXlib's own runtime, as the "
+                        "SDK was built: configure with -DGUI_FORMS_MSVC_RUNTIME=OWN and GUI_FORMS_OWN_RUNTIME_SOURCE, "
+                        "GUI_FORMS_OWN_RUNTIME_PREFIX and GUI_FORMS_LIBCXX_PREFIX (GUI.Forms' tools/own_runtime.py "
+                        "and tools/toolkit_configure.py toolchain)")
+  endif()
+  set(GUI_FORMS_DEVKIT_WORKSPACE "${CMAKE_CURRENT_SOURCE_DIR}" CACHE PATH
+      "The workspace root: it holds .sdk/gui-forms-sdk, .ccache and .ci")
+  include("${GUI_FORMS_DEVKIT_HARNESS_ROOT}/harness/cmake/DevkitBuildGuard.cmake")
+  gui_forms_devkit_use_sdk()
+  gui_forms_devkit_cache_launcher()
+endif()
 include(FetchContent)
 if(RAINSTAR_LEGACY_UI)
   message(DEPRECATION "The SDL/ImGui frontend is retired. Plan Paint 1.0 ships GUI.Forms only.")
@@ -62,7 +133,7 @@ endif()
 # not shippable, and scripts/check_system_libraries.py refuses its package.
 option(RAINSTAR_SYSTEM_CODECS "Link installed libtiff, libwebp and dav1d (development only; not shippable)" OFF)
 include(cmake/ImportFormats.cmake)
-add_library(paint_core src/sticky_note.cpp vendor/playsuite-paper/paper.cpp src/localization.cpp src/localization_platform.cpp src/gradient.cpp src/recovery.cpp src/dither.cpp src/spirograph.cpp src/carpet.cpp src/canvas_backing.cpp src/desktop.cpp src/safe_file.cpp src/warp_session.cpp src/text.cpp src/text_session.cpp src/font_inventory.cpp src/image.cpp src/color_palette.cpp src/color_tools.cpp src/paint_tools.cpp src/guide.cpp src/conv.cpp src/raster.cpp src/material.cpp src/atlas.cpp src/icon_validation.cpp src/icon_sheet.cpp src/toolbar_strip.cpp src/icon_export.cpp src/asset_browser.cpp src/file_change.cpp src/file_reveal.cpp src/alpha_tools.cpp src/icon_effects.cpp src/numeric_transform.cpp src/icon_palette.cpp src/icon_palette_file.cpp src/icon_generation.cpp src/icon_states.cpp src/icon_batch.cpp src/icon_stamp.cpp src/document.cpp src/document_atlas.cpp src/curve.cpp src/document_curve.cpp src/document_path.cpp src/superimpose.cpp src/file_type.cpp src/command_line.cpp src/codecs.cpp src/icon_codec.cpp src/import_codecs.cpp src/warp.cpp src/canvas_surface.cpp)
+add_library(paint_core src/sticky_note.cpp vendor/playsuite-paper/paper.cpp src/localization.cpp src/localization_platform.cpp src/gradient.cpp src/recovery.cpp src/dither.cpp src/spirograph.cpp src/carpet.cpp src/canvas_backing.cpp src/desktop.cpp src/safe_file.cpp src/warp_session.cpp src/text.cpp src/text_session.cpp src/font_inventory.cpp src/image.cpp src/pixel_buffer.cpp src/color_palette.cpp src/color_tools.cpp src/paint_tools.cpp src/guide.cpp src/conv.cpp src/raster.cpp src/material.cpp src/atlas.cpp src/icon_validation.cpp src/icon_sheet.cpp src/toolbar_strip.cpp src/icon_export.cpp src/asset_browser.cpp src/file_change.cpp src/file_reveal.cpp src/alpha_tools.cpp src/icon_effects.cpp src/numeric_transform.cpp src/icon_palette.cpp src/icon_palette_file.cpp src/icon_generation.cpp src/icon_states.cpp src/icon_batch.cpp src/icon_stamp.cpp src/document.cpp src/document_atlas.cpp src/curve.cpp src/document_curve.cpp src/document_path.cpp src/superimpose.cpp src/file_type.cpp src/command_line.cpp src/codecs.cpp src/icon_codec.cpp src/import_codecs.cpp src/warp.cpp src/canvas_surface.cpp)
 target_sources(paint_core PRIVATE src/geometry_style.cpp src/geometry_organic.cpp src/geometry_markers.cpp)
 target_include_directories(paint_core PUBLIC src PRIVATE vendor/playsuite-paper vendor/stb ${WEBP_INCLUDE_DIR})
 if(MSVC)
@@ -152,17 +223,38 @@ if(Python3_Interpreter_FOUND)
   # in src/declared_messages.inc) is in the source pack with its English, and
   # every pack's terms name declared messages with the same placeholders, and
   # every value declaration's English still appears in the source or a form:
-  # GUI.Forms' tools/message_packs.py, from the pinned GUI.Forms source.
+  # GUI.Forms' tools/message_packs.py check at the resolved GUI.Forms commit.
+  # The tool is standard-library Python and reads only Plan Paint's sources,
+  # forms and packs, so any copy at that commit serves: the browser build's
+  # source checkout; else the SDK's share/GUIForms/tools/, where an SDK that
+  # installs it carries it (1604fb1e5's install rules do not); else the
+  # tools-only checkout at gui_forms/tools/ that build.yml makes at the
+  # resolved commit. PAINT_MESSAGE_PACKS_TOOL names another.
+  set(paint_message_packs_candidates
+    "${CMAKE_CURRENT_SOURCE_DIR}/.sdk/gui-forms-sdk/share/GUIForms/tools/message_packs.py"
+    "${CMAKE_CURRENT_SOURCE_DIR}/gui_forms/tools/message_packs.py")
   if(RAINSTAR_TOOLKIT_SOURCE_DIR)
+    list(PREPEND paint_message_packs_candidates "${RAINSTAR_TOOLKIT_SOURCE_DIR}/tools/message_packs.py")
+  endif()
+  set(paint_message_packs_default "")
+  foreach(candidate IN LISTS paint_message_packs_candidates)
+    if(EXISTS "${candidate}")
+      set(paint_message_packs_default "${candidate}")
+      break()
+    endif()
+  endforeach()
+  set(PAINT_MESSAGE_PACKS_TOOL "${paint_message_packs_default}" CACHE FILEPATH
+      "GUI.Forms' tools/message_packs.py at the resolved commit, for paint-language-catalogs")
+  if(NOT PAINT_MESSAGE_PACKS_TOOL)
+    message(STATUS "No GUI.Forms tools/message_packs.py at the resolved commit: paint-language-catalogs is not added")
+  else()
     add_test(NAME paint-language-catalogs COMMAND "${Python3_EXECUTABLE}" -B
-      "${RAINSTAR_TOOLKIT_SOURCE_DIR}/tools/message_packs.py" check
+      "${PAINT_MESSAGE_PACKS_TOOL}" check
       --source "${CMAKE_CURRENT_SOURCE_DIR}/src" --declarations "${CMAKE_CURRENT_SOURCE_DIR}/src/declared_messages.inc"
       --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/about.form" --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/english_help.form"
       --value-file "${CMAKE_CURRENT_SOURCE_DIR}/forms/tool_size.form"
       --packs "${CMAKE_CURRENT_SOURCE_DIR}/languages" --built-in en-us --base "${CMAKE_CURRENT_SOURCE_DIR}")
   endif()
-  add_test(NAME paint-toolkit-cache COMMAND "${Python3_EXECUTABLE}" -m unittest discover
-    -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_toolkit_cache.py)
   add_test(NAME paint-publication COMMAND "${Python3_EXECUTABLE}" -m unittest discover
     -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_publication.py)
 endif()
@@ -179,6 +271,11 @@ add_test(NAME paint-gradient COMMAND paint-gradient-tests)
 add_executable(paint-dither-tests tests/dither_tests.cpp)
 target_link_libraries(paint-dither-tests PRIVATE paint_core)
 add_test(NAME paint-dither COMMAND paint-dither-tests)
+# The canvas on its growable block: re-stride against reset and
+# composite, and the tile history against whole snapshots.
+add_executable(paint-canvas-history-tests tests/canvas_history_tests.cpp)
+target_link_libraries(paint-canvas-history-tests PRIVATE paint_core)
+add_test(NAME paint-canvas-history COMMAND paint-canvas-history-tests)
 add_executable(paint-tests tests/core_tests.cpp)
 target_link_libraries(paint-tests PRIVATE paint_core)
 add_test(NAME paint-core COMMAND paint-tests)
@@ -368,3 +465,7 @@ foreach(target IN ITEMS plan-paint-legacy plan-paint)
     endif()
   endif()
 endforeach()
+# The build guard runs once every target exists, and again before every build.
+if(PAINT_DEVKIT_SDK)
+  gui_forms_devkit_build_guard()
+endif()

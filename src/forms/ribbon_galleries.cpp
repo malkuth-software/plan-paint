@@ -193,7 +193,7 @@ void Ribbon::fill_palette() {
         const std::string id = "themed-" + std::to_string(index);
         const Color color = palette_color(id);
         items.push_back({id,
-                         std::string(theme_name(index % 10)) + tr("color-fragment", " color ") + std::to_string(index / 10 + 1) +
+                         tr_value(theme_name(index % 10)) + tr("color-fragment", " color ") + std::to_string(index / 10 + 1) +
                              swatch_hex(color),
                          artwork(id, swatch_image(color)), "themed", true});
     }
@@ -255,7 +255,7 @@ void Ribbon::fill_stamp_shapes() {
     items.reserve(stamp_shape_count);
     for (int index = 0; index < stamp_shape_count; ++index) {
         const StampShape shape = static_cast<StampShape>(index);
-        items.push_back({"stamp-shape-" + std::to_string(index), stamp_shape_name(shape),
+        items.push_back({"stamp-shape-" + std::to_string(index), tr_value(stamp_shape_name(shape)),
                          icon(100 + static_cast<int>(stamp_geometry_shape(shape)), 24), "", true});
     }
     (*stamp_shapes_.gallery).set_items({}, std::move(items));

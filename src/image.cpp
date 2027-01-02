@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <stdexcept>
 
 namespace paint {
@@ -73,16 +74,60 @@ bool from_hex(const std::string& text, Color& color) {
              static_cast<std::uint8_t>(value), 255};
     return true;
 }
-void Image::reset(int new_width, int new_height, Color fill) {
-    if (new_width < 1 || new_height < 1 || new_width > 32768 || new_height > 32768) {
+namespace {
+std::size_t validated_count(int new_width, int new_height) {
+    if (new_width < 1 || new_height < 1 || new_width > image_max_side || new_height > image_max_side) {
         throw std::invalid_argument("Image dimensions must be 1 to 32768 pixels.");
     }
     std::size_t count = static_cast<std::size_t>(new_width) * static_cast<std::size_t>(new_height);
-    if (count > 100000000) {
+    if (!image_size_admitted(new_width, new_height)) {
         throw std::invalid_argument("This image exceeds the 100 megapixel working limit.");
     }
-    std::vector<Color> replacement(count, fill);
+    return count;
+}
+} // namespace
+void Image::reset(int new_width, int new_height, Color fill) {
+    const std::size_t count = validated_count(new_width, new_height);
+    PixelBuffer replacement = PixelBuffer::filled(count, fill);
     pixels.swap(replacement);
+    width = new_width;
+    height = new_height;
+}
+void Image::restride(int new_width, int new_height, Color fill) {
+    const std::size_t count = validated_count(new_width, new_height);
+    if (pixels.size() != static_cast<std::size_t>(width) * static_cast<std::size_t>(height)) {
+        // Not a whole canvas (an image under construction or damaged): the
+        // composite rule from nothing.
+        reset(new_width, new_height, fill);
+        return;
+    }
+    const std::size_t old_width = static_cast<std::size_t>(width);
+    const std::size_t wide = static_cast<std::size_t>(new_width);
+    const std::size_t kept_columns = std::min(old_width, wide);
+    const std::size_t kept_rows = static_cast<std::size_t>(std::min(height, new_height));
+    pixels.grow(count); // throws before anything changes
+    Color* const base = pixels.data();
+    if (wide > old_width) {
+        // Rows move to later addresses: the last first, so none is
+        // overwritten before it moves.
+        for (std::size_t row = kept_rows; row-- > 0;) {
+            std::memmove(base + row * wide, base + row * old_width, kept_columns * sizeof(Color));
+        }
+    } else if (wide < old_width) {
+        // Rows move to earlier addresses: the first first.
+        for (std::size_t row = 1; row < kept_rows; ++row) {
+            std::memmove(base + row * wide, base + row * old_width, kept_columns * sizeof(Color));
+        }
+    }
+    for (std::size_t row = 0; row < static_cast<std::size_t>(new_height); ++row) {
+        Color* const line = base + row * wide;
+        const std::size_t kept = row < kept_rows ? kept_columns : 0;
+        for (std::size_t column = 0; column < kept; ++column) {
+            line[column] = blended(fill, line[column]);
+        }
+        std::fill(line + kept, line + wide, fill);
+    }
+    pixels.shrink(count);
     width = new_width;
     height = new_height;
 }
@@ -101,15 +146,13 @@ void Image::set(int x, int y, Color color) {
     }
     pixels[static_cast<std::size_t>(y) * width + x] = color;
 }
-void Image::blend(int x, int y, Color color) {
-    if (!contains(x, y) || color.a == 0) {
-        return;
+Color blended(Color back, Color color) {
+    if (color.a == 0) {
+        return back;
     }
     if (color.a == 255) {
-        set(x, y, color);
-        return;
+        return color;
     }
-    Color back = get(x, y);
     double alpha = color.a / 255.0;
     double remaining = back.a / 255.0 * (1.0 - alpha);
     double total = alpha + remaining;
@@ -117,7 +160,13 @@ void Image::blend(int x, int y, Color color) {
                  static_cast<std::uint8_t>(std::round((color.g * alpha + back.g * remaining) / total)),
                  static_cast<std::uint8_t>(std::round((color.b * alpha + back.b * remaining) / total)),
                  static_cast<std::uint8_t>(std::round(total * 255.0))};
-    set(x, y, result);
+    return result;
+}
+void Image::blend(int x, int y, Color color) {
+    if (!contains(x, y) || color.a == 0) {
+        return;
+    }
+    set(x, y, blended(get(x, y), color));
 }
 Image cropped(const Image& source, Rect bounds) {
     Image result;

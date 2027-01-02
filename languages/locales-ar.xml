@@ -87,7 +87,6 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
     <term name="billiard-green">أخضر البلياردو</term>
     <term name="bitmap-images">صور نقطية</term>
     <term name="black-and-white">أبيض وأسود</term>
-    <term name="blank-uses-the-cups-default-printer">تركه فارغًا يستخدم طابعة CUPS الافتراضية.</term>
     <term name="blue">أزرق</term>
     <term name="blur">تمويه</term>
     <term name="bold">عريض</term>
@@ -113,6 +112,7 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
     <term name="brushes">فُرش</term>
     <term name="burst">انفجار شعاعي</term>
     <term name="buttons">أزرار</term>
+    <term name="bytes-fragment" origin="model"> بايت</term>
     <term name="calligraphy-1">خطاطية 1</term>
     <term name="calligraphy-2">خطاطية 2</term>
     <term name="calligraphy-brush-1">فرشاة خطاطية 1</term>
@@ -120,9 +120,7 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
     <term name="cancel">إلغاء</term>
     <term name="cancelled">ملغى</term>
     <term name="cannot-create-a-desktop-service-channel">تعذّر إنشاء قناة لخدمة سطح المكتب.</term>
-    <term name="cannot-create-a-temporary-print-file">تعذّر إنشاء ملف طباعة مؤقت.</term>
     <term name="cannot-read-custom-pattern">تعذّرت قراءة النمط المخصص</term>
-    <term name="cannot-write-the-print-job">تعذّرت كتابة مهمة الطباعة.</term>
     <term name="canvas-controls">عناصر تحكم لوحة الرسم</term>
     <term name="canvas-height">ارتفاع لوحة الرسم</term>
     <term name="canvas-resource-synchronization-failed">فشلت مزامنة موارد لوحة الرسم</term>
@@ -160,7 +158,6 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
 قد يستغرق الإعداد الأول بضع ثوانٍ، ويمكنك تحريك المقابض أثناءه. تستخدم معاينات السحب عينات نقطية؛ وعند الإنهاء تُكامل مساحات بكسلات الوجهة. يمكن أن يحتوي المصدر على مليون بكسل كحد أقصى. حدّد جسمًا أصغر أو غيّر حجمه أولًا إذا أوضح Paint أنه كبير جدًا.</term>
     <term name="choose-hole">اختر فتحة</term>
     <term name="choose-lift-wheel-to-move-without">اختر «رفع العجلة» للتحريك دون رسم. يشير الإطار الكهرماني إلى أن العجلة خارج المسار. ضع العجلة على الدليل ثم اختر «تشغيل». يغيّر «المقياس» حجم الجهاز. يلغي Escape التحريك أو تغيير الحجم.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">اختر أبعاد ورق أكبر من ضعفي الهامش.</term>
     <term name="choose-path-at-the-right-of">اختر «مسار» يمين «الرئيسية». انقر لوضع كل زاوية؛ يتبع المقطع التالي المؤشر حتى تنقر. تشير النقاط الزرقاء إلى وصلات قابلة للتحرير. اسحب نقطة بزر الفأرة الأيمن لتحريكها مع كل الفروع المشتركة في تلك الوصلة.
 
 أثناء تمديد مسار، انقر أي وصلة سابقة للاتصال بها وإنهاء الامتداد. انقر مجددًا لبدء فرع آخر منها. انقر باليمين على مساحة فارغة لإنهاء الامتداد الحالي، ثم انقر مكانًا آخر لبدء امتداد مستقل. إذا لم يوجد سوى مرساته الأولى، فالنقر باليمين يلغيها والخط المعلّق. تظل الامتدادات السابقة ظاهرة عند تداخل الجديدة معها. يحفظ التراجع والإعادة هندستها القابلة للتحرير. يُنهي Escape أو تغيير الأداة المسارات ويحرّر كل العقد مع إبقاء الرسم.
@@ -172,11 +169,11 @@ Microsoft وWindows علامتان تجاريتان لشركة Microsoft Corpora
 يتيح مسار &gt; شكل مرسوم يدويًا رسم حدود متصلة مع ضغط زر الفأرة. أفلت لإغلاقها ورسمها بالخامات الحالية للحافة والتعبئة وأساسي وAlt.</term>
     <term name="choose-path-then-enable-edit-nodes">اختر المسار، ثم فعّل «تحرير العقد» لسحب نقاط الوصل بزر الفأرة الأساسي. انقر مقطعًا منحنيًا موجودًا لإظهار مقابضه المربعة. يشير التمييز الذهبي الفاتح إلى ما يمكنك سحبه. النقر في مساحة فارغة لا يضيف شيئًا. كل سحب يمثل خطوة تراجع واحدة. أوقف «تحرير العقد» أو اختر «متابعة المسار» لإضافة مقاطع من جديد.</term>
     <term name="choose-replacements-individually">اختيار الاستبدالات بشكل فردي</term>
-    <term name="choose-settings-canvas-controls-to-draw">اختر الإعدادات &gt; عناصر تحكم لوحة الرسم للرسم دون الاستمرار في ضغط زر المؤشر. أدخل X لوحة الرسم وY لوحة الرسم بوحدات بكسل الصورة الأصلية، ثم اختر الانتقال إلى الموضع. تنفّذ نقرة أساسية ونقرة Alt نقرة واحدة. ترسم بدء ضربة وأزرار التحريك وإنهاء ضربة أثرًا متصلًا؛ وتضبط الخطوة (بكسل) كل حركة. يحل تقييد الشكل والرسم من المركز محل إبقاء مفاتيح التعديل مضغوطة. عند تركيز لوحة الرسم، تحرّك مفاتيح الأسهم موضع الرسم وينفّذ Space نقرة. يزيل التراجع آخر أثر مكتمل.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">اختر الإعدادات &gt; عناصر تحكم لوحة الرسم للرسم دون الاستمرار في ضغط زر المؤشر. أدخل X لوحة الرسم وY لوحة الرسم بوحدات بكسل الصورة الأصلية، ثم اختر الانتقال إلى الموضع. تنفّذ نقرة أساسية ونقرة Alt نقرة واحدة. ترسم بدء ضربة وأزرار التحريك وإنهاء ضربة أثرًا متصلًا؛ وتضبط الخطوة (بكسل) كل حركة. يحل تقييد الشكل والرسم من المركز محل إبقاء مفاتيح التعديل مضغوطة. عند تركيز لوحة الرسم، تحرّك مفاتيح الأسهم موضع الرسم وينفّذ Space نقرة. يزيل التراجع آخر أثر مكتمل.
 
 فعّل حجم دبوس بلوحة المفاتيح أو بإجراء من إجراءات إمكانية الوصول لوضع دبوس في الفتحة المحددة أو أول فتحة فارغة. تعبئ تعبئة الدبابيس الحبر. على لوحة النمط تختار الأسهم بكسلًا، ويرسم Space بالأسود وEnter بالأبيض.
 
-اختر اللغة في الإعدادات وأعد تشغيل Plan Paint لتطبيقها. يتبع استخدام لغة النظام قائمة تفضيلات نظام التشغيل. الإنجليزية مدمجة في التطبيق وتظل متاحة عند غياب ملف الترجمة. توجد ملفات الترجمة في مجلد languages.</term>
+اختر اللغة في الإعدادات؛ تتغيّر الواجهة إليها فور إغلاق الإعدادات. يتبع استخدام لغة النظام قائمة تفضيلات نظام التشغيل. الإنجليزية مدمجة في التطبيق وتظل متاحة عند غياب ملف الترجمة. توجد ملفات الترجمة في مجلد languages.</term>
     <term name="choose-stamp-at-the-right-of">اختر «ختم» يمين «الرئيسية». افتح أدوات الختم واختر أحد الأقنعة الـ39، ومنها النجوم والأسهم والقلوب وفقاعات الشرح والمنحنيات والدائرة والكبسولة والمربع والمستطيل الأصلية. اختر عرضه وارتفاعه. توضح الحدود تحت المؤشر ما ستلتقطه. انقر مرة على جزء من الصورة لتحميل الختم. يبقى الأصل على الصفحة.
 
 انقر الآن في أماكن أخرى لطباعة نسخ متكررة، أو اضغط واسحب للرسم بالعينة. يدير R الختم 15 درجة مع عقارب الساعة؛ وShift+R يديره بالعكس. يكبّره + ويصغّره -. تغيّر هذه المفاتيح الختم لا لوحة الرسم.
@@ -204,7 +201,6 @@ DynaPuff وBubble Sans وAnton وTitan One خطوط ملصقات مرفقة. ي�
     <term name="clipboard">الحافظة</term>
     <term name="clone-exactly">نسخ مطابق</term>
     <term name="close">إغلاق</term>
-    <term name="close-paint-help">إغلاق مساعدة Paint</term>
     <term name="cloud-callout">فقاعة شرح سحابية</term>
     <term name="cobblestones">حجارة رصف</term>
     <term name="color">اللون</term>
@@ -463,7 +459,29 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="heart">قلب</term>
     <term name="height">الارتفاع</term>
     <term name="height-px">الارتفاع (px)</term>
-    <term name="hello-a-picture-can-begin-with">مرحبًا! قد تبدأ الصورة بعلامة صغيرة واحدة. يريك هذا الدليل أين تنقر وكيف تعيد المحاولة. أغلق هذا الكتاب بعلامة × أعلى يساره، أو انقر زر ? عند الحافة اليمنى للشريط. يخفيه F1 أو يظهره أيضًا.</term>
+    <term name="hello-a-picture-can-begin-with">مرحبًا! قد تبدأ الصورة بعلامة صغيرة واحدة. يريك هذا الدليل أين تنقر وكيف تعيد المحاولة. أغلق هذا الكتاب بزر الإغلاق ×، أو انقر زر ? عند الحافة اليمنى للشريط. يخفيه F1 أو يظهره أيضًا.</term>
+    <term name="help-back" origin="model">رجوع</term>
+    <term name="help-caution" origin="model">تنبيه</term>
+    <term name="help-close" origin="model">إغلاق التعليمات</term>
+    <term name="help-contents" origin="model">المحتويات</term>
+    <term name="help-dock" origin="model">إرساء</term>
+    <term name="help-find" origin="model">بحث في الصفحة</term>
+    <term name="help-find-in-page" origin="model">البحث في الصفحة</term>
+    <term name="help-forward" origin="model">تقدّم</term>
+    <term name="help-hide" origin="model">إخفاء</term>
+    <term name="help-index" origin="model">الفهرس</term>
+    <term name="help-more" origin="model">المزيد...</term>
+    <term name="help-note" origin="model">ملاحظة</term>
+    <term name="help-nothing-found" origin="model">لم يُعثر على شيء.</term>
+    <term name="help-page-could-not-be-printed" origin="model">تعذّرت طباعة الصفحة.</term>
+    <term name="help-page-of" origin="model">الصفحة {0} من {1}</term>
+    <term name="help-search-help" origin="model">البحث في التعليمات</term>
+    <term name="help-search-results" origin="model">نتائج البحث</term>
+    <term name="help-show" origin="model">إظهار</term>
+    <term name="help-show-me" origin="model">أرني</term>
+    <term name="help-tip" origin="model">تلميح</term>
+    <term name="help-type-a-keyword" origin="model">اكتب كلمة مفتاحية</term>
+    <term name="help-window" origin="model">نافذة</term>
     <term name="hex">ست عشري</term>
     <term name="hexagon">سداسي</term>
     <term name="hexagon-360">سداسي 360</term>
@@ -521,7 +539,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="laid-paper">ورق مسطر الألياف</term>
     <term name="language">اللغة</term>
     <term name="language-and-accessible-drawing">اللغة والرسم الميسّر</term>
-    <term name="language-changes-take-effect-after-restarting">يسري تغيير اللغة بعد إعادة تشغيل Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">تعذّر تحميل حزمة اللغة؛ تبقى اللغة كما كانت.</term>
     <term name="leaf">ورقة نبات</term>
     <term name="leave-atlas">مغادرة الأطلس</term>
     <term name="left-arrow">سهم لليسار</term>
@@ -605,6 +623,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="oil">زيتي</term>
     <term name="oil-brush">فرشاة زيتية</term>
     <term name="ok">موافق</term>
+    <term name="oklab-lightness" origin="model">إضاءة OKLab</term>
     <term name="one-or-more">واحد أو أكثر</term>
     <term name="opacity">العتامة</term>
     <term name="opacity-percent">العتامة %</term>
@@ -663,9 +682,19 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="paint-help-f1">مساعدة Paint ‏(F1)</term>
     <term name="paint-load">كمية الطلاء</term>
     <term name="palette">لوحة الألوان</term>
+    <term name="palette-afterglow" origin="model">وهج الغروب</term>
+    <term name="palette-arcade" origin="model">أركيد</term>
+    <term name="palette-bordeaux" origin="model">بوردو</term>
+    <term name="palette-camo" origin="model">تمويه</term>
     <term name="palette-conversion">تحويل لوحة الألوان</term>
     <term name="palette-ellipsis">لوحة الألوان…</term>
     <term name="palette-entries">عناصر اللوحة</term>
+    <term name="palette-glue" origin="model">غراء</term>
+    <term name="palette-lagoon" origin="model">بحيرة</term>
+    <term name="palette-ochre" origin="model">مغرة</term>
+    <term name="palette-phosphor" origin="model">فوسفور</term>
+    <term name="palette-porcelain" origin="model">خزف</term>
+    <term name="palette-royal" origin="model">ملكي</term>
     <term name="paper-color">لون الورق</term>
     <term name="paper-size-and-margins-in-millimetres">حجم الورق والهوامش بالمليمتر. تُوسّط الصورة وتُلائم الصفحة.</term>
     <term name="paper-texture">ملمس الورق</term>
@@ -694,6 +723,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="phase">الطور</term>
     <term name="pick-on-canvas">التقاط على لوحة الرسم</term>
     <term name="pile-sheet-depth-mm">عمق الوبر / الطبقة (mm)</term>
+    <term name="pill" origin="model">كبسولة</term>
     <term name="pink-border-image-bounds-pixels-outside">الإطار الوردي: حدود الصورة. تُقتطع البكسلات خارجها.</term>
     <term name="pixels">بكسل</term>
     <term name="pixels-fragment"> بكسل</term>
@@ -753,6 +783,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="print-preview">معاينة الطباعة</term>
     <term name="print-preview-ellipsis">معاينة الطباعة…</term>
     <term name="printer">الطابعة</term>
+    <term name="printing-is-not-available" origin="model">لا توجد خدمة طباعة على هذا الحاسوب.</term>
     <term name="production">الإنتاج</term>
     <term name="properties">الخصائص…</term>
     <term name="protect-body">حماية الداخل</term>
@@ -892,6 +923,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="set-source">تعيين المصدر</term>
     <term name="settings">الإعدادات</term>
     <term name="settings-ellipsis">الإعدادات…</term>
+    <term name="settings-store-could-not-save" origin="model">تعذّر حفظ الإعدادات في مخزن الإعدادات.</term>
     <term name="shadow">ظل</term>
     <term name="shape">شكل</term>
     <term name="shapes">أشكال</term>
@@ -937,6 +969,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="spray-can">بخاخ طلاء</term>
     <term name="sprite-grid">شبكة الرسوم…</term>
     <term name="sprite-sheet-grid">شبكة ورقة الرسوم</term>
+    <term name="square" origin="model">مربع</term>
     <term name="square-288">مربع 288</term>
     <term name="square-48">مربع 48</term>
     <term name="stabilizer">مثبّت</term>
@@ -988,6 +1021,7 @@ Plan Paint هو اسم التطبيق منذ الإصدار 1.0. كانت الإ
     <term name="the-margins-must-leave-room-for">يجب أن تترك الهوامش مساحة للصورة.</term>
     <term name="the-name-plan-paint">اسم Plan Paint</term>
     <term name="the-native-dialog-service-could-not">تعذّر على خدمة الحوارات الأصلية إكمال الطلب</term>
+    <term name="the-picture-could-not-be-printed" origin="model">تعذّرت طباعة الصورة.</term>
     <term name="the-stamp-is-still-preparing-try">لا يزال الختم قيد الإعداد. جرّب إعادة التشكيل بعد انتهائه.</term>
     <term name="the-stamp-preview-exceeds-the-display">تتجاوز معاينة الختم ميزانية موارد العرض.</term>
     <term name="the-transform-preview-exceeds-the-display">تتجاوز معاينة التحويل ميزانية موارد العرض.</term>
@@ -1034,6 +1068,7 @@ Plan Paint مرخّص بموجب ترخيص PolyForm Noncommercial License 1.0.0
     <term name="undo">تراجع</term>
     <term name="undo-ctrl-command-z">تراجع (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">يمكن استرداد رسم غير مكتمل: ملف &gt; استرداد رسم غير مكتمل…</term>
+    <term name="unknown" origin="model">غير معروف</term>
     <term name="unset-guide">إلغاء الدليل</term>
     <term name="untitled">بلا عنوان</term>
     <term name="up">أعلى</term>

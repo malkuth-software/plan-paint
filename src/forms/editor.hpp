@@ -6,7 +6,9 @@
 #include <future>
 #include <span>
 #include <thread>
+#include <gui_forms/platform/page_files.hpp>
 #include <gui_forms/timer.hpp>
+#include <gui_forms/animation/frame_publication/frame_publication.hpp>
 #include <gui_forms/controls/settings.hpp>
 #include "forms/interface_theme.hpp"
 #include "forms/pattern_canvas.hpp"
@@ -32,6 +34,7 @@
 #include <gui_forms/controls/track_bar.hpp>
 #include <gui_forms/delegate.hpp>
 #include <gui_forms/host.hpp>
+#include <gui_forms/components/print_dialog/print_dialog.hpp>
 namespace paint::forms {
 class Editor;
 struct BackingRenderJob;
@@ -377,6 +380,8 @@ class Editor final : public gui_forms::Control {
         void operator()(gui_forms::FrameTime) const { ((*editor).*tick)(); }
     };
     bool show_help = false, eraser_soft = false;
+    // The help book's system: its pages, Show me and the help tools.
+    [[nodiscard]] gui_forms::HelpBookSystem& help_system() { return *help_system_; }
     SampleMode picker_mode = SampleMode::Exact;
     bool picker_magnifier = false;
     bool show_rulers = false, show_grid = false, show_status = true, full_screen = false;
@@ -386,6 +391,21 @@ class Editor final : public gui_forms::Control {
     // settings already apply: a failure leaves them in force for this run
     // and is reported (error), never dropped, and never undoes the change.
     void persist_settings();
+    // Puts `preference` ("system" or a language tag, Settings > Language) in
+    // force at once: the text is built again in it (apply_language) and the
+    // window lays out once. A pack the program cannot read yet (the browser
+    // copy fetches its packs from the page's site) is asked for on the
+    // editor's behalf, and the change happens when it arrives; a pack that
+    // cannot be had leaves the language in force, and says so.
+    void choose_language(const std::string& preference);
+    // Builds every text the editor holds again in the language in force:
+    // the ribbon (made again, keeping its tab and whether it is collapsed),
+    // the File tab, the help book's translation and labels, the canvas
+    // control panel and the status bar's names.
+    void apply_language();
+    // The answer to choose_language's request for a pack: kept and put in
+    // force, or reported, the language in force staying.
+    void language_pack_arrived(gui_forms::PageFileAnswer& answer, const std::string& preference);
     std::optional<IconEffectSettings> last_icon_effect;
     bool export_toolbar_strip(const Image& image, bool bmp, const std::string& source_path);
     bool export_png_image(const Image& image, const std::string& suggested_name);
@@ -495,15 +515,22 @@ class Editor final : public gui_forms::Control {
     double fitted_zoom_ = 0;
     int fit_checks_ = 0;
     void fit_tick();
+    std::shared_ptr<gui_forms::PrintDialog> print_dialog_;
     std::shared_ptr<gui_forms::Label> file_notice_label_;
     std::shared_ptr<gui_forms::Button> file_reload_;
     void initialize_canvas_controls();
+    void apply_canvas_control_texts();
+    // The editor's own names and texts (the status bar's buttons, the canvas
+    // text editor, Reload from disk), set when made and again on a change of
+    // language.
+    void apply_own_texts();
     void install_generated_image(Image image);
     void arrange_canvas_controls(gui_forms::Rect area);
     void canvas_control_pointer(gui_forms::PointerAction action, gui_forms::PointerButton button);
     void canvas_control_clicked(gui_forms::ButtonBase& button);
     std::shared_ptr<gui_forms::Panel> canvas_controls_;
     std::array<std::shared_ptr<gui_forms::NumericUpDown>, 3> canvas_positions_;
+    std::array<std::shared_ptr<gui_forms::Label>, 3> canvas_position_labels_;
     std::vector<std::shared_ptr<gui_forms::Button>> canvas_actions_;
     std::shared_ptr<gui_forms::CheckBox> canvas_alt_, canvas_shift_, canvas_center_;
     Point canvas_position_;
@@ -512,7 +539,13 @@ class Editor final : public gui_forms::Control {
     std::shared_ptr<PatternCanvas> pattern_canvas_;
     std::string pattern_storage_path_;
     bool help_shortcut();
-    void close_help(gui_forms::ButtonBase& button);
+    // The system's docked book: its close box, a page sent to it, and a
+    // move to the help window or back.
+    void help_close_requested();
+    void help_docked_shown();
+    void help_presentation_changed();
+    // Shows the welcome when the pane opens before any page was shown.
+    void show_first_help_page();
     int hit_path_node(Point point) const;
     Point snap_path_point(Point point) const;
     bool path_preview_point(Point& point) const;
@@ -574,6 +607,12 @@ class Editor final : public gui_forms::Control {
     bool synchronizing_zoom_ = false;
     std::shared_ptr<Ribbon> ribbon_;
     std::shared_ptr<HelpBook> help_;
+    // Plan Paint's help (forms/help.hpp make_help_system), shown in the
+    // pane's docked viewer; made with the pane, attached with the window.
+    std::unique_ptr<gui_forms::HelpBookSystem> help_system_;
+    // Whether the pane has shown a page yet (the first opening shows the
+    // welcome).
+    bool help_page_shown_ = false;
     std::shared_ptr<EditorDialog> editor_dialog_;
     // The dialog's own window while it is open as one (a running
     // application); inactive for an overlay dialog (tests, hosts without
@@ -735,8 +774,33 @@ class Editor final : public gui_forms::Control {
     static gui_forms::MenuItemSpec menu_separator(const std::string& id);
     void begin(Point point, bool secondary);
     void move(Point point);
+    void render_move(Point point, bool shift, bool control);
+    void pointer_move(Point point);
+    // A shape tool's floating endpoint follows the pointer through GUI.Forms
+    // preview availability (FramePublication, retained): the newest endpoint
+    // waits for the canvas's window to grant a frame, and the canvas's paint
+    // releases it. Any shape whose drag only moves its endpoint.
+    [[nodiscard]] bool floating_shape_drag() const;
+    friend class PaintCanvas;
+    struct Endpoint final {
+        Point position;
+        bool shift, control;
+    };
+    using Publication = gui_forms::FramePublication<Editor, Endpoint>;
+    void preview_endpoint(Publication::Grant grant, gui_forms::FrameTime presentation);
+    Publication endpoint_{*this, &Editor::preview_endpoint};
+#if defined(PLAN_PAINT_PREVIEW_LAB) && defined(_WIN32)
+    std::shared_ptr<class RectanglePlane> plane_;
+    bool draw_game_canvas(gui_forms::Painter& painter);
+    void drop_plane();
+    bool offer_plane_{};
+    bool fallback_{};
+#endif
     void end(Point point);
     void release_gesture();
+    // A held knob, handle, resize or move drag points into the document by index; a command
+    // that may replace what it points into ends it first. Every command passes through here.
+    void settle_held_gesture();
     // Says, in a model act's reply, that a floating shape was dropped.
     void report_floating_cancelled();
     void zoom(double factor, gui_forms::Point anchor);
@@ -746,6 +810,12 @@ class Editor final : public gui_forms::Control {
     bool can_replace();
     gui_forms::HostServices& services();
     void error(const std::string& message);
+    // Print and page setup through GUI.Forms' print service (PrintDialog
+    // over the host's print facility).
+    gui_forms::PrintDialog& print_dialog();
+    void print_picture();
+    void page_setup_picture();
+    void on_print_closed(const gui_forms::PrintDialogResult& result);
     gui_forms::HostDialogResult dialog(gui_forms::HostDialogRequestPayload payload);
     gui_forms::Point screen(Point point) const;
 };

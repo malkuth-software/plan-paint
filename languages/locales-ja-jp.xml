@@ -87,7 +87,6 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
     <term name="billiard-green">ビリヤードグリーン</term>
     <term name="bitmap-images">ビットマップ画像</term>
     <term name="black-and-white">白黒</term>
-    <term name="blank-uses-the-cups-default-printer">空欄の場合は CUPS の既定プリンターを使用します。</term>
     <term name="blue">青</term>
     <term name="blur">ぼかし</term>
     <term name="bold">太字</term>
@@ -113,6 +112,7 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
     <term name="brushes">ブラシ</term>
     <term name="burst">爆発</term>
     <term name="buttons">ボタン</term>
+    <term name="bytes-fragment" origin="model"> バイト</term>
     <term name="calligraphy-1">カリグラフィー 1</term>
     <term name="calligraphy-2">カリグラフィー 2</term>
     <term name="calligraphy-brush-1">カリグラフィーブラシ 1</term>
@@ -120,9 +120,7 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
     <term name="cancel">キャンセル</term>
     <term name="cancelled">キャンセル済み</term>
     <term name="cannot-create-a-desktop-service-channel">デスクトップサービスの通信経路を作成できません。</term>
-    <term name="cannot-create-a-temporary-print-file">印刷用の一時ファイルを作成できません。</term>
     <term name="cannot-read-custom-pattern">カスタムパターンを読み込めません</term>
-    <term name="cannot-write-the-print-job">印刷ジョブを書き込めません。</term>
     <term name="canvas-controls">キャンバス操作</term>
     <term name="canvas-height">キャンバスの高さ</term>
     <term name="canvas-resource-synchronization-failed">キャンバスのリソース同期に失敗しました</term>
@@ -160,7 +158,6 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
 初回の準備には数秒かかる場合があります。準備中でも点を動かせます。ドラッグ中は点サンプリングでプレビューし、確定時は出力先ピクセルの面積で積分します。元の対象は最大 100 万ピクセルです。大きすぎると表示されたら、より小さな対象を選ぶか、先にサイズを縮小してください。</term>
     <term name="choose-hole">穴を選択</term>
     <term name="choose-lift-wheel-to-move-without">「持ち上げ」を選ぶと、描画せずに歯車を移動できます。琥珀色の輪郭はガイドから外れていることを示します。歯車をガイドに戻してから「操作」を選びます。「倍率」で装置のサイズを変更します。Escape で移動やサイズ変更を取り消します。</term>
-    <term name="choose-paper-dimensions-larger-than-twice">用紙サイズは余白の 2 倍より大きくしてください。</term>
     <term name="choose-path-at-the-right-of">「ホーム」の右側で「パス」を選びます。クリックするたびに角を配置でき、次の区間はクリックするまでポインターに追従します。青い点は編集可能な接点です。点を右ドラッグすると、その接点を共有するすべての枝も一緒に移動します。
 
 パスを延ばしている途中で以前の接点をクリックすると、そこにつないで現在のひと続きのパスを終了します。もう一度クリックすると、その場所から別の枝を始められます。キャンバスの空白部分を右クリックすると現在のパスが終了し、別の場所をクリックして独立したパスを始められます。最初のアンカーだけがある状態では、右クリックでアンカーと未確定の線を破棄します。新しいパスが重なっても以前のパスは表示されたままです。「元に戻す」と「やり直し」でも形状の編集を続けられます。Escape またはツールの変更でパスを確定してすべてのノードを解除し、描いた内容を残します。
@@ -172,11 +169,11 @@ Microsoft および Windows は Microsoft Corporation の商標です。</term>
 「パス &gt; フリーハンド図形」では、マウスボタンを押したまま連続した輪郭を描けます。離すと輪郭が閉じ、現在の「輪郭」「塗りつぶし」「主色」と Alt の画材で描画されます。</term>
     <term name="choose-path-then-enable-edit-nodes">パスを選び、「ノードを編集」を有効にすると、マウスの主ボタンで接続点をドラッグできます。既存の曲線部分をクリックすると、四角いハンドルが表示されます。薄い金色の強調表示はドラッグできる箇所を示します。何もない場所をクリックしても追加されません。1回のドラッグは1回の取り消し操作で戻せます。線分の追加に戻るには、「ノードを編集」を無効にするか「パスを続ける」を選びます。</term>
     <term name="choose-replacements-individually">置換を個別に選択</term>
-    <term name="choose-settings-canvas-controls-to-draw">「設定 &gt; キャンバス操作」を選ぶと、ポインターのボタンを押し続けずに描けます。元の画像のピクセル座標で「キャンバス X」と「キャンバス Y」を入力し、「指定位置に移動」を選びます。「主色でクリック」と「Alt でクリック」はそれぞれ 1 回のクリックを行います。「ストロークを開始」、移動ボタン、「ストロークを終了」で連続した線を描き、「移動幅（ピクセル）」で各移動の距離を指定します。「図形の比率を固定」と「中心から描く」は修飾キーを押し続ける操作の代わりになります。キャンバスにフォーカスがあるときは、矢印キーで描画位置を移動し、Space でクリックします。「元に戻す」は直前に完成した線を削除します。
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">「設定 &gt; キャンバス操作」を選ぶと、ポインターのボタンを押し続けずに描けます。元の画像のピクセル座標で「キャンバス X」と「キャンバス Y」を入力し、「指定位置に移動」を選びます。「主色でクリック」と「Alt でクリック」はそれぞれ 1 回のクリックを行います。「ストロークを開始」、移動ボタン、「ストロークを終了」で連続した線を描き、「移動幅（ピクセル）」で各移動の距離を指定します。「図形の比率を固定」と「中心から描く」は修飾キーを押し続ける操作の代わりになります。キャンバスにフォーカスがあるときは、矢印キーで描画位置を移動し、Space でクリックします。「元に戻す」は直前に完成した線を削除します。
 
 キーボードやアクセシビリティ操作でペンピンのサイズを実行すると、選択中の穴、または最初の空いている穴にピンを置けます。「ペンピンにインクを補充」でインクを入れます。パターンのキャンバスでは、矢印キーでピクセルを選び、Space で黒、Enter で白を描きます。
 
-設定の「言語」を選び、Plan Paint を再起動すると反映されます。「システムの言語を使用」は OS の優先言語リストに従います。英語はアプリに内蔵されているため、翻訳ファイルがなくても使えます。翻訳ファイルは languages フォルダーにあります。</term>
+設定の「言語」を選ぶと、設定を閉じた時点で画面がその言語に切り替わります。「システムの言語を使用」は OS の優先言語リストに従います。英語はアプリに内蔵されているため、翻訳ファイルがなくても使えます。翻訳ファイルは languages フォルダーにあります。</term>
     <term name="choose-stamp-at-the-right-of">「ホーム」の右側で「スタンプ」を選びます。スタンプツールを開き、星、矢印、ハート、吹き出し、曲線、初期の円、カプセル、正方形、長方形など、39 種類のマスクから選びます。幅と高さを指定してください。ポインターの下の輪郭が採取範囲です。画像の一部を一度クリックするとスタンプに取り込まれ、元の画像はそのまま残ります。
 
 別の場所をクリックすると繰り返し複製できます。押したままドラッグするとサンプルで塗り続けられます。R で時計回りに 15 度、Shift+R で反対方向に回転します。+ で大きく、- で小さくなります。これらのキーで変わるのはスタンプです。キャンバスの大きさは変わりません。
@@ -204,7 +201,6 @@ DynaPuff、Bubble Sans、Anton、Titan One は付属のポスター用フォン�
     <term name="clipboard">クリップボード</term>
     <term name="clone-exactly">そのまま複製</term>
     <term name="close">閉じる</term>
-    <term name="close-paint-help">ペイントのヘルプを閉じる</term>
     <term name="cloud-callout">雲形の吹き出し</term>
     <term name="cobblestones">石畳</term>
     <term name="color">色</term>
@@ -463,7 +459,29 @@ PNG、JPEG、直接色 BMP、非圧縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF�
     <term name="heart">ハート</term>
     <term name="height">高さ</term>
     <term name="height-px">高さ (px)</term>
-    <term name="hello-a-picture-can-begin-with">こんにちは！ 絵は小さなひと筆から始まります。このガイドではクリックする場所や、やり直す方法を紹介します。左上の × またはリボン右端の ? ボタンでこの本を閉じられます。F1 でも表示と非表示を切り替えられます。</term>
+    <term name="hello-a-picture-can-begin-with">こんにちは！ 絵は小さなひと筆から始まります。このガイドではクリックする場所や、やり直す方法を紹介します。閉じるボタン（×）またはリボン右端の ? ボタンでこの本を閉じられます。F1 でも表示と非表示を切り替えられます。</term>
+    <term name="help-back" origin="model">戻る</term>
+    <term name="help-caution" origin="model">注意</term>
+    <term name="help-close" origin="model">ヘルプを閉じる</term>
+    <term name="help-contents" origin="model">目次</term>
+    <term name="help-dock" origin="model">ドッキング</term>
+    <term name="help-find" origin="model">検索</term>
+    <term name="help-find-in-page" origin="model">ページ内を検索</term>
+    <term name="help-forward" origin="model">進む</term>
+    <term name="help-hide" origin="model">隠す</term>
+    <term name="help-index" origin="model">索引</term>
+    <term name="help-more" origin="model">その他...</term>
+    <term name="help-note" origin="model">注</term>
+    <term name="help-nothing-found" origin="model">見つかりませんでした。</term>
+    <term name="help-page-could-not-be-printed" origin="model">ページを印刷できませんでした。</term>
+    <term name="help-page-of" origin="model">{0} / {1} ページ</term>
+    <term name="help-search-help" origin="model">ヘルプを検索</term>
+    <term name="help-search-results" origin="model">検索結果</term>
+    <term name="help-show" origin="model">表示</term>
+    <term name="help-show-me" origin="model">場所を表示</term>
+    <term name="help-tip" origin="model">ヒント</term>
+    <term name="help-type-a-keyword" origin="model">キーワードを入力</term>
+    <term name="help-window" origin="model">ウィンドウ</term>
     <term name="hex">16 進数</term>
     <term name="hexagon">六角形</term>
     <term name="hexagon-360">六角形 360</term>
@@ -521,7 +539,7 @@ PNG、JPEG、直接色 BMP、非圧縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF�
     <term name="laid-paper">簀目紙</term>
     <term name="language">言語</term>
     <term name="language-and-accessible-drawing">言語とアクセシブルな描画</term>
-    <term name="language-changes-take-effect-after-restarting">言語の変更は Plan Paint の再起動後に反映されます。</term>
+    <term name="language-pack-could-not-be-had" origin="model">言語パックを読み込めませんでした。言語は変わりません。</term>
     <term name="leaf">葉</term>
     <term name="leave-atlas">アトラスを終了</term>
     <term name="left-arrow">左矢印</term>
@@ -605,6 +623,7 @@ PNG、JPEG、直接色 BMP、非圧縮 RGB/RGBA TIFF、TGA、WebP、SVG、AVIF�
     <term name="oil">油彩</term>
     <term name="oil-brush">油彩ブラシ</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">OKLab 明度</term>
     <term name="one-or-more">1以上</term>
     <term name="opacity">不透明度</term>
     <term name="opacity-percent">不透明度 %</term>
@@ -663,9 +682,19 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="paint-help-f1">ペイントのヘルプ (F1)</term>
     <term name="paint-load">絵の具の量</term>
     <term name="palette">パレット</term>
+    <term name="palette-afterglow" origin="model">残照</term>
+    <term name="palette-arcade" origin="model">アーケード</term>
+    <term name="palette-bordeaux" origin="model">ボルドー</term>
+    <term name="palette-camo" origin="model">迷彩</term>
     <term name="palette-conversion">パレット変換</term>
     <term name="palette-ellipsis">パレット…</term>
     <term name="palette-entries">パレット項目</term>
+    <term name="palette-glue" origin="model">グルー</term>
+    <term name="palette-lagoon" origin="model">ラグーン</term>
+    <term name="palette-ochre" origin="model">黄土</term>
+    <term name="palette-phosphor" origin="model">蛍光</term>
+    <term name="palette-porcelain" origin="model">磁器</term>
+    <term name="palette-royal" origin="model">ロイヤル</term>
     <term name="paper-color">紙の色</term>
     <term name="paper-size-and-margins-in-millimetres">用紙サイズと余白はミリメートル単位です。画像を中央に収まるように配置します。</term>
     <term name="paper-texture">紙の質感</term>
@@ -694,6 +723,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="phase">位相</term>
     <term name="pick-on-canvas">キャンバスで選択</term>
     <term name="pile-sheet-depth-mm">毛足 / シートの厚さ (mm)</term>
+    <term name="pill" origin="model">カプセル</term>
     <term name="pink-border-image-bounds-pixels-outside">ピンクの枠は画像の境界です。外側のピクセルは切り取られます。</term>
     <term name="pixels">ピクセル</term>
     <term name="pixels-fragment"> ピクセル</term>
@@ -753,6 +783,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="print-preview">印刷プレビュー</term>
     <term name="print-preview-ellipsis">印刷プレビュー…</term>
     <term name="printer">プリンター</term>
+    <term name="printing-is-not-available" origin="model">このコンピューターには印刷サービスがありません。</term>
     <term name="production">制作</term>
     <term name="properties">プロパティ…</term>
     <term name="protect-body">内部を保護</term>
@@ -892,6 +923,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="set-source">複製元を設定</term>
     <term name="settings">設定</term>
     <term name="settings-ellipsis">設定…</term>
+    <term name="settings-store-could-not-save" origin="model">設定を設定ストアに保存できませんでした。</term>
     <term name="shadow">影</term>
     <term name="shape">図形</term>
     <term name="shapes">図形</term>
@@ -937,6 +969,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="spray-can">スプレー</term>
     <term name="sprite-grid">スプライトのグリッド…</term>
     <term name="sprite-sheet-grid">スプライトシートのグリッド</term>
+    <term name="square" origin="model">正方形</term>
     <term name="square-288">正方形 288</term>
     <term name="square-48">正方形 48</term>
     <term name="stabilizer">手ぶれ補正</term>
@@ -988,6 +1021,7 @@ SVG は読み込み時にラスター化します。AVIF と macOS の HEIC/HEIF
     <term name="the-margins-must-leave-room-for">余白を調整して画像用のスペースを確保してください。</term>
     <term name="the-name-plan-paint">Plan Paint という名前</term>
     <term name="the-native-dialog-service-could-not">ネイティブダイアログサービスが要求を完了できませんでした</term>
+    <term name="the-picture-could-not-be-printed" origin="model">画像を印刷できませんでした。</term>
     <term name="the-stamp-is-still-preparing-try">スタンプを準備中です。完了してから変形してください。</term>
     <term name="the-stamp-preview-exceeds-the-display">スタンプのプレビューが表示リソース上限を超えています。</term>
     <term name="the-transform-preview-exceeds-the-display">変形プレビューが表示リソース上限を超えています。</term>
@@ -1034,6 +1068,7 @@ Plan Paint は PolyForm Noncommercial License 1.0.0 の下でライセンスさ�
     <term name="undo">元に戻す</term>
     <term name="undo-ctrl-command-z">元に戻す (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">未完成の作品を復元できます：ファイル &gt; 未完成の作品を復元…</term>
+    <term name="unknown" origin="model">不明</term>
     <term name="unset-guide">ガイドを解除</term>
     <term name="untitled">無題</term>
     <term name="up">上へ</term>

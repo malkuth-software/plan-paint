@@ -382,7 +382,7 @@ void EditorDialog::deliver_icon_batch(const std::shared_ptr<IconBatchJob>& job) 
         .text = std::to_string(completed) + " " + tr("completed", "Completed") + " · " + std::to_string(failed) + " " +
                   tr("failed", "Failed") + " · " + std::to_string(skipped) + " " + tr("skipped", "Skipped") + " · " +
                   std::to_string(cancelled) + " " + tr("cancelled", "Cancelled");
-    (*error_).text = error;
+    (*error_).text = tr_value(error);
     if (done) {
         show_batch_stamp(published);
         for (const std::shared_ptr<gf::Control>& control : batch_settings_) {
@@ -441,7 +441,7 @@ void EditorDialog::batch_clicked(gf::ButtonBase& control) {
                                                            "icon-batch-report.json"));
         }
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
     }
 }
 } // namespace paint::forms

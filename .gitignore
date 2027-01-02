@@ -15,8 +15,12 @@ __pycache__/
 /cache-manifest.json
 /gui-forms-cache-*.tar.gz
 
-# The harness workspace: Plan Paint is the workspace root, so the harness,
-# the notes clones, the projects clone and CI state sit inside the checkout.
+# The harness workspace: Plan Paint is the workspace root, so the devkit
+# harness, the prebuilt GUI.Forms SDK, the notes clones, the projects clone and
+# CI state sit inside the checkout; GUI.Forms' source and template_harness
+# only for the browser build (scripts/fetch-gui-forms.py).
+/.devkit/
+/.sdk/
 /template_harness/
 /notes/
 /notes-*/

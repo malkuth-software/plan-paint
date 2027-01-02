@@ -1,0 +1,7 @@
+# The template_harness commit the house-style workflow checks out
+# (.github/workflows/build.yml, house-style): the one its `uses:` names,
+# which is GUI.Forms' own harness.lock commit. Plan Paint's harness.lock
+# names gui_forms_devkit, for everything else.
+[harness]
+repository = "malkuth-software/template_harness"
+commit = "62ec00af67a13bf0c8d0aa5192734f18355b3ddf"

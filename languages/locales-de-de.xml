@@ -87,7 +87,6 @@ Förderer: Rainstar</term>
     <term name="billiard-green">Billardgrün</term>
     <term name="bitmap-images">Rasterbilder</term>
     <term name="black-and-white">Schwarzweiß</term>
-    <term name="blank-uses-the-cups-default-printer">Leer: CUPS-Standarddrucker verwenden.</term>
     <term name="blue">Blau</term>
     <term name="blur">Weichzeichnen</term>
     <term name="bold">Fett</term>
@@ -113,6 +112,7 @@ Förderer: Rainstar</term>
     <term name="brushes">Pinsel</term>
     <term name="burst">Strahlenstern</term>
     <term name="buttons">Knöpfe</term>
+    <term name="bytes-fragment" origin="model"> Byte</term>
     <term name="calligraphy-1">Kalligrafie 1</term>
     <term name="calligraphy-2">Kalligrafie 2</term>
     <term name="calligraphy-brush-1">Kalligrafiepinsel 1</term>
@@ -120,9 +120,7 @@ Förderer: Rainstar</term>
     <term name="cancel">Abbrechen</term>
     <term name="cancelled">Abgebrochen</term>
     <term name="cannot-create-a-desktop-service-channel">Ein Kanal zum Desktopdienst konnte nicht erstellt werden.</term>
-    <term name="cannot-create-a-temporary-print-file">Eine temporäre Druckdatei konnte nicht erstellt werden.</term>
     <term name="cannot-read-custom-pattern">Eigenes Muster konnte nicht gelesen werden</term>
-    <term name="cannot-write-the-print-job">Der Druckauftrag konnte nicht geschrieben werden.</term>
     <term name="canvas-controls">Zeichenflächensteuerung</term>
     <term name="canvas-height">Höhe der Zeichenfläche</term>
     <term name="canvas-resource-synchronization-failed">Synchronisierung der Zeichenflächenressourcen fehlgeschlagen</term>
@@ -160,7 +158,6 @@ Wählen Sie Bézier oder Bogen und setzen Sie die Ausgangslinie mit zwei Klicks,
 Die erste Vorbereitung kann einige Sekunden dauern. Sie können die Griffe währenddessen bewegen. Ziehvorschauen verwenden Punktabtastungen; beim Abschluss werden die Flächen der Zielpixel integriert. Eine Quelle darf höchstens eine Million Pixel enthalten. Wählen Sie ein kleineres Objekt oder skalieren Sie es zuerst, wenn Paint meldet, dass es zu groß ist.</term>
     <term name="choose-hole">Loch wählen</term>
     <term name="choose-lift-wheel-to-move-without">Wählen Sie Rad heben, um das Rad ohne Zeichnen zu bewegen. Ein bernsteinfarbener Umriss bedeutet, dass es nicht auf der Führung sitzt. Setzen Sie das Rad auf die Führung und wählen Sie Bedienen. Skalierung ändert die Größe der Vorrichtung. Escape bricht das Verschieben oder Skalieren ab.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Die Papierabmessungen müssen größer als der doppelte Rand sein.</term>
     <term name="choose-path-at-the-right-of">Wählen Sie Pfad rechts unter Start. Klicken Sie für jede Ecke; das nächste Segment folgt bis zum Klick dem Zeiger. Blaue Punkte markieren bearbeitbare Knoten. Ziehen Sie einen Punkt mit der rechten Maustaste, um ihn samt allen dort verbundenen Zweigen zu verschieben.
 
 Klicken Sie beim Verlängern eines Zuges auf einen früheren Knoten, um ihn dort anzuschließen und zu beenden. Klicken Sie erneut, um dort einen weiteren Zweig zu beginnen. Ein Rechtsklick auf die leere Zeichenfläche beendet den aktuellen Zug; klicken Sie dann anderswo für einen getrennten Zug. Besteht nur der erste Anker, verwirft ein Rechtsklick diesen und die ausstehende Linie. Frühere Züge bleiben sichtbar, wenn neue sie überlagern. Rückgängig und Wiederholen erhalten die bearbeitbare Geometrie. Escape oder ein Werkzeugwechsel schließt die Pfade ab und gibt alle Knoten frei; die Zeichnung bleibt bestehen.
@@ -172,11 +169,11 @@ Pfad &gt; Segment austauschen bietet Bézier und Bogen. Wählen Sie eines, klick
 Pfad &gt; Freihandform zeichnet bei gedrückter Maustaste eine durchgehende Kontur. Beim Loslassen wird sie geschlossen und mit den aktuellen Einstellungen für Kontur, Füllung, Primär und Alt gemalt.</term>
     <term name="choose-path-then-enable-edit-nodes">Wählen Sie Pfad und aktivieren Sie „Knoten bearbeiten“, um Verbindungspunkte mit der primären Maustaste zu ziehen. Klicken Sie auf ein vorhandenes Kurvensegment, um seine quadratischen Griffe anzuzeigen. Eine hellgoldene Hervorhebung zeigt, was sich ziehen lässt. Klicks auf freie Flächen fügen nichts hinzu. Jeder Ziehvorgang ist ein Rückgängig-Schritt. Deaktivieren Sie „Knoten bearbeiten“ oder wählen Sie „Pfad fortsetzen“, um wieder Segmente hinzuzufügen.</term>
     <term name="choose-replacements-individually">Ersetzungen einzeln auswählen</term>
-    <term name="choose-settings-canvas-controls-to-draw">Wählen Sie Einstellungen &gt; Zeichenflächensteuerung, um ohne gedrückte Zeigertaste zu zeichnen. Geben Sie Zeichenfläche X und Zeichenfläche Y in Pixeln des ursprünglichen Bildes ein und wählen Sie Zur Position bewegen. Primärklick und Alt-Klick führen jeweils einen Klick aus. Strich beginnen, die Bewegungsschaltflächen und Strich beenden zeichnen einen durchgehenden Strich; Schritt (Pixel) bestimmt jede Bewegung. Form beschränken und Von der Mitte zeichnen ersetzen gedrückt gehaltene Modifikatortasten. Wenn die Zeichenfläche den Fokus hat, bewegen Pfeiltasten die Zeichenposition und Space klickt. Rückgängig entfernt den zuletzt abgeschlossenen Strich.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">Wählen Sie Einstellungen &gt; Zeichenflächensteuerung, um ohne gedrückte Zeigertaste zu zeichnen. Geben Sie Zeichenfläche X und Zeichenfläche Y in Pixeln des ursprünglichen Bildes ein und wählen Sie Zur Position bewegen. Primärklick und Alt-Klick führen jeweils einen Klick aus. Strich beginnen, die Bewegungsschaltflächen und Strich beenden zeichnen einen durchgehenden Strich; Schritt (Pixel) bestimmt jede Bewegung. Form beschränken und Von der Mitte zeichnen ersetzen gedrückt gehaltene Modifikatortasten. Wenn die Zeichenfläche den Fokus hat, bewegen Pfeiltasten die Zeichenposition und Space klickt. Rückgängig entfernt den zuletzt abgeschlossenen Strich.
 
 Aktivieren Sie eine Stiftgröße per Tastatur oder Barrierefreiheitsaktion, um einen Stift in das gewählte oder das erste leere Loch einzusetzen. Stifte füllen lädt Tinte. Auf der Musterfläche wählen Pfeiltasten ein Pixel; Space malt Schwarz und Enter Weiß.
 
-Wählen Sie Sprache unter Einstellungen und starten Sie Plan Paint neu, um sie anzuwenden. Systemsprache verwenden folgt der bevorzugten Sprachliste des Betriebssystems. Englisch ist in die Anwendung integriert und bleibt verfügbar, wenn eine Übersetzungsdatei fehlt. Übersetzungsdateien liegen im Ordner languages.</term>
+Wählen Sie Sprache unter Einstellungen; die Oberfläche wechselt zu ihr, sobald die Einstellungen geschlossen sind. Systemsprache verwenden folgt der bevorzugten Sprachliste des Betriebssystems. Englisch ist in die Anwendung integriert und bleibt verfügbar, wenn eine Übersetzungsdatei fehlt. Übersetzungsdateien liegen im Ordner languages.</term>
     <term name="choose-stamp-at-the-right-of">Wählen Sie Stempel rechts unter Start. Öffnen Sie die Stempelwerkzeuge und wählen Sie eine von 39 Masken, darunter Sterne, Pfeile, Herzen, Sprechblasen, Kurven sowie die ursprünglichen Formen Kreis, Kapsel, Quadrat und Rechteck. Wählen Sie Breite und Höhe. Die Kontur unter dem Zeiger zeigt den Aufnahmebereich. Klicken Sie einmal auf einen Bildteil, um den Stempel zu laden. Das Original bleibt auf der Seite.
 
 Klicken Sie nun an anderen Stellen für wiederholte Abdrücke, oder halten und ziehen Sie zum Malen mit dem Ausschnitt. R dreht den Stempel 15 Grad im Uhrzeigersinn; Shift+R dreht ihn andersherum. + vergrößert und - verkleinert ihn. Diese Tasten ändern den Stempel, nicht die Zeichenfläche.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton und Titan One sind mitgelieferte Plakatschriften. B
     <term name="clipboard">Zwischenablage</term>
     <term name="clone-exactly">Exakt klonen</term>
     <term name="close">Schließen</term>
-    <term name="close-paint-help">Paint-Hilfe schließen</term>
     <term name="cloud-callout">Wolkensprechblase</term>
     <term name="cobblestones">Pflastersteine</term>
     <term name="color">Farbe</term>
@@ -463,7 +459,29 @@ Drehgriff zum Drehen ziehen. Shift rastet bei 15° ein. Escape hebt die Auswahl 
     <term name="heart">Herz</term>
     <term name="height">Höhe</term>
     <term name="height-px">Höhe (px)</term>
-    <term name="hello-a-picture-can-begin-with">Hallo! Ein Bild kann mit einem kleinen Strich beginnen. Diese Anleitung zeigt, wohin Sie klicken und wie Sie es erneut versuchen können. Schließen Sie dieses Buch mit dem × oben links oder mit der Schaltfläche ? am rechten Rand des Menübands. F1 blendet es ebenfalls ein oder aus.</term>
+    <term name="hello-a-picture-can-begin-with">Hallo! Ein Bild kann mit einem kleinen Strich beginnen. Diese Anleitung zeigt, wohin Sie klicken und wie Sie es erneut versuchen können. Schließen Sie dieses Buch mit seinem Schließfeld × oder mit der Schaltfläche ? am rechten Rand des Menübands. F1 blendet es ebenfalls ein oder aus.</term>
+    <term name="help-back" origin="model">Zurück</term>
+    <term name="help-caution" origin="model">Vorsicht</term>
+    <term name="help-close" origin="model">Hilfe schließen</term>
+    <term name="help-contents" origin="model">Inhalt</term>
+    <term name="help-dock" origin="model">Andocken</term>
+    <term name="help-find" origin="model">Suchen</term>
+    <term name="help-find-in-page" origin="model">Auf der Seite suchen</term>
+    <term name="help-forward" origin="model">Vorwärts</term>
+    <term name="help-hide" origin="model">Ausblenden</term>
+    <term name="help-index" origin="model">Index</term>
+    <term name="help-more" origin="model">Mehr...</term>
+    <term name="help-note" origin="model">Hinweis</term>
+    <term name="help-nothing-found" origin="model">Nichts gefunden.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Die Seite konnte nicht gedruckt werden.</term>
+    <term name="help-page-of" origin="model">Seite {0} von {1}</term>
+    <term name="help-search-help" origin="model">Hilfe durchsuchen</term>
+    <term name="help-search-results" origin="model">Suchergebnisse</term>
+    <term name="help-show" origin="model">Einblenden</term>
+    <term name="help-show-me" origin="model">Zeig es mir</term>
+    <term name="help-tip" origin="model">Tipp</term>
+    <term name="help-type-a-keyword" origin="model">Stichwort eingeben</term>
+    <term name="help-window" origin="model">Fenster</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Sechseck</term>
     <term name="hexagon-360">Sechseck 360</term>
@@ -521,7 +539,7 @@ Drehgriff zum Drehen ziehen. Shift rastet bei 15° ein. Escape hebt die Auswahl 
     <term name="laid-paper">Vergépapier</term>
     <term name="language">Sprache</term>
     <term name="language-and-accessible-drawing">Sprache und barrierefreies Zeichnen</term>
-    <term name="language-changes-take-effect-after-restarting">Sprachänderungen werden nach dem Neustart von Plan Paint wirksam.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Das Sprachpaket konnte nicht geladen werden; die Sprache bleibt, wie sie war.</term>
     <term name="leaf">Blatt</term>
     <term name="leave-atlas">Atlas verlassen</term>
     <term name="left-arrow">Pfeil links</term>
@@ -605,6 +623,7 @@ Die Kachel hat einen eigenen Rückgängig-/Wiederholen-Verlauf und wird für den
     <term name="oil">Öl</term>
     <term name="oil-brush">Ölpinsel</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">OKLab-Helligkeit</term>
     <term name="one-or-more">Eins oder mehr</term>
     <term name="opacity">Deckkraft</term>
     <term name="opacity-percent">Deckkraft %</term>
@@ -663,9 +682,19 @@ Ziehen Sie am Körper der Halterung, um sie zu bewegen; die rote Schließen-Scha
     <term name="paint-help-f1">Paint-Hilfe (F1)</term>
     <term name="paint-load">Farbauftrag</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow" origin="model">Abendrot</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Tarnfarbe</term>
     <term name="palette-conversion">Palettenumwandlung</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Paletteneinträge</term>
+    <term name="palette-glue" origin="model">Leim</term>
+    <term name="palette-lagoon" origin="model">Lagune</term>
+    <term name="palette-ochre" origin="model">Ocker</term>
+    <term name="palette-phosphor" origin="model">Phosphor</term>
+    <term name="palette-porcelain" origin="model">Porzellan</term>
+    <term name="palette-royal" origin="model">Königlich</term>
     <term name="paper-color">Papierfarbe</term>
     <term name="paper-size-and-margins-in-millimetres">Papiergröße und Ränder in Millimetern. Das Bild wird zentriert eingepasst.</term>
     <term name="paper-texture">Papierstruktur</term>
@@ -694,6 +723,7 @@ Ziehen Sie am Körper der Halterung, um sie zu bewegen; die rote Schließen-Scha
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Auf Zeichenfläche wählen</term>
     <term name="pile-sheet-depth-mm">Flor-/Stofftiefe (mm)</term>
+    <term name="pill" origin="model">Pille</term>
     <term name="pink-border-image-bounds-pixels-outside">Rosa Rahmen: Bildgrenzen. Pixel außerhalb werden abgeschnitten.</term>
     <term name="pixels">Pixel</term>
     <term name="pixels-fragment"> Pixel</term>
@@ -753,6 +783,7 @@ Die Palettenschaltfläche wechselt zwischen Grundfarben, Benutzerdefiniert und T
     <term name="print-preview">Druckvorschau</term>
     <term name="print-preview-ellipsis">Druckvorschau…</term>
     <term name="printer">Drucker</term>
+    <term name="printing-is-not-available" origin="model">Dieser Computer hat keinen Druckdienst.</term>
     <term name="production">Produktion</term>
     <term name="properties">Eigenschaften…</term>
     <term name="protect-body">Innenfläche schützen</term>
@@ -892,6 +923,7 @@ Schablone, das Zeichendreieck neben Pfad, schützt das Bild, ohne Teil davon zu 
     <term name="set-source">Quelle festlegen</term>
     <term name="settings">Einstellungen</term>
     <term name="settings-ellipsis">Einstellungen…</term>
+    <term name="settings-store-could-not-save" origin="model">Die Einstellungen konnten nicht im Einstellungsspeicher gespeichert werden.</term>
     <term name="shadow">Schatten</term>
     <term name="shape">Form</term>
     <term name="shapes">Formen</term>
@@ -937,6 +969,7 @@ Momentaufnahme: </term>
     <term name="spray-can">Sprühdose</term>
     <term name="sprite-grid">Sprite-Raster…</term>
     <term name="sprite-sheet-grid">Sprite-Bogen-Raster</term>
+    <term name="square" origin="model">Quadrat</term>
     <term name="square-288">Quadrat 288</term>
     <term name="square-48">Quadrat 48</term>
     <term name="stabilizer">Stabilisator</term>
@@ -988,6 +1021,7 @@ Beleuchtung und Farbstoff sind Teil der Textur.</term>
     <term name="the-margins-must-leave-room-for">Die Ränder müssen Platz für das Bild lassen.</term>
     <term name="the-name-plan-paint">Der Name Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Der native Dialogdienst konnte die Anfrage nicht abschließen</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Das Bild konnte nicht gedruckt werden.</term>
     <term name="the-stamp-is-still-preparing-try">Der Stempel wird noch vorbereitet. Versuchen Sie das Verformen danach erneut.</term>
     <term name="the-stamp-preview-exceeds-the-display">Die Stempelvorschau überschreitet das Anzeigeressourcenbudget.</term>
     <term name="the-transform-preview-exceeds-the-display">Die Transformationsvorschau überschreitet das Anzeigeressourcenbudget.</term>
@@ -1034,6 +1068,7 @@ Ihre Bilder gehören Ihnen. Der Zeichenablauf enthält weder Konto noch Abonneme
     <term name="undo">Rückgängig</term>
     <term name="undo-ctrl-command-z">Rückgängig (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Unfertige Bilder können wiederhergestellt werden: Datei &gt; Unfertiges Bild wiederherstellen…</term>
+    <term name="unknown" origin="model">Unbekannt</term>
     <term name="unset-guide">Schablone aufheben</term>
     <term name="untitled">Unbenannt</term>
     <term name="up">Aufwärts</term>

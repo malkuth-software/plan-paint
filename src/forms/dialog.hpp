@@ -64,9 +64,7 @@ enum class EditorDialogKind {
     properties,
     settings,
     english_help,
-    print_preview,
-    linux_print,
-    linux_page_setup
+    print_preview
 };
 class ColorPlane final : public gui_forms::Control {
   public:
@@ -425,7 +423,6 @@ class EditorDialog final : public gui_forms::Control {
     std::shared_ptr<gui_forms::NumericUpDown> red_, green_, blue_, alpha_, light_, a_, b_, width_, height_,
         skew_horizontal_, skew_vertical_;
     std::shared_ptr<gui_forms::TextBox> hex_, alpha_background_color_;
-    std::shared_ptr<gui_forms::ComboBox> printer_;
     std::shared_ptr<gui_forms::CheckBox> lock_, scale_, rotate_view_;
     std::shared_ptr<gui_forms::Label> error_;
     std::shared_ptr<gui_forms::Button> primary_tab_, secondary_tab_, pixel_tab_, percent_tab_, rgb_tab_,

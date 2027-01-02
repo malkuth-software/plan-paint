@@ -216,7 +216,7 @@ void EditorDialog::deliver_icon_states(const std::shared_ptr<IconStateJob>& comp
     const IconStateJob& job = *state_job_;
     if (!job.error.empty()) {
         (*state_report_).text = "";
-        (*error_).text = job.error;
+        (*error_).text = tr_value(job.error);
         return;
     }
     std::vector<std::string> images;
@@ -286,7 +286,7 @@ void EditorDialog::state_clicked(gf::ButtonBase& control) {
             }
         }
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
     }
 }
 } // namespace paint::forms

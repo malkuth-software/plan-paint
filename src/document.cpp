@@ -2,6 +2,7 @@
 #include "conv.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <stdexcept>
 namespace paint {
 bool FloatingSelection::contains(int px, int py) const {
@@ -67,9 +68,59 @@ Document::Document() {
 bool Document::dirty() const {
     return revision != saved_revision || (selection.active && !selection.on_canvas);
 }
+std::size_t ImageTiles::bytes() const {
+    return rects.size() * sizeof(Rect) + pixels.size() * sizeof(Color);
+}
+namespace {
+constexpr int history_tile = 64;
+// The tiles of `before` where it differs from `after`, which has its size,
+// holding `before`'s pixels.
+ImageTiles changed_tiles(const Image& before, const Image& after) {
+    ImageTiles tiles;
+    tiles.width = before.width;
+    tiles.height = before.height;
+    for (int top = 0; top < before.height; top += history_tile) {
+        const int rows = std::min(history_tile, before.height - top);
+        for (int left = 0; left < before.width; left += history_tile) {
+            const int columns = std::min(history_tile, before.width - left);
+            bool differs = false;
+            for (int row = top; !differs && row < top + rows; ++row) {
+                const std::size_t start = static_cast<std::size_t>(row) * before.width + left;
+                differs = std::memcmp(before.pixels.data() + start, after.pixels.data() + start,
+                                      static_cast<std::size_t>(columns) * sizeof(Color)) != 0;
+            }
+            if (!differs) {
+                continue;
+            }
+            tiles.rects.push_back({left, top, columns, rows});
+            for (int row = top; row < top + rows; ++row) {
+                const Color* const line = before.pixels.data() + static_cast<std::size_t>(row) * before.width + left;
+                tiles.pixels.insert(tiles.pixels.end(), line, line + columns);
+            }
+        }
+    }
+    return tiles;
+}
+// Exchanges the tiles' pixels with the image's at their rectangles: the
+// image becomes the picture the tiles were taken from, and the tiles hold
+// what the image was there (so they restore it again).
+void swap_tiles(Image& image, ImageTiles& tiles) {
+    std::size_t at = 0;
+    for (const Rect& rect : tiles.rects) {
+        for (int row = rect.y; row < rect.y + rect.h; ++row) {
+            Color* const line = image.pixels.data() + static_cast<std::size_t>(row) * image.width + rect.x;
+            std::swap_ranges(line, line + rect.w, tiles.pixels.begin() + static_cast<std::ptrdiff_t>(at));
+            at += static_cast<std::size_t>(rect.w);
+        }
+    }
+}
+bool whole_canvas(const Image& image) {
+    return image.pixels.size() == static_cast<std::size_t>(image.width) * static_cast<std::size_t>(image.height);
+}
+} // namespace
 std::size_t Snapshot::bytes() const {
     // Counting shared bases conservatively keeps the history bound predictable.
-    return image.pixels.size() * sizeof(Color) + atlas.bytes() + path.nodes.size() * sizeof(Point) +
+    return image.pixels.size() * sizeof(Color) + tiles.bytes() + atlas.bytes() + path.nodes.size() * sizeof(Point) +
            path.segments.size() * sizeof(PathSegment) + path.runs.size() * sizeof(PathRun) +
            (path.base ? (*path.base).pixels.size() * sizeof(Color) : 0) +
            (curve.base ? (*curve.base).pixels.size() * sizeof(Color) : 0) +
@@ -77,10 +128,65 @@ std::size_t Snapshot::bytes() const {
            selection.outline.size() * sizeof(Point) +
            (selection.source ? (*selection.source).image.pixels.size() * sizeof(Color) : 0);
 }
+namespace {
+// The undo and redo histories keep one rule: the top step of each is whole,
+// and every step below it holds only the tiles where it differs from the
+// step above it (whole when its size differs, or when tiles would not be
+// smaller). The steps' pictures never change once recorded, so the rule
+// holds whatever the document's image does between steps.
+
+// Pushes the whole step `step`, compacting the step it covers against it.
+// Returns the bytes the stack's steps changed by.
+std::ptrdiff_t push_step(std::deque<Snapshot>& stack, Snapshot step) {
+    std::ptrdiff_t change = 0;
+    if (!stack.empty()) {
+        Snapshot& covered = stack.back();
+        if (!covered.tiles.active() && covered.image.width == step.image.width &&
+            covered.image.height == step.image.height && whole_canvas(covered.image) && whole_canvas(step.image)) {
+            ImageTiles tiles = changed_tiles(covered.image, step.image);
+            if (tiles.bytes() < covered.image.pixels.size() * sizeof(Color)) {
+                change -= static_cast<std::ptrdiff_t>(covered.bytes());
+                covered.tiles = std::move(tiles);
+                covered.image = Image{};
+                change += static_cast<std::ptrdiff_t>(covered.bytes());
+            }
+        }
+    }
+    change += static_cast<std::ptrdiff_t>(step.bytes());
+    stack.push_back(std::move(step));
+    return change;
+}
+// Pops the top step, whole, making the step below it whole again from the
+// popped step's picture. Returns the bytes the stack's steps changed by.
+std::ptrdiff_t pop_step(std::deque<Snapshot>& stack, Snapshot& step) {
+    step = std::move(stack.back());
+    stack.pop_back();
+    std::ptrdiff_t change = -static_cast<std::ptrdiff_t>(step.bytes());
+    if (!stack.empty() && stack.back().tiles.active()) {
+        Snapshot& below = stack.back();
+        change -= static_cast<std::ptrdiff_t>(below.bytes());
+        Image whole = step.image;
+        swap_tiles(whole, below.tiles);
+        below.image = std::move(whole);
+        below.tiles = ImageTiles{};
+        change += static_cast<std::ptrdiff_t>(below.bytes());
+    }
+    return change;
+}
+void add_bytes(std::size_t& total, std::ptrdiff_t change) {
+    total = static_cast<std::size_t>(static_cast<std::ptrdiff_t>(total) + change);
+}
+// A cursor frame's XOR mask (IconFrame::xor_pixels, a std::vector<Color>) as
+// an image's pixels, which the image operations take: one copy.
+PixelBuffer pixels_of(const std::vector<Color>& mask) {
+    PixelBuffer result;
+    result.grow(mask.size());
+    std::copy(mask.begin(), mask.end(), result.begin());
+    return result;
+}
+} // namespace
 void Document::checkpoint() {
-    Snapshot snapshot{image, atlas, revision, path, curve, selection};
-    history_bytes += snapshot.bytes();
-    undo_history.push_back(std::move(snapshot));
+    add_bytes(history_bytes, push_step(undo_history, Snapshot{image, atlas, revision, path, curve, selection}));
     redo_history.clear();
     while (history_bytes > 256u * 1024u * 1024u && undo_history.size() > 1) {
         history_bytes -= undo_history.front().bytes();
@@ -88,37 +194,46 @@ void Document::checkpoint() {
     }
     revision = next_revision++;
 }
+void Document::drop_checkpoint() {
+    if (undo_history.empty()) {
+        return;
+    }
+    Snapshot dropped;
+    add_bytes(history_bytes, pop_step(undo_history, dropped));
+    revision = dropped.revision;
+}
 void Document::undo() {
     if (undo_history.empty()) {
         return;
     }
-    redo_history.push_back({std::move(image), std::move(atlas), revision, path, curve, selection});
-    history_bytes -= undo_history.back().bytes();
+    Snapshot step;
+    add_bytes(history_bytes, pop_step(undo_history, step));
+    // The redo history's size is not bounded (as before); its bytes are not counted.
+    static_cast<void>(push_step(redo_history, Snapshot{std::move(image), std::move(atlas), revision, path, curve, selection}));
     // Escape and tool changes end a session permanently. Later image undo must
     // not resurrect its controls; undo within that session keeps them editable.
-    restore_path(undo_history.back().path);
-    restore_curve(undo_history.back().curve);
-    selection = std::move(undo_history.back().selection);
-    image = std::move(undo_history.back().image);
-    atlas = std::move(undo_history.back().atlas);
+    restore_path(step.path);
+    restore_curve(step.curve);
+    selection = std::move(step.selection);
+    image = std::move(step.image);
+    atlas = std::move(step.atlas);
     ++atlas_epoch;
-    revision = undo_history.back().revision;
-    undo_history.pop_back();
+    revision = step.revision;
 }
 void Document::redo() {
     if (redo_history.empty()) {
         return;
     }
-    undo_history.push_back({std::move(image), std::move(atlas), revision, path, curve, selection});
-    history_bytes += undo_history.back().bytes();
-    restore_path(redo_history.back().path);
-    restore_curve(redo_history.back().curve);
-    selection = std::move(redo_history.back().selection);
-    image = std::move(redo_history.back().image);
-    atlas = std::move(redo_history.back().atlas);
+    Snapshot step;
+    static_cast<void>(pop_step(redo_history, step));
+    add_bytes(history_bytes, push_step(undo_history, Snapshot{std::move(image), std::move(atlas), revision, path, curve, selection}));
+    restore_path(step.path);
+    restore_curve(step.curve);
+    selection = std::move(step.selection);
+    image = std::move(step.image);
+    atlas = std::move(step.atlas);
     ++atlas_epoch;
-    revision = redo_history.back().revision;
-    redo_history.pop_back();
+    revision = step.revision;
 }
 void Document::replace(Image replacement, const std::string& path_name) {
     image = std::move(replacement);
@@ -153,11 +268,9 @@ void Document::paste(const Image& pasted, int x, int y, bool superimpose) {
     }
     checkpoint();
     if (atlas.kind == AtlasKind::None && (pasted.width > image.width || pasted.height > image.height)) {
-        Image larger;
-        larger.reset(std::max(image.width, pasted.width), std::max(image.height, pasted.height),
-                     ink.secondary);
-        composite(larger, image, 0, 0);
-        image = std::move(larger);
+        // The canvas grows where it is (Image::restride), as a reset and
+        // composite would make it.
+        image.restride(std::max(image.width, pasted.width), std::max(image.height, pasted.height), ink.secondary);
     }
     selection = {pasted, x, y, true, std::vector<std::uint8_t>(pasted.pixels.size(), 1), {}, {}};
     tool = Tool::Select;
@@ -181,9 +294,11 @@ void Document::select(Rect bounds, const std::vector<Point>& lasso) {
         SelectionSource{lifted, bounds.x, bounds.y, false, transparent_selection, ink.secondary});
     std::vector<std::uint8_t> coverage(lifted.pixels.size(), 0);
     checkpoint();
+    PolygonRow row;
     for (int y = 0; y < bounds.h; ++y) {
+        row.cross(lasso, bounds.y + y + 0.5);
         for (int x = 0; x < bounds.w; ++x) {
-            bool inside = lasso.empty() || inside_polygon(lasso, bounds.x + x + 0.5, bounds.y + y + 0.5);
+            bool inside = lasso.empty() || row.inside(bounds.x + x + 0.5);
             coverage[static_cast<std::size_t>(y) * bounds.w + x] = inside ? 1 : 0;
             if (!inside) {
                 lifted.set(x, y, {0, 0, 0, 0});
@@ -256,9 +371,11 @@ void Document::edit_selection(const std::vector<Point>& polygon, bool subtract) 
             }
         }
     }
+    PolygonRow row;
     for (int y = 0; y < image.height; ++y) {
+        row.cross(polygon, y + 0.5);
         for (int x = 0; x < image.width; ++x) {
-            if (inside_polygon(polygon, x + 0.5, y + 0.5)) {
+            if (row.inside(x + 0.5)) {
                 mask.coverage[static_cast<std::size_t>(y) * image.width + x] = subtract ? 0 : 255;
             }
         }
@@ -396,7 +513,8 @@ void Document::crop() {
         return;
     }
     lift_selection();
-    Image replacement = selection.image;
+    // The lifted pixels become the canvas: moved, not copied.
+    Image replacement = std::move(selection.image);
     selection = {};
     image = std::move(replacement);
 }
@@ -414,6 +532,18 @@ void Document::resize(int width, int height, bool scale) {
         throw std::runtime_error("ICO and CUR images must be at most 256 by 256 pixels.");
     }
     lift_selection();
+    if (!scale && !selection.active) {
+        // The canvas re-strided where it is (Image::restride), its top-left
+        // kept over the secondary ink: no second canvas beside it.
+        checkpoint();
+        try {
+            image.restride(width, height, ink.secondary);
+        } catch (...) {
+            drop_checkpoint();
+            throw;
+        }
+        return;
+    }
     const Image& input = selection.active ? selection.image : image;
     Image replacement;
     if (scale) {
@@ -465,8 +595,9 @@ void Document::rotate(int turns) {
             frame.image = image;
             if (!frame.xor_pixels.empty()) {
                 Image mask = image;
-                mask.pixels = frame.xor_pixels;
-                frame.xor_pixels = rotate_quarter(mask, turns).pixels;
+                mask.pixels = pixels_of(frame.xor_pixels);
+                const Image turned = rotate_quarter(mask, turns);
+                frame.xor_pixels.assign(turned.pixels.begin(), turned.pixels.end());
             }
             frame.image = replacement;
         }
@@ -499,8 +630,9 @@ void Document::flip(bool horizontal) {
             }
             if (!frame.xor_pixels.empty()) {
                 Image mask = image;
-                mask.pixels = frame.xor_pixels;
-                frame.xor_pixels = flipped(mask, horizontal).pixels;
+                mask.pixels = pixels_of(frame.xor_pixels);
+                const Image turned = flipped(mask, horizontal);
+                frame.xor_pixels.assign(turned.pixels.begin(), turned.pixels.end());
             }
             frame.image = replacement;
         }
@@ -598,9 +730,7 @@ void Document::end_path_geometry() {
         path.nodes.resize(path.start);
         if (!undo_history.empty() && undo_history.back().path.nodes.size() == path.start &&
             undo_history.back().path.session == path.session) {
-            revision = undo_history.back().revision;
-            history_bytes -= undo_history.back().bytes();
-            undo_history.pop_back();
+            drop_checkpoint();
         }
         path.extending = false;
         image = path_image();

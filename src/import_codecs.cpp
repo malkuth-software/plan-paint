@@ -105,8 +105,7 @@ bool heif_dimensions(const std::uint8_t* bytes, std::size_t size, int& maximum) 
                     }
                     const std::uint32_t width = big32(bytes + property.payload + 4);
                     const std::uint32_t height = big32(bytes + property.payload + 8);
-                    if (width < 1 || height < 1 || width > 16384 || height > 16384 ||
-                        std::uint64_t(width) * height > 64000000) {
+                    if (!image_size_admitted(width, height)) {
                         return false;
                     }
                     maximum = std::max(maximum, static_cast<int>(std::max(width, height)));
@@ -193,8 +192,8 @@ Image decode_avif(const void* data, std::size_t size) {
         throw std::runtime_error("Could not allocate AVIF decoder.");
     }
     (*decoder).maxThreads = 4;
-    (*decoder).imageSizeLimit = 64000000;
-    (*decoder).imageDimensionLimit = 16384;
+    (*decoder).imageSizeLimit = static_cast<std::uint32_t>(image_max_pixels);
+    (*decoder).imageDimensionLimit = static_cast<std::uint32_t>(image_max_side);
     (*decoder).imageCountLimit = 1;
     (*decoder).allowProgressive = AVIF_FALSE;
     (*decoder).ignoreExif = AVIF_TRUE;
@@ -214,8 +213,7 @@ Image decode_avif(const void* data, std::size_t size) {
         throw std::runtime_error(std::string("AVIF: ") + avifResultToString(result));
     }
     const avifImage& source = *(*decoder).image;
-    if (source.width > 16384 || source.height > 16384 || source.width == 0 || source.height == 0 ||
-        static_cast<std::uint64_t>(source.width) * source.height > 64000000) {
+    if (!image_size_admitted(source.width, source.height)) {
         throw std::runtime_error("AVIF dimensions are invalid or exceed the canvas limit.");
     }
     Image image;
@@ -410,8 +408,8 @@ std::string prepare_svg(const stxlib::xml::Document& document, const stxlib::xml
 // SVG import: the source read and inspected by stxlib::xml (its limits and
 // refusals above), then drawn by GUI.Forms' VectorDrawing (stx_svg, in
 // bounded memory, in place of LunaSVG) from the prepared text. Masks are
-// drawn. stx_svg does not draw text, patterns or markers; the file is
-// imported without them and what was dropped is recorded in the source's
+// drawn, and text from the bundled faces. stx_svg does not draw patterns or
+// markers; the file is imported without them and what was dropped is recorded in the source's
 // diagnostics (SvgSource::dropped), which the editor shows, so nothing
 // disappears silently. Raster images and filters stay refused
 // (inspect_svg), and so does a mask the drawing cannot hold (one used
@@ -451,7 +449,12 @@ std::shared_ptr<const SvgSource> load_svg_source(const std::string& path, bool r
     const double intrinsic_width = intrinsic.width;
     const double intrinsic_height = intrinsic.height;
     if (!std::isfinite(intrinsic_width) || !std::isfinite(intrinsic_height) || intrinsic_width <= 0 ||
-        intrinsic_height <= 0 || intrinsic_width > 16384 || intrinsic_height > 16384) {
+        intrinsic_height <= 0 || intrinsic_width > gui_forms::maximum_vector_raster_side ||
+        intrinsic_height > gui_forms::maximum_vector_raster_side ||
+        !image_size_admitted(static_cast<std::int64_t>(std::ceil(intrinsic_width)),
+                             static_cast<std::int64_t>(std::ceil(intrinsic_height)))) {
+        // Admitted exactly as it can be drawn: the rasterizer's side limit and the canvas's size
+        // rule, so an SvgSource that exists always rasterizes.
         throw std::runtime_error("SVG dimensions are invalid or exceed the canvas limit.");
     }
     const std::shared_ptr<SvgSource> source = std::make_shared<SvgSource>();
@@ -485,6 +488,10 @@ Image rasterize_svg(const SvgSource& source, int width, int height) {
     }
     if (width <= 0) { width = static_cast<int>(std::ceil(source.width)); }
     if (height <= 0) { height = static_cast<int>(std::ceil(source.height)); }
+    if (!image_size_admitted(width, height) || static_cast<std::uint32_t>(width) > gui_forms::maximum_vector_raster_side ||
+        static_cast<std::uint32_t>(height) > gui_forms::maximum_vector_raster_side) {
+        throw std::runtime_error("SVG size exceeds the rasterizer's limit.");   // before any buffer is made
+    }
     const std::uint32_t pixel_width = static_cast<std::uint32_t>(width);
     const std::uint32_t pixel_height = static_cast<std::uint32_t>(height);
     std::vector<std::byte> pixels(static_cast<std::size_t>(pixel_width) * pixel_height * 4U);
@@ -569,8 +576,7 @@ Image decode_native_heif(const void* data, std::size_t size) {
     try {
         const std::size_t width = CGImageGetWidth(decoded);
         const std::size_t height = CGImageGetHeight(decoded);
-        if (width < 1 || height < 1 || width > 16384 || height > 16384 ||
-            std::uint64_t(width) * height > 64000000) {
+        if (!image_size_admitted(static_cast<std::int64_t>(width), static_cast<std::int64_t>(height))) {
             throw std::runtime_error("Decoded HEIF dimensions exceed the canvas limit.");
         }
         Image image;

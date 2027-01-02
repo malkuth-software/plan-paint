@@ -8,6 +8,7 @@
 #include "paint_tools.hpp"
 #include "safe_file.hpp"
 #include "text_session.hpp"
+#include <iterator>
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -1316,7 +1317,8 @@ void test_guides_masks_and_path_swap() {
             "inner-void lasso selects only the enclosed center background");
     paint::Document lifted;
     lifted.new_image(4, 1);
-    lifted.image.pixels = {{19, 35, 97, 121}, {70, 90, 110, 255}, {13, 22, 33, 0}, {7, 8, 9, 255}};
+    const paint::Color lifted_pixels[] = {{19, 35, 97, 121}, {70, 90, 110, 255}, {13, 22, 33, 0}, {7, 8, 9, 255}};
+    std::copy(std::begin(lifted_pixels), std::end(lifted_pixels), lifted.image.pixels.begin());
     const paint::Image original = lifted.image;
     paint::SelectionMask feather;
     feather.bounds = {0, 0, 4, 1};
@@ -1371,6 +1373,53 @@ void test_guides_masks_and_path_swap() {
     paint::constrain_paint(target, source, guide, false);
     require(paint::equal(target.get(20, 20), source.get(20, 20)) && target.get(3, 3).r == 255,
             "guide protects its body while allowing edits outside");
+    {
+        // Coverage by rows, the class: every per-pixel polygon test that became a row of crossings
+        // (selection lasso, selection edits, gradient areas, hard material fills, tightened
+        // lassos, the guide's stroke constraint) must answer what inside_polygon answers. Many
+        // outlines, with repeated and collinear points, are compared pixel by pixel; the
+        // negative control is a row crossed at the wrong height, which must disagree somewhere.
+        std::uint32_t seed = 12345;
+        int disagreements = 0;
+        int control_disagreements = 0;
+        for (int outline = 0; outline < 40; ++outline) {
+            std::vector<paint::Point> points;
+            const int count = 3 + static_cast<int>(seed % 23);
+            for (int k = 0; k < count; ++k) {
+                seed = seed * 1664525u + 1013904223u;
+                const double x = static_cast<double>(seed % 4000) / 100.0;
+                seed = seed * 1664525u + 1013904223u;
+                const double y = static_cast<double>(seed % 4000) / 100.0;
+                points.push_back({x, y});
+                if (k % 7 == 3) points.push_back({x, y});
+            }
+            paint::PolygonRow row;
+            paint::PolygonRow wrong;
+            for (int y = 0; y < 40; ++y) {
+                row.cross(points, y + 0.5);
+                wrong.cross(points, y + 3.5);
+                for (int x = 0; x < 40; ++x) {
+                    const bool expected = paint::inside_polygon(points, x + 0.5, y + 0.5);
+                    disagreements += row.inside(x + 0.5) != expected;
+                    control_disagreements += wrong.inside(x + 0.5) != expected;
+                }
+            }
+        }
+        require(disagreements == 0, "a row of crossings answered otherwise than inside_polygon");
+        require(control_disagreements > 0, "the row comparison cannot tell a wrong row (control)");
+        // The constraint over a stroke's area equals the whole-picture constraint inside it.
+        paint::Image whole = source;
+        paint::Image part = source;
+        for (paint::Color& color : whole.pixels) color = {0, 0, 255, 255};
+        for (paint::Color& color : part.pixels) color = {0, 0, 255, 255};
+        paint::constrain_paint(whole, source, guide, false);
+        paint::constrain_paint(part, source, guide, false, paint::Rect{5, 5, 20, 20});
+        bool same = true;
+        for (int y = 5; y < 25; ++y)
+            for (int x = 5; x < 25; ++x)
+                same = same && paint::equal(whole.get(x, y), part.get(x, y));
+        require(same, "the guide held a stroke's area otherwise than the whole picture");
+    }
     guide.fill = false;
     paint::Ink ink;
     ink.primary = {255, 0, 0, 255};
@@ -1631,6 +1680,65 @@ void test_file_security() {
         rejected = std::string(exception.what()).find("24-bit or 32-bit") != std::string::npos;
     }
     require(rejected, "paletted BMP reached its unsafe decoder path");
+
+    {
+        // One decision of the type, the class: the type resolve_image_type chose is the one
+        // decoded, and no decoder sniffs for another format of its own. An uncompressed
+        // true-colour TGA begins 00 00 02 00, the shape of an icon header with no images.
+        std::vector<std::uint8_t> tga(18 + 2 * 2 * 4, 0x80);
+        for (int i = 0; i < 18; ++i)
+            tga[static_cast<std::size_t>(i)] = 0;
+        tga[2] = 2;    // uncompressed true colour
+        tga[12] = 2;   // width
+        tga[14] = 2;   // height
+        tga[16] = 32;  // bits per pixel
+        tga[17] = 8;   // eight alpha bits
+        const std::filesystem::path tga_path = directory / "true-colour.tga";
+        paint::write_file_atomic(tga, tga_path.string(), "TGA test write failed");
+        bool opened = false;
+        try {
+            const paint::Image picture = paint::load_image(tga_path.string());
+            opened = picture.width == 2 && picture.height == 2;
+        } catch (const std::exception&) {
+        }
+        require(opened, "an uncompressed TGA was taken for an icon container");
+        // Negative control: the same bytes named as an icon are an icon with no images.
+        const std::filesystem::path ico_path = directory / "true-colour.ico";
+        paint::write_file_atomic(tga, ico_path.string(), "ICO test write failed");
+        bool refused = false;
+        try {
+            static_cast<void>(paint::load_image(ico_path.string()));
+        } catch (const std::exception&) {
+            refused = true;
+        }
+        require(refused, "an icon with no images was opened");
+    }
+    {
+        // One size rule, the class: every picture the editor can hold, its decoders read back.
+        // A canvas wider than the old 16384 import limit saves and opens again, in each format
+        // Save writes; one past the rule is refused where a picture is made (negative control).
+        paint::Image wide;
+        wide.reset(20000, 3, {10, 20, 30, 255});
+        for (const char* format : {"png", "bmp", "tga", "tiff"}) {
+            const std::filesystem::path wide_path = directory / (std::string("wide.") + format);
+            bool reopened = false;
+            try {
+                paint::save_image(wide, wide_path.string());
+                const paint::Image back = paint::load_image(wide_path.string());
+                reopened = back.width == 20000 && back.height == 3;
+            } catch (const std::exception&) {
+            }
+            require(reopened, "a picture the editor holds could not be read back");
+        }
+        bool too_wide = false;
+        try {
+            paint::Image past;
+            past.reset(paint::image_max_side + 1, 1);
+        } catch (const std::exception&) {
+            too_wide = true;
+        }
+        require(too_wide, "a picture past the size rule was made");
+    }
 
     const std::string image_svg =
         "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><image href='/etc/passwd' "

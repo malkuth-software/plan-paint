@@ -87,7 +87,6 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
     <term name="billiard-green">ਬਿਲੀਅਰਡ ਹਰਾ</term>
     <term name="bitmap-images">ਬਿੱਟਮੈਪ ਤਸਵੀਰਾਂ</term>
     <term name="black-and-white">ਕਾਲਾ ਤੇ ਚਿੱਟਾ</term>
-    <term name="blank-uses-the-cups-default-printer">ਖਾਲੀ ਛੱਡਣ ਨਾਲ CUPS ਦਾ ਮੂਲ ਪ੍ਰਿੰਟਰ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</term>
     <term name="blue">ਨੀਲਾ</term>
     <term name="blur">ਧੁੰਦਲਾ ਕਰੋ</term>
     <term name="bold">ਮੋਟਾ</term>
@@ -113,6 +112,7 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
     <term name="brushes">ਬੁਰਸ਼</term>
     <term name="burst">ਧਮਾਕਾ</term>
     <term name="buttons">ਬਟਨ</term>
+    <term name="bytes-fragment" origin="model"> ਬਾਈਟ</term>
     <term name="calligraphy-1">ਸੁਲੇਖ 1</term>
     <term name="calligraphy-2">ਸੁਲੇਖ 2</term>
     <term name="calligraphy-brush-1">ਸੁਲੇਖ ਬੁਰਸ਼ 1</term>
@@ -120,9 +120,7 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
     <term name="cancel">ਰੱਦ ਕਰੋ</term>
     <term name="cancelled">ਰੱਦ</term>
     <term name="cannot-create-a-desktop-service-channel">ਡੈਸਕਟਾਪ ਸੇਵਾ ਦਾ ਚੈਨਲ ਨਹੀਂ ਬਣ ਸਕਦਾ।</term>
-    <term name="cannot-create-a-temporary-print-file">ਆਰਜ਼ੀ ਛਪਾਈ ਫ਼ਾਈਲ ਨਹੀਂ ਬਣ ਸਕਦੀ।</term>
     <term name="cannot-read-custom-pattern">ਆਪਣਾ ਨਮੂਨਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ</term>
-    <term name="cannot-write-the-print-job">ਛਪਾਈ ਦਾ ਕੰਮ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।</term>
     <term name="canvas-controls">ਕੈਨਵਸ ਕੰਟਰੋਲ</term>
     <term name="canvas-height">ਕੈਨਵਸ ਦੀ ਉਚਾਈ</term>
     <term name="canvas-resource-synchronization-failed">ਕੈਨਵਸ ਦੇ ਸਰੋਤਾਂ ਦਾ ਤਾਲਮੇਲ ਅਸਫਲ ਰਿਹਾ</term>
@@ -160,7 +158,6 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
 ਪਹਿਲੀ ਤਿਆਰੀ ਕੁਝ ਸਕਿੰਟ ਲੈ ਸਕਦੀ ਹੈ। ਤਿਆਰੀ ਵੇਲੇ ਵੀ ਬਿੰਦੂ ਹਿਲਾਓ। ਖਿੱਚਣ ਦੀ ਝਲਕ ਬਿੰਦੂ ਨਮੂਨੇ ਲੈਂਦੀ ਹੈ; ਪੂਰਾ ਕਰਨ ਵੇਲੇ ਮੰਜ਼ਿਲ ਪਿਕਸਲ ਖੇਤਰਾਂ ਦਾ ਸਮਾਕਲਨ ਹੁੰਦਾ ਹੈ। ਸਰੋਤ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਦਸ ਲੱਖ ਪਿਕਸਲ ਹੋ ਸਕਦੇ ਹਨ। Paint ਵੱਡਾ ਦੱਸੇ ਤਾਂ ਛੋਟੀ ਚੀਜ਼ ਚੁਣੋ ਜਾਂ ਪਹਿਲਾਂ ਆਕਾਰ ਘਟਾਓ।</term>
     <term name="choose-hole">ਛੇਕ ਚੁਣੋ</term>
     <term name="choose-lift-wheel-to-move-without">ਬਿਨਾਂ ਚਿੱਤਰ ਬਣਾਏ ਹਿਲਾਉਣ ਲਈ ਪਹੀਆ ਚੁੱਕੋ ਚੁਣੋ। ਅੰਬਰ ਰੰਗ ਦੀ ਹੱਦ ਦੱਸਦੀ ਹੈ ਕਿ ਪਹੀਆ ਪਟੜੀ ਤੋਂ ਬਾਹਰ ਹੈ। ਪਹੀਏ ਨੂੰ ਗਾਈਡ ਉੱਤੇ ਰੱਖੋ, ਫਿਰ ਚਲਾਓ ਚੁਣੋ। ਪੈਮਾਨਾ ਪੂਰੇ ਸੰਦ ਦਾ ਆਕਾਰ ਬਦਲਦਾ ਹੈ। Escape ਹਿਲਾਉਣਾ ਜਾਂ ਆਕਾਰ ਬਦਲਣਾ ਰੱਦ ਕਰਦਾ ਹੈ।</term>
-    <term name="choose-paper-dimensions-larger-than-twice">ਕਾਗਜ਼ ਦਾ ਮਾਪ ਹਾਸ਼ੀਏ ਦੇ ਦੁੱਗਣੇ ਤੋਂ ਵੱਡਾ ਰੱਖੋ।</term>
     <term name="choose-path-at-the-right-of">ਹੋਮ ਦੇ ਸੱਜੇ ਪਾਥ ਚੁਣੋ। ਹਰ ਕੋਨਾ ਰੱਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ; ਅਗਲਾ ਹਿੱਸਾ ਅਗਲੇ ਕਲਿੱਕ ਤੱਕ ਪੁਆਇੰਟਰ ਨਾਲ ਚੱਲਦਾ ਹੈ। ਨੀਲੇ ਬਿੰਦੂ ਬਦਲਣਯੋਗ ਜੋੜ ਹਨ। ਸੱਜੇ ਬਟਨ ਨਾਲ ਬਿੰਦੂ ਖਿੱਚਣ ਨਾਲ ਉਸ ਜੋੜ ਦੀਆਂ ਸਾਰੀਆਂ ਟਾਹਣੀਆਂ ਹਿਲਦੀਆਂ ਹਨ।
 
 ਲੜੀ ਵਧਾਉਂਦਿਆਂ ਪਿਛਲੇ ਜੋੜ ਉੱਤੇ ਕਲਿੱਕ ਕਰਨ ਨਾਲ ਵਾਪਸ ਜੁੜ ਕੇ ਲੜੀ ਮੁੱਕਦੀ ਹੈ। ਉੱਥੇ ਹੋਰ ਟਾਹਣੀ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਫਿਰ ਕਲਿੱਕ ਕਰੋ। ਖਾਲੀ ਕੈਨਵਸ ਉੱਤੇ ਸੱਜਾ ਕਲਿੱਕ ਮੌਜੂਦਾ ਲੜੀ ਮੁਕਾਉਂਦਾ ਹੈ; ਹੋਰ ਥਾਂ ਕਲਿੱਕ ਕਰਕੇ ਵੱਖ ਲੜੀ ਬਣਾਓ। ਸਿਰਫ਼ ਪਹਿਲਾ ਐਂਕਰ ਹੋਵੇ ਤਾਂ ਸੱਜਾ ਕਲਿੱਕ ਉਹ ਤੇ ਅਧੂਰੀ ਲਕੀਰ ਹਟਾਉਂਦਾ ਹੈ। ਨਵੀਆਂ ਲੜੀਆਂ ਉੱਪਰ ਆਉਣ ਤੇ ਵੀ ਪੁਰਾਣੀਆਂ ਦਿਸਦੀਆਂ ਹਨ। ਵਾਪਸ ਕਰੋ ਤੇ ਫੇਰ ਕਰੋ ਬਦਲਣਯੋਗ ਜਿਓਮੈਟਰੀ ਰੱਖਦੇ ਹਨ। Escape ਜਾਂ ਔਜ਼ਾਰ ਬਦਲਣਾ ਪਾਥ ਪੂਰੇ ਕਰਕੇ ਨੋਡ ਛੱਡ ਦਿੰਦਾ ਹੈ, ਚਿੱਤਰ ਰਹਿੰਦਾ ਹੈ।
@@ -172,11 +169,11 @@ Microsoft ਅਤੇ Windows, Microsoft Corporation ਦੇ ਵਪਾਰਕ ਚਿ
 ਪਾਥ &gt; ਮੁਕਤਹੱਥ ਆਕਾਰ ਵਿੱਚ ਮਾਊਸ ਦਬਾਈ ਰੱਖ ਕੇ ਲਗਾਤਾਰ ਬਾਹਰੀ ਲਕੀਰ ਬਣਾਓ। ਛੱਡਣ ਨਾਲ ਬੰਦ ਹੋ ਕੇ ਮੌਜੂਦਾ ਕਿਨਾਰਾ, ਭਰਾਈ, ਮੁੱਖ ਤੇ Alt ਸਮੱਗਰੀ ਨਾਲ ਬਣਦੀ ਹੈ।</term>
     <term name="choose-path-then-enable-edit-nodes">ਪਾਥ ਚੁਣੋ ਅਤੇ «ਨੋਡ ਸੋਧੋ» ਚਾਲੂ ਕਰਕੇ ਮਾਊਸ ਦੇ ਮੁੱਖ ਬਟਨ ਨਾਲ ਜੋੜਾਂ ਨੂੰ ਖਿੱਚੋ। ਮੌਜੂਦਾ ਵਕਰ ਹਿੱਸੇ ਉੱਤੇ ਕਲਿੱਕ ਕਰਨ ਨਾਲ ਉਸ ਦੇ ਚੌਰਸ ਹੈਂਡਲ ਦਿਖਦੇ ਹਨ। ਹਲਕਾ ਸੁਨਹਿਰੀ ਰੰਗ ਦੱਸਦਾ ਹੈ ਕਿ ਕੀ ਖਿੱਚਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਖਾਲੀ ਥਾਂ ਉੱਤੇ ਕਲਿੱਕ ਕਰਨ ਨਾਲ ਕੁਝ ਨਹੀਂ ਜੁੜਦਾ। ਹਰ ਖਿੱਚ ਇੱਕ ਵਾਪਸੀ ਕਦਮ ਹੈ। ਮੁੜ ਹਿੱਸੇ ਜੋੜਨ ਲਈ «ਨੋਡ ਸੋਧੋ» ਬੰਦ ਕਰੋ ਜਾਂ «ਪਾਥ ਜਾਰੀ ਰੱਖੋ» ਚੁਣੋ।</term>
     <term name="choose-replacements-individually">ਬਦਲੀਆਂ ਵੱਖ-ਵੱਖ ਚੁਣੋ</term>
-    <term name="choose-settings-canvas-controls-to-draw">ਪੁਆਇੰਟਰ ਬਟਨ ਦਬਾਈ ਰੱਖੇ ਬਿਨਾਂ ਬਣਾਉਣ ਲਈ ਸੈਟਿੰਗਾਂ &gt; ਕੈਨਵਸ ਕੰਟਰੋਲ ਚੁਣੋ। ਅਸਲ ਤਸਵੀਰ ਦੇ ਪਿਕਸਲਾਂ ਵਿੱਚ ਕੈਨਵਸ X ਤੇ ਕੈਨਵਸ Y ਦਿਓ, ਫਿਰ ਥਾਂ ਉੱਤੇ ਜਾਓ ਲਓ। ਮੁੱਖ ਕਲਿੱਕ ਤੇ Alt ਕਲਿੱਕ ਇੱਕ-ਇੱਕ ਕਲਿੱਕ ਕਰਦੇ ਹਨ। ਲਕੀਰ ਸ਼ੁਰੂ ਕਰੋ, ਹਿਲਾਉਣ ਦੇ ਬਟਨ ਤੇ ਲਕੀਰ ਪੂਰੀ ਕਰੋ ਲਗਾਤਾਰ ਨਿਸ਼ਾਨ ਬਣਾਉਂਦੇ ਹਨ; ਕਦਮ (ਪਿਕਸਲ) ਹਰ ਚਾਲ ਦੀ ਦੂਰੀ ਤੈਅ ਕਰਦਾ ਹੈ। ਆਕਾਰ ਸੀਮਤ ਕਰੋ ਤੇ ਕੇਂਦਰ ਤੋਂ ਬਣਾਓ ਦਬਾਈ ਰੱਖਣ ਵਾਲੀਆਂ ਮੋਡੀਫਾਇਰ ਕੁੰਜੀਆਂ ਦੀ ਥਾਂ ਹਨ। ਕੈਨਵਸ ਉੱਤੇ ਫੋਕਸ ਹੋਵੇ ਤਾਂ ਤੀਰ ਕੁੰਜੀਆਂ ਬਣਾਉਣ ਦੀ ਥਾਂ ਹਿਲਾਉਂਦੀਆਂ ਤੇ Space ਕਲਿੱਕ ਕਰਦਾ ਹੈ। ਵਾਪਸ ਕਰੋ ਆਖ਼ਰੀ ਪੂਰਾ ਨਿਸ਼ਾਨ ਹਟਾਉਂਦਾ ਹੈ।
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">ਪੁਆਇੰਟਰ ਬਟਨ ਦਬਾਈ ਰੱਖੇ ਬਿਨਾਂ ਬਣਾਉਣ ਲਈ ਸੈਟਿੰਗਾਂ &gt; ਕੈਨਵਸ ਕੰਟਰੋਲ ਚੁਣੋ। ਅਸਲ ਤਸਵੀਰ ਦੇ ਪਿਕਸਲਾਂ ਵਿੱਚ ਕੈਨਵਸ X ਤੇ ਕੈਨਵਸ Y ਦਿਓ, ਫਿਰ ਥਾਂ ਉੱਤੇ ਜਾਓ ਲਓ। ਮੁੱਖ ਕਲਿੱਕ ਤੇ Alt ਕਲਿੱਕ ਇੱਕ-ਇੱਕ ਕਲਿੱਕ ਕਰਦੇ ਹਨ। ਲਕੀਰ ਸ਼ੁਰੂ ਕਰੋ, ਹਿਲਾਉਣ ਦੇ ਬਟਨ ਤੇ ਲਕੀਰ ਪੂਰੀ ਕਰੋ ਲਗਾਤਾਰ ਨਿਸ਼ਾਨ ਬਣਾਉਂਦੇ ਹਨ; ਕਦਮ (ਪਿਕਸਲ) ਹਰ ਚਾਲ ਦੀ ਦੂਰੀ ਤੈਅ ਕਰਦਾ ਹੈ। ਆਕਾਰ ਸੀਮਤ ਕਰੋ ਤੇ ਕੇਂਦਰ ਤੋਂ ਬਣਾਓ ਦਬਾਈ ਰੱਖਣ ਵਾਲੀਆਂ ਮੋਡੀਫਾਇਰ ਕੁੰਜੀਆਂ ਦੀ ਥਾਂ ਹਨ। ਕੈਨਵਸ ਉੱਤੇ ਫੋਕਸ ਹੋਵੇ ਤਾਂ ਤੀਰ ਕੁੰਜੀਆਂ ਬਣਾਉਣ ਦੀ ਥਾਂ ਹਿਲਾਉਂਦੀਆਂ ਤੇ Space ਕਲਿੱਕ ਕਰਦਾ ਹੈ। ਵਾਪਸ ਕਰੋ ਆਖ਼ਰੀ ਪੂਰਾ ਨਿਸ਼ਾਨ ਹਟਾਉਂਦਾ ਹੈ।
 
 ਕੀਬੋਰਡ ਜਾਂ ਸੁਗਮਤਾ ਕਾਰਵਾਈ ਨਾਲ ਪਿੰਨ ਦਾ ਆਕਾਰ ਚਾਲੂ ਕਰਨ ਤੇ ਪਿੰਨ ਚੁਣੀ ਮੋਰੀ ਜਾਂ ਪਹਿਲੀ ਖਾਲੀ ਮੋਰੀ ਵਿੱਚ ਪੈਂਦੀ ਹੈ। ਪਿੰਨਾਂ ਵਿੱਚ ਰੰਗ ਭਰੋ ਸਿਆਹੀ ਪਾਉਂਦਾ ਹੈ। ਨਮੂਨਾ ਕੈਨਵਸ ਤੇ ਤੀਰ ਕੁੰਜੀਆਂ ਪਿਕਸਲ ਚੁਣਦੀਆਂ, Space ਕਾਲਾ ਤੇ Enter ਚਿੱਟਾ ਬਣਾਉਂਦਾ ਹੈ।
 
-ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਭਾਸ਼ਾ ਚੁਣ ਕੇ Plan Paint ਮੁੜ ਚਲਾਓ। ਸਿਸਟਮ ਦੀ ਭਾਸ਼ਾ ਵਰਤੋ ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ ਦੀ ਪਸੰਦ ਸੂਚੀ ਮੰਨਦਾ ਹੈ। ਅੰਗਰੇਜ਼ੀ ਐਪ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ ਤੇ ਅਨੁਵਾਦ ਫ਼ਾਈਲ ਨਾ ਹੋਵੇ ਤਾਂ ਵੀ ਮਿਲਦੀ ਹੈ। ਅਨੁਵਾਦ ਫ਼ਾਈਲਾਂ languages ਫੋਲਡਰ ਵਿੱਚ ਹਨ।</term>
+ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਭਾਸ਼ਾ ਚੁਣੋ; ਸੈਟਿੰਗਾਂ ਬੰਦ ਹੁੰਦੇ ਹੀ ਇੰਟਰਫ਼ੇਸ ਉਸ ਭਾਸ਼ਾ ਵਿੱਚ ਬਦਲ ਜਾਂਦਾ ਹੈ। ਸਿਸਟਮ ਦੀ ਭਾਸ਼ਾ ਵਰਤੋ ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ ਦੀ ਪਸੰਦ ਸੂਚੀ ਮੰਨਦਾ ਹੈ। ਅੰਗਰੇਜ਼ੀ ਐਪ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ ਤੇ ਅਨੁਵਾਦ ਫ਼ਾਈਲ ਨਾ ਹੋਵੇ ਤਾਂ ਵੀ ਮਿਲਦੀ ਹੈ। ਅਨੁਵਾਦ ਫ਼ਾਈਲਾਂ languages ਫੋਲਡਰ ਵਿੱਚ ਹਨ।</term>
     <term name="choose-stamp-at-the-right-of">ਹੋਮ ਦੇ ਸੱਜੇ ਮੋਹਰ ਚੁਣੋ। ਮੋਹਰ ਔਜ਼ਾਰਾਂ ਵਿੱਚ 39 ਮਾਸਕਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਓ: ਤਾਰੇ, ਤੀਰ, ਦਿਲ, ਬੋਲ-ਡੱਬੇ, ਵਕਰ ਅਤੇ ਅਸਲ ਚੱਕਰ, ਕੈਪਸੂਲ, ਵਰਗ ਤੇ ਆਇਤ। ਚੌੜਾਈ ਤੇ ਉਚਾਈ ਚੁਣੋ। ਪੁਆਇੰਟਰ ਹੇਠਲੀ ਹੱਦ ਦੱਸਦੀ ਹੈ ਕਿ ਕੀ ਚੁੱਕਣਾ ਹੈ। ਤਸਵੀਰ ਉੱਤੇ ਇੱਕ ਕਲਿੱਕ ਮੋਹਰ ਭਰਦਾ ਹੈ। ਅਸਲ ਤਸਵੀਰ ਰਹਿੰਦੀ ਹੈ।
 
 ਹੁਣ ਹੋਰ ਥਾਵਾਂ ਕਲਿੱਕ ਕਰਕੇ ਕਾਪੀਆਂ ਛਾਪੋ ਜਾਂ ਦਬਾ ਕੇ ਖਿੱਚਣ ਨਾਲ ਨਮੂਨੇ ਨਾਲ ਰਗੜੋ। R ਮੋਹਰ ਨੂੰ ਘੜੀ ਵੱਲ 15 ਡਿਗਰੀ, Shift+R ਉਲਟ ਘੁੰਮਾਉਂਦਾ ਹੈ। + ਵੱਡਾ ਤੇ - ਛੋਟਾ ਕਰਦਾ ਹੈ। ਇਹ ਮੋਹਰ ਬਦਲਦੇ ਹਨ, ਕੈਨਵਸ ਨਹੀਂ।
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton ਤੇ Titan One ਨਾਲ ਆਏ ਪੋਸਟਰ �
     <term name="clipboard">ਕਲਿੱਪਬੋਰਡ</term>
     <term name="clone-exactly">ਹੂਬਹੂ ਕਲੋਨ</term>
     <term name="close">ਬੰਦ ਕਰੋ</term>
-    <term name="close-paint-help">Paint ਮਦਦ ਬੰਦ ਕਰੋ</term>
     <term name="cloud-callout">ਬੱਦਲ ਬੋਲ-ਡੱਬਾ</term>
     <term name="cobblestones">ਪੱਥਰਾਂ ਵਾਲਾ ਰਾਹ</term>
     <term name="color">ਰੰਗ</term>
@@ -463,7 +459,29 @@ PNG, JPEG, ਸਿੱਧੇ ਰੰਗਾਂ ਵਾਲਾ BMP, ਬਿਨਾਂ ਕ
     <term name="heart">ਦਿਲ</term>
     <term name="height">ਉਚਾਈ</term>
     <term name="height-px">ਉਚਾਈ (px)</term>
-    <term name="hello-a-picture-can-begin-with">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਇੱਕ ਨਿੱਕੇ ਨਿਸ਼ਾਨ ਤੋਂ ਤਸਵੀਰ ਸ਼ੁਰੂ ਹੋ ਸਕਦੀ ਹੈ। ਇਹ ਗਾਈਡ ਦੱਸਦੀ ਹੈ ਕਿ ਕਿੱਥੇ ਕਲਿੱਕ ਕਰਨਾ ਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਿਵੇਂ ਕਰਨੀ ਹੈ। ਉੱਪਰ ਖੱਬੇ × ਜਾਂ ਰਿਬਨ ਦੇ ਸੱਜੇ ? ਨਾਲ ਇਹ ਕਿਤਾਬ ਬੰਦ ਕਰੋ। F1 ਵੀ ਦਿਖਾਉਂਦਾ ਜਾਂ ਲੁਕਾਉਂਦਾ ਹੈ।</term>
+    <term name="hello-a-picture-can-begin-with">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਇੱਕ ਨਿੱਕੇ ਨਿਸ਼ਾਨ ਤੋਂ ਤਸਵੀਰ ਸ਼ੁਰੂ ਹੋ ਸਕਦੀ ਹੈ। ਇਹ ਗਾਈਡ ਦੱਸਦੀ ਹੈ ਕਿ ਕਿੱਥੇ ਕਲਿੱਕ ਕਰਨਾ ਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਿਵੇਂ ਕਰਨੀ ਹੈ। ਬੰਦ ਕਰਨ ਵਾਲੇ × ਜਾਂ ਰਿਬਨ ਦੇ ਸੱਜੇ ? ਨਾਲ ਇਹ ਕਿਤਾਬ ਬੰਦ ਕਰੋ। F1 ਵੀ ਦਿਖਾਉਂਦਾ ਜਾਂ ਲੁਕਾਉਂਦਾ ਹੈ।</term>
+    <term name="help-back" origin="model">ਪਿੱਛੇ</term>
+    <term name="help-caution" origin="model">ਸਾਵਧਾਨੀ</term>
+    <term name="help-close" origin="model">ਮਦਦ ਬੰਦ ਕਰੋ</term>
+    <term name="help-contents" origin="model">ਸਮੱਗਰੀ</term>
+    <term name="help-dock" origin="model">ਡੌਕ ਕਰੋ</term>
+    <term name="help-find" origin="model">ਲੱਭੋ</term>
+    <term name="help-find-in-page" origin="model">ਪੰਨੇ ਵਿੱਚ ਲੱਭੋ</term>
+    <term name="help-forward" origin="model">ਅੱਗੇ</term>
+    <term name="help-hide" origin="model">ਲੁਕਾਓ</term>
+    <term name="help-index" origin="model">ਤਤਕਰਾ</term>
+    <term name="help-more" origin="model">ਹੋਰ...</term>
+    <term name="help-note" origin="model">ਨੋਟ</term>
+    <term name="help-nothing-found" origin="model">ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।</term>
+    <term name="help-page-could-not-be-printed" origin="model">ਪੰਨਾ ਛਾਪਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</term>
+    <term name="help-page-of" origin="model">ਪੰਨਾ {0} / {1}</term>
+    <term name="help-search-help" origin="model">ਮਦਦ ਵਿੱਚ ਖੋਜੋ</term>
+    <term name="help-search-results" origin="model">ਖੋਜ ਨਤੀਜੇ</term>
+    <term name="help-show" origin="model">ਦਿਖਾਓ</term>
+    <term name="help-show-me" origin="model">ਮੈਨੂੰ ਦਿਖਾਓ</term>
+    <term name="help-tip" origin="model">ਸੁਝਾਅ</term>
+    <term name="help-type-a-keyword" origin="model">ਕੋਈ ਮੁੱਖ ਸ਼ਬਦ ਲਿਖੋ</term>
+    <term name="help-window" origin="model">ਵਿੰਡੋ</term>
     <term name="hex">ਹੈਕਸ</term>
     <term name="hexagon">ਛੇਭੁਜ</term>
     <term name="hexagon-360">ਛੇਭੁਜ 360</term>
@@ -521,7 +539,7 @@ PNG, JPEG, ਸਿੱਧੇ ਰੰਗਾਂ ਵਾਲਾ BMP, ਬਿਨਾਂ ਕ
     <term name="laid-paper">ਰੇਸ਼ੇਦਾਰ ਧਾਰੀਆਂ ਵਾਲਾ ਕਾਗਜ਼</term>
     <term name="language">ਭਾਸ਼ਾ</term>
     <term name="language-and-accessible-drawing">ਭਾਸ਼ਾ ਅਤੇ ਸੁਗਮ ਚਿੱਤਰਕਾਰੀ</term>
-    <term name="language-changes-take-effect-after-restarting">ਭਾਸ਼ਾ ਦੀ ਤਬਦੀਲੀ Plan Paint ਮੁੜ ਚਲਾਉਣ ਮਗਰੋਂ ਲਾਗੂ ਹੋਵੇਗੀ।</term>
+    <term name="language-pack-could-not-be-had" origin="model">ਭਾਸ਼ਾ ਪੈਕ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ; ਭਾਸ਼ਾ ਪਹਿਲਾਂ ਵਰਗੀ ਹੀ ਰਹੇਗੀ।</term>
     <term name="leaf">ਪੱਤਾ</term>
     <term name="leave-atlas">ਐਟਲਸ ਛੱਡੋ</term>
     <term name="left-arrow">ਖੱਬਾ ਤੀਰ</term>
@@ -605,6 +623,7 @@ PNG, JPEG, ਸਿੱਧੇ ਰੰਗਾਂ ਵਾਲਾ BMP, ਬਿਨਾਂ ਕ
     <term name="oil">ਤੇਲ ਰੰਗ</term>
     <term name="oil-brush">ਤੇਲ ਰੰਗ ਬੁਰਸ਼</term>
     <term name="ok">ਠੀਕ ਹੈ</term>
+    <term name="oklab-lightness" origin="model">OKLab ਚਮਕ</term>
     <term name="one-or-more">ਇੱਕ ਜਾਂ ਵੱਧ</term>
     <term name="opacity">ਅਪਾਰਦਰਸ਼ਤਾ</term>
     <term name="opacity-percent">ਧੁੰਦਲਾਪਣ %</term>
@@ -663,9 +682,19 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="paint-help-f1">Paint ਮਦਦ (F1)</term>
     <term name="paint-load">ਰੰਗ ਦੀ ਮਾਤਰਾ</term>
     <term name="palette">ਪੈਲੇਟ</term>
+    <term name="palette-afterglow" origin="model">ਸ਼ਾਮ ਦੀ ਲੋਅ</term>
+    <term name="palette-arcade" origin="model">ਆਰਕੇਡ</term>
+    <term name="palette-bordeaux" origin="model">ਬੋਰਡੋ</term>
+    <term name="palette-camo" origin="model">ਕੈਮੋ</term>
     <term name="palette-conversion">ਪੈਲੇਟ ਤਬਦੀਲੀ</term>
     <term name="palette-ellipsis">ਪੈਲੇਟ…</term>
     <term name="palette-entries">ਪੈਲੇਟ ਐਂਟਰੀਆਂ</term>
+    <term name="palette-glue" origin="model">ਗੂੰਦ</term>
+    <term name="palette-lagoon" origin="model">ਝੀਲ</term>
+    <term name="palette-ochre" origin="model">ਗੇਰੂ</term>
+    <term name="palette-phosphor" origin="model">ਫਾਸਫੋਰ</term>
+    <term name="palette-porcelain" origin="model">ਚੀਨੀ ਮਿੱਟੀ</term>
+    <term name="palette-royal" origin="model">ਸ਼ਾਹੀ</term>
     <term name="paper-color">ਕਾਗਜ਼ ਦਾ ਰੰਗ</term>
     <term name="paper-size-and-margins-in-millimetres">ਕਾਗਜ਼ ਦਾ ਆਕਾਰ ਅਤੇ ਹਾਸ਼ੀਏ ਮਿਲੀਮੀਟਰਾਂ ਵਿੱਚ ਹਨ। ਤਸਵੀਰ ਵਿਚਕਾਰ ਸਮਾਈ ਜਾਂਦੀ ਹੈ।</term>
     <term name="paper-texture">ਕਾਗਜ਼ ਦੀ ਬਣਤਰ</term>
@@ -694,6 +723,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="phase">ਪੜਾਅ</term>
     <term name="pick-on-canvas">ਕੈਨਵਸ ਉੱਤੇ ਚੁਣੋ</term>
     <term name="pile-sheet-depth-mm">ਰੋਆਂ / ਪਰਤ ਦੀ ਡੂੰਘਾਈ (mm)</term>
+    <term name="pill" origin="model">ਕੈਪਸੂਲ</term>
     <term name="pink-border-image-bounds-pixels-outside">ਗੁਲਾਬੀ ਹੱਦ: ਚਿੱਤਰ ਦੀ ਸੀਮਾ। ਬਾਹਰਲੇ ਪਿਕਸਲ ਕੱਟੇ ਜਾਣਗੇ।</term>
     <term name="pixels">ਪਿਕਸਲ</term>
     <term name="pixels-fragment"> ਪਿਕਸਲ</term>
@@ -753,6 +783,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="print-preview">ਛਪਾਈ ਦੀ ਝਲਕ</term>
     <term name="print-preview-ellipsis">ਛਪਾਈ ਦੀ ਝਲਕ…</term>
     <term name="printer">ਪ੍ਰਿੰਟਰ</term>
+    <term name="printing-is-not-available" origin="model">ਇਸ ਕੰਪਿਊਟਰ ਵਿੱਚ ਕੋਈ ਛਪਾਈ ਸੇਵਾ ਨਹੀਂ ਹੈ।</term>
     <term name="production">ਉਤਪਾਦਨ</term>
     <term name="properties">ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ…</term>
     <term name="protect-body">ਅੰਦਰਲਾ ਹਿੱਸਾ ਬਚਾਓ</term>
@@ -892,6 +923,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="set-source">ਸਰੋਤ ਤੈਅ ਕਰੋ</term>
     <term name="settings">ਸੈਟਿੰਗਾਂ</term>
     <term name="settings-ellipsis">ਸੈਟਿੰਗਾਂ…</term>
+    <term name="settings-store-could-not-save" origin="model">ਸੈਟਿੰਗਾਂ ਨੂੰ ਸੈਟਿੰਗ ਭੰਡਾਰ ਵਿੱਚ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</term>
     <term name="shadow">ਪਰਛਾਵਾਂ</term>
     <term name="shape">ਆਕਾਰ</term>
     <term name="shapes">ਆਕਾਰ</term>
@@ -937,6 +969,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="spray-can">ਸਪਰੇਅ ਕੈਨ</term>
     <term name="sprite-grid">ਸਪ੍ਰਾਈਟ ਜਾਲੀ…</term>
     <term name="sprite-sheet-grid">ਸਪ੍ਰਾਈਟ ਸ਼ੀਟ ਜਾਲੀ</term>
+    <term name="square" origin="model">ਵਰਗ</term>
     <term name="square-288">ਵਰਗ 288</term>
     <term name="square-48">ਵਰਗ 48</term>
     <term name="stabilizer">ਲਕੀਰ ਸਥਿਰ ਕਰਨ ਵਾਲਾ</term>
@@ -988,6 +1021,7 @@ SVG ਆਯਾਤ ਤੇ ਰਾਸਟਰ ਬਣਦਾ ਹੈ। AVIF ਤੇ macOS
     <term name="the-margins-must-leave-room-for">ਹਾਸ਼ੀਏ ਤਸਵੀਰ ਲਈ ਥਾਂ ਛੱਡਣੇ ਚਾਹੀਦੇ ਹਨ।</term>
     <term name="the-name-plan-paint">Plan Paint ਦਾ ਨਾਂ</term>
     <term name="the-native-dialog-service-could-not">ਮੂਲ ਡਾਇਲਾਗ ਸੇਵਾ ਬੇਨਤੀ ਪੂਰੀ ਨਹੀਂ ਕਰ ਸਕੀ</term>
+    <term name="the-picture-could-not-be-printed" origin="model">ਤਸਵੀਰ ਛਾਪੀ ਨਹੀਂ ਜਾ ਸਕੀ।</term>
     <term name="the-stamp-is-still-preparing-try">ਮੋਹਰ ਹਾਲੇ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ। ਪੂਰੀ ਹੋਣ ਮਗਰੋਂ ਮੁੜ ਢਾਲੋ।</term>
     <term name="the-stamp-preview-exceeds-the-display">ਮੋਹਰ ਦੀ ਝਲਕ ਡਿਸਪਲੇ ਸਰੋਤਾਂ ਦੀ ਹੱਦ ਤੋਂ ਵੱਡੀ ਹੈ।</term>
     <term name="the-transform-preview-exceeds-the-display">ਤਬਦੀਲੀ ਦੀ ਝਲਕ ਡਿਸਪਲੇ ਸਰੋਤਾਂ ਦੀ ਹੱਦ ਤੋਂ ਵੱਡੀ ਹੈ।</term>
@@ -1034,6 +1068,7 @@ Plan Paint PolyForm Noncommercial License 1.0.0 ਹੇਠ ਲਾਇਸੈਂਸ�
     <term name="undo">ਵਾਪਸ ਕਰੋ</term>
     <term name="undo-ctrl-command-z">ਵਾਪਸ ਕਰੋ (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">ਅਧੂਰੀ ਕਲਾਕਾਰੀ ਮੁੜ ਪ੍ਰਾਪਤ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ: ਫ਼ਾਈਲ &gt; ਅਧੂਰੀ ਕਲਾਕਾਰੀ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰੋ…</term>
+    <term name="unknown" origin="model">ਅਣਜਾਣ</term>
     <term name="unset-guide">ਗਾਈਡ ਹਟਾਓ</term>
     <term name="untitled">ਬਿਨਾਂ ਸਿਰਲੇਖ</term>
     <term name="up">ਉੱਪਰ</term>

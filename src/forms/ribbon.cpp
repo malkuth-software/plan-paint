@@ -158,7 +158,7 @@ void SwatchButton::set_material(const Ink& ink) {
         std::equal(sample.pixels.begin(), sample.pixels.end(), material_pixels_.begin(), equal)) {
         return;
     }
-    material_pixels_ = sample.pixels;
+    material_pixels_.assign(sample.pixels.begin(), sample.pixels.end());
     std::vector<std::uint8_t> png = encode_png(sample);
     if (!material_preview_) {
         material_preview_ = std::make_shared<gf::ImageList>(*attached_window(), gf::Size{48, 36});
@@ -423,6 +423,7 @@ void Ribbon::on_attached_to_window() {
     fill_stamp_shapes();
     fill_gradient_presets();
     tabs_signature_.clear();
+    tabs_built_for_ = stxlib::Optional<TabInputs>::none();
     synchronize();
 }
 
@@ -618,6 +619,16 @@ void Ribbon::select_tab(const std::string& tab_id) {
     }
 }
 
+bool Ribbon::minimized() const {
+    return (*bar_).minimized.read();
+}
+
+void Ribbon::set_minimized(bool collapsed) {
+    if ((*bar_).minimized.read() != collapsed) {
+        (*bar_).minimized = collapsed;
+    }
+}
+
 // The atlas and icon panels cover the command plane of their tabs.
 void Ribbon::update_panels() {
     const std::shared_ptr<Editor> editor = editor_.lock();
@@ -625,11 +636,19 @@ void Ribbon::update_panels() {
     const bool plane = !(*bar_).minimized.read() && !(*bar_).plane_hidden();
     const bool atlas = tab == "atlas-tab" && plane;
     const bool icon = tab == "icon-tab" && plane;
+    // Laid out on change, never per refresh: only another tab, a collapsed or reopened plane, or
+    // a panel shown or hidden moves anything (refresh runs on every pointer move of a drag).
+    bool moved = !panels_known_ || tab != panels_tab_ || plane != panels_plane_;
+    panels_known_ = true;
+    panels_tab_ = tab;
+    panels_plane_ = plane;
     if ((*atlas_).visible.read() != atlas) {
         (*atlas_).visible = atlas;
+        moved = true;
     }
     if ((*icon_).visible.read() != icon) {
         (*icon_).visible = icon;
+        moved = true;
     }
     if (atlas) {
         (*atlas_).synchronize();
@@ -637,11 +656,12 @@ void Ribbon::update_panels() {
     if (icon) {
         (*icon_).synchronize();
     }
+    const gf::Dirty dirty = moved ? gf::Dirty::layout | gf::Dirty::paint : gf::Dirty::paint;
     if (editor) {
         (*editor).show_hotspot = tab == "atlas-tab" || tab == "icon-tab";
-        (*editor).invalidate(gf::Dirty::layout | gf::Dirty::paint);
+        (*editor).invalidate(dirty);
     }
-    invalidate(gf::Dirty::layout | gf::Dirty::paint);
+    invalidate(dirty);
 }
 
 // Choosing another tab reopens a collapsed plane (the help's "click again or
@@ -768,7 +788,7 @@ void Ribbon::synchronize() {
         font_paths_.push_back(face);
     }
     update_color_images();
-    apply_tabs();
+    synchronize_tab_structure();
     synchronize_tab_sets();
     synchronize_commands();
     synchronize_galleries();
@@ -784,6 +804,21 @@ void Ribbon::synchronize() {
     update_panels();
 }
 
+std::string Ribbon::hot_command() const {
+    const std::string prefix = std::string((*bar_).stable_id().value()) + ".command.";
+    const std::size_t count = (*bar_).realized_item_count();
+    for (std::size_t item = 0; item < count; ++item) {
+        const gf::AnatomyStateSet states = (*bar_).realized_item_anatomy_states(item);
+        if (!states.contains(gf::AnatomyState::hot) && !states.contains(gf::AnatomyState::focus_visible)) {
+            continue;
+        }
+        const std::string id = (*bar_).realized_item_stable_id(item);
+        if (id.size() > prefix.size() && id.compare(0, prefix.size(), prefix) == 0) {
+            return id.substr(prefix.size());
+        }
+    }
+    return {};
+}
 std::shared_ptr<gf::Command> Ribbon::command_for(const std::string& id) const {
     const std::map<std::string, CommandEntry>::const_iterator found = commands_.find(id);
     if (found == commands_.end()) {
@@ -834,7 +869,7 @@ void Ribbon::synchronize_commands() {
     set_checked("heal-source", (*editor).set_heal_source);
     set_menu_checked("superimpose-paste", (*editor).superimpose_paste);
     set_text("text-place", (*editor).text.note ? tr("apply", "Apply") : tr("place-text", "Place text"));
-    set_text("stamp-shapes-menu", stamp_shape_name(document.stamp_shape));
+    set_text("stamp-shapes-menu", tr_value(stamp_shape_name(document.stamp_shape)));
     set_enabled("context-stamp-apply", (*editor).can_apply_stamp_placement());
     const bool warp = (*editor).warp_active();
     set_enabled("warp-place", warp);

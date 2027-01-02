@@ -585,7 +585,7 @@ gf::RibbonTabSpec Ribbon::tool_tab() {
             settings.commands.push_back(button("context-stamp-cancel", tr("cancel", "Cancel"), -1, Size::compact));
         } else {
             gf::RibbonCommandSpec shapes =
-                button("stamp-shapes-menu", stamp_shape_name(document.stamp_shape),
+                button("stamp-shapes-menu", tr_value(stamp_shape_name(document.stamp_shape)),
                        100 + static_cast<int>(stamp_geometry_shape(document.stamp_shape)), Size::large);
             settings.commands.push_back(std::move(shapes));
             settings.commands.push_back(hosted("stamp-transparent", tr("transparent-stamp", "Transparent stamp"), Kind::check_box));
@@ -907,6 +907,59 @@ void Ribbon::set_tool_tab_width(double width) {
     apply_tabs();
 }
 
+Ribbon::TabInputs Ribbon::tab_inputs() const {
+    TabInputs inputs;
+    inputs.fonts = font_paths_.size();
+    inputs.tool_tab_width = tool_tab_width_;
+    inputs.attached = attached_window() != nullptr;
+    if (inputs.attached) {
+        inputs.scale = (*attached_window()).scale();
+    }
+    const std::map<std::string, gf::ImageId>::const_iterator primary = images_.find("primary-material");
+    if (primary != images_.end()) {
+        inputs.primary = (*primary).second;
+    }
+    const std::map<std::string, gf::ImageId>::const_iterator secondary = images_.find("secondary-material");
+    if (secondary != images_.end()) {
+        inputs.secondary = (*secondary).second;
+    }
+    const std::map<std::string, gf::ImageId>::const_iterator dropper = images_.find("dropper");
+    if (dropper != images_.end()) {
+        inputs.dropper = (*dropper).second;
+    }
+    if (shapes_.gallery && !(*shapes_.gallery).items().empty()) {
+        inputs.first_shape = (*shapes_.gallery).items()[0].image;
+    }
+    const std::shared_ptr<Editor> editor = editor_.lock();
+    if (!editor) {
+        return inputs;
+    }
+    const Document& document = (*editor).document;
+    inputs.editor = true;
+    inputs.tool = document.tool;
+    inputs.family = (*editor).brush_family;
+    inputs.brush = document.ink.brush;
+    inputs.eraser = (*editor).eraser_mode;
+    inputs.placement = (*editor).stamp_placement_active();
+    inputs.peg = (*editor).spiro.selected_peg >= 0;
+    inputs.stamp = document.stamp_shape;
+    inputs.shape = document.shape;
+    inputs.selection = document.selection.active;
+    inputs.sticky = (*editor).text.active && (*editor).text.note.has_value();
+    inputs.stops = (*editor).fill_gradient.stops.size();
+    return inputs;
+}
+
+void Ribbon::synchronize_tab_structure() {
+    const TabInputs inputs = tab_inputs();
+    if (tabs_built_for_.present() && *tabs_built_for_.value() == inputs) {
+        return;
+    }
+    apply_tabs();
+    // Building may load the dropper icon; the kept inputs are the ones the build saw after it.
+    tabs_built_for_ = stxlib::Optional<TabInputs>::of(tab_inputs());
+}
+
 // Gives set_tabs the structure for the editor's state when it differs from
 // the last, then binds the hosted controls it made.
 void Ribbon::apply_tabs() {
@@ -928,6 +981,7 @@ void Ribbon::apply_tabs() {
     if (signature == tabs_signature_) {
         return;
     }
+    panels_known_ = false;   // a new tab structure: the next update_panels lays the window out
     // The sets' order is the contextual tabs' order in build_tabs.
     std::vector<gf::RibbonTabSetSpec> sets = {{"text-tools", tr("text-tools", "Text tools")},
                                               {"spiro-tools", tr("spirograph-tools", "Spirograph tools")},

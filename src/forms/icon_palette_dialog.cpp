@@ -270,7 +270,7 @@ void EditorDialog::palette_file_clicked(gf::ButtonBase& control) {
             static_cast<void>((*editor).export_palette((*palette_result_.source).palette));
         }
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
     }
 }
 void EditorDialog::palette_clicked(gf::ButtonBase&) {
@@ -299,7 +299,7 @@ void EditorDialog::palette_clicked(gf::ButtonBase&) {
         (*editor).close_editor_dialog();
         (*editor).refresh();
     } catch (const std::exception& exception) {
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 } // namespace paint::forms

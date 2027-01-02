@@ -50,7 +50,7 @@ void Editor::start_recovery(const std::string& initial_path) {
         // Said in the status bar: nothing modal at launch.
         recovery_notice = exception.what();
         if (status_) {
-            (*status_).text = tr("automatic-recovery-is-unavailable", "Automatic recovery is unavailable: ") + recovery_notice;
+            (*status_).text = tr("automatic-recovery-is-unavailable", "Automatic recovery is unavailable: ") + tr_value(recovery_notice);
         }
     }
 }
@@ -82,7 +82,7 @@ void Editor::recovery_tick() {
             recovery_capture_revision = 0;
             if (!recovery_failed) {
                 recovery_failed = true;
-                error(tr("automatic-recovery-could-not-save", "Automatic recovery could not save: ") + recovery_notice);
+                error(tr("automatic-recovery-could-not-save", "Automatic recovery could not save: ") + tr_value(recovery_notice));
             }
         }
     }
@@ -138,7 +138,7 @@ void Editor::recovery_tick() {
         recovery_notice = exception.what();
         if (!recovery_failed) {
             recovery_failed = true;
-            error(tr("automatic-recovery-could-not-save", "Automatic recovery could not save: ") + recovery_notice);
+            error(tr("automatic-recovery-could-not-save", "Automatic recovery could not save: ") + tr_value(recovery_notice));
         }
     }
     recovery_deadline = now + std::chrono::seconds(settings.recovery_seconds);

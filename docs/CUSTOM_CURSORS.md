@@ -45,11 +45,10 @@ fallback. The backend lives in GUI.Forms and contains no Paint-specific tools.
 
 ## Building
 
-The checksum-pinned toolkit patch in `third_party/gui-forms.lock.json` extends
-the existing SDK with `CursorImages`, `Control::set_custom_cursor` and native
-AppKit, Win32 and Xcursor adapters. Follow `docs/GUI_FORMS_PORT.md` to fetch,
-build and install that SDK into a separate prefix, then configure Paint against
-it. An older SDK is rejected at configure time. Do not mix old GUI.Forms headers
+GUI.Forms provides `CursorImages`, `Control::set_custom_cursor` and native
+AppKit, Win32 and Xcursor adapters in every SDK at or above `devkit.toml`'s
+floors. Follow `docs/GUI_FORMS_PORT.md` to resolve and fetch that SDK, then
+configure Paint against it. An older SDK is rejected at configure time. Do not mix old GUI.Forms headers
 or binaries with the extended SDK: the public C++ class layouts have changed.
 
 ## Validation

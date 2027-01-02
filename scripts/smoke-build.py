@@ -9,10 +9,10 @@ codecs, no GUI.Forms), builds it with clang and ccache when present, and runs
 paint-warp. It needs only CMake, Ninja and the LLVM 23.1.7 toolchain the
 bootstrap restores. The warp kernel and the canvas surface read stxlib::conv:
 put STXlib on CMAKE_PREFIX_PATH (a GUI.Forms SDK prefix) to build and run
-paint-warp; without it only the image code is compiled and there is no
-test. The harness toolchain file is used when the harness is
-checked out at template_harness/; on macOS only when the LLVM runtime prefix
-it needs is named (HARNESS_LLVM_RUNTIME or GUI_FORMS_LLVM_RUNTIME).
+paint-warp; without it nothing is compiled (the image code keeps its pixels in
+an STXlib growable block, src/pixel_buffer.hpp) and there is no test. The harness toolchain file is used when the devkit harness is
+checked out at .devkit/ (harness.lock); on macOS only when the LLVM runtime
+prefix it needs is named (PLAN_PAINT_LLVM_RUNTIME, harness.toml's env_prefix).
 
 Exits nonzero when the configure, the build or the test fails; the build tree
 is left in place for inspection.
@@ -25,7 +25,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLCHAIN_FILE = ROOT / "template_harness" / "harness" / "cmake" / "llvm.cmake"
+TOOLCHAIN_FILE = ROOT / ".devkit" / "harness" / "harness" / "cmake" / "llvm.cmake"
 
 
 def host_platform():
@@ -46,10 +46,9 @@ def toolchain_arguments(host):
     if not TOOLCHAIN_FILE.is_file():
         return []
     if host.startswith("macos"):
-        runtime = os.environ.get("HARNESS_LLVM_RUNTIME") or os.environ.get("GUI_FORMS_LLVM_RUNTIME")
-        if not runtime:
+        if not os.environ.get("PLAN_PAINT_LLVM_RUNTIME"):
             return []
-        os.environ.setdefault("HARNESS_LLVM_RUNTIME", runtime)
+        os.environ.setdefault("HARNESS_ENV_PREFIX", "PLAN_PAINT")
     return ["-DCMAKE_TOOLCHAIN_FILE=" + TOOLCHAIN_FILE.as_posix()]
 
 

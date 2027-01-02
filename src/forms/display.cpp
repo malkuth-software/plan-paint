@@ -1,3 +1,4 @@
+#include "forms/drag_trace.hpp"
 #include "localization.hpp"
 #include "forms/display.hpp"
 #include "forms/editor.hpp"
@@ -53,6 +54,7 @@ void publish_image(const Image& source, gui_forms::RasterCanvas& canvas, Rect da
     publish_pixels(source, canvas, damage);
 }
 void publish_image(const Image& source, PaintCanvas& canvas, Rect damage) {
+    PAINT_SCOPE(trace_scope, "publish image");
     const Image& shown = canvas.superimposed_source(source, damage);
     canvas.publish_pixels(shown, damage);
     canvas.publish_source(shown, damage);
@@ -92,7 +94,23 @@ const Image& PaintCanvas::superimposed_source(const Image& source, Rect damage) 
     superimpose_onto(superimposed_view_, overlay, overlay_x, overlay_y, (*editor).superimpose_look, area);
     return superimposed_view_;
 }
+// The common opaque case needs neither premultiplication nor an alpha
+// count adjustment. Reduce a block without early exits so the compiler
+// can vectorize both channel orders. Mixed blocks use the exact scan.
+static bool unchanged_opaque(const Color* source, const std::byte* previous, bool bgra) {
+    unsigned differences = 0;
+    for (int i = 0; i < 32; ++i) {
+        const Color color = source[i];
+        differences |= color.a ^ 255U;
+        differences |= (bgra ? color.b : color.r) ^ std::to_integer<unsigned>(previous[i * 4]);
+        differences |= color.g ^ std::to_integer<unsigned>(previous[i * 4 + 1]);
+        differences |= (bgra ? color.r : color.b) ^ std::to_integer<unsigned>(previous[i * 4 + 2]);
+        differences |= 255U ^ std::to_integer<unsigned>(previous[i * 4 + 3]);
+    }
+    return differences == 0;
+}
 void PaintCanvas::publish_pixels(const Image& source, Rect damage) {
+    PAINT_SCOPE(trace_scope, "publish pixels");
     if (source.width <= 0 || source.height <= 0) { return; }
     const gui_forms::LiveSurfacePixelFormat format = gui_forms::native_live_surface_pixel_format();
     gui_forms::LiveSurfaceFrame previous = display_surface_ ? (*display_surface_).acquire_latest()
@@ -119,25 +137,38 @@ void PaintCanvas::publish_pixels(const Image& source, Rect damage) {
     int changed_top = bottom;
     int changed_right = damage.x;
     int changed_bottom = damage.y;
-    for (int y = damage.y; y < bottom; ++y) {
-        for (int x = damage.x; x < right; ++x) {
-            const Color color = source.get(x, y);
-            if (!replacement) {
-                const std::byte* pixel = previous.pixels().data() + y * previous.row_bytes() + x * 4;
-                if (pixel[3] != std::byte{255}) { --translucent; }
-                const bool differs = pixel[0] != static_cast<std::byte>(((bgra ? color.b : color.r) * color.a + 127U) / 255U) ||
-                    pixel[1] != static_cast<std::byte>((color.g * color.a + 127U) / 255U) ||
-                    pixel[2] != static_cast<std::byte>(((bgra ? color.r : color.b) * color.a + 127U) / 255U) ||
-                    pixel[3] != static_cast<std::byte>(color.a);
-                if (differs) {
-                    changed = true;
-                    changed_left = std::min(changed_left, x);
-                    changed_right = std::max(changed_right, x + 1);
-                    changed_top = std::min(changed_top, y);
-                    changed_bottom = std::max(changed_bottom, y + 1);
+#if defined(PLAN_PAINT_DRAG_TRACE)
+    drag_trace::pixels(static_cast<std::size_t>(damage.w) * damage.h, 0U);
+#endif
+    {
+        PAINT_SCOPE(scan, "compare pixels");
+        for (int y = damage.y; y < bottom; ++y) {
+            const std::byte* row = replacement ? nullptr : previous.pixels().data() + y * previous.row_bytes();
+            const Color* colors = source.pixels.data() + static_cast<std::size_t>(y) * source.width;
+            for (int x = damage.x; x < right; ++x) {
+                if (row && (x - damage.x) % 32 == 0 && right - x >= 32 &&
+                    unchanged_opaque(colors + x, row + x * 4, bgra)) {
+                    x += 31;
+                    continue;
                 }
+                const Color color = colors[x];
+                if (!replacement) {
+                    const std::byte* pixel = row + x * 4;
+                    if (pixel[3] != std::byte{255}) { --translucent; }
+                    const bool differs = pixel[0] != static_cast<std::byte>(((bgra ? color.b : color.r) * color.a + 127U) / 255U) ||
+                        pixel[1] != static_cast<std::byte>((color.g * color.a + 127U) / 255U) ||
+                        pixel[2] != static_cast<std::byte>(((bgra ? color.r : color.b) * color.a + 127U) / 255U) ||
+                        pixel[3] != static_cast<std::byte>(color.a);
+                    if (differs) {
+                        changed = true;
+                        changed_left = std::min(changed_left, x);
+                        changed_right = std::max(changed_right, x + 1);
+                        changed_top = std::min(changed_top, y);
+                        changed_bottom = std::max(changed_bottom, y + 1);
+                    }
+                }
+                if (color.a != 255) { ++translucent; }
             }
-            if (color.a != 255) { ++translucent; }
         }
     }
     if (!changed) { return; }
@@ -160,6 +191,10 @@ void PaintCanvas::publish_pixels(const Image& source, Rect damage) {
         damage = {0, 0, source.width, source.height};
     }
     if (!write) { throw std::runtime_error(tr("canvas-resource-synchronization-failed", "Canvas resource synchronization failed")); }
+#if defined(PLAN_PAINT_DRAG_TRACE)
+    drag_trace::pixels(0U, static_cast<std::size_t>(damage.w) * damage.h);
+#endif
+    PAINT_SCOPE(publish, "convert and publish");
     for (int y = damage.y; y < damage.y + damage.h; ++y) {
         std::byte* row = write.pixels().data() + y * write.row_bytes();
         for (int x = damage.x; x < damage.x + damage.w; ++x) {

@@ -5,7 +5,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <exception>
-#include <system_error>
 #include <vector>
 #if defined(__EMSCRIPTEN__)
 #include <gui_forms/platform/page_files.hpp>
@@ -24,7 +23,7 @@
 // (gui_forms::Application::host_locale, src/localization.cpp); what stays here
 // is where Plan Paint keeps its packs and how the browser copy fetches one.
 namespace paint {
-bool fetch_language_file(const std::filesystem::path& file) {
+LanguageFetch fetch_language_file(const LanguageInfo& pack) {
 #if defined(__EMSCRIPTEN__)
     // The page's pack holds only the index (cmake/GUIFormsFrontend.cmake):
     // the chosen translation is asked of the site's languages/ folder before
@@ -32,21 +31,24 @@ bool fetch_language_file(const std::filesystem::path& file) {
     // system for the run. The program waits for the arrival, not on a fetch:
     // the page fetches and retries on its own timers meanwhile. A file that
     // has not arrived in 10 s leaves the built-in English for this run.
-    std::error_code error;
-    if (std::filesystem::is_regular_file(file, error)) { return true; }
-    const std::string path = "languages/" + path_to_utf8(file.filename());
-    const gui_forms::PageFileAnswer answer = gui_forms::await_page_file(path, std::chrono::seconds(10));
-    if (answer.status != gui_forms::PageFileStatus::arrived) { return false; }
-    std::vector<std::uint8_t> bytes(answer.bytes.size());
-    for (std::size_t index = 0; index < answer.bytes.size(); ++index) { bytes[index] = static_cast<std::uint8_t>(answer.bytes[index]); }
+    const gui_forms::PageFileAnswer answer = gui_forms::await_page_file(language_page_path(pack), std::chrono::seconds(10));
+    if (answer.status != gui_forms::PageFileStatus::arrived) { return LanguageFetch::failed; }
+    return keep_language_file(pack, answer.bytes) ? LanguageFetch::fetched : LanguageFetch::failed;
+#else
+    static_cast<void>(pack);
+    return LanguageFetch::none;
+#endif
+}
+std::string language_page_path(const LanguageInfo& pack) {
+    return "languages/" + path_to_utf8(pack.file.filename());
+}
+bool keep_language_file(const LanguageInfo& pack, const std::vector<std::byte>& bytes) {
+    std::vector<std::uint8_t> copy(bytes.size());
+    for (std::size_t index = 0; index < bytes.size(); ++index) { copy[index] = static_cast<std::uint8_t>(bytes[index]); }
     try {
-        write_file_atomic(bytes, path_to_utf8(file), "Cannot keep the language pack.");
+        write_file_atomic(copy, path_to_utf8(pack.file), "Cannot keep the language pack.");
     } catch (const std::exception&) { return false; }
     return true;
-#else
-    static_cast<void>(file);
-    return true;
-#endif
 }
 std::filesystem::path application_language_directory() {
 #if defined(__EMSCRIPTEN__)
@@ -56,7 +58,9 @@ std::filesystem::path application_language_directory() {
     const std::filesystem::path directory("/paint/languages");
     return directory;
 #else
-    std::filesystem::path executable;
+    // The executable's path, of the type this function returns: empty until a host
+    // branch below finds it (each builds it as paths.hpp does).
+    decltype(application_language_directory()) executable;
 #if defined(__APPLE__)
     std::uint32_t size = 0;
     static_cast<void>(_NSGetExecutablePath(nullptr, &size));
@@ -67,7 +71,7 @@ std::filesystem::path application_language_directory() {
 #elif defined(_WIN32)
     std::vector<wchar_t> path(32768);
     const DWORD size = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
-    if (size > 0 && size < path.size()) { executable = std::filesystem::path(std::wstring(path.data(), size)); }
+    if (size > 0 && size < path.size()) { executable = std::wstring(path.data(), size); }
 #else
     std::vector<char> path(65536);
     const ssize_t size = readlink("/proc/self/exe", path.data(), path.size());

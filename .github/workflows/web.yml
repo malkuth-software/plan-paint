@@ -1,10 +1,19 @@
 name: Web build
-# Plan Paint for the browser (cmake/GUIFormsFrontend.cmake, the web site)
-# as a pull request to main changes it, against the GUI.Forms source
-# third_party/gui-forms.lock.json pins. Every step is that checkout's
-# tools/web_ci.sh: the native build-time tools a cross build runs (cached
-# by the pin), then emsdk at the release GUI.Forms pins and the
-# paint-web-site target. Two jobs, each inside 30 minutes.
+# Plan Paint for the browser (cmake/GUIFormsFrontend.cmake, the web site) as
+# a pull request to main changes it. This is the one place GUI.Forms
+# compiles: no web SDK is published, so the browser build compiles GUI.Forms'
+# source. That source is not pinned here: it is the commit devkit.toml
+# resolves to (the devkit harness's resolve_gui_forms.py, as build.yml
+# resolves it for the SDK it links), checked out by scripts/fetch-gui-forms.py
+# with template_harness beside it at GUI.Forms' own harness.lock commit. Every
+# step after that is the checkout's tools/web_ci.sh: the native build-time
+# tools a cross build runs (cached by the resolved commit), then emsdk at the
+# release GUI.Forms pins and the paint-web-site target. Two jobs, each inside
+# 30 minutes.
+#
+# Runners: both jobs run on the self-hosted NUC (the label in the org
+# variable LINUX_X64_RUNNER) for a same-repository event, and on GitHub's
+# ubuntu-24.04 for a fork's pull request or while the variable is unset.
 on:
   pull_request:
     branches: [main]
@@ -18,132 +27,111 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 env:
   BUILD_JOBS: '4'
+  GH_TOKEN: ${{ github.token }}
 jobs:
   host-tools:
     name: Native build-time tools
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
+    outputs:
+      revision: ${{ steps.resolved.outputs.revision }}
     env:
       CC: clang
       CXX: clang++
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_BASEDIR: ${{ github.workspace }}
-      CCACHE_COMPILERCHECK: content
-      CCACHE_MAXSIZE: 2G
-      HARNESS_PROJECT: ${{ github.workspace }}/template_harness/projects/plan-paint.toml
-      HARNESS_WORKSPACE: ${{ github.workspace }}
     steps:
-      - uses: actions/checkout@v4
-      # The tools follow the GUI.Forms pin alone.
-      - uses: actions/cache/restore@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # The devkit harness, the pinned LLVM 23.1.7 and the Ubuntu packages, as
+      # build.yml's native jobs take them; the ccache settings follow.
+      - uses: ./.github/actions/paint-setup
+      - name: Resolve GUI.Forms
+        id: resolved
+        run: |
+          python -B "$DEVKIT_HARNESS/resolve_gui_forms.py" resolve --devkit devkit.toml --workspace .
+          python3 -B scripts/check_pins.py --resolved .ci/gui_forms-resolved.json
+          python -c 'import json; print("revision=" + json.load(open(".ci/gui_forms-resolved.json"))["revision"])' >> "$GITHUB_OUTPUT"
+      # The tools follow the resolved GUI.Forms commit alone.
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: tools
         with:
           path: host-tools.tar
-          key: paint-web-host-tools-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
-      - name: Read the harness pin
-        id: harness
+          key: paint-web-host-tools-v3-${{ steps.resolved.outputs.revision }}
+      # GUI.Forms' cmake/llvm.cmake links the static Linux runtime the resolved
+      # build publishes (GUI_FORMS_LLVM_RUNTIME): fetched, then verified or built.
+      - name: Fetch and verify the Linux runtime
         if: steps.tools.outputs.cache-hit != 'true'
         run: |
-          echo "repository=$(sed -n 's/^repository = "\(.*\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
-          echo "commit=$(sed -n 's/^commit = "\([0-9a-f]\{40\}\)"$/\1/p' harness.lock)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        if: steps.tools.outputs.cache-hit != 'true'
-        with:
-          repository: ${{ steps.harness.outputs.repository }}
-          ref: ${{ steps.harness.outputs.commit }}
-          path: template_harness
-      - name: Name the Linux package cache
-        id: linux-image
-        if: steps.tools.outputs.cache-hit != 'true'
-        run: echo "image=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@v4
-        if: steps.tools.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/apt-archives
-          key: plan-paint-debs-v1-paint-${{ runner.arch }}-${{ hashFiles('template_harness/harness/install_linux_ci_packages.sh', 'template_harness/projects/plan-paint.toml') }}-${{ steps.linux-image.outputs.image }}
-          restore-keys: plan-paint-debs-v1-paint-${{ runner.arch }}-
-      - name: Install the Linux compiler
-        if: steps.tools.outputs.cache-hit != 'true'
-        timeout-minutes: 15
-        run: sh template_harness/harness/install_linux_ci_packages.sh paint "$RUNNER_TEMP/apt-archives"
-      - name: Select the Linux LLVM runtime
-        id: linux-runtime
+          python -B "$DEVKIT_HARNESS/resolve_gui_forms.py" fetch --platform linux-x64 --workspace .
+          python -B "$DEVKIT_HARNESS/restore_local.py" runtime --platform linux-x64
+          echo "GUI_FORMS_LLVM_RUNTIME=$PLAN_PAINT_LLVM_RUNTIME" >> "$GITHUB_ENV"
+      - name: Check GUI.Forms' source out at the resolved commit
         if: steps.tools.outputs.cache-hit != 'true'
         run: |
-          directory="$(python3 template_harness/harness/linux_runtime_manifest.py --directory-name)"
-          echo "GUI_FORMS_LLVM_RUNTIME=$PWD/.build/toolchain/$directory" >> "$GITHUB_ENV"
-          echo "directory=$directory" >> "$GITHUB_OUTPUT"
-      # The key build.yml uses, so either workflow fills it.
-      - uses: actions/cache@v4
-        if: steps.tools.outputs.cache-hit != 'true'
-        with:
-          path: .build/toolchain/${{ steps.linux-runtime.outputs.directory }}
-          key: linux-llvm-runtime-v1-${{ steps.linux-runtime.outputs.directory }}-${{ hashFiles('template_harness/harness/build_linux_runtimes.py', 'template_harness/harness/linux_runtime_manifest.py') }}
-      - name: Build the static Linux LLVM runtime
-        if: steps.tools.outputs.cache-hit != 'true'
-        run: |
-          if [ ! -f "$GUI_FORMS_LLVM_RUNTIME/runtime-manifest.json" ]; then
-            python3 template_harness/harness/build_linux_runtimes.py --work "$RUNNER_TEMP/llvm-runtimes" --prefix "$GUI_FORMS_LLVM_RUNTIME" --jobs 4
-          fi
-          python3 template_harness/harness/linux_runtime_manifest.py "$GUI_FORMS_LLVM_RUNTIME"
-      - name: Fetch the pinned GUI.Forms source
-        if: steps.tools.outputs.cache-hit != 'true'
-        run: python3 scripts/fetch-gui-forms.py
-      - uses: actions/cache/restore@v4
+          python3 scripts/fetch-gui-forms.py
+          python3 -B scripts/check_pins.py --resolved .ci/gui_forms-resolved.json --gui-forms gui_forms
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: steps.tools.outputs.cache-hit != 'true'
         with:
           path: .ccache
-          key: paint-web-host-tools-ccache-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
-          restore-keys: paint-web-host-tools-ccache-v1-
+          key: paint-web-host-tools-ccache-v2-${{ steps.resolved.outputs.revision }}
+          restore-keys: paint-web-host-tools-ccache-v2-
       - name: Build the native tools
         if: steps.tools.outputs.cache-hit != 'true'
         run: sh gui_forms/tools/web_ci.sh host-tools "$GITHUB_WORKSPACE/.build/web-host-tools"
+      # Every tool the host-tools build recorded (gui_forms_host_tools.cmake),
+      # the record and the stx package's tools, at the paths the record names.
       - name: Pack the tools
         if: steps.tools.outputs.cache-hit != 'true'
-        run: |
-          tar -cf host-tools.tar .build/web-host-tools/gui_forms_host_tools.cmake \
-            .build/web-host-tools/gui_forms_form_compiler .build/web-host-tools/gui_forms_theme_check \
-            .build/web-host-tools/gui_forms_stock_icon_generator .build/web-host-tools/stx-package/stx/bin
-      - uses: actions/cache/save@v4
+        run: sh gui_forms/tools/web_ci.sh pack .build/web-host-tools host-tools.tar
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: steps.tools.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
         with:
           path: .ccache
-          key: paint-web-host-tools-ccache-v1-${{ hashFiles('third_party/gui-forms.lock.json') }}
-      - uses: actions/cache/save@v4
+          key: paint-web-host-tools-ccache-v2-${{ steps.resolved.outputs.revision }}
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: steps.tools.outputs.cache-hit != 'true'
         with:
           path: host-tools.tar
           key: ${{ steps.tools.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: web-host-tools
-          path: host-tools.tar
+          path: |
+            host-tools.tar
+            .ci/gui_forms-resolved.json
+          include-hidden-files: true
           retention-days: 3
   site:
     name: Plan Paint web site
     needs: host-tools
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_X64_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     env:
-      EMSDK_PYTHON: python3
+      # A full path: Emscripten makes EMSDK_PYTHON absolute against each
+      # emcc's working directory, so a bare name breaks the nested emcc that
+      # fills an empty cache (GUI.Forms 0c880f45c; scripts/check_pins.py).
+      EMSDK_PYTHON: /usr/bin/python3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # The host-tools job's tools and its resolution: both jobs build the
+      # same GUI.Forms commit even when a newer build was published between them.
       - uses: actions/download-artifact@v4
         with:
           name: web-host-tools
       - name: Unpack the native tools
         run: tar -xf host-tools.tar
-      - name: Fetch the pinned GUI.Forms source
-        run: python3 scripts/fetch-gui-forms.py
+      - name: Check GUI.Forms' source out at the resolved commit
+        run: |
+          python3 scripts/fetch-gui-forms.py
+          python3 -B scripts/check_pins.py --resolved .ci/gui_forms-resolved.json --gui-forms gui_forms
       - name: Read the pinned emsdk release
         id: emsdk
         run: echo "version=$(sed -n 's/^set(GUI_FORMS_EMSDK_VERSION "\([0-9.]*\)".*$/\1/p' gui_forms/cmake/emscripten.cmake)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: emsdk
-          key: emsdk-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.emsdk.outputs.version }}
+          key: emsdk-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.emsdk.outputs.version }}-${{ hashFiles('gui_forms/tools/emsdk-patches/*.patch') }}
       # dav1d builds through meson (libavif's LocalDav1d, an Emscripten cross
       # file: cmake/ImportFormats.cmake).
       - name: Install Ninja and meson
@@ -152,7 +140,7 @@ jobs:
         run: sh gui_forms/tools/web_ci.sh emsdk "$GITHUB_WORKSPACE/emsdk"
       - name: Build the web site
         run: sh gui_forms/tools/web_ci.sh paint "$GITHUB_WORKSPACE/emsdk" "$GITHUB_WORKSPACE/.build/web-host-tools" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/.build/web"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: plan-paint-web-site
           path: .build/web/site
@@ -161,7 +149,7 @@ jobs:
       # compiler checks, the try_compile output), which the job log omits.
       - name: Keep the configure log
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: plan-paint-web-configure-log
           path: .build/web/CMakeFiles/CMakeConfigureLog.yaml

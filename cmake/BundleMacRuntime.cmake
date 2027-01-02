@@ -1,6 +1,6 @@
 # Makes a built macOS application bundle self-contained: the shared LLVM C++
 # runtime (libc++, libc++abi and libunwind) that the harness toolchain links
-# through an absolute rpath into its LLVM tree (template_harness
+# through an absolute rpath into its LLVM tree (the devkit
 # harness/cmake/llvm.cmake, while HARNESS_STATIC_CXX_RUNTIME is OFF) is
 # copied into Contents/Frameworks, the program's absolute rpaths are replaced
 # by @executable_path/../Frameworks, the published bundle's Info.plist keys
@@ -16,6 +16,13 @@ if(NOT CMAKE_SCRIPT_MODE_FILE)
   set(PAINT_BUNDLE_MACOS_RUNTIME_SCRIPT "${CMAKE_CURRENT_LIST_FILE}")
   function(paint_bundle_macos_runtime target)
     if(NOT APPLE)
+      return()
+    endif()
+    # A macOS build on the Linux build host (STXlib's cmake/macos-from-linux.cmake,
+    # owner ruling 2026-12-23) links the C++ runtime statically and has neither
+    # plutil nor codesign: scripts/package-macos.py, run on the Mac that
+    # packages the tree, sets the keys and signs.
+    if(NOT CMAKE_HOST_APPLE)
       return()
     endif()
     # A target of its own that runs on every build, after the program and

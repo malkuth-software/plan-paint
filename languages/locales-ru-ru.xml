@@ -87,7 +87,6 @@ Microsoft и Windows — товарные знаки Microsoft Corporation.</ter
     <term name="billiard-green">Бильярдный зелёный</term>
     <term name="bitmap-images">Растровые изображения</term>
     <term name="black-and-white">Чёрно-белый</term>
-    <term name="blank-uses-the-cups-default-printer">Пустое поле использует принтер CUPS по умолчанию.</term>
     <term name="blue">Синий</term>
     <term name="blur">Размытие</term>
     <term name="bold">Полужирный</term>
@@ -113,6 +112,7 @@ Microsoft и Windows — товарные знаки Microsoft Corporation.</ter
     <term name="brushes">Кисти</term>
     <term name="burst">Вспышка</term>
     <term name="buttons">Пуговицы</term>
+    <term name="bytes-fragment" origin="model"> байт</term>
     <term name="calligraphy-1">Каллиграфия 1</term>
     <term name="calligraphy-2">Каллиграфия 2</term>
     <term name="calligraphy-brush-1">Каллиграфическая кисть 1</term>
@@ -120,9 +120,7 @@ Microsoft и Windows — товарные знаки Microsoft Corporation.</ter
     <term name="cancel">Отмена</term>
     <term name="cancelled">Отменено</term>
     <term name="cannot-create-a-desktop-service-channel">Не удалось создать канал службы рабочего стола.</term>
-    <term name="cannot-create-a-temporary-print-file">Не удалось создать временный файл печати.</term>
     <term name="cannot-read-custom-pattern">Не удалось прочитать пользовательский узор</term>
-    <term name="cannot-write-the-print-job">Не удалось записать задание печати.</term>
     <term name="canvas-controls">Управление холстом</term>
     <term name="canvas-height">Высота холста</term>
     <term name="canvas-resource-synchronization-failed">Не удалось синхронизировать ресурсы холста</term>
@@ -160,7 +158,6 @@ Microsoft и Windows — товарные знаки Microsoft Corporation.</ter
 Первая подготовка может занять несколько секунд. В это время маркеры можно двигать. Предпросмотр при перетаскивании использует точечные отсчёты; завершение интегрирует площади целевых пикселей. Источник может содержать не более миллиона пикселей. Выделите меньший объект или сначала уменьшите его, если Paint сообщает, что он слишком велик.</term>
     <term name="choose-hole">Выбрать отверстие</term>
     <term name="choose-lift-wheel-to-move-without">Выберите «Поднять», чтобы перемещать колесо без рисования. Янтарный контур означает, что колесо снято с направляющей. Установите его на направляющую и выберите «Запустить». «Масштаб» изменяет размер приспособления. Escape отменяет перемещение или изменение размера.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Размеры бумаги должны превышать удвоенное поле.</term>
     <term name="choose-path-at-the-right-of">Выберите Путь справа на вкладке Главная. Щёлкайте для установки каждой вершины; следующий сегмент следует за указателем до щелчка. Синие точки отмечают редактируемые узлы. Перетащите точку правой кнопкой, чтобы переместить её вместе со всеми ветвями этого узла.
 
 Продолжая линию, щёлкните по прежнему узлу, чтобы замкнуть соединение и завершить линию. Щёлкните снова, чтобы начать там другую ветвь. Правый щелчок по пустому холсту завершает текущую линию; затем щёлкните в другом месте для отдельной линии. Если существует лишь первая опорная точка, правый щелчок удалит её и ожидающую линию. Прежние линии остаются видимыми при перекрытии новыми. Отменить и Повторить сохраняют редактируемую геометрию. Escape или смена инструмента завершает пути и освобождает все узлы, оставляя рисунок.
@@ -172,11 +169,11 @@ Microsoft и Windows — товарные знаки Microsoft Corporation.</ter
 Путь &gt; Фигура от руки позволяет рисовать непрерывный контур, удерживая кнопку мыши. Отпустите её, чтобы замкнуть и закрасить фигуру с текущими настройками Контур, Заливка, Основной и Alt.</term>
     <term name="choose-path-then-enable-edit-nodes">Выберите «Путь» и включите «Изменить узлы», чтобы перетаскивать узлы основной кнопкой мыши. Щёлкните существующий изогнутый сегмент, чтобы показать его квадратные маркеры. Светло-золотая подсветка обозначает доступный для перетаскивания элемент. Щелчки по пустому месту ничего не добавляют. Каждое перетаскивание — один шаг отмены. Выключите «Изменить узлы» или выберите «Продолжить путь», чтобы снова добавлять сегменты.</term>
     <term name="choose-replacements-individually">Выбирать замены по отдельности</term>
-    <term name="choose-settings-canvas-controls-to-draw">Выберите Параметры &gt; Управление холстом, чтобы рисовать без удерживания кнопки указателя. Введите X холста и Y холста в пикселях исходного изображения, затем выберите Перейти к позиции. Основной щелчок и Щелчок Alt выполняют один щелчок. Начать штрих, кнопки перемещения и Завершить штрих рисуют непрерывный след; Шаг (пиксели) задаёт каждое перемещение. Ограничить фигуру и Рисовать от центра заменяют удерживаемые клавиши-модификаторы. Когда фокус на холсте, стрелки перемещают позицию рисования, а Space выполняет щелчок. Отменить удаляет последний завершённый след.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">Выберите Параметры &gt; Управление холстом, чтобы рисовать без удерживания кнопки указателя. Введите X холста и Y холста в пикселях исходного изображения, затем выберите Перейти к позиции. Основной щелчок и Щелчок Alt выполняют один щелчок. Начать штрих, кнопки перемещения и Завершить штрих рисуют непрерывный след; Шаг (пиксели) задаёт каждое перемещение. Ограничить фигуру и Рисовать от центра заменяют удерживаемые клавиши-модификаторы. Когда фокус на холсте, стрелки перемещают позицию рисования, а Space выполняет щелчок. Отменить удаляет последний завершённый след.
 
 Активируйте размер стержня клавиатурой или действием специальных возможностей, чтобы поместить стержень в выбранное отверстие или первое свободное. Заправить стержни загружает чернила. На холсте узора стрелки выбирают пиксель, Space рисует чёрным, Enter — белым.
 
-Выберите Язык в Параметрах и перезапустите Plan Paint для применения. Использовать язык системы следует списку предпочтений операционной системы. Английский встроен в приложение и остаётся доступным при отсутствии файла перевода. Файлы переводов находятся в папке languages.</term>
+Выберите Язык в Параметрах; интерфейс переключится на него, как только Параметры закроются. Использовать язык системы следует списку предпочтений операционной системы. Английский встроен в приложение и остаётся доступным при отсутствии файла перевода. Файлы переводов находятся в папке languages.</term>
     <term name="choose-stamp-at-the-right-of">Выберите Штамп справа на вкладке Главная. Откройте инструменты штампа и выберите одну из 39 масок: звёзды, стрелки, сердца, выноски, кривые и исходные круг, капсулу, квадрат и прямоугольник. Задайте ширину и высоту. Контур под указателем показывает область захвата. Щёлкните по части рисунка, чтобы загрузить штамп. Оригинал останется на месте.
 
 Теперь щёлкайте в других местах для повторных отпечатков либо удерживайте кнопку и тяните, чтобы рисовать образцом. R поворачивает штамп на 15 градусов по часовой стрелке; Shift+R — обратно. + увеличивает его, - уменьшает. Эти клавиши меняют штамп, а не холст.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton и Titan One — встроенные плакат�
     <term name="clipboard">Буфер обмена</term>
     <term name="clone-exactly">Точное клонирование</term>
     <term name="close">Закрыть</term>
-    <term name="close-paint-help">Закрыть справку Paint</term>
     <term name="cloud-callout">Выноска-облако</term>
     <term name="cobblestones">Булыжники</term>
     <term name="color">Цвет</term>
@@ -463,7 +459,29 @@ Plan Paint — название приложения начиная с верс�
     <term name="heart">Сердце</term>
     <term name="height">Высота</term>
     <term name="height-px">Высота (px)</term>
-    <term name="hello-a-picture-can-begin-with">Здравствуйте! Рисунок может начаться с маленького штриха. Эта справка показывает, куда нажимать и как пробовать снова. Закройте книгу кнопкой × слева вверху или кнопкой ? справа на ленте. F1 также скрывает и показывает её.</term>
+    <term name="hello-a-picture-can-begin-with">Здравствуйте! Рисунок может начаться с маленького штриха. Эта справка показывает, куда нажимать и как пробовать снова. Закройте книгу кнопкой закрытия × или кнопкой ? справа на ленте. F1 также скрывает и показывает её.</term>
+    <term name="help-back" origin="model">Назад</term>
+    <term name="help-caution" origin="model">Осторожно</term>
+    <term name="help-close" origin="model">Закрыть справку</term>
+    <term name="help-contents" origin="model">Содержание</term>
+    <term name="help-dock" origin="model">Закрепить</term>
+    <term name="help-find" origin="model">Найти</term>
+    <term name="help-find-in-page" origin="model">Найти на странице</term>
+    <term name="help-forward" origin="model">Вперёд</term>
+    <term name="help-hide" origin="model">Скрыть</term>
+    <term name="help-index" origin="model">Указатель</term>
+    <term name="help-more" origin="model">Ещё...</term>
+    <term name="help-note" origin="model">Примечание</term>
+    <term name="help-nothing-found" origin="model">Ничего не найдено.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Не удалось напечатать страницу.</term>
+    <term name="help-page-of" origin="model">Страница {0} из {1}</term>
+    <term name="help-search-help" origin="model">Поиск в справке</term>
+    <term name="help-search-results" origin="model">Результаты поиска</term>
+    <term name="help-show" origin="model">Показать</term>
+    <term name="help-show-me" origin="model">Показать мне</term>
+    <term name="help-tip" origin="model">Совет</term>
+    <term name="help-type-a-keyword" origin="model">Введите ключевое слово</term>
+    <term name="help-window" origin="model">Окно</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Шестиугольник</term>
     <term name="hexagon-360">Шестиугольник 360</term>
@@ -521,7 +539,7 @@ Plan Paint — название приложения начиная с верс�
     <term name="laid-paper">Бумага верже</term>
     <term name="language">Язык</term>
     <term name="language-and-accessible-drawing">Язык и доступное рисование</term>
-    <term name="language-changes-take-effect-after-restarting">Язык изменится после перезапуска Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Не удалось загрузить языковой пакет; язык остаётся прежним.</term>
     <term name="leaf">Лист</term>
     <term name="leave-atlas">Выйти из атласа</term>
     <term name="left-arrow">Стрелка влево</term>
@@ -605,6 +623,7 @@ Plan Paint — название приложения начиная с верс�
     <term name="oil">Масло</term>
     <term name="oil-brush">Масляная кисть</term>
     <term name="ok">ОК</term>
+    <term name="oklab-lightness" origin="model">Светлота OKLab</term>
     <term name="one-or-more">Один или более</term>
     <term name="opacity">Непрозрачность</term>
     <term name="opacity-percent">Непрозрачность %</term>
@@ -663,9 +682,19 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="paint-help-f1">Справка Paint (F1)</term>
     <term name="paint-load">Количество краски</term>
     <term name="palette">Палитра</term>
+    <term name="palette-afterglow" origin="model">Закат</term>
+    <term name="palette-arcade" origin="model">Аркада</term>
+    <term name="palette-bordeaux" origin="model">Бордо</term>
+    <term name="palette-camo" origin="model">Камуфляж</term>
     <term name="palette-conversion">Преобразование палитры</term>
     <term name="palette-ellipsis">Палитра…</term>
     <term name="palette-entries">Элементы палитры</term>
+    <term name="palette-glue" origin="model">Клей</term>
+    <term name="palette-lagoon" origin="model">Лагуна</term>
+    <term name="palette-ochre" origin="model">Охра</term>
+    <term name="palette-phosphor" origin="model">Люминофор</term>
+    <term name="palette-porcelain" origin="model">Фарфор</term>
+    <term name="palette-royal" origin="model">Королевский</term>
     <term name="paper-color">Цвет бумаги</term>
     <term name="paper-size-and-margins-in-millimetres">Размер бумаги и поля в миллиметрах. Изображение вписывается по центру.</term>
     <term name="paper-texture">Текстура бумаги</term>
@@ -694,6 +723,7 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="phase">Фаза</term>
     <term name="pick-on-canvas">Выбрать на холсте</term>
     <term name="pile-sheet-depth-mm">Глубина ворса / ткани (mm)</term>
+    <term name="pill" origin="model">Капсула</term>
     <term name="pink-border-image-bounds-pixels-outside">Розовая рамка: границы изображения. Пиксели снаружи обрезаются.</term>
     <term name="pixels">Пиксели</term>
     <term name="pixels-fragment"> пикселей</term>
@@ -753,6 +783,7 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="print-preview">Предварительный просмотр печати</term>
     <term name="print-preview-ellipsis">Предварительный просмотр печати…</term>
     <term name="printer">Принтер</term>
+    <term name="printing-is-not-available" origin="model">На этом компьютере нет службы печати.</term>
     <term name="production">Подготовка</term>
     <term name="properties">Свойства…</term>
     <term name="protect-body">Защитить внутреннюю область</term>
@@ -892,6 +923,7 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="set-source">Задать источник</term>
     <term name="settings">Параметры</term>
     <term name="settings-ellipsis">Параметры…</term>
+    <term name="settings-store-could-not-save" origin="model">Не удалось сохранить параметры в хранилище параметров.</term>
     <term name="shadow">Тень</term>
     <term name="shape">Фигура</term>
     <term name="shapes">Фигуры</term>
@@ -937,6 +969,7 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="spray-can">Распылитель</term>
     <term name="sprite-grid">Сетка спрайтов…</term>
     <term name="sprite-sheet-grid">Сетка листа спрайтов</term>
+    <term name="square" origin="model">Квадрат</term>
     <term name="square-288">Квадрат 288</term>
     <term name="square-48">Квадрат 48</term>
     <term name="stabilizer">Стабилизатор</term>
@@ -988,6 +1021,7 @@ SVG растеризуется при импорте. AVIF и HEIC/HEIF на mac
     <term name="the-margins-must-leave-room-for">Поля должны оставлять место для изображения.</term>
     <term name="the-name-plan-paint">Название Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Нативная служба диалогов не смогла выполнить запрос</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Не удалось напечатать изображение.</term>
     <term name="the-stamp-is-still-preparing-try">Штамп ещё готовится. Попробуйте деформацию после завершения.</term>
     <term name="the-stamp-preview-exceeds-the-display">Предпросмотр штампа превышает лимит ресурсов отображения.</term>
     <term name="the-transform-preview-exceeds-the-display">Предпросмотр преобразования превышает лимит ресурсов отображения.</term>
@@ -1034,6 +1068,7 @@ Plan Paint распространяется по лицензии PolyForm Nonco
     <term name="undo">Отменить</term>
     <term name="undo-ctrl-command-z">Отменить (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Незавершённый рисунок можно восстановить: Файл &gt; Восстановить незавершённый рисунок…</term>
+    <term name="unknown" origin="model">Неизвестно</term>
     <term name="unset-guide">Убрать направляющую</term>
     <term name="untitled">Безымянный</term>
     <term name="up">Вверх</term>

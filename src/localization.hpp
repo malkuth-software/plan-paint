@@ -1,6 +1,6 @@
 #pragma once
+#include "paths.hpp" // std::filesystem::path, and the UTF-8 conversions
 #include <cstddef>
-#include <filesystem>
 #include <map>
 #include <memory>
 #include <string>
@@ -77,14 +77,35 @@ std::vector<std::string> system_languages();
 std::filesystem::path application_language_directory();
 std::string match_language(const std::vector<std::string>& preferences, const std::vector<LanguageInfo>& available);
 std::vector<LanguageInfo> discover_languages(const std::filesystem::path& folder);
-// Makes the language file `file` present where the platform fetches it on
+// What fetch_language_file did for a pack the program could not read.
+enum class LanguageFetch { none, fetched, failed };
+// Fetches the language pack `pack` where the platform fetches packs on
 // demand (the browser copy: a translation is fetched from the page's site
-// when it is chosen, not packed with the page). True when the file is there
-// to read; elsewhere true without doing anything.
-bool fetch_language_file(const std::filesystem::path& file);
+// when it is chosen, not packed with the page) and keeps it at pack.file:
+// fetched, or failed. Elsewhere the packs are installed beside the program
+// and nothing is fetched: none. Called after a read of pack.file failed, so
+// the file is never checked and then opened (P1031).
+LanguageFetch fetch_language_file(const LanguageInfo& pack);
 // English literals at call sites are the compiled-in source of truth. A missing
 // key, corrupt pack or absent language directory can never remove that fallback.
 void initialize_language(const std::filesystem::path& folder, std::string_view preference = "system");
+// What switch_language did: the preference picks the language in force
+// (unchanged); the language now in force is the one it picks (switched);
+// or its pack could not be read and the language in force stays (missing:
+// the browser copy fetches it, request_page_file, and switches again once
+// keep_language_file has kept it).
+enum class LanguageSwitch { unchanged, switched, missing };
+// The language in force, changed at run time (Settings > Language): every
+// tr, tr_format and tr_value answers in it from here on. The program shows
+// it by building its text again (Editor::apply_language).
+LanguageSwitch switch_language(std::string_view preference);
+// The pack `preference` picks among the packs found, or null.
+const LanguageInfo* language_for(std::string_view preference);
+// Where the browser copy's page has `pack` (relative to the page, as
+// gui_forms::request_page_file takes it).
+std::string language_page_path(const LanguageInfo& pack);
+// Keeps a fetched pack at pack.file for the run; false when it cannot.
+bool keep_language_file(const LanguageInfo& pack, const std::vector<std::byte>& bytes);
 const std::vector<LanguageInfo>& available_languages();
 const LanguageInfo& current_language();
 const std::string& language_load_error();

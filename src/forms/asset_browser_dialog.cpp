@@ -186,7 +186,7 @@ void EditorDialog::initialize_asset_browser() {
         }
     } catch (const std::exception& exception) {
         asset_bookmarks_valid_ = false;
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
     synchronizing_ = false;
     clear_asset_preview();
@@ -271,7 +271,7 @@ void EditorDialog::deliver_asset_browser(std::shared_ptr<const AssetBrowserResul
     }
     try {
         if (!(*result).error.empty()) {
-            (*error_).text = (*result).error;
+            (*error_).text = tr_value((*result).error);
             (*asset_status_).text = tr("could-not-load-the-selected-folder", "Could not load the selected folder or asset.");
             return;
         }
@@ -329,7 +329,7 @@ void EditorDialog::deliver_asset_browser(std::shared_ptr<const AssetBrowserResul
     } catch (const std::exception& exception) {
         synchronizing_ = false;
         clear_asset_preview();
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 void EditorDialog::show_asset_representation() {
@@ -345,7 +345,7 @@ void EditorDialog::show_asset_representation() {
     }
     (*asset_stamp_).enabled = !xor_pixels;
     std::string text = tr("fit-preview-nearest-sampling-no-enlargement", "Fit preview; nearest sampling, no enlargement.") + "\n" +
-                       std::to_string((*asset_preview_).fingerprint.bytes) + " bytes";
+                       std::to_string((*asset_preview_).fingerprint.bytes) + tr_value(" bytes");
     if ((*asset_preview_).images.kind == ContainerKind::Cursor) {
         text += " · " + tr("cursor-hotspot", "Cursor hotspot") + " " + std::to_string(frame.hotspot_x) + ", " +
                 std::to_string(frame.hotspot_y);
@@ -504,7 +504,7 @@ void EditorDialog::asset_clicked(gf::ButtonBase& control) {
         }
     } catch (const std::exception& exception) {
         synchronizing_ = false;
-        (*error_).text = exception.what();
+        (*error_).text = tr_value(exception.what());
     }
 }
 } // namespace paint::forms

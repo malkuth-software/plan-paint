@@ -87,7 +87,6 @@ Mécène : Rainstar</term>
     <term name="billiard-green">Vert billard</term>
     <term name="bitmap-images">Images matricielles</term>
     <term name="black-and-white">Noir et blanc</term>
-    <term name="blank-uses-the-cups-default-printer">Vide : utilise l’imprimante CUPS par défaut.</term>
     <term name="blue">Bleu</term>
     <term name="blur">Flou</term>
     <term name="bold">Gras</term>
@@ -113,6 +112,7 @@ Mécène : Rainstar</term>
     <term name="brushes">Pinceaux</term>
     <term name="burst">Éclat</term>
     <term name="buttons">Boutons</term>
+    <term name="bytes-fragment" origin="model"> octets</term>
     <term name="calligraphy-1">Calligraphie 1</term>
     <term name="calligraphy-2">Calligraphie 2</term>
     <term name="calligraphy-brush-1">Pinceau calligraphique 1</term>
@@ -120,9 +120,7 @@ Mécène : Rainstar</term>
     <term name="cancel">Annuler</term>
     <term name="cancelled">Annulé</term>
     <term name="cannot-create-a-desktop-service-channel">Impossible de créer un canal de service du bureau.</term>
-    <term name="cannot-create-a-temporary-print-file">Impossible de créer un fichier d’impression temporaire.</term>
     <term name="cannot-read-custom-pattern">Impossible de lire le motif personnalisé</term>
-    <term name="cannot-write-the-print-job">Impossible d’écrire la tâche d’impression.</term>
     <term name="canvas-controls">Commandes de la toile</term>
     <term name="canvas-height">Hauteur de la toile</term>
     <term name="canvas-resource-synchronization-failed">Échec de synchronisation des ressources de la toile</term>
@@ -160,7 +158,6 @@ Choisissez Bézier ou Arc et placez sa ligne de départ en deux clics, ou par gl
 La première préparation peut prendre quelques secondes. Vous pouvez déplacer les poignées pendant ce temps. Les aperçus pendant le glissement utilisent des échantillons ponctuels ; la finalisation intègre les surfaces des pixels de destination. La source peut contenir au maximum un million de pixels. Si Paint indique qu’elle est trop grande, sélectionnez un objet plus petit ou redimensionnez-le d’abord.</term>
     <term name="choose-hole">Choisir un trou</term>
     <term name="choose-lift-wheel-to-move-without">Choisissez Lever roue pour déplacer la roue sans dessiner. Un contour ambré indique que la roue est hors du guide. Placez-la sur le guide, puis choisissez Actionner. Échelle redimensionne le dispositif. Échap annule un déplacement ou un redimensionnement.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Les dimensions du papier doivent dépasser le double de la marge.</term>
     <term name="choose-path-at-the-right-of">Choisissez Tracé à droite d’Accueil. Cliquez pour placer chaque sommet ; le segment suivant suit le pointeur jusqu’au clic. Les points bleus indiquent les jonctions modifiables. Faites glisser un point avec le bouton droit pour le déplacer, ainsi que toutes les branches qui partagent cette jonction.
 
 Pendant le prolongement d’une branche, cliquez sur une jonction précédente pour vous y raccorder et terminer la branche. Cliquez de nouveau pour y démarrer une autre branche. Un clic droit sur une zone vide de la toile termine la branche actuelle ; cliquez ailleurs pour en commencer une séparée. Si seul le premier ancrage existe, un clic droit supprime cet ancrage et la ligne en attente. Les branches précédentes restent visibles lorsque de nouvelles les recouvrent. Annuler et Rétablir conservent la géométrie modifiable. Escape ou un changement d’outil termine les tracés et libère tous les nœuds en laissant le dessin en place.
@@ -172,11 +169,11 @@ Tracé &gt; Remplacer le segment propose Bézier et Arc. Choisissez l’un des d
 Tracé &gt; Forme à main levée permet de dessiner un contour continu en maintenant le bouton de la souris. Relâchez pour le fermer et le peindre avec les matières actuelles de Contour, Remplissage, Principale et Alt.</term>
     <term name="choose-path-then-enable-edit-nodes">Choisissez Tracé, puis activez « Modifier les nœuds » pour déplacer les jonctions avec le bouton principal de la souris. Cliquez sur un segment courbe existant pour afficher ses poignées carrées. Une surbrillance dorée claire indique ce que vous pouvez déplacer. Cliquer dans le vide ne crée rien. Chaque déplacement correspond à une étape d’annulation. Désactivez « Modifier les nœuds » ou choisissez « Continuer le tracé » pour ajouter de nouveaux segments.</term>
     <term name="choose-replacements-individually">Choisir les remplacements individuellement</term>
-    <term name="choose-settings-canvas-controls-to-draw">Choisissez Réglages &gt; Commandes de la toile pour dessiner sans maintenir un bouton du pointeur. Saisissez X sur la toile et Y sur la toile en pixels de l’image originale, puis choisissez Aller à la position. Clic principal et Clic Alt effectuent un clic. Commencer le trait, les boutons de déplacement et Terminer le trait dessinent un trait continu ; Pas (pixels) règle chaque déplacement. Contraindre la forme et Dessiner depuis le centre remplacent les touches modificatrices maintenues. Lorsque la toile est active, les flèches déplacent la position de dessin et Space effectue un clic. Annuler retire le dernier trait terminé.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">Choisissez Réglages &gt; Commandes de la toile pour dessiner sans maintenir un bouton du pointeur. Saisissez X sur la toile et Y sur la toile en pixels de l’image originale, puis choisissez Aller à la position. Clic principal et Clic Alt effectuent un clic. Commencer le trait, les boutons de déplacement et Terminer le trait dessinent un trait continu ; Pas (pixels) règle chaque déplacement. Contraindre la forme et Dessiner depuis le centre remplacent les touches modificatrices maintenues. Lorsque la toile est active, les flèches déplacent la position de dessin et Space effectue un clic. Annuler retire le dernier trait terminé.
 
 Activez une taille de pointe au clavier ou par une action d’accessibilité pour placer une pointe dans le trou sélectionné, ou le premier trou vide. Charger les pointes les remplit d’encre. Sur la toile de motif, les flèches choisissent un pixel, Space peint en noir et Enter en blanc.
 
-Choisissez Langue dans Réglages et redémarrez Plan Paint pour l’appliquer. Utiliser la langue du système suit la liste de préférences du système d’exploitation. L’anglais est intégré à l’application et reste disponible lorsqu’un fichier de traduction manque. Les fichiers de traduction se trouvent dans le dossier languages.</term>
+Choisissez Langue dans Réglages ; l’interface passe à cette langue dès que les Réglages se ferment. Utiliser la langue du système suit la liste de préférences du système d’exploitation. L’anglais est intégré à l’application et reste disponible lorsqu’un fichier de traduction manque. Les fichiers de traduction se trouvent dans le dossier languages.</term>
     <term name="choose-stamp-at-the-right-of">Choisissez Tampon à droite d’Accueil. Ouvrez les outils du tampon et choisissez l’un des 39 masques : étoiles, flèches, cœurs, bulles, courbes, ainsi que les formes originales cercle, capsule, carré et rectangle. Choisissez sa largeur et sa hauteur. Le contour sous le pointeur montre ce qui sera prélevé. Cliquez une fois sur une partie de l’image pour charger le tampon. L’original reste sur la page.
 
 Cliquez ensuite ailleurs pour imprimer des copies, ou maintenez le bouton et faites glisser pour peindre avec l’échantillon. R tourne le tampon de 15 degrés dans le sens horaire ; Shift+R le tourne dans l’autre sens. + l’agrandit et - le réduit. Ces touches modifient le tampon, pas la toile.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton et Titan One sont des polices d’affiche fournies.
     <term name="clipboard">Presse-papiers</term>
     <term name="clone-exactly">Cloner exactement</term>
     <term name="close">Fermer</term>
-    <term name="close-paint-help">Fermer l’aide de Paint</term>
     <term name="cloud-callout">Bulle nuage</term>
     <term name="cobblestones">Pavés</term>
     <term name="color">Couleur</term>
@@ -463,7 +459,29 @@ Faites glisser la poignée de rotation. Shift : pas de 15°. Escape désélectio
     <term name="heart">Cœur</term>
     <term name="height">Hauteur</term>
     <term name="height-px">Hauteur (px)</term>
-    <term name="hello-a-picture-can-begin-with">Bonjour ! Une image peut commencer par un simple petit trait. Ce guide vous montre où cliquer et comment recommencer. Fermez ce livre avec le × en haut à gauche, ou le bouton ? au bord droit du ruban. F1 permet aussi de l’afficher ou de le masquer.</term>
+    <term name="hello-a-picture-can-begin-with">Bonjour ! Une image peut commencer par un simple petit trait. Ce guide vous montre où cliquer et comment recommencer. Fermez ce livre avec sa case de fermeture ×, ou le bouton ? au bord droit du ruban. F1 permet aussi de l’afficher ou de le masquer.</term>
+    <term name="help-back" origin="model">Précédent</term>
+    <term name="help-caution" origin="model">Attention</term>
+    <term name="help-close" origin="model">Fermer l’aide</term>
+    <term name="help-contents" origin="model">Sommaire</term>
+    <term name="help-dock" origin="model">Ancrer</term>
+    <term name="help-find" origin="model">Rechercher</term>
+    <term name="help-find-in-page" origin="model">Rechercher dans la page</term>
+    <term name="help-forward" origin="model">Suivant</term>
+    <term name="help-hide" origin="model">Masquer</term>
+    <term name="help-index" origin="model">Index</term>
+    <term name="help-more" origin="model">Plus...</term>
+    <term name="help-note" origin="model">Remarque</term>
+    <term name="help-nothing-found" origin="model">Aucun résultat.</term>
+    <term name="help-page-could-not-be-printed" origin="model">La page n’a pas pu être imprimée.</term>
+    <term name="help-page-of" origin="model">Page {0} sur {1}</term>
+    <term name="help-search-help" origin="model">Rechercher dans l’aide</term>
+    <term name="help-search-results" origin="model">Résultats de la recherche</term>
+    <term name="help-show" origin="model">Afficher</term>
+    <term name="help-show-me" origin="model">Montre-moi</term>
+    <term name="help-tip" origin="model">Astuce</term>
+    <term name="help-type-a-keyword" origin="model">Tapez un mot-clé</term>
+    <term name="help-window" origin="model">Fenêtre</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Hexagone</term>
     <term name="hexagon-360">Hexagone 360</term>
@@ -521,7 +539,7 @@ Faites glisser la poignée de rotation. Shift : pas de 15°. Escape désélectio
     <term name="laid-paper">Papier vergé</term>
     <term name="language">Langue</term>
     <term name="language-and-accessible-drawing">Langue et dessin accessible</term>
-    <term name="language-changes-take-effect-after-restarting">Le changement de langue prend effet après le redémarrage de Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Le pack de langue n’a pas pu être chargé ; la langue reste inchangée.</term>
     <term name="leaf">Feuille</term>
     <term name="leave-atlas">Quitter l’atlas</term>
     <term name="left-arrow">Flèche gauche</term>
@@ -605,6 +623,7 @@ La tuile possède ses propres Annuler et Rétablir et est enregistrée pour le p
     <term name="oil">Huile</term>
     <term name="oil-brush">Pinceau à huile</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">Clarté OKLab</term>
     <term name="one-or-more">Un ou plusieurs</term>
     <term name="opacity">Opacité</term>
     <term name="opacity-percent">Opacité %</term>
@@ -663,9 +682,19 @@ Déplacez le support en faisant glisser son corps ; le bouton de fermeture rouge
     <term name="paint-help-f1">Aide de Paint (F1)</term>
     <term name="paint-load">Charge de peinture</term>
     <term name="palette">Palette</term>
+    <term name="palette-afterglow" origin="model">Rémanence</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Camouflage</term>
     <term name="palette-conversion">Conversion de palette</term>
     <term name="palette-ellipsis">Palette…</term>
     <term name="palette-entries">Entrées de palette</term>
+    <term name="palette-glue" origin="model">Colle</term>
+    <term name="palette-lagoon" origin="model">Lagon</term>
+    <term name="palette-ochre" origin="model">Ocre</term>
+    <term name="palette-phosphor" origin="model">Phosphore</term>
+    <term name="palette-porcelain" origin="model">Porcelaine</term>
+    <term name="palette-royal" origin="model">Royal</term>
     <term name="paper-color">Couleur du papier</term>
     <term name="paper-size-and-margins-in-millimetres">Format du papier et marges en millimètres. L’image est centrée et ajustée.</term>
     <term name="paper-texture">Texture du papier</term>
@@ -694,6 +723,7 @@ Déplacez le support en faisant glisser son corps ; le bouton de fermeture rouge
     <term name="phase">Phase</term>
     <term name="pick-on-canvas">Choisir sur la toile</term>
     <term name="pile-sheet-depth-mm">Profondeur du velours / tissu (mm)</term>
+    <term name="pill" origin="model">Pilule</term>
     <term name="pink-border-image-bounds-pixels-outside">Cadre rose : limites de l’image. Les pixels extérieurs sont rognés.</term>
     <term name="pixels">Pixels</term>
     <term name="pixels-fragment"> pixels</term>
@@ -753,6 +783,7 @@ Le bouton de palette alterne entre De base, Personnalisé et Thématique. Person
     <term name="print-preview">Aperçu avant impression</term>
     <term name="print-preview-ellipsis">Aperçu avant impression…</term>
     <term name="printer">Imprimante</term>
+    <term name="printing-is-not-available" origin="model">Cet ordinateur n’a pas de service d’impression.</term>
     <term name="production">Production</term>
     <term name="properties">Propriétés…</term>
     <term name="protect-body">Protéger l’intérieur</term>
@@ -892,6 +923,7 @@ Guide, l’équerre à côté de Tracé, protège le dessin sans entrer dans l�
     <term name="set-source">Définir la source</term>
     <term name="settings">Réglages</term>
     <term name="settings-ellipsis">Réglages…</term>
+    <term name="settings-store-could-not-save" origin="model">Impossible d’enregistrer les réglages dans le magasin de réglages.</term>
     <term name="shadow">Ombre</term>
     <term name="shape">Forme</term>
     <term name="shapes">Formes</term>
@@ -937,6 +969,7 @@ Instantané : </term>
     <term name="spray-can">Aérographe</term>
     <term name="sprite-grid">Grille de sprites…</term>
     <term name="sprite-sheet-grid">Grille de planche de sprites</term>
+    <term name="square" origin="model">Carré</term>
     <term name="square-288">Carré 288</term>
     <term name="square-48">Carré 48</term>
     <term name="stabilizer">Stabilisateur</term>
@@ -988,6 +1021,7 @@ L’éclairage et la teinture font partie de la texture.</term>
     <term name="the-margins-must-leave-room-for">Les marges doivent laisser de la place à l’image.</term>
     <term name="the-name-plan-paint">Le nom Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Le service natif de boîtes de dialogue n’a pas pu traiter la demande</term>
+    <term name="the-picture-could-not-be-printed" origin="model">L’image n’a pas pu être imprimée.</term>
     <term name="the-stamp-is-still-preparing-try">Le tampon est encore en préparation. Réessayez de le déformer ensuite.</term>
     <term name="the-stamp-preview-exceeds-the-display">L’aperçu du tampon dépasse le budget de ressources d’affichage.</term>
     <term name="the-transform-preview-exceeds-the-display">L’aperçu de transformation dépasse le budget de ressources d’affichage.</term>
@@ -1034,6 +1068,7 @@ Vos images vous appartiennent. Le travail de dessin n’exige aucun compte ni ab
     <term name="undo">Annuler</term>
     <term name="undo-ctrl-command-z">Annuler (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Un dessin inachevé peut être récupéré: Fichier &gt; Récupérer un dessin inachevé…</term>
+    <term name="unknown" origin="model">Inconnu</term>
     <term name="unset-guide">Retirer le guide</term>
     <term name="untitled">Sans titre</term>
     <term name="up">Parent</term>

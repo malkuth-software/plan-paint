@@ -1,0 +1,35 @@
+# The last step of a macOS release: Apple's tools on a GitHub runner sign an
+# application the in-house build finished, make its zip and installer package
+# and try them. Everything passes through a draft release: nothing is compiled
+# or published here. template_harness's harness/macos_release.py starts it and
+# finds the run by its run-name. Both commits below are the same one.
+name: macOS package
+run-name: 'macOS package: ${{ inputs.archive }} ${{ inputs.sha256 }}'
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The draft release's tag
+        type: string
+        required: true
+      archive:
+        description: The hand-over archive on that draft (*.macos-input.tar.gz)
+        type: string
+        required: true
+      sha256:
+        description: The archive's SHA-256
+        type: string
+        required: true
+permissions:
+  contents: write
+jobs:
+  package:
+    # template_harness at the commit GUI.Forms' own harness.lock names
+    # (62ec00af6): folder modes under the runner's umask (d8f245e) and the
+    # hand-over of schema 2. The `uses:` and `harness_commit:` are one commit.
+    uses: malkuth-software/template_harness/.github/workflows/harness-macos-package.yml@62ec00af67a13bf0c8d0aa5192734f18355b3ddf
+    with:
+      tag: ${{ inputs.tag }}
+      archive: ${{ inputs.archive }}
+      sha256: ${{ inputs.sha256 }}
+      harness_commit: 62ec00af67a13bf0c8d0aa5192734f18355b3ddf

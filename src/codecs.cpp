@@ -4,7 +4,7 @@
 #include "safe_file.hpp"
 #define STBI_WINDOWS_UTF8
 #define STBIW_WINDOWS_UTF8
-#define STBI_MAX_DIMENSIONS 16384
+#define STBI_MAX_DIMENSIONS 32768   // image_max_side: the one size rule (image.hpp)
 #define STBI_ONLY_JPEG
 #define STBI_ONLY_PNG
 #define STBI_ONLY_BMP
@@ -29,11 +29,9 @@
 
 namespace paint {
 namespace {
-const std::int64_t maximum_decoded_pixels = 64000000;
 void validate_decoded_size(int width, int height) {
-    if (width < 1 || height < 1 || width > 16384 || height > 16384 ||
-        static_cast<std::int64_t>(width) * height > maximum_decoded_pixels) {
-        throw std::runtime_error("Image dimensions are invalid or exceed the 64-megapixel import limit.");
+    if (!image_size_admitted(width, height)) {
+        throw std::runtime_error("Image dimensions are invalid or exceed the 100-megapixel canvas limit.");
     }
 }
 bool gif_signature(const unsigned char* bytes, std::size_t size) {
@@ -160,17 +158,6 @@ Image decode_image(const void* data, std::size_t size) {
     validate_bmp_profile(bytes, size);
     if (is_avif(data, size)) {
         return decode_avif(data, size);
-    }
-    if (size >= 6 && bytes[0] == 0 && bytes[1] == 0 && (bytes[2] == 1 || bytes[2] == 2) && bytes[3] == 0) {
-        ImageContainer icons = decode_icon_container(data, size);
-        int best = 0;
-        for (std::size_t i = 1; i < icons.frames.size(); ++i) {
-            if (icons.frames[i].image.width * icons.frames[i].image.height >
-                icons.frames[best].image.width * icons.frames[best].image.height) {
-                best = static_cast<int>(i);
-            }
-        }
-        return icons.frames[best].image;
     }
     if (!stbi_info_from_memory(bytes, static_cast<int>(size), &width, &height, &channels)) {
         if (!WebPGetInfo(bytes, size, &width, &height)) {
@@ -299,9 +286,23 @@ Image decode_resolved(ImageFileType type, const std::string& path, std::vector<s
     case ImageFileType::webp:
     case ImageFileType::avif:
     case ImageFileType::tga:
-    case ImageFileType::ico:
-    case ImageFileType::cur:
         break;
+    case ImageFileType::ico:
+    case ImageFileType::cur: {
+        // The type is decided once, by resolve_image_type; decode_image never sniffs for a
+        // container of its own, so a TGA that begins 00 00 02 00 reaches the TGA reader.
+        ImageContainer icons = decode_icon_container(bytes.data(), bytes.size());
+        std::size_t best = 0;
+        for (std::size_t i = 1; i < icons.frames.size(); ++i) {
+            const long long area = static_cast<long long>(icons.frames[i].image.width) * icons.frames[i].image.height;
+            const long long best_area =
+                static_cast<long long>(icons.frames[best].image.width) * icons.frames[best].image.height;
+            if (area > best_area) {
+                best = i;
+            }
+        }
+        return icons.frames[best].image;
+    }
     }
     return decode_image(bytes.data(), bytes.size());
 }

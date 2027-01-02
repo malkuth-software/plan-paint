@@ -1,4 +1,5 @@
-set(RAINSTAR_TOOLKIT_SOURCE_DIR "" CACHE PATH "Pinned standalone GUI.Forms source")
+# The browser build compiles GUI.Forms' source at the resolved commit; every
+# native build links the prebuilt SDK (CMakeLists.txt, devkit.toml).
 if(RAINSTAR_TOOLKIT_SOURCE_DIR)
   set(GUI_FORMS_BUILD_GALLERY OFF CACHE BOOL "" FORCE)
   set(GUI_FORMS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -19,7 +20,7 @@ else()
 # Keep the explicitly selected SDK ahead of ambient /usr/local headers. Mixing
 # installed GUI.Forms headers from another SDK with these libraries breaks ABI.
 set(CMAKE_NO_SYSTEM_FROM_IMPORTED ON)
-find_package(GUIForms 1.0 CONFIG REQUIRED COMPONENTS Application Threading)
+find_package(GUIForms ${PAINT_GUI_FORMS_MINIMUM} CONFIG REQUIRED COMPONENTS Application Threading)
 set_property(TARGET GUIForms::Application PROPERTY IMPORTED_NO_SYSTEM TRUE)
 include(CheckCXXSourceCompiles)
 set(CMAKE_REQUIRED_LIBRARIES GUIForms::Application)
@@ -45,7 +46,7 @@ int main() {
 }" PLAN_PAINT_GUI_FORMS_STANDARD)
 unset(CMAKE_REQUIRED_LIBRARIES)
 if(NOT PLAN_PAINT_GUI_FORMS_STANDARD)
-  message(FATAL_ERROR "Plan Paint requires the GUI.Forms SDK pinned in third_party/gui-forms.lock.json (package version 0.6: checkpoint cp29 or later).")
+  message(FATAL_ERROR "Plan Paint requires a GUI.Forms SDK at or above devkit.toml's floors (resolve_gui_forms.py resolve and fetch).")
 endif()
 endif()
 
@@ -67,7 +68,7 @@ target_link_libraries(paint_core PUBLIC stxlib::algorithms)
 # its own flattening.
 target_link_libraries(paint_core PRIVATE GUIForms::Application)
 target_compile_definitions(paint_core PRIVATE RAINSTAR_GUI_DRAWING=1)
-add_library(paint_forms STATIC src/forms/canvas_controls.cpp src/forms/gradient_controls.cpp src/forms/recovery.cpp src/forms/file_change.cpp src/forms/interface_theme.cpp src/cursors/tool_cursors.cpp src/forms/editor.cpp src/forms/pattern_canvas.cpp src/forms/display.cpp src/forms/ribbon.cpp src/forms/ribbon_tabs.cpp src/forms/ribbon_icon_pack.cpp src/forms/identity.cpp src/forms/stored_settings.cpp src/forms/open_link.cpp src/forms/ribbon_galleries.cpp src/forms/ribbon_popups.cpp src/forms/dialog.cpp src/forms/carpet_dialog.cpp src/forms/dither_dialog.cpp src/forms/icon_validation_dialog.cpp src/forms/icon_sheet_dialog.cpp src/forms/toolbar_strip_dialog.cpp src/forms/icon_export_dialog.cpp src/forms/asset_browser_dialog.cpp src/forms/asset_reveal.cpp src/forms/alpha_dialog.cpp src/forms/icon_effects_dialog.cpp src/forms/sticky_note_ribbon.cpp src/forms/numeric_transform_dialog.cpp src/forms/icon_palette_dialog.cpp src/forms/icon_states_dialog.cpp src/forms/icon_variant_export.cpp src/forms/icon_ribbon.cpp src/forms/icon_index_paint.cpp src/forms/icon_generation_dialog.cpp src/forms/icon_batch_dialog.cpp src/forms/icon_batch_stamp.cpp src/forms/icon_batch_palette.cpp src/forms/text.cpp src/forms/content_layout.cpp src/forms/warp.cpp src/forms/atlas.cpp src/forms/selection.cpp src/forms/help.cpp src/forms/surface.cpp src/forms/guide.cpp src/forms/spirograph.cpp src/forms/model_tools.cpp)
+add_library(paint_forms STATIC src/forms/canvas_controls.cpp src/forms/gradient_controls.cpp src/forms/recovery.cpp src/forms/file_change.cpp src/forms/interface_theme.cpp src/cursors/tool_cursors.cpp src/forms/editor.cpp src/forms/picture_print.cpp src/forms/pattern_canvas.cpp src/forms/display.cpp src/forms/ribbon.cpp src/forms/ribbon_tabs.cpp src/forms/ribbon_icon_pack.cpp src/forms/identity.cpp src/forms/stored_settings.cpp src/forms/open_link.cpp src/forms/ribbon_galleries.cpp src/forms/ribbon_popups.cpp src/forms/dialog.cpp src/forms/carpet_dialog.cpp src/forms/dither_dialog.cpp src/forms/icon_validation_dialog.cpp src/forms/icon_sheet_dialog.cpp src/forms/toolbar_strip_dialog.cpp src/forms/icon_export_dialog.cpp src/forms/asset_browser_dialog.cpp src/forms/asset_reveal.cpp src/forms/alpha_dialog.cpp src/forms/icon_effects_dialog.cpp src/forms/sticky_note_ribbon.cpp src/forms/numeric_transform_dialog.cpp src/forms/icon_palette_dialog.cpp src/forms/icon_states_dialog.cpp src/forms/icon_variant_export.cpp src/forms/icon_ribbon.cpp src/forms/icon_index_paint.cpp src/forms/icon_generation_dialog.cpp src/forms/icon_batch_dialog.cpp src/forms/icon_batch_stamp.cpp src/forms/icon_batch_palette.cpp src/forms/text.cpp src/forms/content_layout.cpp src/forms/warp.cpp src/forms/atlas.cpp src/forms/selection.cpp src/forms/help.cpp src/forms/surface.cpp src/forms/guide.cpp src/forms/spirograph.cpp src/forms/model_tools.cpp)
 
 # The ribbon icon pack (src/forms/ribbon_icon_pack.hpp, DESIGN_OUTPUT_FIRST.md
 # Q7): stx_svg's pack tool reads assets/ribbon/<size>/<icon>.svg once into one
@@ -139,11 +140,15 @@ endif()
 # Contents/Frameworks and signs the bundle ad hoc (cmake/BundleMacRuntime.cmake).
 include("${PROJECT_SOURCE_DIR}/cmake/BundleMacRuntime.cmake")
 paint_bundle_macos_runtime(plan-paint)
-set_target_properties(plan-paint PROPERTIES
-  MACOSX_BUNDLE_BUNDLE_NAME "Plan Paint"
-  MACOSX_BUNDLE_GUI_IDENTIFIER "com.malkuthsoft.planpaint"
-  MACOSX_BUNDLE_BUNDLE_VERSION "${PAINT_RELEASE_VERSION}"
-  MACOSX_BUNDLE_SHORT_VERSION_STRING "${PAINT_RELEASE_VERSION}")
+# Plan Paint's identity (GUI.Forms application identity) from the one icon
+# image: on Windows the ICON, VERSIONINFO and manifest resources (Explorer's
+# Details tab and SmartScreen read the vendor there), on macOS the committed
+# .icns (scripts/make-icon.py, Apple's iconutil) and the Info.plist keys, on Linux the .desktop file and icon sizes, and the
+# icon every window shows. Registers plan-paint_application_identity.
+gui_forms_application_identity(plan-paint
+  NAME "Plan Paint" ID com.malkuthsoft.planpaint VERSION "${PAINT_RELEASE_VERSION}"
+  VENDOR "Malkuth Software" ICON assets/app-icon.png ICNS assets/app-icon.icns
+  DESCRIPTION "Plan Paint" CATEGORIES "Graphics;2DGraphics;RasterGraphics;")
 # The interface faces are compiled into GUI.Forms (font pack stage 4):
 # GUIForms_FONT_DIR holds only their licences and attribution, which Plan
 # Paint carries in licenses/fonts. The canvas text tool's faces are Plan
@@ -210,7 +215,7 @@ if(EMSCRIPTEN)
     VERBATIM)
   # What the program fetches when it needs it: the translations, and
   # GUI.Forms' fallback faces (GUI_FORMS_ON_DEMAND_FONT_FILES), each with a
-  # gzip copy.
+  # brotli copy.
   get_property(paint_on_demand_fonts GLOBAL PROPERTY GUI_FORMS_ON_DEMAND_FONT_FILES)
   set(paint_fetched_outputs)
   set(paint_fetched_names)
@@ -231,7 +236,7 @@ if(EMSCRIPTEN)
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_web_languages} "${paint_site}/languages"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${paint_on_demand_fonts} "${paint_site}/gui_forms/fonts"
     COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=${paint_fetched_list}"
-            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
+            "-DNODE=${GUI_FORMS_WEB_NODE}" -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
     DEPENDS ${paint_web_languages} ${paint_on_demand_fonts}
     COMMENT "Copying the files Plan Paint fetches on demand"
     VERBATIM)
@@ -244,17 +249,17 @@ if(EMSCRIPTEN)
     VERBATIM)
   # The program and its .wasm (and nothing else of the build directory),
   # then page.json, whose version names this module
-  # (packaging/web/write_page_json.cmake), then the gzip copies. Every path in the site is
+  # (packaging/web/write_page_json.cmake), then the brotli copies. Every path in the site is
   # relative, so it works from any folder of any host.
   add_custom_target(paint-web-site ALL
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:plan-paint>"
             "$<TARGET_FILE_DIR:plan-paint>/plan_paint.wasm" "${paint_site}"
     COMMAND ${CMAKE_COMMAND} "-DTEMPLATE=${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "-DSITE=${paint_site}"
             "-DRELEASE=${PAINT_RELEASE_VERSION}" -P "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
-    # gzip copies of what the page downloads, which the shell's .htaccess
-    # sends to a client that accepts gzip (GUI.Forms cmake/web_precompress.cmake).
+    # brotli copies of what the page downloads, which the shell
+    # asks for by URL (GUI.Forms cmake/web_precompress.cmake, page.json "compression").
     COMMAND ${CMAKE_COMMAND} "-DSITE=${paint_site}" "-DFILES=plan_paint.wasm|plan_paint.js|assets.data|assets.js|shell.js"
-            -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
+            "-DNODE=${GUI_FORMS_WEB_NODE}" -P "${RAINSTAR_TOOLKIT_SOURCE_DIR}/cmake/web_precompress.cmake"
     DEPENDS plan-paint "${paint_site}/assets.js" ${paint_shell_outputs} ${paint_fetched_outputs}
             "${PROJECT_SOURCE_DIR}/packaging/web/page.json.in" "${PROJECT_SOURCE_DIR}/packaging/web/write_page_json.cmake"
     COMMENT "Assembling the Plan Paint site in ${paint_site}"
@@ -267,24 +272,13 @@ if(APPLE)
   target_compile_definitions(paint_forms PRIVATE RAINSTAR_FORMS_NATIVE_PRINT=1)
   set_source_files_properties(${canvas_fonts} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/fonts")
   set_source_files_properties(${toolkit_font_notices} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/licenses/fonts")
-  target_sources(plan-paint PRIVATE ${canvas_fonts} ${toolkit_font_notices} assets/app-icon.icns)
-  set_source_files_properties(assets/app-icon.icns PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  target_sources(plan-paint PRIVATE ${canvas_fonts} ${toolkit_font_notices})
   # The licence and notices travel inside the bundle, as in the package.
   target_sources(plan-paint PRIVATE LICENSE THIRD_PARTY_NOTICES.md)
   set_source_files_properties(LICENSE THIRD_PARTY_NOTICES.md PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-  set_target_properties(plan-paint PROPERTIES MACOSX_BUNDLE_ICON_FILE app-icon.icns)
 endif()
 if(WIN32)
-  target_sources(paint_forms PRIVATE src/print_windows.cpp src/desktop_windows.cpp src/file_reveal_windows.cpp)
-  # Explorer's Details tab and SmartScreen read the vendor from VERSIONINFO.
-  string(REPLACE "." ";" paint_version_parts "${PAINT_RELEASE_VERSION}")
-  list(GET paint_version_parts 0 PAINT_VERSION_MAJOR)
-  list(GET paint_version_parts 1 PAINT_VERSION_MINOR)
-  list(GET paint_version_parts 2 PAINT_VERSION_PATCH)
-  configure_file("${PROJECT_SOURCE_DIR}/packaging/windows_version.rc.in"
-                 "${CMAKE_CURRENT_BINARY_DIR}/windows_version.rc" @ONLY)
-  target_sources(plan-paint PRIVATE packaging/windows.rc "${CMAKE_CURRENT_BINARY_DIR}/windows_version.rc")
-  target_include_directories(plan-paint PRIVATE assets)
+  target_sources(paint_forms PRIVATE src/desktop_windows.cpp src/file_reveal_windows.cpp)
   set_target_properties(plan-paint PROPERTIES WIN32_EXECUTABLE TRUE)
   if(MSVC OR CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC")
     target_link_options(plan-paint PRIVATE "LINKER:/ENTRY:mainCRTStartup")
@@ -295,13 +289,6 @@ endif()
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   target_sources(paint_forms PRIVATE src/forms/linux_desktop.cpp src/file_reveal_linux.cpp)
   target_compile_definitions(paint_forms PRIVATE RAINSTAR_FORMS_NATIVE_PRINT=1)
-  add_executable(paint-linux-print-tests tests/linux_print.cpp)
-  target_link_libraries(paint-linux-print-tests PRIVATE paint_forms)
-  find_program(RAINSTAR_GHOSTSCRIPT gs)
-  find_package(Python3 COMPONENTS Interpreter QUIET)
-  if(RAINSTAR_GHOSTSCRIPT AND Python3_Interpreter_FOUND)
-    add_test(NAME paint-linux-print COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/linux_print_render.py" "$<TARGET_FILE:paint-linux-print-tests>" "${RAINSTAR_GHOSTSCRIPT}")
-  endif()
 endif()
 if(NOT MSVC)
   target_compile_options(paint_forms PRIVATE -Wall -Wextra -Wpedantic)
@@ -320,6 +307,7 @@ target_link_libraries(paint-forms-tests PRIVATE paint_forms)
 # The sticky-note contract runs with Plan Paint's theme, as the application does.
 gui_forms_add_theme(paint-forms-tests themes/plan-paint FUNCTION plan_paint_theme NAMESPACE paint)
 add_test(NAME paint-forms COMMAND paint-forms-tests --general)
+add_test(NAME paint-frame-update COMMAND paint-forms-tests --frame-update)
 add_test(NAME paint-icon-production-forms COMMAND paint-forms-tests --icon-production)
 add_executable(paint-stored-settings-tests tests/stored_settings_tests.cpp)
 target_link_libraries(paint-stored-settings-tests PRIVATE paint_forms)
@@ -438,22 +426,16 @@ else()
 endif()
 
 if(Python3_Interpreter_FOUND)
-  if(RAINSTAR_TOOLKIT_SOURCE_DIR)
-    # The packages read GUI.Forms' notices (and on Windows its fonts) from an
-    # installed SDK: since the text stack moved to STXlib the notices exist only
-    # as the install collects them. scripts/native-build.sh package installs the
-    # embedded toolkit here before building paint-package.
-    set(paint_package_toolkit "${CMAKE_BINARY_DIR}/gui-forms-sdk")
-  else()
-    get_filename_component(paint_package_toolkit "${GUIForms_FONT_DIR}/../../.." ABSOLUTE)
-  endif()
+  # The packages read GUI.Forms' notices (and on Windows its fonts) from the
+  # prebuilt SDK the build links (.sdk/gui-forms-sdk).
+  get_filename_component(paint_package_toolkit "${GUIForms_FONT_DIR}/../../.." ABSOLUTE)
   if(WIN32)
     get_filename_component(paint_compiler_runtime "${CMAKE_CXX_COMPILER}" DIRECTORY)
     set(paint_package_script windows)
     set(paint_package_arguments --runtime-dir "${paint_compiler_runtime}")
   elseif(APPLE)
     set(paint_package_script macos)
-    set(paint_package_arguments --runtime "$ENV{GUI_FORMS_LLVM_RUNTIME}")
+    set(paint_package_arguments --runtime "$ENV{PLAN_PAINT_LLVM_RUNTIME}")
   else()
     set(paint_package_script linux)
   endif()
@@ -463,4 +445,20 @@ if(Python3_Interpreter_FOUND)
     DEPENDS plan-paint
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     USES_TERMINAL)
+endif()
+
+option(PLAN_PAINT_PREVIEW_LAB "Compare Windows rectangle preview surfaces" OFF)
+if(PLAN_PAINT_PREVIEW_LAB AND WIN32)
+  target_compile_definitions(paint_forms PUBLIC PLAN_PAINT_PREVIEW_LAB=1)
+endif()
+
+option(PLAN_PAINT_DRAG_TRACE "Enable the private macOS MCP rectangle experiment" OFF)
+if(PLAN_PAINT_DRAG_TRACE)
+  if(NOT APPLE)
+    message(FATAL_ERROR "The drag driver uses AppKit")
+  endif()
+  enable_language(OBJCXX)
+  target_sources(paint_forms PRIVATE src/forms/drag_trace.mm)
+  set_source_files_properties(src/forms/drag_trace.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+  target_compile_definitions(paint_forms PRIVATE PLAN_PAINT_DRAG_TRACE=1)
 endif()

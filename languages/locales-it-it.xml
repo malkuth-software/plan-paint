@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Verde biliardo</term>
     <term name="bitmap-images">Immagini bitmap</term>
     <term name="black-and-white">Bianco e nero</term>
-    <term name="blank-uses-the-cups-default-printer">Se vuoto, usa la stampante predefinita di CUPS.</term>
     <term name="blue">Blu</term>
     <term name="blur">Sfoca</term>
     <term name="bold">Grassetto</term>
@@ -113,6 +112,7 @@ Sponsor: Rainstar</term>
     <term name="brushes">Pennelli</term>
     <term name="burst">Esplosione</term>
     <term name="buttons">Bottoni</term>
+    <term name="bytes-fragment" origin="model"> byte</term>
     <term name="calligraphy-1">Calligrafia 1</term>
     <term name="calligraphy-2">Calligrafia 2</term>
     <term name="calligraphy-brush-1">Pennello calligrafico 1</term>
@@ -120,9 +120,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Annulla</term>
     <term name="cancelled">Annullato</term>
     <term name="cannot-create-a-desktop-service-channel">Impossibile creare un canale di servizio del desktop.</term>
-    <term name="cannot-create-a-temporary-print-file">Impossibile creare un file di stampa temporaneo.</term>
     <term name="cannot-read-custom-pattern">Impossibile leggere il motivo personalizzato</term>
-    <term name="cannot-write-the-print-job">Impossibile scrivere il processo di stampa.</term>
     <term name="canvas-controls">Controlli tela</term>
     <term name="canvas-height">Altezza tela</term>
     <term name="canvas-resource-synchronization-failed">Sincronizzazione delle risorse della tela non riuscita</term>
@@ -160,7 +158,6 @@ Scegli Bézier o Arco e posiziona la linea iniziale con due clic, oppure trascin
 La prima preparazione può richiedere alcuni secondi. Puoi spostare le maniglie durante la preparazione. Le anteprime durante il trascinamento usano campioni puntuali; il completamento integra le aree dei pixel di destinazione. Una sorgente può contenere al massimo un milione di pixel. Se Paint indica che è troppo grande, seleziona un oggetto più piccolo o ridimensionalo prima.</term>
     <term name="choose-hole">Scegli foro</term>
     <term name="choose-lift-wheel-to-move-without">Scegli Alza ruota per spostare senza disegnare. Un contorno ambrato indica che la ruota è fuori dalla guida. Posizionala sulla guida, poi scegli Aziona. Scala ridimensiona il dispositivo. Esc annulla uno spostamento o un ridimensionamento.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Scegli dimensioni della carta maggiori del doppio del margine.</term>
     <term name="choose-path-at-the-right-of">Scegli Tracciato a destra di Home. Fai clic per posizionare ogni vertice; il segmento successivo segue il puntatore fino al clic. I punti blu indicano giunzioni modificabili. Trascina un punto con il pulsante destro per spostarlo insieme a tutti i rami che condividono quella giunzione.
 
 Mentre estendi una linea, fai clic su una giunzione precedente per collegarti ad essa e terminare la linea. Fai di nuovo clic per iniziare lì un altro ramo. Un clic destro sulla tela vuota termina la linea attuale; poi fai clic altrove per iniziarne una separata. Se esiste solo il primo ancoraggio, il clic destro elimina quello e la linea in attesa. Le linee precedenti restano visibili quando nuove linee le sovrappongono. Annulla e Ripeti mantengono la geometria modificabile. Escape o il cambio di strumento termina i tracciati e rilascia tutti i nodi, lasciando il disegno intatto.
@@ -172,11 +169,11 @@ Tracciato &gt; Sostituisci segmento offre Bézier e Arco. Scegline uno, fai clic
 Tracciato &gt; Forma a mano libera permette di disegnare un contorno continuo tenendo premuto il pulsante del mouse. Rilascia per chiuderlo e dipingerlo con i materiali attuali di Bordo, Riempimento, Primario e Alt.</term>
     <term name="choose-path-then-enable-edit-nodes">Scegli Tracciato e attiva «Modifica nodi» per trascinare le giunzioni con il pulsante principale del mouse. Fai clic su un segmento curvo esistente per mostrarne le maniglie quadrate. Un’evidenziazione oro chiaro indica cosa puoi trascinare. I clic nelle aree vuote non aggiungono nulla. Ogni trascinamento corrisponde a un passo di Annulla. Disattiva «Modifica nodi» o scegli «Continua tracciato» per aggiungere di nuovo segmenti.</term>
     <term name="choose-replacements-individually">Scegli le sostituzioni singolarmente</term>
-    <term name="choose-settings-canvas-controls-to-draw">Scegli Impostazioni &gt; Controlli tela per disegnare senza tenere premuto un pulsante del puntatore. Inserisci X tela e Y tela in pixel dell’immagine originale, poi scegli Sposta alla posizione. Clic primario e Clic Alt eseguono un clic. Inizia tratto, i pulsanti di movimento e Termina tratto disegnano un segno continuo; Passo (pixel) controlla ogni movimento. Vincola forma e Disegna dal centro sostituiscono i tasti modificatori tenuti premuti. Quando la tela è attiva, i tasti freccia spostano la posizione di disegno e Space fa clic. Annulla rimuove l’ultimo segno completato.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">Scegli Impostazioni &gt; Controlli tela per disegnare senza tenere premuto un pulsante del puntatore. Inserisci X tela e Y tela in pixel dell’immagine originale, poi scegli Sposta alla posizione. Clic primario e Clic Alt eseguono un clic. Inizia tratto, i pulsanti di movimento e Termina tratto disegnano un segno continuo; Passo (pixel) controlla ogni movimento. Vincola forma e Disegna dal centro sostituiscono i tasti modificatori tenuti premuti. Quando la tela è attiva, i tasti freccia spostano la posizione di disegno e Space fa clic. Annulla rimuove l’ultimo segno completato.
 
 Attiva una dimensione del perno con la tastiera o un’azione di accessibilità per inserire un perno nel foro selezionato o nel primo foro vuoto. Riempi perni carica l’inchiostro. Sulla tela del motivo, i tasti freccia scelgono un pixel, Space dipinge nero ed Enter dipinge bianco.
 
-Scegli Lingua in Impostazioni e riavvia Plan Paint per applicarla. Usa lingua di sistema segue l’elenco delle preferenze del sistema operativo. L’inglese è integrato nell’applicazione e resta disponibile se manca un file di traduzione. I file di traduzione si trovano nella cartella languages.</term>
+Scegli Lingua in Impostazioni; l’interfaccia passa a quella lingua appena si chiudono le Impostazioni. Usa lingua di sistema segue l’elenco delle preferenze del sistema operativo. L’inglese è integrato nell’applicazione e resta disponibile se manca un file di traduzione. I file di traduzione si trovano nella cartella languages.</term>
     <term name="choose-stamp-at-the-right-of">Scegli Timbro a destra di Home. Apri gli strumenti Timbro e scegli una delle 39 maschere, tra cui stelle, frecce, cuori, fumetti, curve e le forme originali cerchio, capsula, quadrato e rettangolo. Scegli larghezza e altezza. Il contorno sotto il puntatore mostra ciò che verrà acquisito. Fai clic su una parte dell’immagine per caricare il timbro. L’originale resta sulla pagina.
 
 Ora fai clic altrove per stampare copie ripetute, oppure tieni premuto e trascina per dipingere con il campione. R ruota il timbro di 15 gradi in senso orario; Shift+R lo ruota in senso opposto. + lo ingrandisce e - lo rimpicciolisce. Questi tasti modificano il timbro, non la tela.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton e Titan One sono caratteri da manifesto inclusi. Co
     <term name="clipboard">Appunti</term>
     <term name="clone-exactly">Clona esattamente</term>
     <term name="close">Chiudi</term>
-    <term name="close-paint-help">Chiudi la guida di Paint</term>
     <term name="cloud-callout">Fumetto a nuvola</term>
     <term name="cobblestones">Ciottoli</term>
     <term name="color">Colore</term>
@@ -463,7 +459,29 @@ Trascina la maniglia di rotazione. Shift aggancia a 15°. Escape deseleziona.</t
     <term name="heart">Cuore</term>
     <term name="height">Altezza</term>
     <term name="height-px">Altezza (px)</term>
-    <term name="hello-a-picture-can-begin-with">Ciao! Un’immagine può iniziare con un piccolo segno. Questa guida mostra dove fare clic e come riprovare. Chiudi il libro con la × in alto a sinistra o con il pulsante ? sul bordo destro della barra multifunzione. Anche F1 lo nasconde o lo mostra.</term>
+    <term name="hello-a-picture-can-begin-with">Ciao! Un’immagine può iniziare con un piccolo segno. Questa guida mostra dove fare clic e come riprovare. Chiudi il libro con il suo pulsante di chiusura × o con il pulsante ? sul bordo destro della barra multifunzione. Anche F1 lo nasconde o lo mostra.</term>
+    <term name="help-back" origin="model">Indietro</term>
+    <term name="help-caution" origin="model">Attenzione</term>
+    <term name="help-close" origin="model">Chiudi la guida</term>
+    <term name="help-contents" origin="model">Sommario</term>
+    <term name="help-dock" origin="model">Ancora</term>
+    <term name="help-find" origin="model">Trova</term>
+    <term name="help-find-in-page" origin="model">Trova nella pagina</term>
+    <term name="help-forward" origin="model">Avanti</term>
+    <term name="help-hide" origin="model">Nascondi</term>
+    <term name="help-index" origin="model">Indice</term>
+    <term name="help-more" origin="model">Altro...</term>
+    <term name="help-note" origin="model">Nota</term>
+    <term name="help-nothing-found" origin="model">Nessun risultato.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Impossibile stampare la pagina.</term>
+    <term name="help-page-of" origin="model">Pagina {0} di {1}</term>
+    <term name="help-search-help" origin="model">Cerca nella guida</term>
+    <term name="help-search-results" origin="model">Risultati della ricerca</term>
+    <term name="help-show" origin="model">Mostra</term>
+    <term name="help-show-me" origin="model">Mostramelo</term>
+    <term name="help-tip" origin="model">Suggerimento</term>
+    <term name="help-type-a-keyword" origin="model">Digita una parola chiave</term>
+    <term name="help-window" origin="model">Finestra</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Esagono</term>
     <term name="hexagon-360">Esagono 360</term>
@@ -521,7 +539,7 @@ Trascina la maniglia di rotazione. Shift aggancia a 15°. Escape deseleziona.</t
     <term name="laid-paper">Carta vergata</term>
     <term name="language">Lingua</term>
     <term name="language-and-accessible-drawing">Lingua e disegno accessibile</term>
-    <term name="language-changes-take-effect-after-restarting">Le modifiche alla lingua hanno effetto dopo il riavvio di Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Impossibile caricare il pacchetto della lingua; la lingua resta com’era.</term>
     <term name="leaf">Foglia</term>
     <term name="leave-atlas">Esci dall’atlante</term>
     <term name="left-arrow">Freccia sinistra</term>
@@ -605,6 +623,7 @@ La tessera ha Annulla e Ripeti indipendenti e viene salvata per l’avvio succes
     <term name="oil">Olio</term>
     <term name="oil-brush">Pennello a olio</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">Luminosità OKLab</term>
     <term name="one-or-more">Uno o più</term>
     <term name="opacity">Opacità</term>
     <term name="opacity-percent">Opacità %</term>
@@ -663,9 +682,19 @@ Sposta il supporto trascinandone il corpo; il pulsante rosso di chiusura lo rimu
     <term name="paint-help-f1">Guida di Paint (F1)</term>
     <term name="paint-load">Carico colore</term>
     <term name="palette">Tavolozza</term>
+    <term name="palette-afterglow" origin="model">Bagliore</term>
+    <term name="palette-arcade" origin="model">Arcade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Mimetico</term>
     <term name="palette-conversion">Conversione tavolozza</term>
     <term name="palette-ellipsis">Tavolozza…</term>
     <term name="palette-entries">Voci tavolozza</term>
+    <term name="palette-glue" origin="model">Colla</term>
+    <term name="palette-lagoon" origin="model">Laguna</term>
+    <term name="palette-ochre" origin="model">Ocra</term>
+    <term name="palette-phosphor" origin="model">Fosforo</term>
+    <term name="palette-porcelain" origin="model">Porcellana</term>
+    <term name="palette-royal" origin="model">Reale</term>
     <term name="paper-color">Colore della carta</term>
     <term name="paper-size-and-margins-in-millimetres">Formato carta e margini in millimetri. L’immagine viene centrata e adattata.</term>
     <term name="paper-texture">Trama della carta</term>
@@ -694,6 +723,7 @@ Sposta il supporto trascinandone il corpo; il pulsante rosso di chiusura lo rimu
     <term name="phase">Fase</term>
     <term name="pick-on-canvas">Scegli sulla tela</term>
     <term name="pile-sheet-depth-mm">Profondità pelo / tessuto (mm)</term>
+    <term name="pill" origin="model">Pillola</term>
     <term name="pink-border-image-bounds-pixels-outside">Bordo rosa: limiti dell’immagine. I pixel esterni vengono tagliati.</term>
     <term name="pixels">Pixel</term>
     <term name="pixels-fragment"> pixel</term>
@@ -753,6 +783,7 @@ Il pulsante della tavolozza alterna Base, Personalizzato e Tematico. Personalizz
     <term name="print-preview">Anteprima di stampa</term>
     <term name="print-preview-ellipsis">Anteprima di stampa…</term>
     <term name="printer">Stampante</term>
+    <term name="printing-is-not-available" origin="model">Questo computer non ha un servizio di stampa.</term>
     <term name="production">Produzione</term>
     <term name="properties">Proprietà…</term>
     <term name="protect-body">Proteggi interno</term>
@@ -892,6 +923,7 @@ Guida, la squadra accanto a Tracciato, protegge il disegno senza entrare nell’
     <term name="set-source">Imposta sorgente</term>
     <term name="settings">Impostazioni</term>
     <term name="settings-ellipsis">Impostazioni…</term>
+    <term name="settings-store-could-not-save" origin="model">Impossibile salvare le impostazioni nell’archivio delle impostazioni.</term>
     <term name="shadow">Ombra</term>
     <term name="shape">Forma</term>
     <term name="shapes">Forme</term>
@@ -937,6 +969,7 @@ Istantanea: </term>
     <term name="spray-can">Aerografo</term>
     <term name="sprite-grid">Griglia sprite…</term>
     <term name="sprite-sheet-grid">Griglia del foglio sprite</term>
+    <term name="square" origin="model">Quadrato</term>
     <term name="square-288">Quadrato 288</term>
     <term name="square-48">Quadrato 48</term>
     <term name="stabilizer">Stabilizzatore</term>
@@ -988,6 +1021,7 @@ Illuminazione e tintura fanno parte della texture.</term>
     <term name="the-margins-must-leave-room-for">I margini devono lasciare spazio per l’immagine.</term>
     <term name="the-name-plan-paint">Il nome Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Il servizio nativo delle finestre di dialogo non ha potuto completare la richiesta</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Impossibile stampare l’immagine.</term>
     <term name="the-stamp-is-still-preparing-try">Il timbro è ancora in preparazione. Prova a deformarlo al termine.</term>
     <term name="the-stamp-preview-exceeds-the-display">L’anteprima del timbro supera il budget delle risorse di visualizzazione.</term>
     <term name="the-transform-preview-exceeds-the-display">L’anteprima della trasformazione supera il budget delle risorse di visualizzazione.</term>
@@ -1034,6 +1068,7 @@ Le tue immagini appartengono a te. Il flusso di disegno non prevede account, abb
     <term name="undo">Annulla</term>
     <term name="undo-ctrl-command-z">Annulla (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">È possibile ripristinare un disegno incompleto: File &gt; Ripristina disegno incompleto…</term>
+    <term name="unknown" origin="model">Sconosciuto</term>
     <term name="unset-guide">Rimuovi guida</term>
     <term name="untitled">Senza titolo</term>
     <term name="up">Su</term>

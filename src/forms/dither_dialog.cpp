@@ -119,7 +119,7 @@ void EditorDialog::deliver_dither() {
         dither_worker_.join();
     }
     if (!(*dither_job_).error.empty()) {
-        (*error_).text = (*dither_job_).error;
+        (*error_).text = tr_value((*dither_job_).error);
         return;
     }
     const Image& image = (*dither_job_).result;

@@ -127,7 +127,7 @@ void EditorDialog::start_icon_validation() {
         validation_worker_ = std::thread(ValidationWork{
             this, std::static_pointer_cast<EditorDialog>(shared_from_this()), validation_job_});
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
         (*validation_check_).enabled = true;
     }
 }
@@ -139,7 +139,7 @@ void EditorDialog::deliver_icon_validation(const std::shared_ptr<IconValidationJ
         validation_worker_.join();
     }
     (*validation_check_).enabled = true;
-    (*error_).text = (*job).error;
+    (*error_).text = tr_value((*job).error);
     if (!(*job).error.empty()) {
         (*validation_report_).text = "";
         return;
@@ -203,7 +203,7 @@ void EditorDialog::validation_clicked(gf::ButtonBase& control) {
         static_cast<void>((*editor).save_export_report(icon_validation_json((*validation_job_).result),
                                                        "icon-validation.json"));
     } catch (const std::exception& error) {
-        (*error_).text = error.what();
+        (*error_).text = tr_value(error.what());
     }
 }
 } // namespace paint::forms

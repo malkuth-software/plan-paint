@@ -1,5 +1,6 @@
 #pragma once
 #include "document.hpp"
+#include "paint_tools.hpp"
 #include <gui_forms/basic_controls.hpp>
 #include <gui_forms/commands/gallery_command/gallery_command.hpp>
 #include <gui_forms/controls/anchored_overlay_layer.hpp>
@@ -86,6 +87,14 @@ class Ribbon final : public gui_forms::Control {
     void cancel_spiro_drag();
     void show_transforms();
     void show_atlas();
+    // The selected tab by its stable ID ("home-tab"), and selecting one that
+    // shows; nothing for an ID that does not. With minimized and
+    // set_minimized, what a ribbon made again in another language takes
+    // over from the one it replaces (Editor::apply_language).
+    void select_tab(const std::string& tab_id);
+    std::string selected_tab_id() const;
+    bool minimized() const;
+    void set_minimized(bool collapsed);
     // The Quick Access Toolbar's row plus the ribbon's measured height.
     double ribbon_height() const;
     // The File tab, from one list of editor commands: Backstage, or with
@@ -98,6 +107,9 @@ class Ribbon final : public gui_forms::Control {
     void set_file_menu(std::vector<gui_forms::MenuItemSpec> items, std::vector<gui_forms::RibbonRecentItem> recent,
                        bool as_menu);
     bool file_menu_open() const;
+    // The ribbon command under the pointer or at the keyboard's focus
+    // ring ("tool-2"), or empty: what F1 asks help for.
+    std::string hot_command() const;
     // Inspection: the Command behind the ribbon command `id` (its text,
     // description, enabled and checked state), or null for an unknown ID.
     std::shared_ptr<gui_forms::Command> command_for(const std::string& id) const;
@@ -173,6 +185,10 @@ class Ribbon final : public gui_forms::Control {
     // The structure last given to set_tabs (tab, group and command IDs and
     // tab texts); set_tabs runs only when it changes.
     std::string tabs_signature_;
+    // What update_panels last laid out for: the selected tab and whether the plane shows.
+    bool panels_known_ = false;
+    std::string panels_tab_;
+    bool panels_plane_ = false;
     // The window scale the ribbon icons were last baked at; the settle's
     // scale step (on_scale_settled) rebakes them when it differs.
     double baked_scale_ = 0;
@@ -216,6 +232,42 @@ class Ribbon final : public gui_forms::Control {
     gui_forms::RibbonTabSpec gradient_tab();
     gui_forms::RibbonTabSpec superimpose_tab();
     void apply_tabs();
+    // What build_tabs reads, and nothing else: the tab structure is built when this changes
+    // (a tool, brush family, selection, text session, stop count, font, material image or
+    // scale), kept, and refresh only presents it. Laid out on change, never per event.
+    struct TabInputs {
+        bool editor = false;
+        Tool tool = Tool::Select;
+        BrushFamily family = BrushFamily::Additive;
+        Brush brush = Brush::Round;
+        EraserMode eraser = EraserMode::Hard;
+        bool placement = false;
+        bool peg = false;
+        StampShape stamp = StampShape{};
+        Shape shape = Shape::Rectangle;
+        bool selection = false;
+        bool sticky = false;
+        std::size_t fonts = 0;
+        std::size_t stops = 0;
+        double tool_tab_width = 0;
+        bool attached = false;
+        double scale = 0;
+        gui_forms::ImageId primary, secondary, dropper, first_shape;
+        bool operator==(const TabInputs& other) const {
+            return editor == other.editor && tool == other.tool && family == other.family && brush == other.brush &&
+                   eraser == other.eraser && placement == other.placement && peg == other.peg &&
+                   stamp == other.stamp && shape == other.shape && selection == other.selection &&
+                   sticky == other.sticky && fonts == other.fonts && stops == other.stops &&
+                   tool_tab_width == other.tool_tab_width && attached == other.attached && scale == other.scale &&
+                   primary == other.primary && secondary == other.secondary && dropper == other.dropper &&
+                   first_shape == other.first_shape;
+        }
+    };
+    [[nodiscard]] TabInputs tab_inputs() const;
+    // The inputs the kept tab structure was built from; empty until the first build.
+    stxlib::Optional<TabInputs> tabs_built_for_;
+    // Rebuilds the tabs only when their inputs differ from the last build's.
+    void synchronize_tab_structure();
     void bind_hosted();
     std::shared_ptr<gui_forms::Command> command(const std::string& id, const std::string& text);
     gui_forms::MenuItemSpec menu_item(const std::string& id, const std::string& text);
@@ -275,8 +327,6 @@ class Ribbon final : public gui_forms::Control {
     void activate(const std::string& id);
     void apply_choice(const std::string& id);
     void menu_choice(const std::string& id);
-    void select_tab(const std::string& tab_id);
-    std::string selected_tab_id() const;
     void update_panels();
     void tab_changed(const gui_forms::RibbonTabChange& change);
     void minimized_changed(bool minimized);

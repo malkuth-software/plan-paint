@@ -41,6 +41,11 @@ void require(bool condition, const char* message) {
         throw std::runtime_error(message);
     }
 }
+void require(bool condition, const std::string& message) {
+    if (!condition) {
+        throw std::runtime_error(message);
+    }
+}
 bool white(paint::Color color) {
     return paint::equal(color, {255, 255, 255, 255});
 }
@@ -1130,8 +1135,6 @@ void business_card_and_hidden_overlay_switch() {
                 gf::program_identity().product == "Plan Paint",
             "the identity names Malkuthsoft, its website and Plan Paint");
     if (card == nullptr) { return; }
-    gf::Control::Ptr book = find_control(window, "help-book");
-    (*std::static_pointer_cast<gf::ScrollableControl>(book)).scroll_control_into_view(card);
     window.perform_layout();
     const gf::Rect band = window_rect(*card, (*card).vendor_name_band());
     // GUI.Forms' card handles a secondary press on the name only with D held
@@ -4179,6 +4182,43 @@ void zoom_out_clamps_each_axis() {
                     1e-9,
             "explicit Fit uses balanced margins on both axes");
 }
+// The help book's pages reach the controls they name: every page compiles,
+// F1 over a command opens the page that names it, and Show me rings the
+// command without running it (help plan stage 7).
+void help_book_reaches_its_controls() {
+    Fixture fixture;
+    gf::Window& window = *fixture.window;
+    paint::forms::Editor& editor = *fixture.editor;
+    gf::HelpBookSystem& help = editor.help_system();
+    const gf::HelpBookCompileResult& compiled = help.compile();
+    require(compiled.succeeded(), "every help page compiles, every link inside the book");
+    const std::shared_ptr<const gf::HelpBookSection> section = help.section();
+    std::size_t show_links = 0;
+    for (const gf::HelpLinkEntry& link : (*section).links) {
+        if (link.kind == gf::HelpLinkKind::show) {
+            ++show_links;
+            require((*section).find(link.target).present(), "every Show me link names a command record");
+        }
+    }
+    require(show_links > 0, "the pages carry Show me links");
+    routed_button(window, "tool-0");
+    window.perform_layout();
+    const std::optional<RibbonTarget> pencil = ribbon_target(window, "tool-2");
+    require(pencil.has_value(), "Pencil is on the ribbon");
+    static_cast<void>(window.dispatch_pointer({gf::PointerAction::move, gf::PointerButton::none, (*pencil).press}));
+    window.perform_layout();
+    static_cast<void>(window.dispatch_key({gf::KeyAction::down, gf::PhysicalKey::f1}));
+    window.perform_layout();
+    const std::shared_ptr<gf::HelpBookViewer> viewer =
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
+    require(editor.show_help && viewer != nullptr && (*viewer).current_page() == "help.first-picture",
+            "F1 over Pencil opens Make your first picture");
+    const gf::HelpShowResult result = help.show_control("tool-2");
+    window.perform_layout();
+    require(result.found && result.title == "Pencil", "Show me finds Pencil");
+    require(window.pointing_out() == find_ribbon_bar(window), "Show me rings Pencil on the ribbon");
+    require(selected(window, "tool-0") && !selected(window, "tool-2"), "Show me never selects Pencil");
+}
 void restored_help_and_selection_workflows() {
     Fixture fixture;
     paint::forms::Editor& editor = *fixture.editor;
@@ -4209,12 +4249,10 @@ void restored_help_and_selection_workflows() {
     static_cast<void>(window.dispatch_key(help));
     window.perform_layout();
     require(editor.show_help && editor.canvas().client_rectangle().width == width - 370,
-            "F1 opens the original docked book and reduces canvas viewport");
-    require(shown(window, "help-body-1") && !shown(window, "help-body-2"),
-            "first chapter is open and remaining topics are folded");
-    routed_button(window, "help-topic-1");
-    routed_button(window, "help-topic-2");
-    require(shown(window, "help-body-2"), "help chapters expand through normal routed buttons");
+            "F1 opens the docked book and reduces canvas viewport");
+    const std::shared_ptr<gf::HelpBookViewer> viewer =
+        std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
+    require(viewer != nullptr && (*viewer).current_page() == "help.welcome", "the book opens at the welcome");
     static_cast<void>(window.dispatch_key(help));
     window.perform_layout();
     require(!editor.show_help && editor.canvas().client_rectangle().width == width, "F1 closes book");
@@ -4312,16 +4350,16 @@ void path_node_drag_and_overlap() {
     require(!white(editor.document.image.get(60, 20)) && !white(editor.document.image.get(95, 65)),
             "overlapping new paths preserve old segments");
     std::size_t undo = editor.document.undo_history.size();
-    fixture.pointer(gf::PointerAction::down, 15, 20, gf::PointerButton::secondary);
-    fixture.pointer(gf::PointerAction::move, 30, 30, gf::PointerButton::secondary);
-    fixture.pointer(gf::PointerAction::move, 35, 35, gf::PointerButton::secondary);
+    fixture.pointer(gf::PointerAction::down, 15, 20, gf::PointerButton::primary);
+    fixture.pointer(gf::PointerAction::move, 30, 30, gf::PointerButton::primary);
+    fixture.pointer(gf::PointerAction::move, 35, 35, gf::PointerButton::primary);
     require(editor.document.path.nodes[0].x == 35 && editor.document.path.nodes[3].x == 35 &&
                 white(editor.document.image.get(40, 20)) && !white(editor.document.image.get(65, 27)),
-            "right-drag redraws every branch connected to the junction before release");
+            "dragging a knob redraws every branch connected to the junction before release");
     require(paint::equal(editor.document.image.get(50, 50), {45, 110, 90, 255}) &&
                 !white(editor.document.image.get(100, 45)),
             "moving a junction preserves the background and independent crossing run");
-    fixture.pointer(gf::PointerAction::up, 35, 35, gf::PointerButton::secondary);
+    fixture.pointer(gf::PointerAction::up, 35, 35, gf::PointerButton::primary);
     require(editor.document.undo_history.size() == undo + 1, "one node drag creates one undo step");
     editor.execute("undo");
     require(editor.document.path.nodes[0].x == 15 && editor.document.path.nodes[3].x == 15,
@@ -4453,7 +4491,7 @@ void direct_path_curve_editing() {
         require((*fixture.window).request_focus((*fixture.window).find("edit-path-nodes")),
                 "curve editing fixture cannot focus the ribbon control");
         const paint::CurveGeometry original = editor.document.path.segments[index].geometry;
-        const std::vector<paint::Color> pixels = editor.document.image.pixels;
+        const paint::PixelBuffer pixels = editor.document.image.pixels;
         const std::size_t undo = editor.document.undo_history.size();
         const paint::Point middle = original.at(.5);
         fixture.click(middle.x, middle.y);
@@ -4499,6 +4537,71 @@ void direct_path_curve_editing() {
                 "curve selection prevents subsequent node editing");
     }
 }
+void deferred_endpoint() {
+    Fixture fixture;
+    paint::forms::Editor& editor = *fixture.editor;
+    editor.settings.drag_shapes = true;
+    editor.choose_shape(paint::Shape::Rectangle);
+    fixture.pointer(gf::PointerAction::down, 20, 20, gf::PointerButton::primary);
+    const std::shared_ptr<gf::LiveSurface> surface = editor.canvas().display_surface();
+    const std::uint64_t before = (*surface).snapshot().published_generation;
+    for (int i = 0; i < 60; ++i) {
+        fixture.pointer(gf::PointerAction::move, 41 + i, 70, gf::PointerButton::primary);
+    }
+    require((*surface).snapshot().published_generation == before, "a burst stores endpoints without drawing");
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
+    require((*surface).snapshot().published_generation == before + 1 && !display_white(editor, 100, 48) &&
+            display_white(editor, 41, 48), "one frame renders the latest endpoint only");
+    fixture.pointer(gf::PointerAction::move, 106, 76, gf::PointerButton::primary);
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(70)));
+    require((*surface).snapshot().published_generation == before + 1,
+            "an unconsumed frame keeps its slot even past a deadline");
+    PreviewPainter painter;
+    editor.canvas().on_paint(painter, editor.canvas().client_rectangle());
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(95)));
+    require((*surface).snapshot().published_generation == before + 2 && !display_white(editor, 106, 48) &&
+            display_white(editor, 100, 48), "canvas consumption releases the last move without another input");
+    fixture.pointer(gf::PointerAction::move, 110, 77, gf::PointerButton::primary);
+    fixture.pointer(gf::PointerAction::up, 75, 60, gf::PointerButton::primary);
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::seconds(1)));
+    require(editor.document.undo_history.size() == 1 && !white(editor.document.image.get(75, 48)) &&
+            display_white(editor, 110, 48), "release wins over a pending move");
+}
+// Every shape tool's drag goes through GUI.Forms preview availability: a
+// burst of moves renders nothing until the window grants a frame, one
+// grant renders the newest endpoint once, and the X/Y readout shows that
+// endpoint in the same grant (it froze while dragging, 2026-12-12).
+void shape_endpoints_follow_grants() {
+    const paint::Shape shapes[] = {paint::Shape::Line, paint::Shape::Oval, paint::Shape::Rectangle,
+                                   paint::Shape::RoundedRectangle, paint::Shape::Triangle, paint::Shape::Diamond,
+                                   paint::Shape::Hexagon, paint::Shape::RightArrow, paint::Shape::Star5};
+    for (paint::Shape shape : shapes) {
+        Fixture fixture;
+        paint::forms::Editor& editor = *fixture.editor;
+        editor.settings.drag_shapes = true;
+        editor.choose_shape(shape);
+        fixture.pointer(gf::PointerAction::down, 20, 20, gf::PointerButton::primary);
+        const std::shared_ptr<gf::LiveSurface> surface = editor.canvas().display_surface();
+        require(surface != nullptr, "the canvas shows a surface");
+        const std::uint64_t before = (*surface).snapshot().published_generation;
+        for (int i = 0; i < 60; ++i) {
+            fixture.pointer(gf::PointerAction::move, 41 + i, 70, gf::PointerButton::primary);
+        }
+        require((*surface).snapshot().published_generation == before,
+                "a burst of shape moves stores the endpoint without drawing");
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
+        require((*surface).snapshot().published_generation == before + 1,
+                "one grant renders the shape's newest endpoint once");
+        std::shared_ptr<gf::Label> cursor =
+            std::dynamic_pointer_cast<gf::Label>(find_control(*fixture.window, "cursor-status"));
+        require(cursor != nullptr && (*cursor).text.read() == "X: 100   Y: 70 px",
+                "the X/Y readout shows the endpoint the grant rendered");
+        fixture.pointer(gf::PointerAction::up, 75, 60, gf::PointerButton::primary);
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::seconds(1)));
+        require(editor.document.undo_history.size() == 1, "release places the shape once");
+    }
+}
 void click_move_click_shapes() {
     require(!paint::EditorSettings{}.drag_shapes, "click placement is the default");
     const paint::Shape shapes[] = {paint::Shape::Line, paint::Shape::Rectangle, paint::Shape::Star5,
@@ -4531,8 +4634,10 @@ void click_move_click_shapes() {
         editor.choose_shape(paint::Shape::Rectangle);
         fixture.click(20, 20);
         fixture.pointer(gf::PointerAction::move, 90, 65, gf::PointerButton::none);
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
         require(!display_white(editor, 20, 40) && white(editor.document.image.get(20, 40)),
                 "unheld mouse movement updates display-only shape preview");
+        fixture.pointer(gf::PointerAction::move, 113, 76, gf::PointerButton::none);
         if (cancel == 0) {
             static_cast<void>((*fixture.window).dispatch_key({gf::KeyAction::down, gf::PhysicalKey::escape}));
         } else if (cancel == 1) {
@@ -4541,6 +4646,7 @@ void click_move_click_shapes() {
         } else {
             editor.choose_tool(paint::Tool::Pencil);
         }
+        static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::seconds(1)));
         require(editor.document.undo_history.empty() && !editor.document.dirty() &&
                     !editor.canvas().has_pointer_capture() && display_white(editor, 20, 40),
                 "cancel or tool change removes pending shape without artwork or history");
@@ -4590,6 +4696,8 @@ void centered_circle_and_materials() {
     editor.document.ink.size = 1;
     fixture.pointer(gf::PointerAction::down, 60, 45, gf::PointerButton::primary, gf::Modifier::control);
     fixture.pointer(gf::PointerAction::move, 72, 61, gf::PointerButton::primary, gf::Modifier::control);
+    // The window's next frame draws the preview (shape_endpoints_follow_grants).
+    static_cast<void>((*fixture.window).poll_frame_schedule(gf::FrameClock::now() + std::chrono::milliseconds(35)));
     require(!display_white(editor, 40, 45) && !display_white(editor, 80, 45) &&
                 !display_white(editor, 60, 25) && !display_white(editor, 60, 65) &&
                 white(editor.document.image.get(40, 45)),
@@ -4841,7 +4949,7 @@ void spirograph_accessible_pegs() {
     require(editor.spiro.pegs[0].width == 4 && editor.spiro.pegs[0].loaded &&
                 editor.spiro.pegs[0].ink.b == 190 && !editor.canvas().has_pointer_capture(),
             "accessible peg resize loses ink or captures the pointer");
-    const std::vector<paint::Color> blank = editor.document.image.pixels;
+    const paint::PixelBuffer blank = editor.document.image.pixels;
     routed_button(window, "spiro-holes-menu");
     require(window.find("popup-spiro-hole-3") != nullptr, "numbered hole choices are missing");
     require(window.perform_semantic_action("popup-spiro-hole-3", gf::SemanticAction::press),
@@ -4943,7 +5051,7 @@ void spirograph_lift_controls(int guide = 0, int insert = paint::spiro_default_i
     const double rotation = editor.spiro.wheel_rotation(editor.spiro.angle);
     const paint::Point support = editor.spiro.center;
     const std::uint64_t revision = editor.document.revision;
-    const std::vector<paint::Color> blank = editor.document.image.pixels;
+    const paint::PixelBuffer blank = editor.document.image.pixels;
     routed_button(window, "spiro-lift");
     require(editor.spiro_lift && selected(window, "spiro-lift"),
             "Lift wheel does not expose its active mode");
@@ -5022,7 +5130,7 @@ void spirograph_resize_controls(int guide = 0, int insert = paint::spiro_default
     open_tab(window, "spiro-tab");
     editor.spiro.seat(0, {true, true, {180, 40, 70, 255}, 3});
     editor.spiro.angle = .75;
-    const std::vector<paint::Color> original = editor.document.image.pixels;
+    const paint::PixelBuffer original = editor.document.image.pixels;
     const std::uint64_t revision = editor.document.revision;
     const std::shared_ptr<gf::NumericUpDown> scale =
         std::dynamic_pointer_cast<gf::NumericUpDown>(find_control(window, "spiro-scale"));
@@ -5083,7 +5191,7 @@ void spirograph_apparatus_and_ink() {
     editor.settings.rotate_view = true;
     editor.rotate_view(.35);
     const std::uint64_t revision = editor.document.revision;
-    const std::vector<paint::Color> blank = editor.document.image.pixels;
+    const paint::PixelBuffer blank = editor.document.image.pixels;
     for (int h : {0, 2}) {
         const gf::Rect tray = bounds_of(window, h == 0 ? "spiro-peg-1" : "spiro-peg-4");
         const gf::Point from{tray.x + tray.width / 2, tray.y + tray.height / 2};
@@ -5171,7 +5279,7 @@ void spirograph_apparatus_and_ink() {
                     "spirograph ink escapes active selection in rotated view");
         }
     }
-    const std::vector<paint::Color> drawn = editor.document.image.pixels;
+    const paint::PixelBuffer drawn = editor.document.image.pixels;
     editor.execute("undo");
     require(std::memcmp(blank.data(), editor.document.image.pixels.data(),
                         blank.size() * sizeof(paint::Color)) == 0,
@@ -5412,10 +5520,11 @@ void ribbon_collapse_and_reopen() {
     window.perform_layout();
     const double expanded = (*plan_ribbon(window)).ribbon_height();
     // No empty band under the commands: the plane is the three command rows
-    // and the captions (88 units at text scale 1), the rail 27.
+    // (24 units each, GUI.Forms' target size) and the captions (94 units at
+    // text scale 1), the rail 27.
     const gf::Ribbon::Parts plane_parts = (*ribbon_bar(window)).parts();
-    require(plane_parts.command_plane.bounds.height == 88 && plane_parts.tab_rail.bounds.height == 27 &&
-                expanded == 27 + 88,
+    require(plane_parts.command_plane.bounds.height == 94 && plane_parts.tab_rail.bounds.height == 27 &&
+                expanded == 27 + 94,
             "the command plane is exactly the rows and captions, with no dead space under the commands");
     routed_button(window, "home-tab");
     window.perform_layout();
@@ -5548,12 +5657,12 @@ void crop_and_help_actions() {
     gf::KeyEvent help{gf::KeyAction::down, gf::PhysicalKey::f1};
     static_cast<void>(window.dispatch_key(help));
     require(selected(window, "help"), "F1 highlights the Help button");
-    // The book's sticky-note look comes from the theme package's .help-book
-    // rules, not from a per-control theme override.
-    require((*find_control(window, "help-book")).has_class("help-book") &&
+    // The book's top bar takes the toolkit's theme: no package class and no
+    // per-control override on the pane.
+    require(!(*find_control(window, "help-book")).has_class("help-book") &&
                 !(*find_control(window, "help-book")).theme_override(),
-            "the help book carries the package class and no override");
-    routed_button(window, "help-close");
+            "the help pane carries no package look");
+    routed_button(window, "help-viewer.close");
     require(!editor.show_help && !selected(window, "help"),
             "visible Close Help button closes the book and clears the highlight");
     routed_button(window, "help");
@@ -5687,7 +5796,7 @@ void working_view_coordinates_and_reset() {
     editor.settings.rotate_view = true;
     editor.refresh();
     editor.execute("fit");
-    const std::vector<paint::Color> before = editor.document.image.pixels;
+    const paint::PixelBuffer before = editor.document.image.pixels;
     const std::uint64_t revision = editor.document.revision;
     for (double angle : {0.2, 1.5707963267948966, -1.9, 3.141592653589793}) {
         editor.rotate_view(angle);
@@ -5720,7 +5829,7 @@ void working_view_coordinates_and_reset() {
     fixture.drag(25.5, 25.5, 70.5, 45.5);
     require(!white(editor.document.image.get(25, 25)) && !white(editor.document.image.get(70, 45)),
             "painting in rotated view writes the original document coordinates");
-    const std::vector<paint::Color> painted = editor.document.image.pixels;
+    const paint::PixelBuffer painted = editor.document.image.pixels;
     const std::uint64_t painted_revision = editor.document.revision;
     const gf::Point handle = editor.canvas().point_to_window(editor.canvas().rotation_handle());
     window.dispatch_pointer({gf::PointerAction::down, gf::PointerButton::secondary, handle});
@@ -6220,8 +6329,10 @@ void english_language_recovery() {
         paint::EditorSettings restored;
         restored.storage_path = editor.settings.storage_path;
         restored.load();
-        require(restored.language == "en-us" && paint::current_language().tag == language,
-                "OK persists English for restart without changing an active editing session");
+        // The language changes at run time: OK switches the open editor to
+        // English at once and stores it for the next start.
+        require(restored.language == "en-us" && paint::current_language().tag == "en-us",
+                "OK switches to English at once and persists it");
         std::filesystem::remove(editor.settings.storage_path);
     }
     paint::initialize_language(catalogs, "en-us");
@@ -6231,6 +6342,94 @@ void english_language_recovery() {
     const std::shared_ptr<gf::ComboBox> choices = std::dynamic_pointer_cast<gf::ComboBox>((*english.window).find("settings-language"));
     require(choices && (*choices).maximum_drop_down_items.read() >= (*choices).items.read().size(),
             "language picker requests every choice rather than an unexplained short list");
+}
+
+// The class: a language chosen in Settings is in force at once, and the
+// open editor keeps its state through the change. The switch runs the same
+// way for every pack, so one pack per script and direction stands for them
+// (the pack check covers every pack's messages): Latin, Cyrillic, Arabic
+// right to left, Devanagari and CJK. From the
+// default English, each of them is chosen with the Materials tab
+// selected and the help book open; afterwards the same tab is selected and
+// named in the new language, the same help viewer is still open and shows
+// its labels in it, and the stored setting names the pack. No restart and
+// no reload: the editor and its window are the ones made before the change.
+void language_switch_keeps_state() {
+    const std::filesystem::path catalogs = std::filesystem::path(__FILE__).parent_path().parent_path() / "languages";
+    paint::initialize_language(catalogs, "en-us");
+    const std::vector<paint::LanguageInfo> packs = paint::available_languages();
+    std::size_t switched = 0;
+    for (const std::string tag : {"de-de", "ru-ru", "ar", "hi-in", "ja-jp"}) {
+        // A pack removed or renamed fails here, never skipped.
+        std::size_t pack = packs.size();
+        for (std::size_t index = 0; index < packs.size(); ++index) {
+            if (packs[index].tag == tag) {
+                pack = index;
+            }
+        }
+        require(pack < packs.size(), "the representative pack is available: " + tag);
+        paint::initialize_language(catalogs, "en-us");
+        Fixture fixture;
+        paint::forms::Editor& editor = *fixture.editor;
+        gf::Window& window = *fixture.window;
+        editor.settings.language = "en-us";
+        editor.settings.storage_path =
+            (std::filesystem::temp_directory_path() / ("plan-paint-language-switch-" + tag + ".txt")).string();
+        editor.settings.save();
+        routed_button(window, "help");
+        window.perform_layout();
+        const std::shared_ptr<gf::HelpBookViewer> viewer =
+            std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
+        require(editor.show_help && viewer != nullptr && (*viewer).labels().home == "Home",
+                "the help book opens in English before the change");
+        const std::shared_ptr<paint::forms::Ribbon> ribbon =
+            std::dynamic_pointer_cast<paint::forms::Ribbon>(window.find("ribbon"));
+        require(ribbon != nullptr, "Plan Paint's ribbon is in the window");
+        (*ribbon).select_tab("patterns-tab");
+        window.perform_layout();
+        const stxlib::Optional<std::size_t> tab_before = (*ribbon_bar(window)).selected_tab.read();
+        require(tab_before.present() && (*ribbon).selected_tab_id() == "patterns-tab", "the Materials tab is selected");
+
+        editor.execute("settings");
+        window.perform_layout();
+        const std::shared_ptr<gf::ComboBox> choices =
+            std::dynamic_pointer_cast<gf::ComboBox>(find_control(window, "settings-language"));
+        require(choices != nullptr && (*choices).items.read().size() == packs.size() + 1,
+                "Settings offers every pack after Use system language");
+        (*choices).selected_index = stxlib::Optional<std::size_t>::of(pack + 1);
+        (*require_button(window, "dialog-ok")).perform_click();
+        window.perform_layout();
+
+        require(paint::current_language().tag == tag, "the chosen pack is in force at once: " + tag);
+        const std::shared_ptr<paint::forms::Ribbon> remade =
+            std::dynamic_pointer_cast<paint::forms::Ribbon>(window.find("ribbon"));
+        const std::shared_ptr<gf::Ribbon> bar = ribbon_bar(window);
+        const stxlib::Optional<std::size_t> tab_after = (*bar).selected_tab.read();
+        require(remade != nullptr && (*remade).selected_tab_id() == "patterns-tab" && tab_after.present() &&
+                    *tab_after.value() == *tab_before.value(),
+                "the selected tab survives the change: " + tag);
+        const std::string materials = paint::tr("materials", "Materials");
+        require((*bar).tabs()[*tab_after.value()].text == materials, "the selected tab is named in the new pack: " + tag);
+        const std::shared_ptr<gf::HelpBookViewer> after =
+            std::dynamic_pointer_cast<gf::HelpBookViewer>(find_control(window, "help-viewer"));
+        const std::string home = paint::tr("home", "Home");
+        const std::string contents = paint::tr("help-contents", "Contents");
+        require(editor.show_help && after == viewer, "the open help viewer stays open through the change: " + tag);
+        require((*after).labels().home == home && (*after).labels().contents == contents,
+                "the open help viewer shows the new pack's labels: " + tag);
+        // Every pack names at least one of the three otherwise than English,
+        // so the comparisons above see a change, not English twice.
+        require(materials != "Materials" || home != "Home" || contents != "Contents",
+                "the pack translates what the test compares: " + tag);
+        paint::EditorSettings restored;
+        restored.storage_path = editor.settings.storage_path;
+        restored.load();
+        require(editor.settings.language == tag && restored.language == tag, "the choice is stored: " + tag);
+        std::filesystem::remove(editor.settings.storage_path);
+        ++switched;
+    }
+    require(switched == 5, "every representative pack was switched to");
+    paint::initialize_language(catalogs, "en-us");
 }
 
 void scroll_distance_bounds_and_settings() {
@@ -7003,7 +7202,7 @@ void custom_pattern_canvas_is_independent() {
     paint::forms::Editor& editor = *fixture.editor;
     gf::Window& window = *fixture.window;
     editor.document.image.set(9, 9, {55, 99, 123, 255});
-    const std::vector<paint::Color> original = editor.document.image.pixels;
+    const paint::PixelBuffer original = editor.document.image.pixels;
     const std::uint64_t revision = editor.document.revision;
     const double zoom = editor.canvas().zoom.read();
     editor.toggle_pattern_canvas();
@@ -7580,6 +7779,13 @@ int main(int argc, char** argv) {
     try {
         raster = make_test_raster();
         test_raster_owner = raster.get();
+        if (argc == 2 && std::string(argv[1]) == "--frame-update") {
+            deferred_endpoint();
+            shape_endpoints_follow_grants();
+            click_move_click_shapes();
+            test_raster_owner = nullptr;
+            return 0;
+        }
         if (argc == 2 && std::string(argv[1]) == "--icon-production") {
             icon_production_contracts();
             std::cout << "Icon production forms contracts passed\n";
@@ -7635,6 +7841,7 @@ int main(int argc, char** argv) {
         recovery_editor_contracts();
         scroll_distance_bounds_and_settings();
         english_language_recovery();
+        language_switch_keeps_state();
         stamp_material_keeps_one_hardness_mask();
         compact_ribbon_keeps_icons_and_fields();
         file_tab_backstage_and_menu();
@@ -7651,6 +7858,7 @@ int main(int argc, char** argv) {
         zoom_out_clamps_each_axis();
         pencil_and_eraser_hover_are_display_only();
         restored_help_and_selection_workflows();
+        help_book_reaches_its_controls();
         stamp_scrubs_one_undo_gesture();
         path_hover_snap_and_controls();
         path_node_drag_and_overlap();

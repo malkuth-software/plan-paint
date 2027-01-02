@@ -46,16 +46,21 @@ endian = 'little'
   set(${out} "${file}" PARENT_SCOPE)
 endfunction()
 
-# Writes the meson cross file for dav1d on x86_64- or aarch64-pc-windows-msvc
-# (the own runtime; GUI.Forms' toolchain file sets CMAKE_SYSTEM_PROCESSOR to
-# AMD64 or ARM64 from its target) and sets `out` to its path. Meson takes each array element as one
-# argument, so the flags CMake holds as command lines are split into words.
-function(rainstar_dav1d_cross_file out)
+# Sets c_args_meson, link_args_meson and cpu_family in the calling function:
+# this build's C flags, link flags and standard libraries as meson array
+# elements, and meson's name for the target CPU. Meson takes each array
+# element as one argument, so the flags CMake holds as command lines are split
+# into words.
+macro(rainstar_dav1d_meson_arguments)
   separate_arguments(c_args NATIVE_COMMAND "${CMAKE_C_FLAGS}")
   # Meson drops an -isystem that names one of the compiler's default include
   # directories, and clang's resource directory is one, so the toolchain's
   # -nostdinc and -isystem <resource>/include become -nostdlibinc: the
-  # system directories go, and clang's own headers stay.
+  # system directories go, and clang's own headers stay. They must stay first,
+  # as the toolchain has them (the macOS declarations' limits.h takes INT_MIN
+  # and the rest from clang's), and -nostdlibinc puts them after every
+  # -isystem, so the toolchain's other -isystem directories become -idirafter:
+  # after clang's headers, in the same order, still system headers.
   execute_process(COMMAND "${CMAKE_C_COMPILER}" --target=${CMAKE_C_COMPILER_TARGET} -print-resource-dir
     OUTPUT_VARIABLE resource_dir OUTPUT_STRIP_TRAILING_WHITESPACE)
   file(TO_CMAKE_PATH "${resource_dir}/include" resource_include)
@@ -66,7 +71,7 @@ function(rainstar_dav1d_cross_file out)
     if(after_isystem)
       set(after_isystem FALSE)
       if(NOT word_path STREQUAL resource_include)
-        list(APPEND kept "-isystem" "${word}")
+        list(APPEND kept "-idirafter" "${word}")
       endif()
     elseif(word STREQUAL "-isystem")
       set(after_isystem TRUE)
@@ -93,6 +98,13 @@ function(rainstar_dav1d_cross_file out)
   else()
     set(cpu_family "x86_64")
   endif()
+endmacro()
+
+# Writes the meson cross file for dav1d on x86_64- or aarch64-pc-windows-msvc
+# (the own runtime; GUI.Forms' toolchain file sets CMAKE_SYSTEM_PROCESSOR to
+# AMD64 or ARM64 from its target) and sets `out` to its path.
+function(rainstar_dav1d_cross_file out)
+  rainstar_dav1d_meson_arguments()
   set(file "${CMAKE_BINARY_DIR}/dav1d-windows-msvc-own.meson")
   file(WRITE "${file}" "[binaries]
 c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}']
@@ -112,6 +124,46 @@ needs_exe_wrapper = false
 
 [host_machine]
 system = 'windows'
+cpu_family = '${cpu_family}'
+cpu = '${cpu_family}'
+endian = 'little'
+")
+  set(${out} "${file}" PARENT_SCOPE)
+endfunction()
+
+# Writes the meson cross file for dav1d on macOS built on the Linux build host
+# (STXlib's cmake/macos-from-linux.cmake: arm64-apple-macos14.0 against
+# STXlib's generated declarations, no Apple file) and sets `out` to its path.
+# Meson links with the toolchain's linker (c_ld: ld64.lld, which meson hands to
+# clang as --ld-path only when it links; on the compiler line it would be an
+# unused argument, which meson's probes make an error, so dav1d would find no
+# atomics); its link checks (has_function) take libSystem's stub
+# STXMAC_SYSTEM_STUB, which lists every function the declarations carry,
+# since meson links without the toolchain's link launcher.
+function(rainstar_dav1d_macos_cross_file out)
+  rainstar_dav1d_meson_arguments()
+  if(NOT STXMAC_SYSTEM_STUB OR NOT EXISTS "${STXMAC_SYSTEM_STUB}")
+    message(FATAL_ERROR "The macOS cross build's dav1d needs libSystem's stub (STXMAC_SYSTEM_STUB, "
+                        "STXlib cmake/macos-from-linux.cmake)")
+  endif()
+  set(file "${CMAKE_BINARY_DIR}/dav1d-macos-from-linux.meson")
+  file(WRITE "${file}" "[binaries]
+c = ['${CMAKE_C_COMPILER}', '--target=${CMAKE_C_COMPILER_TARGET}', '--no-default-config', '-Wno-unused-command-line-argument']
+c_ld = '${CMAKE_LINKER}'
+ar = '${CMAKE_AR}'
+strip = '${CMAKE_STRIP}'
+
+[built-in options]
+c_args = [${c_args_meson}, '-isysroot', '${CMAKE_OSX_SYSROOT}']
+c_link_args = [${link_args_meson}, '${STXMAC_SYSTEM_STUB}']
+
+[properties]
+needs_exe_wrapper = true
+
+[host_machine]
+system = 'darwin'
+subsystem = 'macos'
+kernel = 'xnu'
 cpu_family = '${cpu_family}'
 cpu = '${cpu_family}'
 endian = 'little'
@@ -173,7 +225,7 @@ else()
 
   # LocalDav1d runs meson during configure; the environment carries the
   # minimum macOS version to its compiler, as CMAKE_OSX_DEPLOYMENT_TARGET does
-  # for ours (template_harness/harness/audit_macos_minimum.py checks the
+  # for ours (the devkit harness's audit_macos_minimum.py checks the
   # package).
   if(APPLE AND CMAKE_OSX_DEPLOYMENT_TARGET)
     set(ENV{MACOSX_DEPLOYMENT_TARGET} "${CMAKE_OSX_DEPLOYMENT_TARGET}")
@@ -188,6 +240,8 @@ else()
     rainstar_dav1d_cross_file(CROSS_FILE)
   elseif(EMSCRIPTEN)
     rainstar_dav1d_emscripten_cross_file(CROSS_FILE)
+  elseif(APPLE AND NOT CMAKE_HOST_APPLE)
+    rainstar_dav1d_macos_cross_file(CROSS_FILE)
   endif()
 endif()
 
@@ -200,7 +254,10 @@ endforeach()
 FetchContent_Declare(avif
   URL https://codeload.github.com/AOMediaCodec/libavif/tar.gz/refs/tags/v1.4.2
   URL_HASH SHA256=2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+  # The macOS build on the Linux build host: LocalDav1d keeps the CROSS_FILE set
+  # above, and libavif.a is merged without xcrun (cmake/PatchLibavif.cmake).
+  PATCH_COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_LIST_DIR}/PatchLibavif.cmake")
 FetchContent_MakeAvailable(avif)
 unset(CROSS_FILE)
 

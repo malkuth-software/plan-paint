@@ -87,7 +87,6 @@ Sponsor: Rainstar</term>
     <term name="billiard-green">Hijau biliar</term>
     <term name="bitmap-images">Gambar bitmap</term>
     <term name="black-and-white">Hitam putih</term>
-    <term name="blank-uses-the-cups-default-printer">Jika kosong, gunakan pencetak bawaan CUPS.</term>
     <term name="blue">Biru</term>
     <term name="blur">Kaburkan</term>
     <term name="bold">Tebal</term>
@@ -113,6 +112,7 @@ Sponsor: Rainstar</term>
     <term name="brushes">Kuas</term>
     <term name="burst">Ledakan</term>
     <term name="buttons">Kancing</term>
+    <term name="bytes-fragment" origin="model"> byte</term>
     <term name="calligraphy-1">Kaligrafi 1</term>
     <term name="calligraphy-2">Kaligrafi 2</term>
     <term name="calligraphy-brush-1">Kuas kaligrafi 1</term>
@@ -120,9 +120,7 @@ Sponsor: Rainstar</term>
     <term name="cancel">Batal</term>
     <term name="cancelled">Dibatalkan</term>
     <term name="cannot-create-a-desktop-service-channel">Tidak dapat membuat saluran layanan desktop.</term>
-    <term name="cannot-create-a-temporary-print-file">Tidak dapat membuat berkas cetak sementara.</term>
     <term name="cannot-read-custom-pattern">Tidak dapat membaca pola khusus</term>
-    <term name="cannot-write-the-print-job">Tidak dapat menulis tugas cetak.</term>
     <term name="canvas-controls">Kontrol kanvas</term>
     <term name="canvas-height">Tinggi kanvas</term>
     <term name="canvas-resource-synchronization-failed">Sinkronisasi sumber daya kanvas gagal</term>
@@ -160,7 +158,6 @@ Pilih Bézier atau Busur dan letakkan garis awal dengan dua klik (atau seret jik
 Persiapan pertama dapat memakan beberapa detik. Kenop bisa dipindahkan selama persiapan. Pratinjau seretan memakai sampel titik; penyelesaian mengintegrasikan area piksel tujuan. Sumber boleh berisi paling banyak satu juta piksel. Pilih objek lebih kecil atau ubah ukurannya dahulu jika Paint menjelaskan bahwa objek terlalu besar.</term>
     <term name="choose-hole">Pilih lubang</term>
     <term name="choose-lift-wheel-to-move-without">Pilih Angkat roda untuk memindahkan tanpa menggambar. Garis tepi kuning jingga menandakan roda berada di luar lintasan. Letakkan roda pada pemandu, lalu pilih Jalankan. Skala mengubah ukuran perangkat. Escape membatalkan pemindahan atau perubahan ukuran.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Pilih dimensi kertas lebih besar dari dua kali margin.</term>
     <term name="choose-path-at-the-right-of">Pilih Jalur di kanan Beranda. Klik untuk menaruh setiap sudut; segmen berikutnya mengikuti penunjuk sampai Anda mengeklik. Titik biru menandai sambungan yang dapat diedit. Seret titik dengan tombol kanan untuk memindahkannya beserta semua cabang pada sambungan itu.
 
 Saat memperpanjang satu rangkaian, klik sambungan sebelumnya untuk menyambung kembali dan mengakhiri rangkaian. Klik lagi untuk memulai cabang lain di sana. Klik kanan kanvas kosong untuk menyelesaikan rangkaian saat ini, lalu klik tempat lain untuk memulai rangkaian terpisah. Jika baru ada jangkar pertama, klik kanan membuang jangkar dan garis tertunda. Rangkaian lama tetap terlihat saat bertumpang tindih dengan yang baru. Urungkan dan Ulangi mempertahankan geometri yang dapat diedit. Escape atau mengganti alat menyelesaikan jalur dan melepaskan semua simpul sambil mempertahankan gambar.
@@ -172,11 +169,11 @@ Jalur &gt; Ganti segmen menawarkan Bézier dan Busur. Pilih salah satu, klik seg
 Jalur &gt; Bentuk bebas memungkinkan garis luar berkelanjutan sambil menahan tombol tetikus. Lepaskan untuk menutup dan mengecatnya dengan bahan Tepi, Isi, Utama, dan Alt saat ini.</term>
     <term name="choose-path-then-enable-edit-nodes">Pilih Jalur, lalu aktifkan «Edit simpul» untuk menyeret simpul dengan tombol utama tetikus. Klik segmen lengkung yang sudah ada untuk menampilkan pegangannya yang berbentuk persegi. Sorotan emas muda menunjukkan bagian yang dapat diseret. Klik pada area kosong tidak menambahkan apa pun. Setiap seretan menjadi satu langkah Urungkan. Nonaktifkan «Edit simpul» atau pilih «Lanjutkan jalur» untuk menambahkan segmen lagi.</term>
     <term name="choose-replacements-individually">Pilih penggantian satu per satu</term>
-    <term name="choose-settings-canvas-controls-to-draw">Pilih Pengaturan &gt; Kontrol kanvas untuk menggambar tanpa menahan tombol penunjuk. Masukkan X kanvas dan Y kanvas dalam piksel gambar asli, lalu pilih Pindah ke posisi. Klik utama dan Klik Alt melakukan satu klik. Mulai goresan, tombol gerak, dan Selesaikan goresan menggambar tanda berkelanjutan; Langkah (piksel) mengatur setiap gerakan. Kekang bentuk dan Gambar dari pusat menggantikan tombol pengubah yang ditahan. Saat kanvas berfokus, tombol panah memindahkan posisi gambar dan Space mengeklik. Urungkan menghapus tanda terakhir yang selesai.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">Pilih Pengaturan &gt; Kontrol kanvas untuk menggambar tanpa menahan tombol penunjuk. Masukkan X kanvas dan Y kanvas dalam piksel gambar asli, lalu pilih Pindah ke posisi. Klik utama dan Klik Alt melakukan satu klik. Mulai goresan, tombol gerak, dan Selesaikan goresan menggambar tanda berkelanjutan; Langkah (piksel) mengatur setiap gerakan. Kekang bentuk dan Gambar dari pusat menggantikan tombol pengubah yang ditahan. Saat kanvas berfokus, tombol panah memindahkan posisi gambar dan Space mengeklik. Urungkan menghapus tanda terakhir yang selesai.
 
 Aktifkan ukuran pasak dengan papan ketik atau tindakan aksesibilitas untuk meletakkan pasak di soket terpilih atau soket kosong pertama. Isi pasak memuat tinta. Pada kanvas pola, tombol panah memilih piksel, Space mengecat hitam, dan Enter mengecat putih.
 
-Pilih Bahasa di Pengaturan dan mulai ulang Plan Paint untuk menerapkannya. Gunakan bahasa sistem mengikuti daftar preferensi sistem operasi. Bahasa Inggris tersedia dalam aplikasi dan tetap dapat digunakan ketika berkas terjemahan hilang. Berkas terjemahan berada di folder languages.</term>
+Pilih Bahasa di Pengaturan; antarmuka berganti ke bahasa itu begitu Pengaturan ditutup. Gunakan bahasa sistem mengikuti daftar preferensi sistem operasi. Bahasa Inggris tersedia dalam aplikasi dan tetap dapat digunakan ketika berkas terjemahan hilang. Berkas terjemahan berada di folder languages.</term>
     <term name="choose-stamp-at-the-right-of">Pilih Stempel di kanan Beranda. Buka alat Stempel dan pilih salah satu dari 39 masker, termasuk bintang, panah, hati, balon teks, kurva, serta lingkaran, kapsul, persegi, dan persegi panjang asli. Pilih lebar dan tingginya. Garis luar di bawah penunjuk menunjukkan bagian yang akan diambil. Klik sekali pada bagian gambar untuk memuat stempel. Gambar asli tetap di halaman.
 
 Klik tempat lain untuk mencetak salinan berulang, atau tahan dan seret untuk menyapu dengan sampel. R memutar stempel 15 derajat searah jarum jam; Shift+R memutar sebaliknya. + memperbesar dan - memperkecil. Tombol ini mengubah stempel, bukan kanvas.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton, dan Titan One adalah fon poster bawaan. Beri garis
     <term name="clipboard">Papan klip</term>
     <term name="clone-exactly">Klon persis</term>
     <term name="close">Tutup</term>
-    <term name="close-paint-help">Tutup Bantuan Paint</term>
     <term name="cloud-callout">Balon teks awan</term>
     <term name="cobblestones">Batu jalan</term>
     <term name="color">Warna</term>
@@ -463,7 +459,29 @@ Seret pegangan putar untuk memutar. Shift mengunci ke 15°. Escape membatalkan s
     <term name="heart">Hati</term>
     <term name="height">Tinggi</term>
     <term name="height-px">Tinggi (px)</term>
-    <term name="hello-a-picture-can-begin-with">Halo! Gambar bisa dimulai dari satu goresan kecil. Panduan ini menunjukkan tempat mengeklik dan cara mencoba lagi. Tutup buku ini dengan × di kiri atasnya, atau klik tombol ? di ujung kanan pita. F1 juga menyembunyikan atau menampilkannya.</term>
+    <term name="hello-a-picture-can-begin-with">Halo! Gambar bisa dimulai dari satu goresan kecil. Panduan ini menunjukkan tempat mengeklik dan cara mencoba lagi. Tutup buku ini dengan kotak tutupnya (×), atau klik tombol ? di ujung kanan pita. F1 juga menyembunyikan atau menampilkannya.</term>
+    <term name="help-back" origin="model">Kembali</term>
+    <term name="help-caution" origin="model">Perhatian</term>
+    <term name="help-close" origin="model">Tutup bantuan</term>
+    <term name="help-contents" origin="model">Daftar isi</term>
+    <term name="help-dock" origin="model">Tambatkan</term>
+    <term name="help-find" origin="model">Temukan</term>
+    <term name="help-find-in-page" origin="model">Temukan di halaman</term>
+    <term name="help-forward" origin="model">Maju</term>
+    <term name="help-hide" origin="model">Sembunyikan</term>
+    <term name="help-index" origin="model">Indeks</term>
+    <term name="help-more" origin="model">Lainnya...</term>
+    <term name="help-note" origin="model">Catatan</term>
+    <term name="help-nothing-found" origin="model">Tidak ada yang ditemukan.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Halaman tidak dapat dicetak.</term>
+    <term name="help-page-of" origin="model">Halaman {0} dari {1}</term>
+    <term name="help-search-help" origin="model">Cari di bantuan</term>
+    <term name="help-search-results" origin="model">Hasil pencarian</term>
+    <term name="help-show" origin="model">Tampilkan</term>
+    <term name="help-show-me" origin="model">Tunjukkan</term>
+    <term name="help-tip" origin="model">Kiat</term>
+    <term name="help-type-a-keyword" origin="model">Ketik kata kunci</term>
+    <term name="help-window" origin="model">Jendela</term>
     <term name="hex">Heksadesimal</term>
     <term name="hexagon">Segi enam</term>
     <term name="hexagon-360">Segi enam 360</term>
@@ -521,7 +539,7 @@ Seret pegangan putar untuk memutar. Shift mengunci ke 15°. Escape membatalkan s
     <term name="laid-paper">Kertas bergaris serat</term>
     <term name="language">Bahasa</term>
     <term name="language-and-accessible-drawing">Bahasa dan menggambar yang aksesibel</term>
-    <term name="language-changes-take-effect-after-restarting">Perubahan bahasa berlaku setelah memulai ulang Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Paket bahasa tidak dapat dimuat; bahasa tetap seperti sebelumnya.</term>
     <term name="leaf">Daun</term>
     <term name="leave-atlas">Keluar dari atlas</term>
     <term name="left-arrow">Panah kiri</term>
@@ -605,6 +623,7 @@ Ubin memiliki Urungkan dan Ulangi sendiri dan disimpan untuk peluncuran berikutn
     <term name="oil">Minyak</term>
     <term name="oil-brush">Kuas minyak</term>
     <term name="ok">OK</term>
+    <term name="oklab-lightness" origin="model">Kecerahan OKLab</term>
     <term name="one-or-more">Satu atau lebih</term>
     <term name="opacity">Opasitas</term>
     <term name="opacity-percent">Opasitas %</term>
@@ -663,9 +682,19 @@ Pindahkan penyangga dengan menyeret badannya; tombol tutup merah menghapusnya. M
     <term name="paint-help-f1">Bantuan Paint (F1)</term>
     <term name="paint-load">Muatan cat</term>
     <term name="palette">Palet</term>
+    <term name="palette-afterglow" origin="model">Cahaya Senja</term>
+    <term name="palette-arcade" origin="model">Arkade</term>
+    <term name="palette-bordeaux" origin="model">Bordeaux</term>
+    <term name="palette-camo" origin="model">Kamuflase</term>
     <term name="palette-conversion">Konversi palet</term>
     <term name="palette-ellipsis">Palet…</term>
     <term name="palette-entries">Entri palet</term>
+    <term name="palette-glue" origin="model">Lem</term>
+    <term name="palette-lagoon" origin="model">Laguna</term>
+    <term name="palette-ochre" origin="model">Oker</term>
+    <term name="palette-phosphor" origin="model">Fosfor</term>
+    <term name="palette-porcelain" origin="model">Porselen</term>
+    <term name="palette-royal" origin="model">Bangsawan</term>
     <term name="paper-color">Warna kertas</term>
     <term name="paper-size-and-margins-in-millimetres">Ukuran kertas dan margin dalam milimeter. Gambar dipusatkan agar pas.</term>
     <term name="paper-texture">Tekstur kertas</term>
@@ -694,6 +723,7 @@ Pindahkan penyangga dengan menyeret badannya; tombol tutup merah menghapusnya. M
     <term name="phase">Fase</term>
     <term name="pick-on-canvas">Pilih pada kanvas</term>
     <term name="pile-sheet-depth-mm">Kedalaman bulu / lembar (mm)</term>
+    <term name="pill" origin="model">Pil</term>
     <term name="pink-border-image-bounds-pixels-outside">Bingkai merah muda: batas gambar. Piksel di luar dipotong.</term>
     <term name="pixels">Piksel</term>
     <term name="pixels-fragment"> piksel</term>
@@ -753,6 +783,7 @@ Tombol palet bergilir antara Dasar, Khusus, dan Bertema. Khusus memiliki 29 warn
     <term name="print-preview">Pratinjau cetak</term>
     <term name="print-preview-ellipsis">Pratinjau cetak…</term>
     <term name="printer">Pencetak</term>
+    <term name="printing-is-not-available" origin="model">Komputer ini tidak memiliki layanan pencetakan.</term>
     <term name="production">Produksi</term>
     <term name="properties">Properti…</term>
     <term name="protect-body">Lindungi bagian dalam</term>
@@ -892,6 +923,7 @@ Panduan, segitiga gambar di sebelah Jalur, melindungi karya tanpa masuk ke gamba
     <term name="set-source">Tetapkan sumber</term>
     <term name="settings">Pengaturan</term>
     <term name="settings-ellipsis">Pengaturan…</term>
+    <term name="settings-store-could-not-save" origin="model">Pengaturan tidak dapat disimpan ke penyimpanan pengaturan.</term>
     <term name="shadow">Bayangan</term>
     <term name="shape">Bentuk</term>
     <term name="shapes">Bentuk</term>
@@ -937,6 +969,7 @@ Snapshot: </term>
     <term name="spray-can">Kaleng semprot</term>
     <term name="sprite-grid">Kisi sprite…</term>
     <term name="sprite-sheet-grid">Kisi lembar sprite</term>
+    <term name="square" origin="model">Persegi</term>
     <term name="square-288">Persegi 288</term>
     <term name="square-48">Persegi 48</term>
     <term name="stabilizer">Penstabil</term>
@@ -988,6 +1021,7 @@ Pencahayaan dan pewarna merupakan bagian dari tekstur.</term>
     <term name="the-margins-must-leave-room-for">Margin harus menyisakan ruang untuk gambar.</term>
     <term name="the-name-plan-paint">Nama Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Layanan dialog asli tidak dapat menyelesaikan permintaan</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Gambar tidak dapat dicetak.</term>
     <term name="the-stamp-is-still-preparing-try">Stempel masih disiapkan. Coba bentuk ulang setelah selesai.</term>
     <term name="the-stamp-preview-exceeds-the-display">Pratinjau stempel melebihi batas sumber daya tampilan.</term>
     <term name="the-transform-preview-exceeds-the-display">Pratinjau transformasi melebihi batas sumber daya tampilan.</term>
@@ -1034,6 +1068,7 @@ Gambar Anda adalah milik Anda. Tidak ada akun, langganan, iklan, atau layanan un
     <term name="undo">Urungkan</term>
     <term name="undo-ctrl-command-z">Urungkan (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Karya yang belum selesai dapat dipulihkan: Berkas &gt; Pulihkan karya yang belum selesai…</term>
+    <term name="unknown" origin="model">Tidak diketahui</term>
     <term name="unset-guide">Lepas panduan</term>
     <term name="untitled">Tanpa judul</term>
     <term name="up">Naik</term>

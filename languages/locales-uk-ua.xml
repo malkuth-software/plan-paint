@@ -87,7 +87,6 @@ Microsoft і Windows — торговельні марки Microsoft Corporation
     <term name="billiard-green">Більярдний зелений</term>
     <term name="bitmap-images">Растрові зображення</term>
     <term name="black-and-white">Чорно-білий</term>
-    <term name="blank-uses-the-cups-default-printer">Порожнє поле використовує типовий принтер CUPS.</term>
     <term name="blue">Синій</term>
     <term name="blur">Розмиття</term>
     <term name="bold">Напівжирний</term>
@@ -113,6 +112,7 @@ Microsoft і Windows — торговельні марки Microsoft Corporation
     <term name="brushes">Пензлі</term>
     <term name="burst">Спалах</term>
     <term name="buttons">Ґудзики</term>
+    <term name="bytes-fragment" origin="model"> байт</term>
     <term name="calligraphy-1">Каліграфія 1</term>
     <term name="calligraphy-2">Каліграфія 2</term>
     <term name="calligraphy-brush-1">Каліграфічний пензель 1</term>
@@ -120,9 +120,7 @@ Microsoft і Windows — торговельні марки Microsoft Corporation
     <term name="cancel">Скасувати</term>
     <term name="cancelled">Скасовано</term>
     <term name="cannot-create-a-desktop-service-channel">Не вдалося створити канал служби стільниці.</term>
-    <term name="cannot-create-a-temporary-print-file">Не вдалося створити тимчасовий файл друку.</term>
     <term name="cannot-read-custom-pattern">Не вдалося прочитати власний візерунок</term>
-    <term name="cannot-write-the-print-job">Не вдалося записати завдання друку.</term>
     <term name="canvas-controls">Керування полотном</term>
     <term name="canvas-height">Висота полотна</term>
     <term name="canvas-resource-synchronization-failed">Не вдалося синхронізувати ресурси полотна</term>
@@ -160,7 +158,6 @@ Microsoft і Windows — торговельні марки Microsoft Corporation
 Перша підготовка може тривати кілька секунд. У цей час маркери можна рухати. Перегляд під час перетягування використовує точкові відліки; завершення інтегрує площі цільових пікселів. Джерело може містити щонайбільше мільйон пікселів. Виділіть менший об’єкт або спершу зменште його, якщо Paint повідомляє, що він завеликий.</term>
     <term name="choose-hole">Вибрати отвір</term>
     <term name="choose-lift-wheel-to-move-without">Виберіть «Підняти», щоб переміщувати колесо без малювання. Бурштиновий контур означає, що колесо знято з напрямної. Установіть його на напрямну та виберіть «Запустити». «Масштаб» змінює розмір пристрою. Escape скасовує переміщення або зміну розміру.</term>
-    <term name="choose-paper-dimensions-larger-than-twice">Розміри паперу мають перевищувати подвоєне поле.</term>
     <term name="choose-path-at-the-right-of">Виберіть Шлях праворуч на вкладці Основне. Клацайте для встановлення кожної вершини; наступний сегмент рухається за вказівником до клацання. Сині точки позначають редаговані вузли. Перетягніть точку правою кнопкою, щоб перемістити її разом з усіма гілками цього вузла.
 
 Продовжуючи лінію, клацніть попередній вузол, щоб з’єднатися з ним і завершити лінію. Клацніть знову, щоб почати там іншу гілку. Праве клацання на порожньому полотні завершує поточну лінію; потім клацніть деінде для окремої лінії. Якщо існує лише перша опорна точка, праве клацання видалить її та очікувану лінію. Попередні лінії залишаються видимими при перекритті новими. Скасувати дію та Повторити зберігають редаговану геометрію. Escape або зміна інструмента завершує шляхи й звільняє всі вузли, залишаючи малюнок.
@@ -172,11 +169,11 @@ Microsoft і Windows — торговельні марки Microsoft Corporation
 Шлях &gt; Фігура від руки дозволяє малювати неперервний контур, утримуючи кнопку миші. Відпустіть її, щоб замкнути й зафарбувати фігуру з поточними параметрами Контур, Заливка, Основний і Alt.</term>
     <term name="choose-path-then-enable-edit-nodes">Виберіть «Шлях» і ввімкніть «Редагувати вузли», щоб перетягувати вузли основною кнопкою миші. Клацніть наявний вигнутий сегмент, щоб показати його квадратні маркери. Світло-золоте підсвічування позначає елемент, який можна перетягнути. Клацання на порожньому місці нічого не додають. Кожне перетягування — один крок скасування. Вимкніть «Редагувати вузли» або виберіть «Продовжити шлях», щоб знову додавати сегменти.</term>
     <term name="choose-replacements-individually">Вибирати заміни окремо</term>
-    <term name="choose-settings-canvas-controls-to-draw">Виберіть Параметри &gt; Керування полотном, щоб малювати без утримування кнопки вказівника. Введіть X полотна та Y полотна в пікселях початкового зображення, потім виберіть Перейти до позиції. Основне клацання й Клацання Alt виконують одне клацання. Почати штрих, кнопки переміщення й Завершити штрих малюють неперервний слід; Крок (пікселі) задає кожне переміщення. Обмежити фігуру й Малювати від центру замінюють утримувані клавіші-модифікатори. Коли фокус на полотні, стрілки переміщують позицію малювання, а Space виконує клацання. Скасувати дію видаляє останній завершений слід.
+    <term name="choose-settings-canvas-controls-to-draw" origin="model">Виберіть Параметри &gt; Керування полотном, щоб малювати без утримування кнопки вказівника. Введіть X полотна та Y полотна в пікселях початкового зображення, потім виберіть Перейти до позиції. Основне клацання й Клацання Alt виконують одне клацання. Почати штрих, кнопки переміщення й Завершити штрих малюють неперервний слід; Крок (пікселі) задає кожне переміщення. Обмежити фігуру й Малювати від центру замінюють утримувані клавіші-модифікатори. Коли фокус на полотні, стрілки переміщують позицію малювання, а Space виконує клацання. Скасувати дію видаляє останній завершений слід.
 
 Активуйте розмір стрижня клавіатурою або дією доступності, щоб розмістити стрижень у вибраному отворі чи першому вільному. Заправити стрижні завантажує чорнило. На полотні візерунка стрілки вибирають піксель, Space малює чорним, Enter — білим.
 
-Виберіть Мова в Параметрах і перезапустіть Plan Paint для застосування. Використовувати мову системи дотримується списку налаштувань операційної системи. Англійська вбудована в програму й залишається доступною за відсутності файла перекладу. Файли перекладів містяться в теці languages.</term>
+Виберіть Мова в Параметрах; інтерфейс перейде на неї, щойно Параметри закриються. Використовувати мову системи дотримується списку налаштувань операційної системи. Англійська вбудована в програму й залишається доступною за відсутності файла перекладу. Файли перекладів містяться в теці languages.</term>
     <term name="choose-stamp-at-the-right-of">Виберіть Штамп праворуч на вкладці Основне. Відкрийте інструменти штампа й виберіть одну з 39 масок: зірки, стрілки, серця, виноски, криві та початкові коло, капсулу, квадрат і прямокутник. Задайте ширину й висоту. Контур під вказівником показує область захоплення. Клацніть частину малюнка, щоб завантажити штамп. Оригінал залишиться на місці.
 
 Тепер клацайте в інших місцях для повторних відбитків або утримуйте кнопку й тягніть, щоб малювати зразком. R повертає штамп на 15 градусів за годинниковою стрілкою; Shift+R — навпаки. + збільшує його, - зменшує. Ці клавіші змінюють штамп, а не полотно.
@@ -204,7 +201,6 @@ DynaPuff, Bubble Sans, Anton і Titan One — вбудовані плакатн�
     <term name="clipboard">Буфер обміну</term>
     <term name="clone-exactly">Точне клонування</term>
     <term name="close">Закрити</term>
-    <term name="close-paint-help">Закрити довідку Paint</term>
     <term name="cloud-callout">Виноска-хмаринка</term>
     <term name="cobblestones">Бруківка</term>
     <term name="color">Колір</term>
@@ -463,7 +459,29 @@ Plan Paint — назва програми починаючи з версії 1.
     <term name="heart">Серце</term>
     <term name="height">Висота</term>
     <term name="height-px">Висота (px)</term>
-    <term name="hello-a-picture-can-begin-with">Вітаємо! Малюнок може початися з маленького штриха. Ця довідка показує, куди натискати та як спробувати знову. Закрийте книгу кнопкою × ліворуч угорі або кнопкою ? праворуч на стрічці. F1 також приховує й показує її.</term>
+    <term name="hello-a-picture-can-begin-with">Вітаємо! Малюнок може початися з маленького штриха. Ця довідка показує, куди натискати та як спробувати знову. Закрийте книгу кнопкою закриття × або кнопкою ? праворуч на стрічці. F1 також приховує й показує її.</term>
+    <term name="help-back" origin="model">Назад</term>
+    <term name="help-caution" origin="model">Обережно</term>
+    <term name="help-close" origin="model">Закрити довідку</term>
+    <term name="help-contents" origin="model">Зміст</term>
+    <term name="help-dock" origin="model">Закріпити</term>
+    <term name="help-find" origin="model">Знайти</term>
+    <term name="help-find-in-page" origin="model">Знайти на сторінці</term>
+    <term name="help-forward" origin="model">Уперед</term>
+    <term name="help-hide" origin="model">Сховати</term>
+    <term name="help-index" origin="model">Покажчик</term>
+    <term name="help-more" origin="model">Ще...</term>
+    <term name="help-note" origin="model">Примітка</term>
+    <term name="help-nothing-found" origin="model">Нічого не знайдено.</term>
+    <term name="help-page-could-not-be-printed" origin="model">Не вдалося надрукувати сторінку.</term>
+    <term name="help-page-of" origin="model">Сторінка {0} з {1}</term>
+    <term name="help-search-help" origin="model">Пошук у довідці</term>
+    <term name="help-search-results" origin="model">Результати пошуку</term>
+    <term name="help-show" origin="model">Показати</term>
+    <term name="help-show-me" origin="model">Покажи мені</term>
+    <term name="help-tip" origin="model">Порада</term>
+    <term name="help-type-a-keyword" origin="model">Введіть ключове слово</term>
+    <term name="help-window" origin="model">Вікно</term>
     <term name="hex">Hex</term>
     <term name="hexagon">Шестикутник</term>
     <term name="hexagon-360">Шестикутник 360</term>
@@ -521,7 +539,7 @@ Plan Paint — назва програми починаючи з версії 1.
     <term name="laid-paper">Папір верже</term>
     <term name="language">Мова</term>
     <term name="language-and-accessible-drawing">Мова й доступне малювання</term>
-    <term name="language-changes-take-effect-after-restarting">Мова зміниться після перезапуску Plan Paint.</term>
+    <term name="language-pack-could-not-be-had" origin="model">Не вдалося завантажити мовний пакет; мова залишається такою, як була.</term>
     <term name="leaf">Листок</term>
     <term name="leave-atlas">Вийти з атласу</term>
     <term name="left-arrow">Стрілка ліворуч</term>
@@ -605,6 +623,7 @@ Plan Paint — назва програми починаючи з версії 1.
     <term name="oil">Олія</term>
     <term name="oil-brush">Олійний пензель</term>
     <term name="ok">Гаразд</term>
+    <term name="oklab-lightness" origin="model">Світлість OKLab</term>
     <term name="one-or-more">Один або більше</term>
     <term name="opacity">Непрозорість</term>
     <term name="opacity-percent">Непрозорість %</term>
@@ -663,9 +682,19 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="paint-help-f1">Довідка Paint (F1)</term>
     <term name="paint-load">Кількість фарби</term>
     <term name="palette">Палітра</term>
+    <term name="palette-afterglow" origin="model">Вечірня заграва</term>
+    <term name="palette-arcade" origin="model">Аркада</term>
+    <term name="palette-bordeaux" origin="model">Бордо</term>
+    <term name="palette-camo" origin="model">Камуфляж</term>
     <term name="palette-conversion">Перетворення палітри</term>
     <term name="palette-ellipsis">Палітра…</term>
     <term name="palette-entries">Елементи палітри</term>
+    <term name="palette-glue" origin="model">Клей</term>
+    <term name="palette-lagoon" origin="model">Лагуна</term>
+    <term name="palette-ochre" origin="model">Охра</term>
+    <term name="palette-phosphor" origin="model">Люмінофор</term>
+    <term name="palette-porcelain" origin="model">Порцеляна</term>
+    <term name="palette-royal" origin="model">Королівський</term>
     <term name="paper-color">Колір паперу</term>
     <term name="paper-size-and-margins-in-millimetres">Розмір паперу та поля в міліметрах. Зображення вміщується по центру.</term>
     <term name="paper-texture">Текстура паперу</term>
@@ -694,6 +723,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="phase">Фаза</term>
     <term name="pick-on-canvas">Вибрати на полотні</term>
     <term name="pile-sheet-depth-mm">Глибина ворсу / тканини (mm)</term>
+    <term name="pill" origin="model">Капсула</term>
     <term name="pink-border-image-bounds-pixels-outside">Рожева рамка: межі зображення. Пікселі зовні обрізаються.</term>
     <term name="pixels">Пікселі</term>
     <term name="pixels-fragment"> пікселів</term>
@@ -753,6 +783,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="print-preview">Попередній перегляд друку</term>
     <term name="print-preview-ellipsis">Попередній перегляд друку…</term>
     <term name="printer">Принтер</term>
+    <term name="printing-is-not-available" origin="model">На цьому комп’ютері немає служби друку.</term>
     <term name="production">Підготовка</term>
     <term name="properties">Властивості…</term>
     <term name="protect-body">Захистити внутрішню область</term>
@@ -892,6 +923,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="set-source">Задати джерело</term>
     <term name="settings">Параметри</term>
     <term name="settings-ellipsis">Параметри…</term>
+    <term name="settings-store-could-not-save" origin="model">Не вдалося зберегти параметри у сховищі параметрів.</term>
     <term name="shadow">Тінь</term>
     <term name="shape">Фігура</term>
     <term name="shapes">Фігури</term>
@@ -937,6 +969,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="spray-can">Розпилювач</term>
     <term name="sprite-grid">Сітка спрайтів…</term>
     <term name="sprite-sheet-grid">Сітка аркуша спрайтів</term>
+    <term name="square" origin="model">Квадрат</term>
     <term name="square-288">Квадрат 288</term>
     <term name="square-48">Квадрат 48</term>
     <term name="stabilizer">Стабілізатор</term>
@@ -988,6 +1021,7 @@ SVG растеризується під час імпорту. AVIF і HEIC/HEIF
     <term name="the-margins-must-leave-room-for">Поля мають залишати місце для зображення.</term>
     <term name="the-name-plan-paint">Назва Plan Paint</term>
     <term name="the-native-dialog-service-could-not">Нативна служба діалогів не змогла виконати запит</term>
+    <term name="the-picture-could-not-be-printed" origin="model">Не вдалося надрукувати зображення.</term>
     <term name="the-stamp-is-still-preparing-try">Штамп ще готується. Спробуйте деформацію після завершення.</term>
     <term name="the-stamp-preview-exceeds-the-display">Перегляд штампа перевищує ліміт ресурсів відображення.</term>
     <term name="the-transform-preview-exceeds-the-display">Перегляд перетворення перевищує ліміт ресурсів відображення.</term>
@@ -1034,6 +1068,7 @@ Plan Paint поширюється за ліцензією PolyForm Noncommercial
     <term name="undo">Скасувати дію</term>
     <term name="undo-ctrl-command-z">Скасувати дію (Ctrl/Command+Z)</term>
     <term name="unfinished-artwork-can-be-recovered-file">Незавершений малюнок можна відновити: Файл &gt; Відновити незавершений малюнок…</term>
+    <term name="unknown" origin="model">Невідомо</term>
     <term name="unset-guide">Прибрати напрямну</term>
     <term name="untitled">Без назви</term>
     <term name="up">Угору</term>

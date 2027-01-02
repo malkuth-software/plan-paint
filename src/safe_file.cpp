@@ -199,8 +199,11 @@ void write_file_atomic(const std::vector<std::uint8_t>& bytes, const std::string
     HANDLE file = INVALID_HANDLE_VALUE;
     for (int attempt = 0; attempt < 64 && file == INVALID_HANDLE_VALUE; ++attempt) {
         temporary = temporary_path(target);
+        // An ordinary file from the start: the attributes travel with it through the rename, so
+        // a TEMPORARY mark would outlive it on the saved picture (and keep it out of sync and
+        // backups). That it is temporary is in its name and its lifetime.
         file = CreateFileW(temporary.c_str(), GENERIC_WRITE | DELETE, 0, nullptr, CREATE_NEW,
-                           FILE_ATTRIBUTE_TEMPORARY, nullptr);
+                           FILE_ATTRIBUTE_NORMAL, nullptr);
         if (file == INVALID_HANDLE_VALUE && GetLastError() != ERROR_FILE_EXISTS) {
             throw std::runtime_error(failure_message);
         }
